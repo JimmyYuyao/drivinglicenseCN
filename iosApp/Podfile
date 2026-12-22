@@ -1,0 +1,8 @@
+source 'https://cdn.cocoapods.org/'
+platform :ios, '14.1'
+
+target 'iosApp' do
+  use_frameworks!
+  pod 'OpenKuiklyIOSRender', '2.22.0'
+  pod 'shared', :path => '../shared'
+end

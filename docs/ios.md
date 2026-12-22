@@ -1,0 +1,68 @@
+# 在 iPhone 模拟器上运行科目一
+
+[宿主工程](../iosApp/iosApp.xcodeproj/project.pbxproj)通过 UIKit 打开 [StudyViewController](../iosApp/iosApp/StudyViewController.m)。它将页面名 `StudyHome` 和框架名 `shared` 交给 Kuikly。三端复用同一份 Kotlin 页面和[考区规则](regions.md)。iOS 的页面注册入口由 KSP 生成，宿主不保存考区选择。
+
+## 环境
+
+- 在 macOS 使用完整 Xcode 和一个可用的 iPhone 模拟器。按 [Kotlin 兼容表](https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html)，本项目的 Kotlin 2.1.21 建议搭配 Xcode 16.3。最低部署目标为 iOS 14.1。
+- 安装 CocoaPods、JDK 17，用仓库的 Gradle Wrapper 构建。[共享模块](../shared/build.gradle.kts)同时包含 Android 目标，请让 Gradle 可找到含 API 34 的 Android SDK。可通过 `ANDROID_HOME` 指定，或在仓库根目录的 `local.properties` 配置 `sdk.dir`。
+- 首次构建需要联网下载依赖。[Podfile](../iosApp/Podfile)锁定 [OpenKuiklyIOSRender 2.22.0](https://trunk.cocoapods.org/api/v1/pods/OpenKuiklyIOSRender/specs/2.22.0)，本地 `shared` Pod 会生成静态框架。宿主通过 `-ObjC` 保留由渲染器动态查找的 Objective-C 类。
+
+## 构建和启动
+
+在仓库根目录运行以下命令。先生成本地 Pod 的描述和占位框架，安装依赖后使用生成的 workspace。Xcode 构建阶段会调用 Gradle 为所选架构编译真正的共享框架。
+
+```sh
+export JAVA_HOME="$(/usr/libexec/java_home -v 17)"
+xcodebuild -version
+pod --version
+./gradlew :shared:podspec :shared:generateDummyFramework
+(cd iosApp && pod install --repo-update)
+xcodebuild -workspace iosApp/iosApp.xcworkspace -scheme iosApp -showdestinations
+```
+
+在 Xcode 打开 `iosApp/iosApp.xcworkspace`，选择 `iosApp` Scheme 和 iPhone 模拟器，执行 Run。也可以在同一终端将下面的 `UDID` 改为上一步列出的可用 iPhone 模拟器 ID 后运行。
+
+```sh
+UDID="替换为模拟器 ID"
+xcodebuild -workspace iosApp/iosApp.xcworkspace -scheme iosApp \
+  -configuration Debug -destination "platform=iOS Simulator,id=$UDID" \
+  -derivedDataPath "$PWD/iosApp/DerivedData" build
+xcrun simctl bootstatus "$UDID" -b
+open -a Simulator
+xcrun simctl install "$UDID" iosApp/DerivedData/Build/Products/Debug-iphonesimulator/iosApp.app
+xcrun simctl launch "$UDID" com.jimmyyuyao.drivinglicensecn
+```
+
+模拟器无需开发团队签名。真机需在 Xcode 的 Signing & Capabilities 中选择自己的开发团队，并确认应用标识可用。不要提交个人证书或签名文件。
+
+## 跟随系统外观
+
+宿主在 [`viewIsAppearing`](https://developer.apple.com/videos/play/wwdc2023/10057/) 中读取当前窗口的浅色或深色外观，首次创建共享页面时通过 `pageData` 传入布尔值 `isNightMode`。iOS 17 及以上监听 `UITraitUserInterfaceStyle`，iOS 14.1 至 16 使用 `traitCollectionDidChange`。外观有变化时，宿主向同一个 [Kuikly 页面](https://github.com/Tencent-TDS/KuiklyUI/blob/2.22.0/core/src/commonMain/kotlin/com/tencent/kuikly/core/pager/Pager.kt)发送 `themeDidChanged` 事件，数据中包含更新后的 `isNightMode`。这样切换主题不会重建页面或重置考试地。
+
+| 系统外观 | 状态栏背景 | 底部安全区 | 首页插画 |
+| --- | --- | --- | --- |
+| 浅色 | `#A9DFFF` | `#FFFFFF` | [jiangsu.png](../shared/src/commonMain/assets/home/jiangsu.png) |
+| 深色 | `#081D48` | `#0A1832` | [jiangsu-night.png](../shared/src/commonMain/assets/home/jiangsu-night.png) |
+
+共享 Pod 的 `resources` 包含整个 `src/commonMain/assets/home` 目录。[Kuikly 图片组件](https://github.com/Tencent-TDS/KuiklyUI/blob/2.22.0/core-render-ios/Extension/Components/KRImageView.m)会将 `assets://home/jiangsu.png` 和 `assets://home/jiangsu-night.png` 解析为 [应用资源根目录](https://github.com/Tencent-TDS/KuiklyUI/blob/2.22.0/core-render-ios/Core/KuiklyContextParam.m)下的同名相对路径。图片随应用分发，运行时不依赖网络。安装后检查模拟器中的两个文件，确认没有丢失 `home` 目录。
+
+```sh
+APP="$(xcrun simctl get_app_container "$UDID" com.jimmyyuyao.drivinglicensecn app)"
+test -s "$APP/home/jiangsu.png" && test -s "$APP/home/jiangsu-night.png" && echo "两张插画均已打包"
+```
+
+## 冒烟验证
+
+1. 浅色外观下冷启动，确认“科目一”“C1/C2 初次申领”和“题库尚未接入”清晰可见，两个考试地均未选中。在小屏与带刘海或灵动岛的 iPhone 上检查插画、标题和选择区。
+2. 选择南京，保持应用运行，执行 `xcrun simctl ui "$UDID" appearance dark`。确认插画、状态栏、底部安全区和正文同步切换，南京仍选中，适用范围未变。
+3. 断网后切换到昆山，重复选择，再执行 `xcrun simctl ui "$UDID" appearance light`。核对[适用范围表](regions.md)，确认昆山仍选中，题库状态不变。
+4. 在深色模式下结束应用进程并重新启动，确认首次显示夜景且考试地已重置。复测后台切换系统外观后返回应用。结束测试后恢复模拟器原有外观，记录 Xcode 版本、模拟器机型及系统、构建结果、截图与异常。
+
+若找不到 `shared` Pod，先确认已生成 `shared/shared.podspec`，并按上面的顺序重新安装依赖。若 Xcode 提示脚本或 Gradle 无法访问文件，核对 JDK、Wrapper 可执行权限和构建设置中的 User Script Sandboxing，参见 [Kotlin CocoaPods 接入说明](https://kotlinlang.org/docs/multiplatform/multiplatform-cocoapods-xcode.html)。应用启动后若找不到 `SharedKuiklyCoreEntry`，检查所选架构的 KSP 任务、框架名和链接参数，参见 [Kuikly 2.22.0 渲染器入口](https://github.com/Tencent-TDS/KuiklyUI/blob/2.22.0/core-render-ios/Handler/KuiklyRenderFrameworkContextHandler.m)。
+
+## 验证边界
+
+本轮在 Windows 上静态核对了 Xcode 工程引用、Scheme、Info.plist、启动入口、图标、主题事件和资源路径。未运行 CocoaPods、Xcode 编译、模拟器或真机，插画打包与系统切换效果仍需在 macOS 验证。首次安装依赖后还需检查 CocoaPods 生成的工程差异与 `Podfile.lock`。当前宿主按 iPhone 竖屏配置，未配置发布签名。
+
+主屏幕图标沿用 [Android 矢量图标](../androidApp/src/main/res/drawable/ic_launcher.xml)的书本和道路图形。[AppIcon](../iosApp/iosApp/Assets.xcassets/AppIcon.appiconset/Contents.json)使用一张 1024 × 1024 的不透明 PNG，由 [Xcode 资产目录](https://developer.apple.com/documentation/Xcode-Release-Notes/xcode-14-release-notes)生成各尺寸图标。

@@ -1,0 +1,8 @@
+<resources>
+    <style name="StudyTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@color/sky</item>
+        <item name="android:navigationBarColor">@color/navigation</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+    </style>
+</resources>

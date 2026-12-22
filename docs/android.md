@@ -1,0 +1,33 @@
+# Android 开发
+
+使用 JDK 17、Android SDK Platform 34、Build Tools 34.0.0 和 Platform Tools。项目使用 Gradle Wrapper 8.9、Android Gradle Plugin 8.7.2、Kotlin 2.1.21、KSP 2.1.21-2.0.1、Kuikly 2.22.0。最低 API 23，调试目标 API 34。
+
+## 构建与安装
+
+在 Android Studio 打开仓库根目录，选择 JDK 17 作为 Gradle JVM 并等待同步。也可从 PowerShell 运行，以下示例按 Windows 默认 SDK 安装位置设置当前终端变量。
+
+```powershell
+$env:ANDROID_HOME = "$HOME\AppData\Local\Android\Sdk"
+.\gradlew.bat :androidApp:assembleDebug
+& "$env:ANDROID_HOME\platform-tools\adb.exe" devices
+```
+
+启动 Android 模拟器后，将下方序列号替换为上一步列出的目标模拟器。已有设备上的应用会被更新。
+
+```powershell
+$serial = "emulator-5554"
+$adb = "$env:ANDROID_HOME\platform-tools\adb.exe"
+& $adb -s $serial install -r androidApp/build/outputs/apk/debug/androidApp-debug.apk
+& $adb -s $serial shell am start -n com.jimmyyuyao.drivinglicensecn/.MainActivity
+```
+
+核对初始页没有选中地区。依次点击南京、昆山、昆山、南京，对照[适用表](regions.md)检查范围与选中状态。完全关闭后重新启动，应恢复未选择状态。
+
+在专用模拟器中打开系统显示设置，切换深色模式。首页图、文字、背景、状态栏和选择区应同步更新，考试地保持不变。也可在该模拟器使用 `adb shell cmd uimode night yes` 和 `adb shell cmd uimode night no` 验证两种模式。分别在浅色与深色下重启应用，检查初始画面。图片从安装包的 assets/home 读取，首次加载异步解码期间显示同色天空背景。
+
+## 常见问题
+
+- 使用其他 SDK 路径时，调整当前终端的 ANDROID_HOME 或在不纳入版本控制的 local.properties 中设置 sdk.dir。
+- Windows 中文路径会触发 AGP 的路径预检查。项目在 gradle.properties 中启用了 android.overridePathCheck，构建时有实验性选项提示。若本机工具不支持该路径，可在纯英文路径的工作副本复测。
+- Windows 上 CocoaPods 插件会跳过依赖 macOS 的任务，iOS 单独按[开发说明](ios.md)验收。
+- 依赖解析失败先检查 Google Maven、Maven Central 与腾讯 Maven 可访问性，保留版本和校验值。代理与凭据仅放在本机配置中。

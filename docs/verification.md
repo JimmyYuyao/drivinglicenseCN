@@ -1,0 +1,31 @@
+# 基础设施验证与实现自审
+
+变更 `bootstrap-study-app` 在 2026-12-22 使用 Windows、JDK 17、Gradle 8.9、Python 3.11、OpenSpec 2.2.0 验证。运行条件见 [README](../README.md)。
+
+## 自动检查
+
+| 检查 | 实际结果 |
+| --- | --- |
+| `./gradlew -p checks test` | 24 项 Kotlin 测试通过，零失败、零跳过。18 项地区组合和 6 项会话与主题测试。独立测试进程未设置 Android SDK 环境变量 |
+| `python -m unittest discover -s scripts -v` | 4 项检查器测试通过。包含任一宿主改名、重复注册、注释和字符串伪入口 |
+| `python scripts/check_entries.py` | 三个宿主与共享页均为 StudyHome。另核对 Android 和鸿蒙 KSP 注册 |
+| `./gradlew :androidApp:assembleDebug` | 调试 APK 构建成功。ZIP 完整，两张图均已打包，aapt 识别启动 Activity，apksigner 验证 v1 和 v2 签名通过。清单未请求联网或定位权限 |
+| OpenSpec 与持续集成配置 | 严格校验已通过，工作流 YAML 可解析，仅授予 contents 读取权限。工作流按提交触发，实际远端结论见 GitHub Actions |
+
+## Android 15 实测
+
+用独立 x86_64 模拟器安装 APK。检查 640 × 1280、320 dpi 和 1080 × 2220、440 dpi 两档显示。小屏下完成夜间冷启动、选南京、改昆山、切回浅色、重复选择、切回南京、再切深色。进程未重建，选中地区和适用范围在切换外观时保持一致。冷启动恢复未选择状态，只展示全国范围。检查了插画、原生标题、勾选、适用范围和题库提示，未发现裁切或重叠。
+
+实测截图见[日间昆山](design/day.png)和[夜间南京](design/night.png)。[夜景概念稿](design/alternative.png)不参与打包。模拟器首次打开时，图片异步解码前可短暂看到纯色背景，标题和操作区可独立显示。未做真实手机性能或无障碍读屏器专项测试。
+
+## 平台验证边界
+
+- [iOS](ios.md) 静态核对工程对象、Scheme、Info.plist、图标、依赖、入口和系统配色事件。当前环境无 Xcode、CocoaPods 与 iPhone 模拟器，实际打包、资源读取、运行及主题变化仍需在 Mac 验证。
+- [HarmonyOS](harmonyos.md) 完成 KSP、OHOS ARM64 共享代码编译、KLIB 检查、资源暂存和哈希核对。KSP 提示编译器版本兼容性警告。原生链接报 `OHOS SDK is not found`，未得到 libshared.so。ArkTS 和 C++ 集成、HAP、签名、主题切换和设备启动仍需完整工具链。
+
+## 实现自审
+
+1. 对照规格确认没有默认考区，没有虚构题量和分数，没有提供未实现的答题入口。两套主题共享逻辑与布局。
+2. Windows 中文目录触发 Android Gradle Plugin 预检查，改用仓库级路径选项后在原目录复测成功。Gradle Wrapper 的 JAR 及发行包校验值按 [Gradle 发布清单](https://gradle.org/release-checksums/)核对。
+3. 对照截图缩短小屏提示语，并核对主题切换后选中标识、文字与范围相符。首页素材为无字图，交互不依赖图片识别。
+4. 逐项核对 [D001 至 D004](decisions.md) 与实现和未验证项。正式题库及练习、错题、背诵、模考另开变更。未通过原生包验证的平台不作发布承诺。

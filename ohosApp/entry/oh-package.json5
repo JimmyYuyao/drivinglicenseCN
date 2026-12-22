@@ -1,0 +1,8 @@
+{
+  "name": "entry",
+  "version": "0.1.0",
+  "dependencies": {
+    "@kuikly-open/render": "2.22.0",
+    "libentry.so": "file:./src/main/cpp/types/libentry"
+  }
+}

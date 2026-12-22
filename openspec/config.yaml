@@ -1,0 +1,28 @@
+schema: spec-driven
+
+context: |
+  Language: zh-CN
+  All artifacts must be written in zh-CN.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  中国大陆 C1/C2 初次申领科目一。考试地为江苏南京或昆山。
+  用 Kuikly 和 Kotlin Multiplatform 共享 Android、iOS、HarmonyOS 的 UI 与业务逻辑。
+  每项变更先调研、做需求脑暴，再编写计划并自审，取得用户对该计划的明确批准后才实现。
+rules:
+  proposal:
+    - 引用调研依据和需求讨论，区分用户要求、本轮范围和待定设想。
+  design:
+    - 交代三端差异、备选方案、风险、验证条件和回退办法。
+    - 重要决策同步更新 docs/decisions.md，注明用户确认或工程依据、备选方案、影响和复核条件。
+  tasks:
+    - 分组列出代码编写、单元测试和文档更新，每项写明如何验收。
+    - 记录计划自审、人工审核、实现后自测和自审，在归档后提交 Git 并核对远端。
+operations:
+  apply:
+    guidance:
+      - 核对当前版本的计划已通过人工审核。不得以文件齐全或校验通过代替批准。
+      - 如有重大范围或技术变动，先更新计划、重新自审并交用户复核。
+  archive:
+    guidance:
+      - 先核查自测和实现自审记录，分平台说明实际验证结果、阻塞和未验证项。
+      - 对照 AGENTS.md 检查重要决策是否已经入库并可追溯。

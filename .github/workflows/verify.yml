@@ -1,0 +1,45 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENSPEC_TELEMETRY: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Validate OpenSpec
+        run: npx --yes @fission-ai/openspec@2.2.0 validate --all --strict
+      - name: Check shared and native entry points
+        run: |
+          python3 -m unittest discover -s scripts
+          python3 scripts/check_entries.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      - name: Test shared logic
+        run: |
+          ./gradlew -p checks test
+          test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.RegionsTest.xml
+          test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.StudyStateTest.xml
+      - name: Build Android debug APK
+        run: |
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+          ./gradlew :androidApp:assembleDebug
+          test -s androidApp/build/outputs/apk/debug/androidApp-debug.apk

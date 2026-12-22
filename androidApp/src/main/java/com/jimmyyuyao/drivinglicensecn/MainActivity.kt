@@ -1,0 +1,55 @@
+package com.jimmyyuyao.drivinglicensecn
+
+import android.content.res.Configuration
+import android.os.Build
+import android.os.Bundle
+import android.widget.FrameLayout
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
+import com.tencent.kuikly.core.render.android.adapter.KuiklyRenderAdapterManager
+import com.tencent.kuikly.core.render.android.expand.KuiklyRenderViewBaseDelegator
+import com.tencent.kuikly.core.render.android.expand.KuiklyRenderViewBaseDelegatorDelegate
+
+class MainActivity : AppCompatActivity(), KuiklyRenderViewBaseDelegatorDelegate {
+    private val render = KuiklyRenderViewBaseDelegator(this)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val container = FrameLayout(this)
+        setContentView(container)
+        KuiklyRenderAdapterManager.krImageAdapter = StudyImages(applicationContext)
+        render.onAttach(container, "", "StudyHome", updateAppearance(resources.configuration))
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        render.sendEvent("themeDidChanged", updateAppearance(newConfig))
+    }
+
+    private fun updateAppearance(config: Configuration): Map<String, Boolean> {
+        val night = config.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+        window.statusBarColor = getColor(R.color.sky)
+        val controls = WindowCompat.getInsetsController(window, window.decorView)
+        controls.isAppearanceLightStatusBars = !night
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            window.navigationBarColor = getColor(R.color.paper)
+            controls.isAppearanceLightNavigationBars = !night
+        }
+        return mapOf("isNightMode" to night)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        render.onResume()
+    }
+
+    override fun onPause() {
+        render.onPause()
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        render.onDetach()
+        super.onDestroy()
+    }
+}

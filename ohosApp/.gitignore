@@ -1,0 +1,4 @@
+.preview/
+entry/generated/kuikly/
+entry/src/main/resources/resfile/
+*.csr

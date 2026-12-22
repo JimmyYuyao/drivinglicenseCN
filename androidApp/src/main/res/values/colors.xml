@@ -1,0 +1,6 @@
+<resources>
+    <color name="sky">#A9DFFF</color>
+    <color name="paper">#FFFFFF</color>
+    <color name="navigation">#102B4F</color>
+    <bool name="light_bars">true</bool>
+</resources>
