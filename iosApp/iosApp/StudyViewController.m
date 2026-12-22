@@ -64,8 +64,11 @@ static UIColor *StudyColor(unsigned int rgb) {
     [self syncAppearance];
     if (!self.renderer) {
         self.pageContainer.frame = self.view.safeAreaLayoutGuide.layoutFrame;
+        NSString *bankPath = [NSBundle.mainBundle.resourcePath stringByAppendingPathComponent:@"bank"];
+        NSArray<NSString *> *files = [NSFileManager.defaultManager contentsOfDirectoryAtPath:bankPath error:nil];
         self.renderer = [[KuiklyRenderViewControllerBaseDelegator alloc]
-            initWithPageName:@"StudyHome" pageData:@{@"isNightMode": @(self.nightMode)}];
+            initWithPageName:@"StudyHome" pageData:@{@"isNightMode": @(self.nightMode),
+                                                    @"bankFiles": [files componentsJoinedByString:@"|"] ?: @""}];
         self.renderer.delegate = self;
         [self.renderer viewDidLoadWithView:self.pageContainer];
     }
@@ -77,7 +80,7 @@ static UIColor *StudyColor(unsigned int rgb) {
 }
 
 - (NSURL *)resourceFolderUrlForKuikly:(NSString *)pageName {
-    // CocoaPods copies the home directory under the app's resource root.
+    // CocoaPods preserves both home/ and bank/ under the app's resource root.
     return NSBundle.mainBundle.resourceURL;
 }
 

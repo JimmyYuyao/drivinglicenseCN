@@ -1,0 +1,254 @@
+{
+  "T001": {
+    "alt": "橙色小车尚在停止线之前，准备直行，圆形信号灯为红色。",
+    "standard": "实施条例第三十八条、第五十一条。示意灯色与停止线的相对位置。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-23",
+      "evidence": "scripts/draw_scenes.py 原创道路情境示意图 T001"
+    },
+    "name": "T001.png",
+    "sha256": "729e5a08298d0dde82814693f1af428b2a848f720deec59b86d7a4789533fe81"
+  },
+  "T002": {
+    "alt": "同向两车道之间为单根白色实线，右侧车道空闲。",
+    "standard": "JTG D82—2009 第 8.3.2 条、GB 5768.3—2025。示意普通公路上禁止跨越同向车行道分界线。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-23",
+      "evidence": "scripts/draw_scenes.py 原创道路情境示意图 T002"
+    },
+    "name": "T002.png",
+    "sha256": "f1c53582f88eb983c2ea44a40f5189913a96748679fa17fdc8da28e6db186dca"
+  },
+  "JS001": {
+    "alt": "橙车与蓝车分处左右两侧，均计划驶入中间车道。",
+    "standard": "江苏条例第五十条，同向车道之间使用虚线。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-23",
+      "evidence": "scripts/draw_scenes.py 原创道路情境示意图 JS001"
+    },
+    "name": "JS001.png",
+    "sha256": "960a37b69fd72b24a7a3b2e936dad0d0997e32d7ceb8b24f47e5b54908950295"
+  },
+  "JS004": {
+    "alt": "橙车在窄段外，蓝车已由对向先行驶入。",
+    "standard": "江苏条例第五十二条，会车条件示意。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-23",
+      "evidence": "scripts/draw_scenes.py 原创道路情境示意图 JS004"
+    },
+    "name": "JS004.png",
+    "sha256": "ff42d3ad11b8b14fb1a417c2fe2c1e77c7eabcdba7bec7cee0e3e8895178d4df"
+  },
+  "T003": {
+    "alt": "直行灯绿，路口出口处前车已停住，没有足够通行空间。",
+    "standard": "实施条例第五十三条，路口拥堵。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-23",
+      "evidence": "scripts/draw_scenes.py 原创道路情境示意图 T003"
+    },
+    "name": "T003.png",
+    "sha256": "13f569b1a2c33f0fd029fc8e3a80f1d55e3a4d20583c972191058aa0c82377fd"
+  },
+  "T005": {
+    "alt": "无信号的交叉口，橙车直行，右侧有蓝车向左直行。",
+    "standard": "实施条例第五十二条，无信号路口。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-23",
+      "evidence": "scripts/draw_scenes.py 原创道路情境示意图 T005"
+    },
+    "name": "T005.png",
+    "sha256": "4dd8972d2f66189000b5ed43cf733aa3178e0baef6740388cef46b0aab5b1297"
+  },
+  "T017": {
+    "alt": "左侧车道上方为红色叉形灯，右侧车道上方为绿色向下箭头。",
+    "standard": "实施条例第四十条，车道信号灯。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-23",
+      "evidence": "scripts/draw_scenes.py 原创道路情境示意图 T017"
+    },
+    "name": "T017.png",
+    "sha256": "40ad89fca71a9e4a111643c4f1132239ccb8d5dc35925e4d25d1c3d6544b7f7a"
+  },
+  "T018": {
+    "alt": "路口方向指示信号灯显示绿色向上箭头。",
+    "standard": "实施条例第四十一条，方向指示。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-23",
+      "evidence": "scripts/draw_scenes.py 原创道路情境示意图 T018"
+    },
+    "name": "T018.png",
+    "sha256": "d280a2fac9630ba5d6024ce7852934b3902421d7a84b91272a0616bd1950f414"
+  },
+  "T034": {
+    "alt": "橙车接近人行横道，行人已从右侧走入横道。",
+    "standard": "道路交通安全法第四十七条，过街情境。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-23",
+      "evidence": "scripts/draw_scenes.py 原创道路情境示意图 T034"
+    },
+    "name": "T034.png",
+    "sha256": "ab38a54262b5817da6675b9f1a49839d70e28cf6aaa171d0a482698b0454090a"
+  },
+  "T039": {
+    "alt": "橙车本侧路面有障碍，对向车道畅通，两车都还未进入障碍路段。",
+    "standard": "实施条例第四十八条，会车顺序。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-23",
+      "evidence": "scripts/draw_scenes.py 原创道路情境示意图 T039"
+    },
+    "name": "T039.png",
+    "sha256": "60e68bdfb4df4f02208b7ca6a3e2a27553edd2dcc5729cf6a5b6298091c27722"
+  },
+  "T044": {
+    "alt": "橙车停在路右侧，后方自行车正从右边靠近。",
+    "standard": "实施条例第六十三条，停车开门。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-23",
+      "evidence": "scripts/draw_scenes.py 原创道路情境示意图 T044"
+    },
+    "name": "T044.png",
+    "sha256": "75f35e5bd8b347575e1915588fed34cd5200b01e2a3506f105f0e31d745ac70b"
+  },
+  "T056": {
+    "alt": "双向箭头标出从车顶到所载行李顶部的高度。",
+    "standard": "实施条例第五十四条，行李架高度起算点。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-23",
+      "evidence": "scripts/draw_scenes.py 原创道路情境示意图 T056"
+    },
+    "name": "T056.png",
+    "sha256": "fda606ec957d5982d9e1ce35af828b83ba0364c4c6d22f71029462891bd91873"
+  }
+}

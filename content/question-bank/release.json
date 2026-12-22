@@ -1,0 +1,38 @@
+{
+  "version": "20261223.2",
+  "asOf": "2026-12-23",
+  "previous": "20261223.1",
+  "androidCode": 3,
+  "exam": {
+    "licenses": [
+      "C1",
+      "C2"
+    ],
+    "initial": true,
+    "subject": 1
+  },
+  "inputs": [
+    "a.json",
+    "b.json",
+    "local.json",
+    "a2.json",
+    "b2.json",
+    "c2.json",
+    "local2.json"
+  ],
+  "retire": {},
+  "gaps": [
+    "江苏现场急救 2 题缺专业审校，暂不发行。",
+    "本批为 C1/C2 共用学习题，不含车型专属题、实拍视频或昆山专属考题，不保证覆盖全部考点。"
+  ],
+  "target": {
+    "counts": [
+      238,
+      230,
+      222,
+      230,
+      200
+    ],
+    "minImages": 12
+  }
+}

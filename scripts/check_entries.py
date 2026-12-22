@@ -48,9 +48,27 @@ def check_entries(root: Path) -> str:
     return names["shared"]
 
 
+def check_bank_assets(root: Path) -> None:
+    """Static guard only. Native packaging and on-device decoding need separate tests."""
+    files = {
+        "shared/build.gradle.kts": ('assets.srcDir("src/commonMain/assets")',
+                                    "'src/commonMain/assets/home'", "'src/commonMain/assets/bank'"),
+        "shared/build.ohos.gradle.kts": ("src/commonMain/assets", "src/main/resources/resfile"),
+        ENTRIES["Android"][0]: ('assets.list("bank")', "bankFiles"),
+        ENTRIES["iOS"][0]: ('stringByAppendingPathComponent:@"bank"', "bankFiles"),
+        ENTRIES["HarmonyOS"][0]: ("resourceDir + '/bank'", "bankFiles"),
+    }
+    for path, markers in files.items():
+        source = (root / path).read_text(encoding="utf-8")
+        if not all(marker in source for marker in markers):
+            raise ValueError(f"missing bank asset binding in {path}")
+
+
 if __name__ == "__main__":
     try:
         print(f"All three hosts match the shared page: {check_entries(ROOT)}")
+        check_bank_assets(ROOT)
+        print("Bank asset declarations found in all three hosts")
     except (OSError, ValueError) as error:
         print(error, file=sys.stderr)
         sys.exit(1)

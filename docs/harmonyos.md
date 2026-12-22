@@ -52,3 +52,7 @@ Test-Path (Join-Path $env:OHOS_SDK_HOME 'native\sysroot')
 - `:shared:stageOhosAssets` 通过，生成的两张首页图片与各自源文件的 SHA-256 一致。
 - `:shared:compileKotlinOhosArm64` 通过。已核对 `shared.klib` 清单中的目标 `ohos_arm64` 和编译器版本 `2.0.21-KBA-010`。
 - `:shared:stageOhosDebug` 在 `:shared:linkDebugSharedOhosArm64` 阶段报告 `OHOS SDK is not found`。中间头文件含有 `libshared_symbols()->kotlin.root.initKuikly`，但链接未生成 `libshared.so`，宿主所需的一对文件未复制。本机缺少完整 DevEco Studio 和 HarmonyOS SDK，ArkTS、C++、HAP 构建、签名和设备启动仍需在具备 SDK 的环境中验证。
+
+## 题库原生验收
+
+`:shared:stageOhosAssets` 同步整个共享资源目录，包含 resfile/bank 的 12 张题图。该输出目录仅存生成资源，手工维护的图片应放回共享源目录。核对文件清单与摘要，再打 HAP 并在设备上检查 resourceDir/bank 可枚举。进入全国通行题 T001，断网查看大图，展开解析并切换明暗。通过手势依次返回题目、目录、首页。核对昆山分组与江苏共用内容。Windows 上共享编译和资源校验通过，因缺少 OHOS SDK 未生成 libshared.so 或 HAP。

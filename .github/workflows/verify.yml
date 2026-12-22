@@ -19,15 +19,19 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
       - name: Validate OpenSpec
         run: npx --yes @fission-ai/openspec@2.2.0 validate --all --strict
       - name: Check shared and native entry points
+        env:
+          BASE_COMMIT: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
         run: |
           python3 -m unittest discover -s scripts
           python3 scripts/check_entries.py
+          python3 scripts/question_bank.py check --base "$BASE_COMMIT"
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -38,6 +42,7 @@ jobs:
           ./gradlew -p checks test
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.RegionsTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.StudyStateTest.xml
+          test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.BankTest.xml
       - name: Check Android SDK 34
         run: |
           if [[ ! -f "$ANDROID_HOME/platforms/android-34/android.jar" || ! -x "$ANDROID_HOME/build-tools/34.0.0/aapt2" ]]; then
@@ -47,3 +52,4 @@ jobs:
         run: |
           ./gradlew :androidApp:assembleDebug
           test -s androidApp/build/outputs/apk/debug/androidApp-debug.apk
+          python3 scripts/question_bank.py check --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk

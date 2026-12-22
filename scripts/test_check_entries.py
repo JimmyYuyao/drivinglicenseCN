@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from check_entries import ENTRIES, check_entries
+from check_entries import ENTRIES, ROOT, check_bank_assets, check_entries
 
 
 SOURCES = {
@@ -25,6 +25,14 @@ class EntryCheckTest(unittest.TestCase):
 
     def test_matching_entries(self):
         self.assertEqual(check_entries(self.root), "StudyHome")
+
+    def test_missing_ios_bank_directory_is_detected(self):
+        check_bank_assets(ROOT)
+        path = self.root / "shared/build.gradle.kts"
+        path.write_text((ROOT / "shared/build.gradle.kts").read_text(encoding="utf-8")
+                        .replace("assets/bank", "assets/other"), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "bank asset binding"):
+            check_bank_assets(self.root)
 
     def test_each_host_must_match_the_shared_page(self):
         for platform in ("Android", "iOS", "HarmonyOS"):

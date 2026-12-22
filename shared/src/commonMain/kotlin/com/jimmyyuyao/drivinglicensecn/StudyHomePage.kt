@@ -2,15 +2,20 @@ package com.jimmyyuyao.drivinglicensecn
 
 import com.jimmyyuyao.drivinglicensecn.domain.ExamRegion
 import com.jimmyyuyao.drivinglicensecn.domain.StudyState
+import com.jimmyyuyao.drivinglicensecn.domain.bank.*
 import com.tencent.kuikly.core.annotations.Page
 import com.tencent.kuikly.core.base.*
 import com.tencent.kuikly.core.base.attr.AccessibilityRole
+import com.tencent.kuikly.core.datetime.DateTime
+import com.tencent.kuikly.core.directives.vbind
 import com.tencent.kuikly.core.nvi.serialization.json.JSONObject
 import com.tencent.kuikly.core.pager.Pager
 import com.tencent.kuikly.core.reactive.handler.observable
+import com.tencent.kuikly.core.timer.clearTimeout
+import com.tencent.kuikly.core.timer.setTimeout
 import com.tencent.kuikly.core.views.*
 
-private class Palette(night: Boolean) {
+internal class Palette(night: Boolean) {
     val paper = if (night) Color(0xFF0A1832) else Color.WHITE
     val sky = Color(if (night) 0xFF081D48 else 0xFFA9DFFF)
     val ink = Color(if (night) 0xFFF4F8FF else 0xFF102B4F)
@@ -21,6 +26,8 @@ private class Palette(night: Boolean) {
     val radio = Color(if (night) 0xFFB4C9F2 else 0xFF8299B9)
     val rim = Color(if (night) 0xFF74BFFF else 0xFF155BD7)
     val amber = Color(if (night) 0xFFFFC25B else 0xFFED9C23)
+    val success = Color(if (night) 0xFF80EBC3 else 0xFF096647)
+    val answerPaper = Color(if (night) 0xFF103531 else 0xFFEDFAF4)
 }
 
 private val dayColors = Palette(false)
@@ -28,24 +35,93 @@ private val nightColors = Palette(true)
 
 @Page("StudyHome", supportInLocal = true)
 internal class StudyHomePage : Pager() {
-    private var state by observable(StudyState())
-    private val colors get() = if (state.night) nightColors else dayColors
+    internal var state by observable(StudyState())
+        private set
+    internal val colors get() = if (state.night) nightColors else dayColors
+    internal var loaded by observable("")
+    private var timer: String? = null
+    private val backCallback = object : BackPressCallback() {
+        override fun handleOnBackPressed() = update { back() }
+    }
 
     override fun created() {
         super.created()
-        state = state.withAppearance(pageData.params.optBoolean("isNightMode"))
+        val files = pageData.params.optString("bankFiles").split('|').toSet()
+        val library = runCatching {
+            BankIndex.load(PublishedBank.version, PublishedBank.asOf, PublishedBank.items)
+        }.getOrDefault(BankIndex.unavailable)
+        state = StudyState(
+            night = pageData.params.optBoolean("isNightMode"),
+            bank = library,
+            day = ChinaDate.today(DateTime.currentTimestamp()),
+            missing = library.missingAssets(files),
+        )
+        scheduleRefresh()
+    }
+
+    internal fun update(action: StudyState.() -> StudyState) {
+        val next = state.refresh(ChinaDate.today(DateTime.currentTimestamp())).action()
+        if (next.canGoBack != state.canGoBack) {
+            if (next.canGoBack) getBackPressHandler().addCallback(backCallback)
+            else getBackPressHandler().removeCallback(backCallback)
+        }
+        state = next
+    }
+
+    private fun stopRefresh() {
+        timer?.let { clearTimeout(it) }
+        timer = null
+    }
+
+    private fun scheduleRefresh() {
+        stopRefresh()
+        // 北京时间零点立即刷新。手动调时后，即使没有交互也会在一分钟内复核。
+        val delay = ChinaDate.untilMidnight(DateTime.currentTimestamp()).coerceAtMost(60_000)
+        timer = setTimeout(delay) {
+            timer = null
+            update { this }
+            scheduleRefresh()
+        }
+    }
+
+    override fun pageDidAppear() {
+        super.pageDidAppear()
+        update { this }
+        scheduleRefresh()
+    }
+
+    override fun pageDidDisappear() {
+        stopRefresh()
+        super.pageDidDisappear()
+    }
+
+    override fun pageWillDestroy() {
+        stopRefresh()
+        super.pageWillDestroy()
     }
 
     override fun themeDidChanged(data: JSONObject) {
-        state = state.withAppearance(data.optBoolean("isNightMode"))
+        update { withAppearance(data.optBoolean("isNightMode")) }
     }
 
     override fun body(): ViewBuilder {
         val page = this
-        val width = pageData.pageViewWidth.coerceIn(280f, 540f)
-        val inset = if (width < 360f) 20f else 24f
         return {
             attr { backgroundColor(page.colors.paper) }
+            vbind({
+                val current = page.state
+                listOf(page.pageData.pageViewWidth, current.group, current.category, current.page, current.selected, current.enlarged)
+            }) {
+                val width = page.pageData.pageViewWidth.coerceIn(280f, 540f)
+                val inset = if (width < 360f) 20f else 24f
+                if (page.state.group == null) home(page, width, inset)
+                else bankScreen(page, width, inset)
+            }
+        }
+    }
+
+    private companion object {
+        private fun ViewContainer<*, *>.home(page: StudyHomePage, width: Float, inset: Float) {
             Scroller {
                 attr { flex(1f) }
                 View {
@@ -72,14 +148,12 @@ internal class StudyHomePage : Pager() {
                             cityButton(page, ExamRegion.NANJING)
                             cityButton(page, ExamRegion.KUNSHAN)
                         }
-                        scope(page)
+                        bankDirectory(page)
                     }
                 }
             }
         }
-    }
 
-    private companion object {
         private fun ViewContainer<*, *>.cover(page: StudyHomePage, width: Float, inset: Float) {
             View {
                 attr { height(width * 1008f / 1561f); backgroundColor(page.colors.sky) }
@@ -134,7 +208,7 @@ internal class StudyHomePage : Pager() {
                     accessibilityRole(AccessibilityRole.BUTTON)
                     accessibility(city.label + if (selected) "，已选中" else "，未选中")
                 }
-                event { click { page.state = page.state.select(city) } }
+                event { click { page.update { select(city) } } }
                 Text {
                     attr {
                         text(city.label)
@@ -160,56 +234,6 @@ internal class StudyHomePage : Pager() {
                             color(page.colors.accent)
                         }
                     }
-                }
-            }
-        }
-
-        private fun ViewContainer<*, *>.scope(page: StudyHomePage) {
-            Text {
-                attr {
-                    text("适用范围")
-                    accessibility("适用范围")
-                    fontSize(14f)
-                    color(page.colors.muted)
-                    marginTop(30f)
-                }
-            }
-            Text {
-                attr {
-                    text(page.state.scopeText)
-                    accessibility(page.state.scopeText)
-                    fontSize(17f)
-                    fontWeightSemiBold()
-                    color(page.colors.ink)
-                    lineHeight(26f)
-                    marginTop(6f)
-                }
-            }
-            View { attr { height(1f); backgroundColor(page.colors.edge); marginTop(24f) } }
-            View {
-                attr { flexDirectionRow(); alignItemsCenter(); marginTop(20f) }
-                View { attr { size(8f, 8f); borderRadius(4f); backgroundColor(page.colors.amber) } }
-                Text {
-                    attr {
-                        text(page.state.bankStatus)
-                        accessibility(page.state.bankStatus)
-                        fontSize(15f)
-                        fontWeightMedium()
-                        color(page.colors.ink)
-                        marginLeft(9f)
-                    }
-                }
-            }
-            Text {
-                attr {
-                    val hint = "仅预览考区，下次打开需重新选择。"
-                    text(hint)
-                    accessibility(hint)
-                    fontSize(14f)
-                    color(page.colors.muted)
-                    lineHeight(22f)
-                    marginTop(8f)
-                    marginBottom(16f)
                 }
             }
         }

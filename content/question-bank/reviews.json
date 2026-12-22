@@ -1,0 +1,1430 @@
+{
+  "A001": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "bb341a21d5ec94f1430afb23987689301c58ff89899d548080319936b1af3dbe",
+    "status": "accepted"
+  },
+  "A002": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "acccbd7c28bcda08629bf5c0539d8dec2082f2e84c117ffef8c96bdb1deb59bb",
+    "status": "accepted"
+  },
+  "A003": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "a5566a0602e00f62321922ab80cc40107dad90641bce56b1027cd003b225a6c1",
+    "status": "accepted"
+  },
+  "A004": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "b3f5480f5f9d899f567e31d7710c84905b374fce990432352b5f39fe346c2043",
+    "status": "accepted"
+  },
+  "A005": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "51874649b5dd3852005e98f0315edd0bd2500150566cc6ce45f633cf19802839",
+    "status": "accepted"
+  },
+  "A006": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "8ef6e3c4390ca8e37ef071cb7b1ae5888c9f080515e651ce78687c50ea5134ee",
+    "status": "accepted"
+  },
+  "A007": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "56c974d690d96bc8f72109084fa5607f74710ab5f79fa9693b5a0e5999717865",
+    "status": "accepted"
+  },
+  "A008": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "d4899d7c3970e41808a371c62568ea6799efd2f060666ce27cae40e579d19233",
+    "status": "accepted"
+  },
+  "A009": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "811b51c3a3a648736e1644c0e1d0cb30b5d3f9cd3974c9b66418e0ef8b7a30cf",
+    "status": "accepted"
+  },
+  "A010": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "89f4fea73ba327712c12c92463e984fa9d3856bd2a26e0754332d23d85ec505d",
+    "status": "accepted"
+  },
+  "A011": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "b0c7180a7a77ab1fdbcd90c2c3cb4dbd3ca11c60739788b618c9968ccf7219b2",
+    "status": "accepted"
+  },
+  "A012": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "9d126066ce9e3cbe909d3f6b61b5afe816c36a80b0984d89d1e3b64772fa00c9",
+    "status": "accepted"
+  },
+  "A013": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "45247de6525c6c9937b2fb6e4b765e639682822296f837268da246844d998b04",
+    "status": "accepted"
+  },
+  "A014": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "e643063f522f91ae83c63a7c8afeee8a6831a4b139c492443b3c3105b5d1cc64",
+    "status": "accepted"
+  },
+  "A015": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "c7515c58ac5d6d1410cc7a2dbb630aa87b2ed5031073b36aa8fbb6a35958b73e",
+    "status": "accepted"
+  },
+  "A016": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "678c5d2415ee54aa29534d10be82ea62e3b457e856c28951ea443c7122c26142",
+    "status": "accepted"
+  },
+  "A017": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "a30444ddcd8fecf768752ed0c1e2eb75478d23b9f945934f707d795cb68c404f",
+    "status": "accepted"
+  },
+  "A018": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "ace613ac1dc00a988a44db20852d6f584c6c5b598ed36b59aa3b0939ee9bfb47",
+    "status": "accepted"
+  },
+  "A019": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "88813b72b8c039e4acfaeeb1158bf5d74decea65174437c4b9130a08007edb2d",
+    "status": "accepted"
+  },
+  "A020": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "c395684c9790f0f7a11c529a4d0290338ba8af62359becbb831cdf09cdce5737",
+    "status": "accepted"
+  },
+  "A021": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "7edbbd521d275c7395eb0b765c36e385d33d79c60b598d366282fe20cf917dbf",
+    "status": "accepted"
+  },
+  "A022": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "f6c513d842fdaaad56f4d27dc17a5a2d175e3706cc5bfe104f5be756c4133752",
+    "status": "accepted"
+  },
+  "B001": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "e3b78271b8064191c273bccb3659e4209973d4a9c3fbda6f640e508106be3ec1",
+    "status": "accepted"
+  },
+  "B002": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "60062c2d79705c7885af42601a2fafe3adc58ffa3186bf467c399f4e773fca95",
+    "status": "accepted"
+  },
+  "B003": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "cdf5f852ac399cee02e0ab90e58a96f50e16318ee4ea228e4d5a6fe4f350089d",
+    "status": "accepted"
+  },
+  "B004": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "b3578945fc9fed2d3fd94722695b93969523fd5663238c2504e6523d1afe2fa7",
+    "status": "accepted"
+  },
+  "B005": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "3c022aa283c017a0782eef821ac9cd83de28d097c516e4b7e040a3eddf6096d6",
+    "status": "accepted"
+  },
+  "B006": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "9c94093dc8ffc260becdd4aefb19ebe3c57f06aa45b2ea762cb01c7cc3816f1f",
+    "status": "accepted"
+  },
+  "B007": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "0451c055a8881977b655a36f446ebe81355846d5cd02ff136c2fffb4a3c421ec",
+    "status": "accepted"
+  },
+  "B008": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "a16e0abc0be54a0e258fb9b42a54d2cc41a41eca3b812ef9e16aff971bed277a",
+    "status": "accepted"
+  },
+  "B009": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "ed8a9db4f28874d740046324c9bea3d4950ad64442f10f04161333630ea780ee",
+    "status": "accepted"
+  },
+  "B010": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "1b62122d90ec8e485ef1930c0999fa856e505d69761827d940641d12cbbc5cdb",
+    "status": "accepted"
+  },
+  "B011": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "a5e3c4783a17d56030bbc2f064b503fff01b9c169cad890183102549083934ce",
+    "status": "accepted"
+  },
+  "B012": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "fb107f5286bb8384f62b85344142ad99a8cc1630db553ebe13c9dcd42f3b66b1",
+    "status": "accepted"
+  },
+  "B013": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "5e756e63195571c91c18385776e7037b1e1eb606442f8b9e1d9fd8f48793ac3d",
+    "status": "accepted"
+  },
+  "B014": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "9d9344238ccaa1926d936cfbbf694210651c3898cd76ae3a599ee8cdf858dabc",
+    "status": "accepted"
+  },
+  "B015": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "f19a829cc97994df4ce9629db8fb2e813e776b7accb0e925d0ea666ed5399bfc",
+    "status": "accepted"
+  },
+  "B016": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "0e70ea3c3b5048f89b1c5f921d2fb0b4ab2387b6665c1ee963e2b32597a98df2",
+    "status": "accepted"
+  },
+  "B017": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "c160b1eea36619a843b7495e4ed9af079f8579f66a52dad9203d90c81b427c74",
+    "status": "accepted"
+  },
+  "B018": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "6c4c76421616e3ed129e238cdceb28f028330a3f6f7389656cf647a2ca46babe",
+    "status": "accepted"
+  },
+  "B019": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "1b01af72faaeb650ab351ebbbe11eb942da222c47a213ef8a80560a884c50ee8",
+    "status": "accepted"
+  },
+  "B020": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "65425765d03f187e1f0cbe71ed6e548bc81576d2de842402891fe46956748918",
+    "status": "accepted"
+  },
+  "B021": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "59d39986c5e135e8a1f770aff2fd0c1c7ba57cb5b2fc0d4e3ac85ca71a54ddcb",
+    "status": "accepted"
+  },
+  "B022": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "29e212ef590ddf44296b7e8d4b9bd260b755aad13e2b312772c2231eae223fdf",
+    "status": "accepted"
+  },
+  "JS001": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "55ab9bc8da1ab9c121adac83b3dcf6e62512dcf2bcf69c23d86d97b2b0d4015e",
+    "status": "accepted"
+  },
+  "JS002": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "61760b676615077ced0ca58c5eec586a0f6fa0636489b785a25c7e5b6b859c94",
+    "status": "accepted"
+  },
+  "JS003": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "77c4d8a645213b31f0a3d130d22ba9acab999f6bd70f5c823481d4c473dfe63e",
+    "status": "accepted"
+  },
+  "JS004": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "a15403c37b8d820d538c38b9f460020a38b97c3474e9131a32712d0cb493c206",
+    "status": "accepted"
+  },
+  "JS005": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "78fb666a75b417c431a1445c03253932d365f261348f939d1c819e5adf4469ed",
+    "status": "accepted"
+  },
+  "JS006": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "d8baeff772cf889d81e910331a36fa7e131b8e8650f770f31ba4b7b404be5426",
+    "status": "accepted"
+  },
+  "JS007": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "937868efc5159d7297cf47a7b2bff1c47ca2ef9dfcbbaf6654e543c02364fd9f",
+    "status": "accepted"
+  },
+  "JS008": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "93a8e5bd05706bdc42f0777b7fa15d0a846336d784103fea65ab6f1f77ae4416",
+    "status": "accepted"
+  },
+  "JS009": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "d1c87221d7664509d932f4f0cafb17c2b9a3aeeee69e06ef91e4b0476b84f300",
+    "status": "accepted"
+  },
+  "JS010": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "80d0c4ab27b59140c8f49c8ce8855d6af2ed1af8244ed2bc7a5d9e68b089fd94",
+    "status": "accepted"
+  },
+  "JS011": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "c7dbb7afaaa29e3beba7ffc446b99644345af72c8a9b51f254dd81aaf32e2c2e",
+    "status": "accepted"
+  },
+  "JS012": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "09a9626940ead0aa89de8ffd982d24ab2e65e73d19da49e964e83091678951c3",
+    "status": "accepted"
+  },
+  "JS013": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "7f8273ae1e35b485dc353e2ac9d09c8cd4a04cb7b043b6b86722acb524b25a24",
+    "status": "accepted"
+  },
+  "JS014": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "aafa029fb6a7acb99fbc2433b0c29c8a236bc0b23985a8da753e8e7821e39621",
+    "status": "accepted"
+  },
+  "JS015": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "fc266c50d5e74a1b4b5f82bb8782a2c5db78fb9804c531ea3aa2afef6840399c",
+    "status": "accepted"
+  },
+  "JS016": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "e9f1e02f94dde268a9ffdf417e1d0b03e18d240ac0761e9056aec0806854d6d3",
+    "status": "accepted"
+  },
+  "JS017": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "3ace33e99b9d6121a80dd170d46442d8c2c4983ab6cc431eaadee2fb07d6eba9",
+    "status": "accepted"
+  },
+  "JS018": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "9cf5ce5a06bc0d87aaf8ea551677fdf9d6f9bbe01d9a8a9112c8e5526fda8c12",
+    "status": "accepted"
+  },
+  "JS019": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "2491e8db809cf315e2b95b14fab4ed89f600cd5a09937f36457d699807705e26",
+    "status": "accepted"
+  },
+  "JS020": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "1022ae0a99867ba3911711ddb853e1bf01c852adf19fe41b668c08fa0a18b774",
+    "status": "accepted"
+  },
+  "JS021": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "e83476049c9dec5da2c5eb7546c793555d6454a0aa4cef236c90b06bef37dcfd",
+    "status": "accepted"
+  },
+  "JS022": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "677a236c6391b7a7f1b5599d7ed360e2112f052416fabea18d57b0bfb40effc3",
+    "status": "accepted"
+  },
+  "M001": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "b80bd283c9c2b8e55bc7f1e68ae9a4509041e945b487a34ca8a84a96df6270db",
+    "status": "accepted"
+  },
+  "M002": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "81f79fae9de00c8874f171e52efddbf25f8c189dd7e4627b4fc30034c0472a4c",
+    "status": "accepted"
+  },
+  "M003": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "e69f2fe2cdeeb3d50aeb801c93aa4d37942aa8cae3960794064ee1baf8215401",
+    "status": "accepted"
+  },
+  "M004": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "abf66757f0be332d458d139a8ff8861661d4dd5cc75eb603ce93cd14d33bff89",
+    "status": "accepted"
+  },
+  "M005": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "d6c409e9569d8d88b693bdee454ff194b82b021d390ed7ea0b0c383168d12d70",
+    "status": "accepted"
+  },
+  "M006": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "9727ece2ac075503e38f3b428afa0666533a6f50821bc67c7807737a46dbec22",
+    "status": "accepted"
+  },
+  "M007": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "36ced002569d0af88d1c047b4da72304a4486625fba79bedcd1e793e3e1d0374",
+    "status": "accepted"
+  },
+  "M008": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "713a324635515626c4b00be8865a384a1ccaf05747cfc6e818ddccb8cd7557e3",
+    "status": "accepted"
+  },
+  "M009": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "384b8a3de624c1fd95b82107626a82189564f4353bd8529e28577c7000517d53",
+    "status": "accepted"
+  },
+  "M010": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "9142527eed78267bdd49256308f4d913d44f7d40967c98dc75f0eb1788a1c147",
+    "status": "accepted"
+  },
+  "M011": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "8b3b2f2566b683a5e22c27ade5ceb90dff59b297eb86e4619e3433ce8c259d2b",
+    "status": "accepted"
+  },
+  "M012": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "c15ed6aae15ad23ca907fbe226af6656dc89436332301c28aeba19f8a0107365",
+    "status": "accepted"
+  },
+  "M013": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "73cdcda4b6c9f4bd701c927d8d6c200acc00efef03290dbe2fa15ad0c18bd719",
+    "status": "accepted"
+  },
+  "M014": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "06e954a8c73650cff3fa61952bd55f4ef060d9f627d05e9635e676d78d96ea78",
+    "status": "accepted"
+  },
+  "M015": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "f9e08b68c9c9eac9ff2fdf48129e6dc7fa398f79b77693d9c59f4c3e7954dcde",
+    "status": "accepted"
+  },
+  "M016": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "738377f4b963cc21c098b2add43f32bcdc0da314a67c17c54f415c5776169de2",
+    "status": "accepted"
+  },
+  "M017": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "532943f25fd4e56a2555301b08cb07624d4910b464eb42d682a93e236921d4ee",
+    "status": "accepted"
+  },
+  "M018": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "089b8a54ddeb547e250952d32f25e639f4e99267566a48246b438b1f20fba43b",
+    "status": "accepted"
+  },
+  "M019": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "b96839daa9e278c52ae9d58a8f4280896fe466f1156253ad5bcea826d33540e9",
+    "status": "accepted"
+  },
+  "M020": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "991512cc3375b905c9631e49fefd1e761c92357124b8898602defcb0aa4b188b",
+    "status": "accepted"
+  },
+  "M021": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "c947c37365545fa8021367dacd9d2c9b71009c425b49f390bb4216b3df07906d",
+    "status": "accepted"
+  },
+  "M022": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "df6d159ffc61094ac62e5767632f65479a851bbf6d7ad7ec8d3bc516f83f83de",
+    "status": "accepted"
+  },
+  "M023": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "27ca23612cb90bcdba95266b04559074d6ca7f4e3b734f47215b2be69bcd5db1",
+    "status": "accepted"
+  },
+  "M024": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "42b31a2c6714cd2098a822a4ec8a7663dd0aff91378aeddd7b06555132be8da9",
+    "status": "accepted"
+  },
+  "M025": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "4fa9f9a4de90c54cce21c318ed1a80daac8f9c569ca0a58595b5ef10574d6ee2",
+    "status": "accepted"
+  },
+  "M026": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "864e8f7f6672be1e6523673e88b85452f5ce71d8435ccbd6f5911d6015cd5453",
+    "status": "accepted"
+  },
+  "M027": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "4081a70190084760c1ba2d277533b9c3ee8dfaa7b9af3a0aa126d1cebcb8ccb4",
+    "status": "accepted"
+  },
+  "M028": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "974abf998e8cf5049c05f6674aca7d105fdbcd33f466935f2c15941e07323593",
+    "status": "accepted"
+  },
+  "M029": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "ec717f2f2e474c4a84e7f77786e7bd36be94a77a5763868adf943cad7bd6a9ae",
+    "status": "accepted"
+  },
+  "M030": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "80ef24e728b38c103f7a87fb678a8ae2b1fc6237f0f6255e704d75aefcba3718",
+    "status": "accepted"
+  },
+  "M031": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "e4b9fd56c27642a20f9382728f2fee520e52cd67ecf5e93a3fb3f2f0354c4a2e",
+    "status": "accepted"
+  },
+  "M032": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "9c36be1d324c9264958a0fb52ff9ce3d0a01e2ff184101b102fa533cd3b16878",
+    "status": "accepted"
+  },
+  "M033": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "8655236a8201233952d748eff3347dbbede7e238101be81e896f2c475cbae250",
+    "status": "accepted"
+  },
+  "M034": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "d1b9a0570d25aa6a1d8691d9d9ee6283f858c179dd493d20f75cfc8dd3795d0b",
+    "status": "accepted"
+  },
+  "M035": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "b580cc52bb18766e24066af90a2d208f945954477458dd4f966d21a04848bfe1",
+    "status": "accepted"
+  },
+  "M036": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "c319e0abb908e8aaad5dbb2e2558d8fc8e5d45b144b37e01e6faeab07a6f3ad5",
+    "status": "accepted"
+  },
+  "M037": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "c18af9c10d46ed01557dff11674e0db05c496f366a4bd50d7ca9596695c0d281",
+    "status": "accepted"
+  },
+  "M038": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "55aa712997fbc6013458abde5534ef17eb2e0529d49565c9a486a80de57c0245",
+    "status": "accepted"
+  },
+  "M039": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "9ee288dd37e570526fdc98ebfbcc4135638bca1aab2cece2758e143c2172236a",
+    "status": "accepted"
+  },
+  "M040": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "d0158b59a0e953724ed5abfebd5be04208b7241659e4fbb1612386d85df237cb",
+    "status": "accepted"
+  },
+  "M041": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "a599d42de56a9f2d1172862ea52e8075c5e7f4f69a6d61fecd76ca27cd8ce33f",
+    "status": "accepted"
+  },
+  "M042": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "b855721db9364e1cb67038ecfcefef9fec1047cfc3e1b378add64c1a01ab77a9",
+    "status": "accepted"
+  },
+  "M043": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "999d10f745225fef8a151626b70d718769634097a947d187bc4d8390da6aabbc",
+    "status": "accepted"
+  },
+  "M044": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "176d8231b2b17da87d83182b3eaa2843fcfc87a8548a1336bc04cb6c0e95db97",
+    "status": "accepted"
+  },
+  "NJ001": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "c80cf43cf62e61ac5b326b1f73735ff5577a465992811c40e909d14ec04e1795",
+    "status": "accepted"
+  },
+  "NJ002": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "e2ef4619cc0771eb73aff4dc60dfcb0152912d79e23368216b1499e894034372",
+    "status": "accepted"
+  },
+  "NJ003": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "67d9dac2a5429903a5336161c67c1b3e8d681a778270a29e268dad2fbc50568d",
+    "status": "accepted"
+  },
+  "NJ004": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "7ee79c2378efa0a07a7340c14e59b7f82536ddcb4ac50cb86f6d2081cc5c2768",
+    "status": "accepted"
+  },
+  "NJ005": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "ce24e409412463a61d2aab2ddb08434f5eb34a6ce13451eb7dac96d5d183a1a3",
+    "status": "accepted"
+  },
+  "NJ006": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "f2182270386711094fd058199dc83ad11d455a80a2c5c5fd6fabd064716cf450",
+    "status": "accepted"
+  },
+  "NJ007": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "b81f4a9f3142aeb9bbbcfd52a9e2d7dc5dbae1b9cc7c5d6de91d81c90e1fa38d",
+    "status": "accepted"
+  },
+  "NJ008": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "a1ba7f21249d4a60e70d9879c25f4c857f4796bda5e75b6a8306136f51b51296",
+    "status": "accepted"
+  },
+  "P001": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "5bda0e26f36ad1d77ae130572360dca7f2b85acb64b61e72cd5f5cae98a02d5b",
+    "status": "accepted"
+  },
+  "P002": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "ebe4d4f289ad932656f07ef04b841c60db37c5005f639d79c7d365fcb7aae606",
+    "status": "accepted"
+  },
+  "P003": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "f525b16c6f4509d0cfe186d4a0b85e8113be0ac50a1b53f562a1233f8fed8ae3",
+    "status": "accepted"
+  },
+  "P004": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "f86e5461a0faf02c8e9da5d1cbbe214d7a2844c0dc17a5648bf418664999e4a0",
+    "status": "accepted"
+  },
+  "P005": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "f2c25f8b1298461b2d6e0fe5c60c416aa757ea9ec2b5d176f27017eac5426b57",
+    "status": "accepted"
+  },
+  "P006": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "13ac5f5e60071e6ad37fdba5a40cd28283148f8e43076066315ff46bc3a6e98c",
+    "status": "accepted"
+  },
+  "P007": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "d5f518aa517ae38c00e1fc6d65a7d127cdbbfb8d06b85a38acaa461649b5da0b",
+    "status": "accepted"
+  },
+  "P008": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "9b652e1dc87c698e64b898bba6b4a4b40283ac088f9d0a95afa1fa50e40e1022",
+    "status": "accepted"
+  },
+  "P009": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "aaa660b51cf1a6b3e5d735b3c5ed12225c2c3dc383e3090859d4ec19964d315a",
+    "status": "accepted"
+  },
+  "P010": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "1cdfba22c5943c45d4fa47d5695403817cf1e3190ba79edf0ce63678f1b7b95b",
+    "status": "accepted"
+  },
+  "P011": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "b8e0da8a712e66284f09bbd7d4a6ceb79dc68a328cebb885b37285f2b769b027",
+    "status": "accepted"
+  },
+  "P012": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "bb04f37aae582ba15104b06fc0c55b554794d99a9f0b678eccbd1f59d5dcf6b7",
+    "status": "accepted"
+  },
+  "P013": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "88dc4662cede6e51d4f9fed89f2dda5b46fb23ea81e4f90a4c4ca01d13382a85",
+    "status": "accepted"
+  },
+  "P014": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "c1bfb321641d3ff61a90fb25f383be27445ac58302c22ee000a4b96ef141f20f",
+    "status": "accepted"
+  },
+  "P015": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "2efa6493c42f213f7ae88552e017faed865d88994766f1f98a007b56061b3526",
+    "status": "accepted"
+  },
+  "P016": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "f9decda1f912514a6a6509dfb4de19497be8b51c7946dc5685253235debafd61",
+    "status": "accepted"
+  },
+  "P017": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "0d75407e9ebc59a5e40f5aa56c4fc132aa42d0c58670bcc3e2e95ff464290bb9",
+    "status": "accepted"
+  },
+  "P018": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "d203cd4fbc5e11e62fe39c37fbf15e5f6d9d61cd4bb077a3e40c058ea66d9afc",
+    "status": "accepted"
+  },
+  "P019": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "aca07aacd7bba687eb49d41242f948d604698de89584dc1e4ec85494849f8677",
+    "status": "accepted"
+  },
+  "P020": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "44e6aac49de6fac6b07d8e7ee24537a2a4b5d244ac789082958297109b40961d",
+    "status": "accepted"
+  },
+  "P021": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "f483861411f240604f00666b502eb017c861169af7973000bd72923cb45c9e8e",
+    "status": "accepted"
+  },
+  "P022": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "f18599871f9f53ba2e1bcd593b44d78e8fba08fa4645a511a42edfd302a10f9b",
+    "status": "accepted"
+  },
+  "P023": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "f3e6316ccb62d6917b4b99e2afbf30cf35d1de103853350ea0353df11aa63629",
+    "status": "accepted"
+  },
+  "P024": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "b77d56b04c1fa2f6d82c05dfe5db5d28ef78fd3842c7951a704a3508a0c1b938",
+    "status": "accepted"
+  },
+  "P025": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "4d4e723fef95bb3a1f16028646a952afaa814d42975565f2bc89392739ca492d",
+    "status": "accepted"
+  },
+  "P026": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "d801b2c0c3b8256c627d74bf9c4266efb1b1c3ed98e7572e8c7b840b60c4af81",
+    "status": "accepted"
+  },
+  "P027": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "814c08eaebae2e1686f635ea421f7ce6bcf9b456ec31984f9f924c8ba4e5bafb",
+    "status": "accepted"
+  },
+  "P028": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "ca7c116976a3ad4cff20dcf4d48cd60f9c5478950349be2a684c06191e4bd8b1",
+    "status": "accepted"
+  },
+  "P029": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "a654d0b56d6cbaa9594c66ed220b077d5214d3a6f2c64e13f56981fd655b0fe3",
+    "status": "accepted"
+  },
+  "P030": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "c646ba141f348bd6dc05ce822092221ca952e45cc8b8e5c87ca771ceb7f6dfd1",
+    "status": "accepted"
+  },
+  "P031": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "3608c6c10c07e7d1403a8fb1ddffafd1791f32aa61387438f615f495c674bb84",
+    "status": "accepted"
+  },
+  "P032": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "572c9adccbb5ead30caeb8ba5821f569986ce07406fc2de52c30762d304dc2f1",
+    "status": "accepted"
+  },
+  "P033": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "8102202ab24a99fae61766ba242a89d6186b8e25126b6c919e5338fd9d4824d5",
+    "status": "accepted"
+  },
+  "P034": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "23fe03b427963dc0790fabea438a424a97dcd508bc9ec77b779199599907f8f7",
+    "status": "accepted"
+  },
+  "P035": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "4d9c0449b73f3d60c3d2246b2d74bdc1b8f211c1be7fd3bbbdb0df8d00555331",
+    "status": "accepted"
+  },
+  "P036": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "3d1e64235835b48de1f8eea377394552ff1cb3b6b32b0b05951f7908f68d34ba",
+    "status": "accepted"
+  },
+  "P037": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "60b33619ef893ac14e56f8b3bd9c9435809116dbfbb2a7b2821f0ae31582ade1",
+    "status": "accepted"
+  },
+  "P038": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "ab542ed759873764ed4f4b1bd61664366829ca9da7845710ad1f8e9e1912f21c",
+    "status": "accepted"
+  },
+  "P039": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "85570df12cfdb1e53332be84c777d15eeb78917e74d7a1bf160f0b4e67d0e7f2",
+    "status": "accepted"
+  },
+  "P040": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "70f1eb1a80002a384d1ea93ba3d0f51c3e56f855aec9568290cba4cee2fbde47",
+    "status": "accepted"
+  },
+  "P041": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "4b559c20861e641283bea2b4e38ef97d8b95118f802848e534877d0ad425d4fe",
+    "status": "accepted"
+  },
+  "P042": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "b8de15c3951615c535d6c1ef2a43ebb2a17e5464f2909217027800e1eeb5fedd",
+    "status": "accepted"
+  },
+  "P043": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "2bea990f17de8c7556b10a9262b42f625c2bda89bc85af94fd994dc03bbe99e7",
+    "status": "accepted"
+  },
+  "P044": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "becb28b0ba6b4cec9022c16eabf301ca00788aba372d1bb20def09dbbe442933",
+    "status": "accepted"
+  },
+  "P045": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "d9b64091442721fcb3accfa9a3f50ce0fc788565b7aa3169bc5c62ef533c2910",
+    "status": "accepted"
+  },
+  "P046": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "bf5747db1143ba06601a890447f1b8d9a2655c4237600b01a20353770a4a1774",
+    "status": "accepted"
+  },
+  "P047": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "4805be486e7b473b099a57ac285875849fadb6eaca20576d0af1b0cdbe58ed7c",
+    "status": "accepted"
+  },
+  "P048": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "7d66eec48ce93897cff031149abc1f14cc32d90ed5108d98810e298682b5bd5a",
+    "status": "accepted"
+  },
+  "P049": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "31e220f58875c812fcca174efb62b2edaf1c1c5ace292ebe345cd3eb70e5ee5c",
+    "status": "accepted"
+  },
+  "P050": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "b07454028480357383dce351bc971a005ad387cef59d2b52bb50bf6eb3db907e",
+    "status": "accepted"
+  },
+  "P051": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "1121eaf41e1ac8ac8acc2d43c83b25ddb22f92cd86cacb2de27625b45f45c488",
+    "status": "accepted"
+  },
+  "P052": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "8c3adb4fb8de03f5dd863512476de820ca941e2d339c84159704ec678fbc770a",
+    "status": "accepted"
+  },
+  "P053": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "750210bf57399a0edcde7cef029e51a4982cd4474a69e64473e7f36a52b0fdb6",
+    "status": "accepted"
+  },
+  "P054": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "cc8bc9c84467d68bd7934b22f94064e0859a05d751eb2e612291e75ff9613af2",
+    "status": "accepted"
+  },
+  "P055": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "9eb583c15f131d2c1987bdad5948d6a4f191a2802ec036ae8b91070603dfba32",
+    "status": "accepted"
+  },
+  "P056": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "f8ff221195836448bee11c888ed154e9103abf0af17e3db12ddc5b891c3e7d0b",
+    "status": "accepted"
+  },
+  "SZ001": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "e5ab65e3915a578ffe6486f11b164ff4abfc5ccd672bb513407a60156ffdd446",
+    "status": "accepted"
+  },
+  "SZ002": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "ff6778f2709610097a5bbbdae1fb451e3c72ac534e362eb318caa2a8fb195047",
+    "status": "accepted"
+  },
+  "SZ003": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "1d71e97277899b9f5f85fe6f785e8633370fdd24c024b8ff2c47284b341a52e2",
+    "status": "accepted"
+  },
+  "SZ004": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "c0986be782b796413469eaf67d3d91927d78c535f5ae87dd7c3f0bcabfee91fb",
+    "status": "accepted"
+  },
+  "SZ005": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "f0276edb474f88209f25d62604a0689b307e2c1e47c15a27c5e07d5fcf2247a9",
+    "status": "accepted"
+  },
+  "SZ006": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "53a5dd3df3e5b2c62d19a77ac9b07085d525ae77d5aea6ce3a4e133e84038f92",
+    "status": "accepted"
+  },
+  "SZ007": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "58635d0c6b5648422d77279c85c6aca4a3f0a3afcdc5f849fe2d29679f086ca5",
+    "status": "accepted"
+  },
+  "SZ008": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "9cbe1e1b82a45c1e8759a8f7e9eb4e86d3a58c91fdc9d5861c11387647c3ee1d",
+    "status": "accepted"
+  },
+  "T001": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "8cee2bdd7ee25b6f69e88e6707acdc235d724a03feeb46a4a238493e50ae1020",
+    "status": "accepted"
+  },
+  "T002": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "0bb2a0e8d5b30d8e513db2750857f09fed89ddd75e080503f177f756d56a2718",
+    "status": "accepted"
+  },
+  "T003": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "c34de535f0ba3993983a4df68ab63e815ce65fcc4504fbb8e99dc8fa7c837442",
+    "status": "accepted"
+  },
+  "T004": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "90d9040ccb3eafb9dc4b943abb2d9c152707603499fe7bbab862f6ddfb2e9b94",
+    "status": "accepted"
+  },
+  "T005": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "b6f071997aaa90fec638b386558df8fbe833dcfece1f75399c6b9799b30a4a1c",
+    "status": "accepted"
+  },
+  "T006": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "25ccaa37b206f23840677cd82dbb4c489576c73344f470b8d689c06c0faf357d",
+    "status": "accepted"
+  },
+  "T007": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "81a2333e0a4058d630eba15888327409e2c85ed38680e4d3eea445bc36909a2b",
+    "status": "accepted"
+  },
+  "T008": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "c7389306256945f5ac4ea222947028230cf69b1a67b34708696a8a0a0d477a3f",
+    "status": "accepted"
+  },
+  "T009": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "c5d2989499ba5c745cd36501d09652b016bd5a64e2bfab538a0f0febcfc2cd46",
+    "status": "accepted"
+  },
+  "T010": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "bdcac3244d3de7d3afa483e4079c782506b88d358681e6538201099183eff1d8",
+    "status": "accepted"
+  },
+  "T011": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "49a23d319e0a08a85dadb031c0b66c58f49c6ecc9679ad2b63b6438f1817769c",
+    "status": "accepted"
+  },
+  "T012": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "afdb5161d198c3a80b7137115a04f897973977865721f6faa972ab9dda0f5e81",
+    "status": "accepted"
+  },
+  "T013": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "219bb1d90adc79f15c9e0b011653ca653afc38b7c9607a4ea5ba4a62f9410415",
+    "status": "accepted"
+  },
+  "T014": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "a87759249b23f79725d4db4d48654692fccc46cabf2cf4940e315650f152fab8",
+    "status": "accepted"
+  },
+  "T015": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "b8fe0ac1add5017d4dc8e7b35d2f63ac77a68d5e6d4edcf01e3a966d3d7521d9",
+    "status": "accepted"
+  },
+  "T016": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "9366c500eae25170e892be9b5d1703d7d1946be2ec82e95779cd2bcc86678b1e",
+    "status": "accepted"
+  },
+  "T017": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "881f5a0563c9bf11016a987024cf761fe4e47b9029c480a34a91b227818e7808",
+    "status": "accepted"
+  },
+  "T018": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "521a44be7b7a3c3e01f21b7326db001b5c16f83274895d70db6b32016fccbab2",
+    "status": "accepted"
+  },
+  "T019": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "e998c02769bcba4ba2967e1b219f94fd75959d1afb2fb3a295c6192ed2d87ebc",
+    "status": "accepted"
+  },
+  "T020": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "65c72154295043491c6c9b3a7593b6e11092a6203667a274ae0024cc91b15c60",
+    "status": "accepted"
+  },
+  "T021": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "67f7b7cc74211a1931fb0d3f180f544cda93d902ee918ad8898b047f645ead64",
+    "status": "accepted"
+  },
+  "T022": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "01f7f3730a1158e76e063b4dfb65e8fa2c26781159096db9fc5b02dec72f24cb",
+    "status": "accepted"
+  },
+  "T023": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "5de44ec667572c6ab437cb2dadbbfb2b873f4ff4f158461b36744086571b6ed5",
+    "status": "accepted"
+  },
+  "T024": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "14ff33754deadd8168cebac6c8145c10565220efc022d8d747c03eab12000aae",
+    "status": "accepted"
+  },
+  "T025": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "d7df5859d1e8eab800300115c19a95b1f2f7eb74b139b5fb58439de8aabc1af6",
+    "status": "accepted"
+  },
+  "T026": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "4742aba878990caf9605be980360e0e31d5eefc170f22d8b91bddc42f74bdc6b",
+    "status": "accepted"
+  },
+  "T027": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "1473f7deb7ac9f2ad0bfd650c500b9d24d1b69a5370b3cd59d0ff8bd166cfc8c",
+    "status": "accepted"
+  },
+  "T028": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "7786d069e9569d14215a54bf5b65e44eee7f2fc089e575e9dffd7c9ece71d5eb",
+    "status": "accepted"
+  },
+  "T029": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "8feeee1e94f8851ff5593f31f59bd4da02dd91d6b2d2ab3154a963b44cc2bbeb",
+    "status": "accepted"
+  },
+  "T030": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "3f102da686740d86244d2cf24c0e3fa93252303d10c2dc3476f41f759bf30c79",
+    "status": "accepted"
+  },
+  "T031": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "bcb96d7cf8bae41c2c442a8e71dbacef36b0b2c3b414074511b56445a031ffba",
+    "status": "accepted"
+  },
+  "T032": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "9f378dd8adba96caee224a5968c1d5c07106ca810598fed6668cf9ed25c963b5",
+    "status": "accepted"
+  },
+  "T033": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "722632536d1b545aa8e3bd4a3ba8dd833289b36637210d92e6f9a518c8b051c7",
+    "status": "accepted"
+  },
+  "T034": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "4a75cd1c57d0ccd615da4ca57f097e8bd9a60da5be8d46357cad4024c38b7093",
+    "status": "accepted"
+  },
+  "T035": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "21645da4c8ecf2a3432f8ea655f6421d9d89ff8b0054df18e4e287b0499aa3e3",
+    "status": "accepted"
+  },
+  "T036": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "fc8c4891d47ecc38032c3bf30ed7f1623b9435f3128fb02fd1d2af3eca74d260",
+    "status": "accepted"
+  },
+  "T037": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "1f21bbaee4dfa3d16bd939b42490f5af97e95e5b485ed11ab1bc9fee4322f2e7",
+    "status": "accepted"
+  },
+  "T038": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "6cea4007ef2d8402d42cdfbbfdc017bc05c7f07b8ec1909662b581e388d4cd45",
+    "status": "accepted"
+  },
+  "T039": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "e623e0390bad18a45c80d9faef85ac8cdda89a4dbac43e012c5f30685f694dab",
+    "status": "accepted"
+  },
+  "T040": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "e6f80fe3bc07d2320cb335b978750eeae019bc68f78551f2aef72e2fef447b50",
+    "status": "accepted"
+  },
+  "T041": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "8cdd8f84a9a47f6059de799d84a005a073d79d57f9b7585454041253ab24a572",
+    "status": "accepted"
+  },
+  "T042": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "df9ecffb68cd8ecff9f622b07a11b435ba286d19caa5bb5506f06a1f399bf0f7",
+    "status": "accepted"
+  },
+  "T043": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "2eb4068f6083d39189601902ef9f489a68b7647bc00eedf2594ac7539603335c",
+    "status": "accepted"
+  },
+  "T044": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "a5ceb5bd39fb9d48bace4b5ed2aac1f70baf91eb6df7cb2f122c3a3f530eb947",
+    "status": "accepted"
+  },
+  "T045": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "01647070fb6ab67109f56427bb9a63dd5ebaa29439d18b431c581bc2a7a2dfa8",
+    "status": "accepted"
+  },
+  "T046": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "33d0bb915f9da09d5f175cf97bb0edaa526338b850acf5c3f58e944cbaa8f7b4",
+    "status": "accepted"
+  },
+  "T047": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "9889c36ad759e7d9e43590c8a548250c5cd1a50d4ddfe720b957798fe66311f4",
+    "status": "accepted"
+  },
+  "T048": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "94c87967d47f28689a5a4201258feb8c4cecdbc28820127dc3242a75dd2b1f95",
+    "status": "accepted"
+  },
+  "T049": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "a9c870bc3a038e8d5666a8576d22d4b04ac8efad774e7034115a72740fda28e9",
+    "status": "accepted"
+  },
+  "T050": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "b6056193c5d6f076e63d0d8144943474432093bc2418e0d9f40f8098d49c000b",
+    "status": "accepted"
+  },
+  "T051": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "4245189bc9c30a499b8892cf23f0803db10b7808d159fcf38096c793ee1fdf9b",
+    "status": "accepted"
+  },
+  "T052": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "915b769685915e003545737432f5a7430247e69ba82d401f3de1f258c6d9adc8",
+    "status": "accepted"
+  },
+  "T053": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "0d11733be08507ba754bf7946e3bae819930da5e914d430b932b2583de18357a",
+    "status": "accepted"
+  },
+  "T054": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "e3798ecad6f0001a94989d836ab79e485fb388438cad9d4b86fc5d44f5c250fe",
+    "status": "accepted"
+  },
+  "T055": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "db9c1aa41b0366dec2a84b00a6dbf43cc97b5807d09dff7136000db8bf744bb1",
+    "status": "accepted"
+  },
+  "T056": {
+    "date": "2026-12-23",
+    "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
+    "sha256": "9fe28db65beea5b106bc686a6076d264b97e47129848dff25cf683d9a684b9dd",
+    "status": "accepted"
+  }
+}

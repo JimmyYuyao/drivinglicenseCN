@@ -13,9 +13,11 @@ import java.util.concurrent.Executors
 
 /** Decode bundled artwork off the UI thread. No network or storage permission is needed. */
 internal class StudyImages(private val context: Context) : IKRImageAdapter {
-    override fun fetchDrawable(option: HRImageLoadOption, callback: (Drawable?) -> Unit) {
-        val path = option.src.removePrefix("assets://")
-        if (path !in artwork) return callback(null)
+    // Kuikly 2.22.0 requires this abstract overload and forwards imageParams requests to it.
+    @Suppress("OVERRIDE_DEPRECATION")
+    override fun fetchDrawable(imageLoadOption: HRImageLoadOption, callback: (Drawable?) -> Unit) {
+        val path = imageLoadOption.src.removePrefix("assets://")
+        if (path !in artwork && !figure.matches(path)) return callback(null)
         decoder.execute {
             val image = try {
                 context.assets.open(path).use { BitmapFactory.decodeStream(it) }
@@ -28,6 +30,7 @@ internal class StudyImages(private val context: Context) : IKRImageAdapter {
 
     private companion object {
         val artwork = setOf("home/jiangsu.png", "home/jiangsu-night.png")
+        val figure = Regex("bank/[A-Za-z0-9_-]+[.]png")
         val decoder = Executors.newSingleThreadExecutor()
         val main = Handler(Looper.getMainLooper())
     }

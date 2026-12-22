@@ -26,7 +26,8 @@ dependencies {
 
 // DevEco Studio packages libs/<ABI> and CMake includes the generated C API.
 val entry = rootProject.layout.projectDirectory.dir("ohosApp/entry")
-val stageOhosAssets by tasks.registering(Copy::class) {
+// Only this task owns the ignored resfile directory. Remove retired images on updates.
+val stageOhosAssets by tasks.registering(Sync::class) {
     val assets = layout.projectDirectory.dir("src/commonMain/assets")
     inputs.file(assets.file("home/jiangsu.png"))
     inputs.file(assets.file("home/jiangsu-night.png"))

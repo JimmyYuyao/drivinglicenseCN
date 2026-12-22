@@ -32,7 +32,7 @@ kotlin {
         homepage = "https://github.com/JimmyYuyao/drivinglicenseCN"
         ios.deploymentTarget = "14.1"
         podfile = project.file("../iosApp/Podfile")
-        extraSpecAttributes["resources"] = "['src/commonMain/assets/home']"
+        extraSpecAttributes["resources"] = "['src/commonMain/assets/home', 'src/commonMain/assets/bank']"
         framework {
             baseName = "shared"
             isStatic = true

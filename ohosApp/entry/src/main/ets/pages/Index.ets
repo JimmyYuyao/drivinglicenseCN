@@ -1,4 +1,5 @@
 import { common, ConfigurationConstant } from '@kit.AbilityKit';
+import { fileIo } from '@kit.CoreFileKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { Kuikly, KRRenderNativeMode } from '@kuikly-open/render';
 import { runtime, StudyDelegate } from '../kuikly/StudyRuntime';
@@ -8,12 +9,24 @@ import { runtime, StudyDelegate } from '../kuikly/StudyRuntime';
 struct Index {
   private delegate: StudyDelegate = new StudyDelegate();
   private initialNightMode: boolean = false;
+  private bankFiles: string = '';
   @State failed: boolean = false;
 
   aboutToAppear(): void {
     const context = this.getUIContext().getHostContext() as common.UIAbilityContext | undefined;
     const mode = context?.config.colorMode;
     this.initialNightMode = mode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK;
+    if (context) {
+      try {
+        this.bankFiles = fileIo.listFileSync(context.resourceDir + '/bank').join('|');
+      } catch {
+        this.bankFiles = '';
+      }
+    }
+  }
+
+  onBackPress(): boolean {
+    return this.delegate.onBackPress();
   }
 
   onPageShow(): void {
@@ -28,7 +41,7 @@ struct Index {
     Stack() {
       Kuikly({
         pageName: 'StudyHome',
-        pageData: { 'isNightMode': this.initialNightMode },
+        pageData: { 'isNightMode': this.initialNightMode, 'bankFiles': this.bankFiles },
         nativeManager: runtime,
         delegate: this.delegate,
         executeMode: KRRenderNativeMode.Native,

@@ -1,0 +1,213 @@
+package com.jimmyyuyao.drivinglicensecn.domain
+
+import com.jimmyyuyao.drivinglicensecn.domain.bank.*
+import kotlin.test.*
+
+class BankTest {
+    private val today = "2026-12-23"
+    private val first = BankItem(
+        "X001", 1, ContentScope.NATIONAL, "甲类", "专题一", "测试题干",
+        listOf(BankOption("a", "正确", "此处是假设条件"), BankOption("b", "错误", null)),
+        "b", "用例说明", "测试依据", today, "2026-01-01", null, null, null,
+    )
+    private val jiangsu = first.copy(id = "JS", scope = ContentScope.JIANGSU, topic = "专题二")
+    private val nanjing = first.copy(id = "NJ", scope = ContentScope.NANJING)
+    private val suzhou = first.copy(id = "SZ", scope = ContentScope.SUZHOU_CITYWIDE)
+    private val kunshan = first.copy(id = "KS", scope = ContentScope.KUNSHAN)
+    private fun bank(vararg rows: BankItem) = BankIndex.load("20261223.1", today, rows.toList())
+    private fun session(vararg rows: BankItem) = StudyState(bank = bank(*rows), day = today)
+    private fun StudyState.detail(item: BankItem) = openGroup(item.scope).open(item.ref(snapshot.version))
+
+    @Test fun publishedSnapshotHasReviewedScopeSetsAndCompleteAnswers() {
+        val items = PublishedBank.items
+        val index = BankIndex.load(PublishedBank.version, PublishedBank.asOf, items)
+        fun ids(region: ExamRegion?) = index.query(PublishedBank.asOf, region).items.map { it.id }.toSet()
+        val cn = ids(null)
+        val nj = ids(ExamRegion.NANJING)
+        val ks = ids(ExamRegion.KUNSHAN)
+        assertEquals(238, items.size)
+        assertEquals(200, cn.size)
+        assertEquals(222, (nj intersect ks).size)
+        assertEquals(230, nj.size)
+        assertEquals(230, ks.size)
+        assertEquals(items.map { it.id }.toSet(), nj union ks)
+        assertTrue((ks - nj).all { it.startsWith("SZ") || it.startsWith("KS") })
+        assertTrue((nj - ks).all { it.startsWith("NJ") })
+        assertTrue(cn.all { it in nj && it in ks })
+        assertEquals(12, items.count { it.media != null })
+        assertTrue(items.all { it.answer.mistake == null && it.options.count { opt -> opt.mistake == null } == 1 })
+    }
+
+    @Test fun onlyCommonSubjectOneInitialBothVehicles() {
+        val index = bank(
+            first, first,
+            first.copy(id = "C1", licenses = setOf("C1")),
+            first.copy(id = "C2", licenses = setOf("C2")),
+            first.copy(id = "other", subject = 3),
+            first.copy(id = "add", initial = false),
+            first.copy(id = "unknown", scope = ContentScope.UNKNOWN),
+            jiangsu,
+        )
+        assertEquals(listOf(first), index.query(today, null).items)
+        assertEquals(setOf(first, jiangsu), index.query(today, ExamRegion.KUNSHAN).items.toSet())
+    }
+
+    @Test fun topicAndCategoryAreIndependentOfRegion() {
+        val index = bank(first, jiangsu, nanjing, suzhou, kunshan)
+        assertEquals(listOf(jiangsu), index.query(today, ExamRegion.NANJING, category = "甲类", topic = "专题二").items)
+        assertTrue(index.query(today, ExamRegion.KUNSHAN, category = "专题二").items.isEmpty())
+        assertEquals(setOf(first, jiangsu, suzhou, kunshan), index.query(today, ExamRegion.KUNSHAN).items.toSet())
+    }
+
+    @Test fun filterResetsPageAndSurvivesDetailButNeverLeaksToAnotherRegion() {
+        val expiring = first.copy(category = "管理", until = "2026-12-24")
+        val others = (1..9).map { first.copy(id = "C$it", category = "通行") }
+        val catalog = session(expiring, *others.toTypedArray(), jiangsu)
+            .openGroup(ContentScope.NATIONAL).goTo(1)
+        val filtered = catalog.filter("管理")
+        assertEquals(0, filtered.page)
+        assertEquals(listOf(expiring), filtered.visibleItems)
+        assertEquals(10, filtered.snapshot.items.size)
+        val detail = filtered.open(expiring.ref(filtered.snapshot.version))
+        assertEquals("管理", detail.back().category)
+        assertEquals(others, detail.refresh("2026-12-24").groupItems)
+        assertNull(detail.select(ExamRegion.KUNSHAN).category)
+    }
+
+    @Test fun rejectsConflictingRevisionsAndIncompleteExplanations() {
+        assertEquals(BankStatus.UNAVAILABLE, session(first, first.copy(revision = 2)).snapshot.status)
+        val incomplete = first.copy(options = first.options.map { it.copy(mistake = null) })
+        assertEquals(BankStatus.UNAVAILABLE, session(incomplete).snapshot.status)
+        assertEquals(BankStatus.UNAVAILABLE, session(first.copy(correct = "x")).snapshot.status)
+        assertEquals(BankStatus.UNAVAILABLE, session(first.copy(media = "https://invalid", alt = "图")).snapshot.status)
+    }
+
+    @Test fun noLibraryAndNoEligibleItemsAndDamageAreDifferent() {
+        assertEquals(BankStatus.MISSING, StudyState().snapshot.status)
+        val empty = session(nanjing)
+        assertEquals(BankStatus.EMPTY, empty.snapshot.status)
+        assertNull(empty.openGroup(ContentScope.NANJING).group)
+        assertEquals(BankStatus.AVAILABLE, empty.select(ExamRegion.NANJING).snapshot.status)
+        val broken = StudyState(bank = BankIndex.unavailable)
+        assertEquals(BankStatus.UNAVAILABLE, broken.select(ExamRegion.NANJING).snapshot.status)
+        assertFalse(broken.canGoBack)
+    }
+
+    @Test fun correctAndWrongOptionsUseStableIdsAfterReorder() {
+        val choices = first.options + listOf(BankOption("c", "丙", "错因丙"), BankOption("d", "丁", "错因丁"))
+        val reordered = first.copy(options = choices.reversed())
+        val detail = session(reordered).detail(reordered).detail!!
+        assertEquals("单选题", detail.kind)
+        assertEquals("错误", detail.answer.text)
+        assertEquals("错因丙", detail.options.single { it.id == "c" }.mistake)
+    }
+
+    @Test fun revisedRetiredAndOldVersionReferencesCannotReopen() {
+        val revised = first.copy(revision = 2, stem = "更正文字")
+        val state = session(revised).openGroup(ContentScope.NATIONAL)
+        assertNull(state.open(first.ref(state.snapshot.version)).detail)
+        assertNull(state.open(revised.ref("20261222.1")).detail)
+        assertEquals(revised, state.open(revised.ref(state.snapshot.version)).detail)
+        val replaced = session(first.copy(id = "X002")).openGroup(ContentScope.NATIONAL)
+        assertNull(replaced.open(first.ref(replaced.snapshot.version)).detail)
+    }
+
+    @Test fun chinaDateUsesUtcPlusEightAndHandlesLeapDays() {
+        assertEquals("1970-01-01", ChinaDate.today(0))
+        val cut = 16 * 3_600_000L
+        assertEquals("1970-01-01", ChinaDate.today(cut - 1))
+        assertEquals("1970-01-02", ChinaDate.today(cut))
+        assertEquals(1, ChinaDate.untilMidnight(cut - 1))
+        assertEquals(86_400_000, ChinaDate.untilMidnight(cut))
+        assertEquals("2024-02-29", ChinaDate.today(1709136000000L))
+        assertEquals("2024-03-01", ChinaDate.today(1709222400000L))
+        assertFalse(ChinaDate.valid("2100-02-29"))
+        assertFalse(ChinaDate.valid("2026-13-01"))
+        assertTrue(ChinaDate.valid("2000-02-29"))
+    }
+
+    @Test fun effectiveIntervalIncludesFirstDayAndExcludesFirstExpiredDay() {
+        // 合成题的 until 已取题文、依据与各项授权的最早截止日。
+        val timed = first.copy(from = today, until = "2026-12-24")
+        val before = session(timed).refresh("2026-12-22")
+        assertEquals(BankStatus.EMPTY, before.snapshot.status)
+        val open = before.refresh(today).detail(timed).toggleAnswer()
+        assertTrue(open.expanded)
+        assertEquals(timed, open.detail)
+        val expired = open.refresh("2026-12-24")
+        assertEquals(BankStatus.EMPTY, expired.snapshot.status)
+        assertNull(expired.detail)
+        assertFalse(expired.expanded)
+        assertNull(expired.back().open(open.selected!!).detail)
+    }
+
+    @Test fun equalTotalsDoNotLeakLocalDetails() {
+        val nj = session(first, jiangsu, nanjing, kunshan)
+            .select(ExamRegion.NANJING).detail(nanjing).toggleAnswer()
+        assertEquals(nj, nj.select(ExamRegion.NANJING))
+        val ks = nj.select(ExamRegion.KUNSHAN)
+        assertEquals(nj.snapshot.items.size, ks.snapshot.items.size)
+        assertEquals(setOf(first, jiangsu, kunshan), ks.snapshot.items.toSet())
+        assertNull(ks.group)
+        assertNull(ks.back().detail)
+        assertFalse(ks.expanded)
+    }
+
+    @Test fun nightSwitchAndBackKeepPageAndRegion() {
+        val rows = (1..10).map { first.copy(id = "T" + it.toString().padStart(2, '0')) }
+        val list = session(*rows.toTypedArray()).select(ExamRegion.KUNSHAN)
+            .openGroup(ContentScope.NATIONAL).goTo(1)
+        assertEquals(2, list.pages)
+        assertEquals(rows.takeLast(2), list.visibleItems)
+        val answer = list.open(rows.last().ref(list.snapshot.version)).toggleAnswer()
+        val night = answer.withAppearance(true)
+        assertTrue(night.expanded)
+        assertEquals(answer, night.withAppearance(false))
+        assertEquals(list, answer.back())
+        assertFalse(list.back().canGoBack)
+        assertEquals(ExamRegion.KUNSHAN, list.back().region)
+    }
+
+    @Test fun unavailableMediaRemovesAllAffectedRowsAndClosesEnlargement() {
+        val path = "assets://bank/x.png"
+        val figure = first.copy(media = path, alt = "示意图")
+        val state = session(figure, figure.copy(id = "X002"), first.copy(id = "X003"))
+            .detail(figure).toggleAnswer().showImage()
+        assertTrue(state.enlarged)
+        assertTrue(state.back().expanded)
+        val broken = state.imageFailed(path)
+        assertFalse(broken.expanded || broken.enlarged)
+        assertNull(broken.detail)
+        assertEquals(2, broken.snapshot.missingCount)
+        assertEquals("X003", broken.visibleItems.single().id)
+        assertEquals(BankStatus.EMPTY, session(figure).imageFailed(path).snapshot.status)
+    }
+
+    @Test fun preflightUsesPackagedFilenamesBeforeShowingCounts() {
+        val a = first.copy(media = "assets://bank/a.png", alt = "甲图")
+        val b = first.copy(id = "X002", media = "assets://bank/b.png", alt = "乙图", until = "2026-12-24")
+        val index = bank(a, b)
+        val missing = index.missingAssets(setOf("a.png", "other.png"))
+        assertEquals(setOf(b.media), missing)
+        val state = StudyState(bank = index, day = today, missing = missing)
+        assertEquals(listOf(a), state.snapshot.items)
+        assertEquals(1, state.snapshot.missingCount)
+        val tomorrow = state.refresh("2026-12-24")
+        assertEquals(state.snapshot.items, tomorrow.snapshot.items)
+        assertEquals(0, tomorrow.snapshot.missingCount)
+        assertNotEquals(state.snapshot, tomorrow.snapshot)
+    }
+
+    @Test fun survivingDetailFollowsTheItemAcrossPageBoundaries() {
+        val rows = (1..9).map { first.copy(id = "X$it", until = if (it == 1) "2026-12-24" else null) }
+        val list = session(*rows.toTypedArray()).openGroup(ContentScope.NATIONAL).goTo(1)
+        val detail = list.open(rows.last().ref(list.snapshot.version)).toggleAnswer()
+        val refreshed = detail.refresh("2026-12-24")
+        assertTrue(refreshed.expanded)
+        assertEquals(rows.last(), refreshed.detail)
+        assertEquals(0, refreshed.back().page)
+        assertEquals(rows.drop(1), refreshed.back().visibleItems)
+        assertEquals(BankStatus.UNAVAILABLE, refreshed.refresh("2026-02-29").snapshot.status)
+        assertNull(refreshed.refresh("2026-02-29").selected)
+    }
+}

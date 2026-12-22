@@ -45,7 +45,7 @@ xcrun simctl launch "$UDID" com.jimmyyuyao.drivinglicensecn
 | 浅色 | `#A9DFFF` | `#FFFFFF` | [jiangsu.png](../shared/src/commonMain/assets/home/jiangsu.png) |
 | 深色 | `#081D48` | `#0A1832` | [jiangsu-night.png](../shared/src/commonMain/assets/home/jiangsu-night.png) |
 
-共享 Pod 的 `resources` 包含整个 `src/commonMain/assets/home` 目录。[Kuikly 图片组件](https://github.com/Tencent-TDS/KuiklyUI/blob/2.22.0/core-render-ios/Extension/Components/KRImageView.m)会将 `assets://home/jiangsu.png` 和 `assets://home/jiangsu-night.png` 解析为 [应用资源根目录](https://github.com/Tencent-TDS/KuiklyUI/blob/2.22.0/core-render-ios/Core/KuiklyContextParam.m)下的同名相对路径。图片随应用分发，运行时不依赖网络。安装后检查模拟器中的两个文件，确认没有丢失 `home` 目录。
+共享 Pod 的 `resources` 包含 `src/commonMain/assets/home` 和 `src/commonMain/assets/bank` 两个目录。[Kuikly 图片组件](https://github.com/Tencent-TDS/KuiklyUI/blob/2.22.0/core-render-ios/Extension/Components/KRImageView.m)会将 `assets://home/jiangsu.png` 和 `assets://home/jiangsu-night.png` 解析为 [应用资源根目录](https://github.com/Tencent-TDS/KuiklyUI/blob/2.22.0/core-render-ios/Core/KuiklyContextParam.m)下的同名相对路径。图片随应用分发，运行时不依赖网络。安装后检查模拟器中的两个文件，确认没有丢失 `home` 目录。
 
 ```sh
 APP="$(xcrun simctl get_app_container "$UDID" com.jimmyyuyao.drivinglicensecn app)"
@@ -54,9 +54,9 @@ test -s "$APP/home/jiangsu.png" && test -s "$APP/home/jiangsu-night.png" && echo
 
 ## 冒烟验证
 
-1. 浅色外观下冷启动，确认“科目一”“C1/C2 初次申领”和“题库尚未接入”清晰可见，两个考试地均未选中。在小屏与带刘海或灵动岛的 iPhone 上检查插画、标题和选择区。
+1. 浅色外观下冷启动，确认“科目一”“C1/C2 初次申领”和“可看 200 道学习题”清晰可见，两个考试地均未选中。在小屏与带刘海或灵动岛的 iPhone 上检查插画、标题和选择区。
 2. 选择南京，保持应用运行，执行 `xcrun simctl ui "$UDID" appearance dark`。确认插画、状态栏、底部安全区和正文同步切换，南京仍选中，适用范围未变。
-3. 断网后切换到昆山，重复选择，再执行 `xcrun simctl ui "$UDID" appearance light`。核对[适用范围表](regions.md)，确认昆山仍选中，题库状态不变。
+3. 断网后切换到昆山，重复选择，再执行 `xcrun simctl ui "$UDID" appearance light`。核对[适用范围表](regions.md)，确认昆山仍选中，230 题中的属地分组变为苏州全市。
 4. 在深色模式下结束应用进程并重新启动，确认首次显示夜景且考试地已重置。复测后台切换系统外观后返回应用。结束测试后恢复模拟器原有外观，记录 Xcode 版本、模拟器机型及系统、构建结果、截图与异常。
 
 若找不到 `shared` Pod，先确认已生成 `shared/shared.podspec`，并按上面的顺序重新安装依赖。若 Xcode 提示脚本或 Gradle 无法访问文件，核对 JDK、Wrapper 可执行权限和构建设置中的 User Script Sandboxing，参见 [Kotlin CocoaPods 接入说明](https://kotlinlang.org/docs/multiplatform/multiplatform-cocoapods-xcode.html)。应用启动后若找不到 `SharedKuiklyCoreEntry`，检查所选架构的 KSP 任务、框架名和链接参数，参见 [Kuikly 2.22.0 渲染器入口](https://github.com/Tencent-TDS/KuiklyUI/blob/2.22.0/core-render-ios/Handler/KuiklyRenderFrameworkContextHandler.m)。
@@ -66,3 +66,7 @@ test -s "$APP/home/jiangsu.png" && test -s "$APP/home/jiangsu-night.png" && echo
 本轮在 Windows 上静态核对了 Xcode 工程引用、Scheme、Info.plist、启动入口、图标、主题事件和资源路径。未运行 CocoaPods、Xcode 编译、模拟器或真机，插画打包与系统切换效果仍需在 macOS 验证。首次安装依赖后还需检查 CocoaPods 生成的工程差异与 `Podfile.lock`。当前宿主按 iPhone 竖屏配置，未配置发布签名。
 
 主屏幕图标沿用 [Android 矢量图标](../androidApp/src/main/res/drawable/ic_launcher.xml)的书本和道路图形。[AppIcon](../iosApp/iosApp/Assets.xcassets/AppIcon.appiconset/Contents.json)使用一张 1024 × 1024 的不透明 PNG，由 [Xcode 资产目录](https://developer.apple.com/documentation/Xcode-Release-Notes/xcode-14-release-notes)生成各尺寸图标。
+
+## 题库原生验收
+
+在已安装的 App 内核对资源根目录下的 bank 子目录和发行清单中的 12 张 PNG，避免资源目录扁平化。宿主读取该目录的文件列表并传给共享页，缺少的题图会导致相应题被移出可用集合。断网打开 T001，轻点看大图，检查返回、展开解释、后台恢复和明暗切换。用小屏机型复核长题、分类筛选和滚动。Windows 已成功生成包含两个目录的 Pod 描述与占位框架，实际 CocoaPods 安装、编译和设备验证仍需 macOS。

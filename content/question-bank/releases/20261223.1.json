@@ -1,0 +1,481 @@
+{
+  "androidCode": 2,
+  "asOf": "2026-12-23",
+  "codeDigest": "6670fee854b4d2584e8d503a056886bfc5992a5aa2fe48135df8fa429fd25083",
+  "coverage": {
+    "事故": 4,
+    "判断": 14,
+    "单选": 22,
+    "地方": 11,
+    "基础": 3,
+    "处罚": 6,
+    "管理": 5,
+    "通行": 7
+  },
+  "diff": {
+    "added": [
+      "A001",
+      "A002",
+      "A003",
+      "B001",
+      "B002",
+      "B003",
+      "JS001",
+      "JS002",
+      "JS003",
+      "JS004",
+      "JS005",
+      "JS006",
+      "M001",
+      "M002",
+      "M003",
+      "M004",
+      "M005",
+      "NJ001",
+      "NJ002",
+      "NJ003",
+      "P001",
+      "P002",
+      "P003",
+      "P004",
+      "P005",
+      "P006",
+      "SZ001",
+      "SZ002",
+      "SZ003",
+      "T001",
+      "T002",
+      "T003",
+      "T004",
+      "T005",
+      "T006",
+      "T007"
+    ],
+    "removed": [],
+    "updated": []
+  },
+  "gaps": [
+    "试点批次，非完整题库，无实拍视频、急救或车型专属题。"
+  ],
+  "items": {
+    "A001": {
+      "meaning": "4c5388f5f34482518b3623f708ee728602563566b6abc3fe4fc425e6df9c64f9",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "bb341a21d5ec94f1430afb23987689301c58ff89899d548080319936b1af3dbe",
+      "topic": "事故一方涉嫌饮酒"
+    },
+    "A002": {
+      "meaning": "c58a2f4c1b54ee57477b4116b1be0d52c5f087b045e66aeb32948bce475fdfcb",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "acccbd7c28bcda08629bf5c0539d8dec2082f2e84c117ffef8c96bdb1deb59bb",
+      "topic": "碰撞公共设施"
+    },
+    "A003": {
+      "meaning": "1eeddf92555c0f55d4d90be12eee5f730d236945767e05276a8066d1ee874d0c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "a5566a0602e00f62321922ab80cc40107dad90641bce56b1027cd003b225a6c1",
+      "topic": "自行协商协议书"
+    },
+    "B001": {
+      "meaning": "1feae69aaa7c20149f5dcace1f73536fb76731eb4fc3e387dbdc9decebd7faa6",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "e3b78271b8064191c273bccb3659e4209973d4a9c3fbda6f640e508106be3ec1",
+      "topic": "安全气囊与安全带"
+    },
+    "B002": {
+      "meaning": "65747deef3aac13a59cacac17bc4ee8bea696cc01d685a263451ec1627bb06aa",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "60062c2d79705c7885af42601a2fafe3adc58ffa3186bf467c399f4e773fca95",
+      "topic": "水温指示灯"
+    },
+    "B003": {
+      "meaning": "6d3ef1a3d4b3183377ee6114ba9b0df1659e11e454427314d5072e059b7f613c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "cdf5f852ac399cee02e0ab90e58a96f50e16318ee4ea228e4d5a6fe4f350089d",
+      "topic": "胎压报警"
+    },
+    "JS001": {
+      "meaning": "ba14f679254704407530f9915a9c16fdac9473714928877bea5db259fef2fac0",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "52131716161e35aa74d055bcebb68410890440d6c47d693f1b84f6ee68c93167",
+      "topic": "同时变道"
+    },
+    "JS002": {
+      "meaning": "67f1fa2d1832392c21262215ef185a91c767f9af2cc0599bb22603c841db1bb8",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "61760b676615077ced0ca58c5eec586a0f6fa0636489b785a25c7e5b6b859c94",
+      "topic": "驶出车库"
+    },
+    "JS003": {
+      "meaning": "a2c1825e3ac80806e7ff113d68929b24de857ebed4770cd9f016fe1d4603f159",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "77c4d8a645213b31f0a3d130d22ba9acab999f6bd70f5c823481d4c473dfe63e",
+      "topic": "连续变道"
+    },
+    "JS004": {
+      "meaning": "09c08815ea8c7736cc27bda81026cd037db96fac41045414b93d8967e5e56417",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "6986c22a9f351076c9668942733ba91006e21ecd20734e7e96cd3a8eb80346c4",
+      "topic": "窄路会车"
+    },
+    "JS005": {
+      "meaning": "860fab00c166fa5e0abd304f615574f2a7a12eded80d2a527b267f47f2f8b84c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "78fb666a75b417c431a1445c03253932d365f261348f939d1c819e5adf4469ed",
+      "topic": "跟车灯光"
+    },
+    "JS006": {
+      "meaning": "260613e48350a8c16e7394af48e33c7f9e28aa54e66c80fce16b785e17dc7098",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "d8baeff772cf889d81e910331a36fa7e131b8e8650f770f31ba4b7b404be5426",
+      "topic": "视频快处适用道路"
+    },
+    "M001": {
+      "meaning": "521c0df13aa48207a5545927667da9ef832e51c5a6ca8da408a3d1892851ec0f",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "b80bd283c9c2b8e55bc7f1e68ae9a4509041e945b487a34ca8a84a96df6270db",
+      "topic": "期满换证"
+    },
+    "M002": {
+      "meaning": "21a72511b2901834ed3815672a4cf7af0d196ff3a1dc6b0507c327a4812651d1",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "81f79fae9de00c8874f171e52efddbf25f8c189dd7e4627b4fc30034c0472a4c",
+      "topic": "实习标志"
+    },
+    "M003": {
+      "meaning": "3fc47cb7411d632eb117364c07d7514ac4888ad6d7fbe947c486cbb5e557fa16",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "e69f2fe2cdeeb3d50aeb801c93aa4d37942aa8cae3960794064ee1baf8215401",
+      "topic": "电子驾驶证"
+    },
+    "M004": {
+      "meaning": "25abe838f3138c18b7a573a46c48d2c04a627531847b91d1bc49d9c3f0180ad6",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "abf66757f0be332d458d139a8ff8861661d4dd5cc75eb603ce93cd14d33bff89",
+      "topic": "补证后原证效力"
+    },
+    "M005": {
+      "meaning": "1adafea8d6883a8286e27ce785c3545377246812301c5a1548b751fd172f7bca",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "d6c409e9569d8d88b693bdee454ff194b82b021d390ed7ea0b0c383168d12d70",
+      "topic": "新车临时号牌"
+    },
+    "NJ001": {
+      "meaning": "acc229a0c5a24c3ec887830344819a057af69964c483c7617bb039fe6de04f62",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NANJING",
+      "sha256": "c80cf43cf62e61ac5b326b1f73735ff5577a465992811c40e909d14ec04e1795",
+      "topic": "进入待转区"
+    },
+    "NJ002": {
+      "meaning": "28b4e99488f6418e59fdbba1e13f09b06243f50d1e83cb84a1cdeacce3ef9a3f",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NANJING",
+      "sha256": "e2ef4619cc0771eb73aff4dc60dfcb0152912d79e23368216b1499e894034372",
+      "topic": "城市道路限速"
+    },
+    "NJ003": {
+      "meaning": "811b14cdd7a9505e8468c27af41456bad8de9a79c3a2f694c858b6df2df19971",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NANJING",
+      "sha256": "67d9dac2a5429903a5336161c67c1b3e8d681a778270a29e268dad2fbc50568d",
+      "topic": "落客平台"
+    },
+    "P001": {
+      "meaning": "500bdc38a06f84693e36f5f2d745001ab273e3289bc9c3b2b793edaec5af9533",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "5bda0e26f36ad1d77ae130572360dca7f2b85acb64b61e72cd5f5cae98a02d5b",
+      "topic": "高速公路超速记分"
+    },
+    "P002": {
+      "meaning": "3d7ab1b8ae1ff7fdfe0c757586be6eb9686ae5817a3f0fb1c044a0efda5f9bef",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "ebe4d4f289ad932656f07ef04b841c60db37c5005f639d79c7d365fcb7aae606",
+      "topic": "使用其他车辆号牌"
+    },
+    "P003": {
+      "meaning": "40e99e9332c94790c6ce694a91766d43b642e78a827e860dd6a5fd54a42da83b",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "f525b16c6f4509d0cfe186d4a0b85e8113be0ac50a1b53f562a1233f8fed8ae3",
+      "topic": "接听手持电话"
+    },
+    "P004": {
+      "meaning": "db87208092b49bf8c9c42fa53aac0007015d094132d6b37e99c6861cce7d4003",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "f86e5461a0faf02c8e9da5d1cbbe214d7a2844c0dc17a5648bf418664999e4a0",
+      "topic": "驾驶人未系安全带"
+    },
+    "P005": {
+      "meaning": "1be0f088171f68b0195994b09d5d737260bce64029e35eda762453f8d22999bc",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "f2c25f8b1298461b2d6e0fe5c60c416aa757ea9ec2b5d176f27017eac5426b57",
+      "topic": "处罚撤销后的记分"
+    },
+    "P006": {
+      "meaning": "a1f33449a560ede114d019fd94f873ccdaabb49eec13be72e6934f4759882a7c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "13ac5f5e60071e6ad37fdba5a40cd28283148f8e43076066315ff46bc3a6e98c",
+      "topic": "逾期未缴罚款的记分结转"
+    },
+    "SZ001": {
+      "meaning": "ffa2bbd729e2c044f6adf78a60b1945fb976789dbd8f891f27682f4dfc9be955",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "SUZHOU_CITYWIDE",
+      "sha256": "e5ab65e3915a578ffe6486f11b164ff4abfc5ccd672bb513407a60156ffdd446",
+      "topic": "儿童乘坐位置"
+    },
+    "SZ002": {
+      "meaning": "a2a5af92b98ed6c9e6eea9de2701011c69295582ac614d9528cff23ff1ae8dfc",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "SUZHOU_CITYWIDE",
+      "sha256": "ff6778f2709610097a5bbbdae1fb451e3c72ac534e362eb318caa2a8fb195047",
+      "topic": "快速路拖车"
+    },
+    "SZ003": {
+      "meaning": "f2a78317816809ffcbb64f54fdc8a188e8642f935d6450dc8aa5af843b3c7c0a",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "SUZHOU_CITYWIDE",
+      "sha256": "1d71e97277899b9f5f85fe6f785e8633370fdd24c024b8ff2c47284b341a52e2",
+      "topic": "临时停车灯光"
+    },
+    "T001": {
+      "meaning": "2aa483b2c7a7d9d0110e05bffc3539a05417fb37872c63ee0e1f70b084b2e591",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "8cee2bdd7ee25b6f69e88e6707acdc235d724a03feeb46a4a238493e50ae1020",
+      "topic": "红灯直行"
+    },
+    "T002": {
+      "meaning": "1560c727145811cb9542413c5e5d3669e18efb20b339b9658a066df94a77291d",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "0bb2a0e8d5b30d8e513db2750857f09fed89ddd75e080503f177f756d56a2718",
+      "topic": "同向车道白色实线"
+    },
+    "T003": {
+      "meaning": "fd982138c332aeda11c9d307fbaa3da7ac9dada5dd21a7e43a079b62468d33c5",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "94aab22a24d865d86a7937b40e6f93894f756a028141e54f63b3056d161f542e",
+      "topic": "路口堵塞"
+    },
+    "T004": {
+      "meaning": "69c380ed1611fb0a514546949e17659172446baeba40124987cb0f6be357bb18",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "607ba75b57a17b79f36af5c51c5f1a86c71d95517d4e6a3ca7811aca216b4332",
+      "topic": "窄桥限速"
+    },
+    "T005": {
+      "meaning": "757d2e7c3779609d29062d7bbd3dcbce15ced94ae40008d703e76cc6230fc3b4",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "2e4e6b3e95dcf8455907bc2aed9099d93fb025729902fd2ee39df4b5e1511965",
+      "topic": "无信号路口让行"
+    },
+    "T006": {
+      "meaning": "c14901409f47fe33603a55345ff18b04de3147583c2ccf637cb8874a674a95b5",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "25ccaa37b206f23840677cd82dbb4c489576c73344f470b8d689c06c0faf357d",
+      "topic": "车道减少时交替通行"
+    },
+    "T007": {
+      "meaning": "01a597d1da9ccfe7e3d60e4a6c84a425caf8e13fe4b80aa88c38c5fd4d78d785",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "81a2333e0a4058d630eba15888327409e2c85ed38680e4d3eea445bc36909a2b",
+      "topic": "临时停车距离"
+    }
+  },
+  "media": {
+    "T001.png": "729e5a08298d0dde82814693f1af428b2a848f720deec59b86d7a4789533fe81",
+    "T002.png": "f1c53582f88eb983c2ea44a40f5189913a96748679fa17fdc8da28e6db186dca"
+  },
+  "previous": null,
+  "previousDigest": null,
+  "references": {
+    "中华人民共和国道路交通安全法实施条例 第三十八条、第五十一条第五项": [
+      "T001"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第五十三条第一款": [
+      "T003"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第五十三条第三款": [
+      "T006"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第五十二条第二项": [
+      "T005"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第六十三条第二、三项": [
+      "T007"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第四十五条第一项、第四十六条第一项": [
+      "T004"
+    ],
+    "公路交通标志和标线设置规范 第8.3.2条第1、2项": [
+      "T002"
+    ],
+    "南京市公安局《轻微道路交通事故视频快处知识》 问题 3": [
+      "JS006"
+    ],
+    "南京市道路交通安全条例 第三十九条第一项": [
+      "NJ002"
+    ],
+    "南京市道路交通安全条例 第三十九条第五项": [
+      "NJ001"
+    ],
+    "南京市道路交通安全条例 第三十九条第十二项": [
+      "NJ003"
+    ],
+    "安全提示｜仪表盘这些灯亮了，千万要小心！ “水温指示灯”段": [
+      "B002"
+    ],
+    "安全提示｜仪表盘这些灯亮了，千万要小心！ “胎压报警灯”段": [
+      "B003"
+    ],
+    "安全气囊≠安全带 正文第1至3段": [
+      "B001"
+    ],
+    "机动车登记规定 第四十六条第二项、第四十七条第一款": [
+      "M005"
+    ],
+    "机动车驾驶证申领和使用规定 第七十六条": [
+      "M002"
+    ],
+    "机动车驾驶证申领和使用规定 第六十一条": [
+      "M003"
+    ],
+    "机动车驾驶证申领和使用规定 第六十三条第一款": [
+      "M001"
+    ],
+    "机动车驾驶证申领和使用规定 第六十九条第二款": [
+      "M004"
+    ],
+    "江苏省道路交通安全条例 第五十二条第一款": [
+      "JS004"
+    ],
+    "江苏省道路交通安全条例 第五十二条第二款": [
+      "JS005"
+    ],
+    "江苏省道路交通安全条例 第五十条第三项": [
+      "JS003"
+    ],
+    "江苏省道路交通安全条例 第五十条第四项": [
+      "JS001"
+    ],
+    "江苏省道路交通安全条例 第四十九条": [
+      "JS002"
+    ],
+    "苏州市道路交通安全条例 第三十三条第二项": [
+      "SZ002"
+    ],
+    "苏州市道路交通安全条例 第三十五条第九项": [
+      "SZ003"
+    ],
+    "苏州市道路交通安全条例 第三十五条第六项": [
+      "SZ001"
+    ],
+    "道路交通事故处理程序规定 第二十一条": [
+      "A003"
+    ],
+    "道路交通事故处理程序规定 第十三条、第十四条第二项": [
+      "A002"
+    ],
+    "道路交通事故处理程序规定 第十三条第一款第二项、第二款": [
+      "A001"
+    ],
+    "道路交通安全违法行为记分管理办法 第八条第三项、第九条第四项、第十一条第十项": [
+      "P002"
+    ],
+    "道路交通安全违法行为记分管理办法 第八条第五项、第十条第三项、第十一条第二项": [
+      "P001"
+    ],
+    "道路交通安全违法行为记分管理办法 第十一条第六项": [
+      "P003"
+    ],
+    "道路交通安全违法行为记分管理办法 第十二条第九项": [
+      "P004"
+    ],
+    "道路交通安全违法行为记分管理办法 第十五条": [
+      "P006"
+    ],
+    "道路交通安全违法行为记分管理办法 第十六条": [
+      "P005"
+    ]
+  },
+  "retired": {},
+  "schema": 1,
+  "scope": {
+    "JIANGSU": 6,
+    "NANJING": 3,
+    "NATIONAL": 24,
+    "SUZHOU_CITYWIDE": 3
+  },
+  "version": "20261223.1",
+  "visible": {
+    "KUNSHAN": 33,
+    "NANJING": 33,
+    "both": 30,
+    "unselected": 24
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "stem": {
+    "channels": [
+      "public-git",
+      "android",
+      "ios",
+      "harmony",
+      "offline",
+      "updates"
+    ],
+    "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+    "credit": "项目内原创，无第三方素材署名条件",
+    "recall": false,
+    "from": "2026-12-23",
+    "evidence": "独立编写情境及题干，以各题号的编辑源、版本记录和逐题摘要回查"
+  },
+  "options": {
+    "channels": [
+      "public-git",
+      "android",
+      "ios",
+      "harmony",
+      "offline",
+      "updates"
+    ],
+    "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+    "credit": "项目内原创，无第三方素材署名条件",
+    "recall": false,
+    "from": "2026-12-23",
+    "evidence": "针对情境独立编写正误选项，以各题号的编辑源、版本记录和逐题摘要回查"
+  },
+  "explanation": {
+    "channels": [
+      "public-git",
+      "android",
+      "ios",
+      "harmony",
+      "offline",
+      "updates"
+    ],
+    "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+    "credit": "项目内原创，无第三方素材署名条件",
+    "recall": false,
+    "from": "2026-12-23",
+    "evidence": "独立撰写条文结论和各选项错因，以各题号的编辑源、版本记录和逐题摘要回查"
+  }
+}

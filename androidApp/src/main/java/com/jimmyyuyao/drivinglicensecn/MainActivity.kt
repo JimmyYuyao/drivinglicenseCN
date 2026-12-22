@@ -4,6 +4,7 @@ import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
 import android.widget.FrameLayout
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import com.tencent.kuikly.core.render.android.adapter.KuiklyRenderAdapterManager
@@ -18,7 +19,20 @@ class MainActivity : AppCompatActivity(), KuiklyRenderViewBaseDelegatorDelegate 
         val container = FrameLayout(this)
         setContentView(container)
         KuiklyRenderAdapterManager.krImageAdapter = StudyImages(applicationContext)
-        render.onAttach(container, "", "StudyHome", updateAppearance(resources.configuration))
+        val figures = runCatching { assets.list("bank").orEmpty().joinToString("|") }.getOrDefault("")
+        val parameters = updateAppearance(resources.configuration) + ("bankFiles" to figures)
+        render.onAttach(container, "", "StudyHome", parameters)
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (render.onBackPressed()) return
+                isEnabled = false
+                try {
+                    onBackPressedDispatcher.onBackPressed()
+                } finally {
+                    isEnabled = true
+                }
+            }
+        })
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
