@@ -29,3 +29,4 @@
 2. Windows 中文目录触发 Android Gradle Plugin 预检查，改用仓库级路径选项后在原目录复测成功。Gradle Wrapper 的 JAR 及发行包校验值按 [Gradle 发布清单](https://gradle.org/release-checksums/)核对。
 3. 对照截图缩短小屏提示语，并核对主题切换后选中标识、文字与范围相符。首页素材为无字图，交互不依赖图片识别。
 4. 逐项核对 [D001 至 D004](decisions.md) 与实现和未验证项。正式题库及练习、错题、背诵、模考另开变更。未通过原生包验证的平台不作发布承诺。
+5. [首次 GitHub Actions](https://github.com/JimmyYuyao/drivinglicenseCN/actions/runs/51099213725) 通过共享测试后，Android 步骤立即以命令找不到的退出码 127 结束。该步骤首条命令依赖 PATH 上的 sdkmanager。改用 [Ubuntu 24.04 镜像](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md)的预装组件，缺失时从 ANDROID_HOME 显式调用工具，分开报告 SDK 检查与 APK 构建。
