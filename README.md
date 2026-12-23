@@ -2,22 +2,46 @@
 
 面向在南京、昆山初次申领 C1/C2 的学员。Android、iOS 和 HarmonyOS 共用 Kuikly 界面和 Kotlin 学习规则。应用跟随系统切换晴日与夜景，无需登录、定位或联网。
 
-**Android 0.4.0 新增错题本、按范围背诵和六个精选专题。** 打开首页就能练全国 212 题。选南京或昆山后，增加江苏共用 22 题和对应属地 8 题，**每个城市可练 242 题**。昆山的 8 道属地题均明确适用于苏州全市。详见[地区匹配表](docs/regions.md)。
+**Android 0.5.0 新增两种限时自测。** 可以用 9 分钟练习答题节奏，或用 45 分钟完成 100 题。交卷后分开查看错选和漏答，逐题对照错因和依据。
 
-> **从 0.3.0 升级前，建议先完成手上的一轮。** 本次题库从 238 题扩至 250 题。换库会结束未完成的练习并提示更新，原 238 题的已练记录、累计错次和最近错选保留。
+打开首页就能练全国 236 题。选南京或昆山后，增加江苏共用 22 题和对应属地 8 题，**每个城市可练 266 题**。昆山的 8 道属地题均明确适用于苏州全市。详见[地区匹配表](docs/regions.md)。
 
-## 开始学习
+> **从 0.4.0 升级前，建议先完成手上的一轮。** 本次题库从 250 题扩至 274 题。换库会结束未完成的练习并提示更新，原 250 题的已练记录、累计错次和最近错选保留。
+
+## 做一次限时自测
+
+点首页「限时自测」，选好考试地与卷长，点「开始自测」才计时。遇到不确定的题可以先跳过，在答题卡上点题号改选，或点「首个未答」补题。勾号代表已答。打开答题卡，点「交卷」并确认后才显示答案。到时自动交卷。
+
+| 规格 | 判断 / 单选 | 每题分值 | 地方性法规题 |
+| --- | --- | --- | --- |
+| 20 题 · 9 分钟 | 8 / 12 | 5 分 | 2 题 |
+| 100 题 · 45 分钟 | 40 / 60 | 1 分 | 10 题 |
+
+两种卷均为**非官方学习自测**。未答计零分，90 分仅作训练参考。每卷内不重复，跨卷可能遇到熟题。详见[组卷与计分说明](docs/practice/rules.md#限时自测)。
+
+**切到后台仍计时。** 页面重建或进程终止会丢失本卷。成绩和本卷错题仅在离开结果页前可看，不写入日常练习和错题本。原有练习可稍后继续。
+
+| 选择卷长 | 阅读情境题 | 返回当前题 | 交卷后复盘 |
+| --- | --- | --- | --- |
+| <img src="docs/self-test/setup.png" width="200" alt="南京长卷准备页"> | <img src="docs/self-test/figure.png" width="200" alt="窄屏夜间模式下的障碍会车题"> | <img src="docs/self-test/sheet.png" width="200" alt="答题卡定位到已答的第 100 题"> | <img src="docs/self-test/mistake.png" width="200" alt="选项 B 的错误原因与正确答案 C 的解释"> |
+
+## 练习、错题本和背诵
 
 1. **练一轮。** 点「开始练习」，选择顺序练新题、随机练习或错题重练，每轮最多 10 题。提交前可以改选，保存成功后可看所选项的错因、正确理由和依据。已练数按题去重。
 2. **找回上次错选。** 打开「错题本」，在「待重练」和「已纠正」之间切换。答对后仍可回看原来的错因。选好范围，点「重练本范围」，从整个范围取最近答错的最多 10 题。
 3. **先回忆，再揭晓。** 从错题详情点「背这题」，或从首页点「背诵」按范围和专题选题。看完题图、题干和选项，再点「查看答案与理由」。翻卡会重新遮住答案。翻卡和查阅题库都不计作答。
 4. **下次继续。** 本机保留一轮未完练习。重开时不预选城市，点「继续」恢复原考区、题序和已保存的反馈。未提交的选择会清除。背诵位置只保留在当前会话。更换设备或卸载应用可能丢失进度。
 
+<details>
+<summary>查看 0.4.0 的错题本与背诵截图（旧版 250 题）</summary>
+
 | 错题本 · 待重练和已纠正各 1 题 | 背诵目录 · 南京适用 242 题 |
 | --- | --- |
 | <img src="docs/review/book.png" width="250" alt="日间错题本，待重练一题、已纠正一题，可按范围重练"> | <img src="docs/review/topics.png" width="250" alt="夜间背诵目录，可按南京适用范围或精选专题背诵"> |
 | **T001 · 先看路口情境** | **T001 · 揭晓后对照理由** |
 | <img src="docs/review/front.png" width="250" alt="日间背诵卡正面展示路口题图、题干和选项，尚未揭晓"> | <img src="docs/review/answer.png" width="250" alt="夜间背诵卡已揭晓，正确选项和理由下方保留原色题图"> |
+
+</details>
 
 六个专题共选取已有全国题 **81 道**，包括记分易混、酒驾责任、车速与距离、信号与让行、仪表提示、证件与期限。按范围背诵还可选江苏和对应属地。详见[练习、错题与背诵规则](docs/practice/rules.md)及[本机记录与恢复](docs/practice/storage.md)。
 
@@ -36,9 +60,9 @@
 
 ## 题库与适用范围
 
-随应用发布的[题库 20261223.3](content/question-bank/releases/20261223.3.json)核查于 2026-12-23。两地共用 234 题，合并去重后共 250 题，含 108 道判断、142 道单选，配有 12 张题图。本版增加 8 道全国通行题和 4 道全国处罚题，详见[车速、距离与记分对照题编审记录](docs/review/content.md)。
+随应用发布的[题库 20261223.4](content/question-bank/releases/20261223.4.json)核查于 2026-12-23。两地共用 258 题，合并去重后共 274 题，含 118 道判断、156 道单选、586 条错项解释和 18 张题图。本版新增 24 道全国通行题和 6 张示意图，详见[情境题编审记录](docs/self-test/content.md)及[逐图复核记录](docs/self-test/figures.md)。
 
-这些是非官方原创学习题，覆盖部分考点。两道现场急救题仍待专业审校。本版暂不提供完整模考、逐次答题历史或跨设备同步。
+这些是非官方原创学习题，覆盖部分考点。两道现场急救题仍待专业审校。暂缺视频和部分考点，无法据此推断实考通过率。暂不提供逐次答题历史或跨设备同步。
 
 ## 快速验证
 
@@ -46,13 +70,15 @@
 
 ```sh
 ./gradlew -p checks test
+python3 -m pip install Pillow
 python3 -m unittest discover -s scripts
 python3 scripts/check_entries.py
 python3 scripts/question_bank.py check
 python3 scripts/recall.py check
+python3 scripts/self_test_bank.py
 ```
 
-`checks` 是独立的 Gradle 构建，直接编译共享域模型和对应的单元测试，无需安装 Android、iOS 或鸿蒙 SDK。入口检查核对三端页面、练习模块注册和题图资源声明。题库检查离线复算审核摘要、版本清单和生成代码。专题检查核对[六组题号和修订](content/recall/topics.json)及其生成的 Kotlin 索引。实测范围与限制见[第四阶段验证记录](docs/review/verification.md)。历史记录见[练习验收](docs/practice/verification.md)和[题库验收](docs/question-bank/verification.md)。
+`checks` 是独立的 Gradle 构建，直接编译共享域模型和对应的单元测试，无需安装 Android、iOS 或鸿蒙 SDK。入口检查核对三端页面、练习模块注册和题图资源声明。题库检查离线复算审核摘要、版本清单和生成代码。专题检查核对[六组题号和修订](content/recall/topics.json)及其生成的 Kotlin 索引。自测校验独立复算两地配额，并用 Pillow 解码全部题图。实测范围与限制见[第五阶段验证记录](docs/self-test/verification.md)。历史记录见[错题与背诵验收](docs/review/verification.md)、[练习验收](docs/practice/verification.md)和[题库验收](docs/question-bank/verification.md)。
 
 ## 运行应用
 
@@ -66,6 +92,7 @@ Android 命令为 `./gradlew :androidApp:assembleDebug`。产物位于 `androidA
 
 ## 从哪里开始读
 
+- [限时自测调研](docs/self-test/research.md)、[需求脑暴](docs/self-test/brainstorm.md)、[组卷与计时逻辑](shared/src/commonMain/kotlin/com/jimmyyuyao/drivinglicensecn/domain/selftest/)和[答题界面](shared/src/commonMain/kotlin/com/jimmyyuyao/drivinglicensecn/SelfTestViews.kt)。
 - [错题与背诵调研](docs/review/research.md)、[需求脑暴](docs/review/brainstorm.md)、[日夜界面设计](docs/design/README.md)和[决策记录](docs/decisions.md)。
 - [题源与权利核查](docs/question-bank/sources.md)、[需求取舍](docs/question-bank/brainstorm.md)和[题库维护与更新](content/question-bank/README.md)。
 - [备考规则和来源](docs/research.md)、[需求脑暴](docs/brainstorm.md)、[地区匹配表](docs/regions.md)说明内容边界和后续开发顺序。
@@ -78,3 +105,5 @@ Android 命令为 `./gradlew :androidApp:assembleDebug`。产物位于 `androidA
 第三阶段的[实施计划和审核记录](openspec/changes/archive/2026-12-23-add-offline-practice/plan.md)对应[练习规格](openspec/specs/practice/spec.md)与[本机记录规格](openspec/specs/learning-records/spec.md)。
 
 第四阶段的[计划与人工审核](openspec/changes/archive/2026-12-23-add-mistake-book-and-recall/plan.md)采用方案 A，扩充至 250 题。错题本与背诵的行为见[学习记录规格](openspec/specs/learning-records/spec.md)和[背诵规格](openspec/specs/recall/spec.md)。
+
+第五阶段的[计划与人工审核](openspec/changes/archive/2026-12-23-add-timed-self-tests/plan.md)采用方案 A。查看[限时自测规格](openspec/specs/timed-self-test/spec.md)和[设备实测记录](docs/self-test/verification.md)。

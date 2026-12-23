@@ -1,0 +1,3356 @@
+{
+  "androidCode": 6,
+  "asOf": "2026-12-23",
+  "codeDigest": "035c61608a02ec94565849ca5fb3f3bb03a77fae5e8d2dcc8b3269e19095be87",
+  "coverage": {
+    "事故": 24,
+    "判断": 118,
+    "单选": 156,
+    "地方": 36,
+    "基础": 22,
+    "处罚": 60,
+    "管理": 44,
+    "通行": 88
+  },
+  "diff": {
+    "added": [
+      "T065",
+      "T066",
+      "T067",
+      "T068",
+      "T069",
+      "T070",
+      "T071",
+      "T072",
+      "T073",
+      "T074",
+      "T075",
+      "T076",
+      "T077",
+      "T078",
+      "T079",
+      "T080",
+      "T081",
+      "T082",
+      "T083",
+      "T084",
+      "T085",
+      "T086",
+      "T087",
+      "T088"
+    ],
+    "removed": [],
+    "updated": []
+  },
+  "gaps": [
+    "江苏现场急救 2 题缺专业审校，暂不发行。",
+    "本批为 C1/C2 共用学习题，不含车型专属题、实拍视频或昆山专属考题，不保证覆盖全部考点。"
+  ],
+  "items": {
+    "A001": {
+      "identity": "aaffa2eb22fc1b432fe098edc00fd9c2d085166d5a13e7114ba17493140d5309",
+      "meaning": "4c5388f5f34482518b3623f708ee728602563566b6abc3fe4fc425e6df9c64f9",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "bb341a21d5ec94f1430afb23987689301c58ff89899d548080319936b1af3dbe",
+      "topic": "事故一方涉嫌饮酒"
+    },
+    "A002": {
+      "identity": "c9448929612145cec9650bb615285e19fcc95f10658a3f289199f2d6526568f9",
+      "meaning": "c58a2f4c1b54ee57477b4116b1be0d52c5f087b045e66aeb32948bce475fdfcb",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "acccbd7c28bcda08629bf5c0539d8dec2082f2e84c117ffef8c96bdb1deb59bb",
+      "topic": "碰撞公共设施"
+    },
+    "A003": {
+      "identity": "c7c5d5cf31af3cb8a1001f3d6b450ad323993cc2136a4750063ba2f7a4bb9901",
+      "meaning": "1eeddf92555c0f55d4d90be12eee5f730d236945767e05276a8066d1ee874d0c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "a5566a0602e00f62321922ab80cc40107dad90641bce56b1027cd003b225a6c1",
+      "topic": "自行协商协议书"
+    },
+    "A004": {
+      "identity": "ef308a42b6bc21e93d721b182375d335c4faffb3ad9b5028ec5a2170ca773060",
+      "meaning": "91442de1824f39fd52cedd8985f527d0d3d20834d1b33a2f2fa6832e11e1e08c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "b3f5480f5f9d899f567e31d7710c84905b374fce990432352b5f39fe346c2043",
+      "topic": "财产损失事故的判断"
+    },
+    "A005": {
+      "identity": "ad38c85d4808753a9e76727dfbbbf5622ae0d30028da87e5d3752134fc6e7576",
+      "meaning": "daf0af5dcd58decb3240934893c33e63f3c4b643b53dbe9df8760327d23a3d3b",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "51874649b5dd3852005e98f0315edd0bd2500150566cc6ce45f633cf19802839",
+      "topic": "涉及危险物品车辆的事故"
+    },
+    "A006": {
+      "identity": "1f70c82ff1644055fabd2ac9a36aee7a26807c728b1b7550e1af6ec1adea0886",
+      "meaning": "82efe6483bb7095142d6e500a87c21f29937cfa84eaa04ad9bf3dc363daf29fc",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "8ef6e3c4390ca8e37ef071cb7b1ae5888c9f080515e651ce78687c50ea5134ee",
+      "topic": "事故现场人员疏散"
+    },
+    "A007": {
+      "identity": "960e3806127437a4cfec098d61abac390f30727ee4e976727cf6edda62f20126",
+      "meaning": "a203094fd1d45c15bca277f25c3945864e37b807395d3fd7dcc312b2fe9a2c9e",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "56c974d690d96bc8f72109084fa5607f74710ab5f79fa9693b5a0e5999717865",
+      "topic": "事故报警的信息"
+    },
+    "A008": {
+      "identity": "b1c7e9becee07af5191e48fe4dd42d6236bef830fb24b54c429e98abb5f5d239",
+      "meaning": "e650c61ca9da0c8781fd228a617a1516f8b70f754fefc3298ef3dc2cecae6fc5",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "d4899d7c3970e41808a371c62568ea6799efd2f060666ce27cae40e579d19233",
+      "topic": "轻微财损的协商顺序"
+    },
+    "A009": {
+      "identity": "286697409c3b1b3fca0c450a6028e111efbabfd04a970257ea8e63da5ca34c0d",
+      "meaning": "a434ed8abb2fdf9c5e482b2506084ed289007902b5c13bca9476995bec76ac8f",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "811b51c3a3a648736e1644c0e1d0cb30b5d3f9cd3974c9b66418e0ef8b7a30cf",
+      "topic": "应撤未撤造成拥堵"
+    },
+    "A010": {
+      "identity": "15e0a9687dec57f7bc9288fa3558fc7f24820adc7f995fcfc33201ae022c8323",
+      "meaning": "aa8f578f6d89c12b7288e86a5db705273f2585dbfa6c800362e4e0a63ea69471",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "89f4fea73ba327712c12c92463e984fa9d3856bd2a26e0754332d23d85ec505d",
+      "topic": "在线申请确定责任"
+    },
+    "A011": {
+      "identity": "4cbe0b0db7107c8f7f8295a1fda594e57728d16d93dd92cd465434e40e7a1896",
+      "meaning": "6eae4f4f26d8b68b4701a10ab8ce6d7a9c5182af8e537513a465a9bfd64efebc",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "b0c7180a7a77ab1fdbcd90c2c3cb4dbd3ca11c60739788b618c9968ccf7219b2",
+      "topic": "请求交警到场"
+    },
+    "A012": {
+      "identity": "3c4f9e49ae0353937df373aa2c12948d0372bf9bbdd6a2c1a6736cc2381abb6b",
+      "meaning": "f7d75f2618510d1893641b84944732635dc05e83c1051e7dde750fb391e297d8",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "9d126066ce9e3cbe909d3f6b61b5afe816c36a80b0984d89d1e3b64772fa00c9",
+      "topic": "事故报警姓名保密"
+    },
+    "A013": {
+      "identity": "0463b09af1f9acfedf494cb0f9162f608c3490c25e14f995918147c49205a263",
+      "meaning": "c1a1f2176d6231c82f9efe9df62d031685fd76ec1c6278f89609d35a52db8a4f",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "45247de6525c6c9937b2fb6e4b765e639682822296f837268da246844d998b04",
+      "topic": "多方过错的责任认定"
+    },
+    "A014": {
+      "identity": "a21d7637a2c0f145e00aef7637144f7657ec38b478c47d270083b7fc29cf4649",
+      "meaning": "0a4261bc7be6f62f2441b75624d5ea259f316eb0c33d106e6d20df27b6ba00e4",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "e643063f522f91ae83c63a7c8afeee8a6831a4b139c492443b3c3105b5d1cc64",
+      "topic": "交通意外事故的责任"
+    },
+    "A015": {
+      "identity": "4ce1220c2bdcd9c83188cbf02cdcc6e443851e9bd5e6cb381e47e0befbc01760",
+      "meaning": "6774dc5815c03c3e773977dc3d83e7f6d8b5c99a22536868dee63571d4fb76aa",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "c7515c58ac5d6d1410cc7a2dbb630aa87b2ed5031073b36aa8fbb6a35958b73e",
+      "topic": "弃车藏匿与逃逸"
+    },
+    "A016": {
+      "identity": "a183907adce7370bc66785473109dec0c55ab6390f222ce71708d78fe17812b3",
+      "meaning": "50ae257b2b21f6753b442f3cc516aa62e6b553802cbd9c540cd81d8ab3ae17de",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "678c5d2415ee54aa29534d10be82ea62e3b457e856c28951ea443c7122c26142",
+      "topic": "逃逸并故意毁灭证据"
+    },
+    "A017": {
+      "identity": "43656b4cf38878b7fbfdbb2c3461eba212a79214041fff682aad1ac1f3701976",
+      "meaning": "9a139a00b282257f22e7a983e25235e9efe3a3a5847d86f9a4164a211f498cb2",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "a30444ddcd8fecf768752ed0c1e2eb75478d23b9f945934f707d795cb68c404f",
+      "topic": "事故成因无法判定"
+    },
+    "A018": {
+      "identity": "176a449b396fc9389cc4c68923dcd4eef5aa41663db85a3ad6fde5ea5520f421",
+      "meaning": "114399c265b173fdc42780b9bf26ea354336c120b4e800e77f052d3db088deb8",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "ace613ac1dc00a988a44db20852d6f584c6c5b598ed36b59aa3b0939ee9bfb47",
+      "topic": "申请事故复核的期限"
+    },
+    "A019": {
+      "identity": "452591b539469aff79bf318d697dc3e4b7896a2d46c652faa0e6bdc5c77ed94d",
+      "meaning": "898dfbe74ee616f6b1cf8f9088365f3cb01f298337bf8b0305d31c40ccf81fd1",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "88813b72b8c039e4acfaeeb1158bf5d74decea65174437c4b9130a08007edb2d",
+      "topic": "重新鉴定的机构"
+    },
+    "A020": {
+      "identity": "5a03c18d5d79c1d637ad6ce889f02af79b0edee10048736f294770834f9c7f55",
+      "meaning": "0f061aead98b1011a759cf29b8b9a1ce336051b65470d205aefae0a4a0791e53",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "c395684c9790f0f7a11c529a4d0290338ba8af62359becbb831cdf09cdce5737",
+      "topic": "逾期领取事故车辆的停车费"
+    },
+    "A021": {
+      "identity": "6b4e9202998a0c3932fdaf68be997414efeb45e663be8f041240eac2993d4fc1",
+      "meaning": "e1e5b1e3c4a20609c8714982a76619a37dd36f162bd26169cbfee18363cf6b62",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "7edbbd521d275c7395eb0b765c36e385d33d79c60b598d366282fe20cf917dbf",
+      "topic": "交强险的保障对象"
+    },
+    "A022": {
+      "identity": "c77aba649fcfc708c7232c7683f8789aaaf5a35308b65aab164bb3667e69a421",
+      "meaning": "bcf6c695fe5ad1bc9da13b481d0cf95063382818817ae29c91f8cc8e9fe15869",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "f6c513d842fdaaad56f4d27dc17a5a2d175e3706cc5bfe104f5be756c4133752",
+      "topic": "交强险赔款支付对象"
+    },
+    "B001": {
+      "identity": "944397a73229a63cab001b35200f999cbe0d2a2b63f5cbe74c2283fe0f902323",
+      "meaning": "1feae69aaa7c20149f5dcace1f73536fb76731eb4fc3e387dbdc9decebd7faa6",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "e3b78271b8064191c273bccb3659e4209973d4a9c3fbda6f640e508106be3ec1",
+      "topic": "安全气囊与安全带"
+    },
+    "B002": {
+      "identity": "de19e537a55e138a4d079dd57bd8f4abadaa8ccab4648e96fbc2071a57b05541",
+      "meaning": "65747deef3aac13a59cacac17bc4ee8bea696cc01d685a263451ec1627bb06aa",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "60062c2d79705c7885af42601a2fafe3adc58ffa3186bf467c399f4e773fca95",
+      "topic": "水温指示灯"
+    },
+    "B003": {
+      "identity": "ff010291e145119b237dad8970ab611e22f0685f0c36daaba495acda5b89bbec",
+      "meaning": "6d3ef1a3d4b3183377ee6114ba9b0df1659e11e454427314d5072e059b7f613c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "cdf5f852ac399cee02e0ab90e58a96f50e16318ee4ea228e4d5a6fe4f350089d",
+      "topic": "胎压报警"
+    },
+    "B004": {
+      "identity": "ccd20e47c41795060c1027afec3a20fbf2e6d74c8d78aa13072e20cdcbc8e7ac",
+      "meaning": "2722c52e6dc24162dd38791221f7d1539e92617370235039355f3653901821a1",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "b3578945fc9fed2d3fd94722695b93969523fd5663238c2504e6523d1afe2fa7",
+      "topic": "安全带提醒持续亮起"
+    },
+    "B005": {
+      "identity": "272bf4df4d5cc21bf68eef95ea6c0cc933b194382e2889a3de109cba7c6fc854",
+      "meaning": "15f3b64bf5f17e5e5b4fafb49ba2dffbe55218b7024fe21467db993dd5cf10bc",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "3c022aa283c017a0782eef821ac9cd83de28d097c516e4b7e040a3eddf6096d6",
+      "topic": "车门未关紧的提示"
+    },
+    "B006": {
+      "identity": "723f4238f28b53a9bbe84da286195b72568914e10ea34a87da226bd2996c8268",
+      "meaning": "15ecd2adc8a5222926a3a5e5f17b2df3e4322c3e5ed5e156880e88367e2707a5",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "9c94093dc8ffc260becdd4aefb19ebe3c57f06aa45b2ea762cb01c7cc3816f1f",
+      "topic": "机油压力报警与润滑"
+    },
+    "B007": {
+      "identity": "e37ee36610b3e94955cad548db29fe7a3decf4f673d979e3b6b7deffc5b06964",
+      "meaning": "b9fe6a0040fbfee93b844b1f8567d9ea571dca14a894df2a9cf802f57e7be6d5",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "0451c055a8881977b655a36f446ebe81355846d5cd02ff136c2fffb4a3c421ec",
+      "topic": "发动机指示灯自检"
+    },
+    "B008": {
+      "identity": "a201c2294502ef2f6503dc065900d69dc439ec33e0b57f512b44c5ded0eaccba",
+      "meaning": "7d043886a3b06bf16fdaae4fc3b05ebfdcbf02c0bdc1c35cbebdbc04ad00737b",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "a16e0abc0be54a0e258fb9b42a54d2cc41a41eca3b812ef9e16aff971bed277a",
+      "topic": "电瓶报警图形"
+    },
+    "B009": {
+      "identity": "5ae9d3e89b7fe517f9ffd8e3bb663fa8c9d2eda38a5a38056dfc53431bf25a56",
+      "meaning": "1cd97f6835406c13bfdb9c17c3453150c690839da273d761b06b5d404620aa6e",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "ed8a9db4f28874d740046324c9bea3d4950ad64442f10f04161333630ea780ee",
+      "topic": "制动系统警告不消失"
+    },
+    "B010": {
+      "identity": "9d18d22c7fff54302470c9f7de7af31ac586c5d90ca5b78802896c8f9479d4b4",
+      "meaning": "b925d0ffa53cd87c396255c18c530a6845739c234dba89501f118980fdc39fbe",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "1b62122d90ec8e485ef1930c0999fa856e505d69761827d940641d12cbbc5cdb",
+      "topic": "防抱死系统工作时的踏板操作"
+    },
+    "B011": {
+      "identity": "a5b3778980684a5e0e0ba70669554cb9abf9aa76ecff0dc597f04f671cf6d00a",
+      "meaning": "cfb8d7b9fbb898d84bfb13b86f224d3efbbe4442bec996f4a37e541121fd1d1d",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "a5e3c4783a17d56030bbc2f064b503fff01b9c169cad890183102549083934ce",
+      "topic": "防抱死系统与转向控制"
+    },
+    "B012": {
+      "identity": "5da409c1d21bdf73e733b1c9ced4519af01e6d5571e42ad59275fdc05ef51d3b",
+      "meaning": "4f792dc2d479bc2a41d75811b39b9f85de95f4f01bc1c93435cd69d69c9a4cee",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "fb107f5286bb8384f62b85344142ad99a8cc1630db553ebe13c9dcd42f3b66b1",
+      "topic": "松开油门后的备刹位置"
+    },
+    "B013": {
+      "identity": "85f3b7f2a26155fd5c5492b0ed3829d6371d39933eb36440aa1b8490eef84700",
+      "meaning": "5125d3c82a3b4e1c000635eb6f53f264f5a06e6122791c8a74f16a5a2ea82d46",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "5e756e63195571c91c18385776e7037b1e1eb606442f8b9e1d9fd8f48793ac3d",
+      "topic": "鞋底与踏板操作"
+    },
+    "B014": {
+      "identity": "fe74f1f63dce6b7b08b38774be02d08cce486063b3d24bdccbaa6f6702101bc2",
+      "meaning": "c2740b1608ba8ebc9cb60e48098c6acfee28cdda0a274dbd624a1325eea96956",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "9d9344238ccaa1926d936cfbbf694210651c3898cd76ae3a599ee8cdf858dabc",
+      "topic": "三点式安全带的走向"
+    },
+    "B015": {
+      "identity": "275b7ee711a00a80b9beeb43fc7b97c08f2d592e0fc2f792b3568b34a025730c",
+      "meaning": "10f2318cd44b38489952adf83e4a6c1a1799144257616e4665bd04c6b01b6597",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "f19a829cc97994df4ce9629db8fb2e813e776b7accb0e925d0ea666ed5399bfc",
+      "topic": "座椅前后距离"
+    },
+    "B016": {
+      "identity": "49705675a0d2c425c9f3891352341a5eb040b5d0149b147243c33220266e46ea",
+      "meaning": "f4874efd5887e51a58587fce32b9d72ebe2e0aac91b768777e08eed089c323ab",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "0e70ea3c3b5048f89b1c5f921d2fb0b4ab2387b6665c1ee963e2b32597a98df2",
+      "topic": "自动挡挂入驻车挡的时机"
+    },
+    "B017": {
+      "identity": "5c8c9073c9a3e379537a757ac5f130dc186d46b4797b37e657aad5a6be98dd2e",
+      "meaning": "be0dcc948e472a0c5050779755426022e2a5d15c0f9ea8fa7ae5f9e4bfdc4637",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "c160b1eea36619a843b7495e4ed9af079f8579f66a52dad9203d90c81b427c74",
+      "topic": "自动挡倒车挡识别"
+    },
+    "B018": {
+      "identity": "a1f512f339d3006b7640ef29ebabaf19b25e77d6e711fb0ad8cff1a6e9690cb2",
+      "meaning": "bcc8b87f7990ffb973979ca4972e591348b9aafed838394ae4060e4e89a473e2",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "6c4c76421616e3ed129e238cdceb28f028330a3f6f7389656cf647a2ca46babe",
+      "topic": "调整后视镜的顺序"
+    },
+    "B019": {
+      "identity": "9a5dcb7a978be31e243b5080add3da12399cdaee05567342c8f063040325676b",
+      "meaning": "32e5a6aed19a6bd0cc89da02cd40d60496802a082b35a434a40ef56f44f6dcd7",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "1b01af72faaeb650ab351ebbbe11eb942da222c47a213ef8a80560a884c50ee8",
+      "topic": "外后视镜的观察盲区"
+    },
+    "B020": {
+      "identity": "f216d859494039a4b10cf17aee60d6f94f0dea9f02a6e0e7fa61b76643b5d857",
+      "meaning": "cfeba04076243d552c10ec553bfbe7c4c52a5f21c86b1b620f0080660aadc2ea",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "65425765d03f187e1f0cbe71ed6e548bc81576d2de842402891fe46956748918",
+      "topic": "出发前检查轮胎"
+    },
+    "B021": {
+      "identity": "90588dfc94ff9c40ebced38f3af8914941bf4bc4f687d9052cf833c44b78940c",
+      "meaning": "f175731b6d867f92ab4c755433e5941142ae09220e3c95bad419ce0478e8ea7d",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "59d39986c5e135e8a1f770aff2fd0c1c7ba57cb5b2fc0d4e3ac85ca71a54ddcb",
+      "topic": "挡风玻璃清洗与刮水检查"
+    },
+    "B022": {
+      "identity": "f93b8e4bc51be81a24aa7a72ad8653dbaa0fbdde79506cb5e5130b07a0f3e273",
+      "meaning": "a3efcd4ba12e6e0319e4c96a4d6d2fa2d40cb83ab94921b4dc27b3270df863be",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "29e212ef590ddf44296b7e8d4b9bd260b755aad13e2b312772c2231eae223fdf",
+      "topic": "安全带锁扣确认"
+    },
+    "JS001": {
+      "identity": "5b33db3d36bb59f82dbf4739abeebc4045e11e9a32b2ca9c55f16908feb17fe4",
+      "meaning": "ba14f679254704407530f9915a9c16fdac9473714928877bea5db259fef2fac0",
+      "review": "2026-12-23",
+      "revision": 2,
+      "scope": "JIANGSU",
+      "sha256": "55ab9bc8da1ab9c121adac83b3dcf6e62512dcf2bcf69c23d86d97b2b0d4015e",
+      "topic": "同时变道"
+    },
+    "JS002": {
+      "identity": "688d21599aa506b927b0fb2fa7d1eaccfbddf9b22b6d81fe8347b2f91daf93b1",
+      "meaning": "67f1fa2d1832392c21262215ef185a91c767f9af2cc0599bb22603c841db1bb8",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "61760b676615077ced0ca58c5eec586a0f6fa0636489b785a25c7e5b6b859c94",
+      "topic": "驶出车库"
+    },
+    "JS003": {
+      "identity": "d0ef9a97a54ee68155806508148771c9ccb8317e28b69507dbc9ee4d27585007",
+      "meaning": "a2c1825e3ac80806e7ff113d68929b24de857ebed4770cd9f016fe1d4603f159",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "77c4d8a645213b31f0a3d130d22ba9acab999f6bd70f5c823481d4c473dfe63e",
+      "topic": "连续变道"
+    },
+    "JS004": {
+      "identity": "8af08ff62dc2c6b321fa5494316ae5b5eacd3ebebcce5a5fe06bbab296693499",
+      "meaning": "09c08815ea8c7736cc27bda81026cd037db96fac41045414b93d8967e5e56417",
+      "review": "2026-12-23",
+      "revision": 2,
+      "scope": "JIANGSU",
+      "sha256": "a15403c37b8d820d538c38b9f460020a38b97c3474e9131a32712d0cb493c206",
+      "topic": "窄路会车"
+    },
+    "JS005": {
+      "identity": "bcf76371cd58114bec1362a7bef6b05395493e0ff742958c997bef7fbd30bc3b",
+      "meaning": "860fab00c166fa5e0abd304f615574f2a7a12eded80d2a527b267f47f2f8b84c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "78fb666a75b417c431a1445c03253932d365f261348f939d1c819e5adf4469ed",
+      "topic": "跟车灯光"
+    },
+    "JS006": {
+      "identity": "9129636ba312241d80ac5c6e56ecb453042bbdfb9f6a924c9db90fe437860766",
+      "meaning": "260613e48350a8c16e7394af48e33c7f9e28aa54e66c80fce16b785e17dc7098",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "d8baeff772cf889d81e910331a36fa7e131b8e8650f770f31ba4b7b404be5426",
+      "topic": "视频快处适用道路"
+    },
+    "JS007": {
+      "identity": "f79bef56fc7f3ce48713f6f18055ca75abee96c88f612af1f65d43a5e9f371b2",
+      "meaning": "6411e23992a4adc54b68bca1a73078dd26e95e0b0b1fa9b4c62b5630ee744fa1",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "937868efc5159d7297cf47a7b2bff1c47ca2ef9dfcbbaf6654e543c02364fd9f",
+      "topic": "副驾驶的身高限制"
+    },
+    "JS008": {
+      "identity": "a417fbc9fd935104562737d44eedf3fd4b46466c756a64e954f1374bb67ef02c",
+      "meaning": "c632ee611d97fc7f4a2f675257bc3cbee92dd48383d4e42894e56659ed21b5f4",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "93a8e5bd05706bdc42f0777b7fa15d0a846336d784103fea65ab6f1f77ae4416",
+      "topic": "幼儿乘车保护"
+    },
+    "JS009": {
+      "identity": "7f2d55c52543cfbe1c56096444be0660fc1ad68e523b7fc246dedeeef59fffb7",
+      "meaning": "31f5a92633444886bf573d749233694f1d3e1ea3c7b4ccaf6c370711b5c1f0b9",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "d1c87221d7664509d932f4f0cafb17c2b9a3aeeee69e06ef91e4b0476b84f300",
+      "topic": "没有分道的道路"
+    },
+    "JS010": {
+      "identity": "99bfbe51803b5cb9e228186dcffc6afe510aa1d9661077b27119fe73dc625254",
+      "meaning": "d5edc3c7ffc367d0378b0252b4c845a5be340f173c3d078612d0e3d389cfe644",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "80d0c4ab27b59140c8f49c8ce8855d6af2ed1af8244ed2bc7a5d9e68b089fd94",
+      "topic": "借道让行"
+    },
+    "JS011": {
+      "identity": "b10a5a64c64d78ee36662b9eb7ddfc606561eaf5b4973b8d217c16fce93fd7a6",
+      "meaning": "4465d09edcf233d2ada1e873ed52d717a9f0961358b2b1b606f2ff41ff92b34e",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "c7dbb7afaaa29e3beba7ffc446b99644345af72c8a9b51f254dd81aaf32e2c2e",
+      "topic": "绿灯后无故滞留"
+    },
+    "JS012": {
+      "identity": "30839967c22e0e63a2f0eb9cb706ec8cff3d853e8776627dffc111f1c24c5ef3",
+      "meaning": "f9d976c2dee636b0c517386d9e46a9c996447ca5d24f8ffed1fbc47242b7c615",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "09a9626940ead0aa89de8ffd982d24ab2e65e73d19da49e964e83091678951c3",
+      "topic": "道路养护作业"
+    },
+    "JS013": {
+      "identity": "1265b6aff9d37ac1d8764739f767ae3084f86b13b1669563336d4970113910f3",
+      "meaning": "df2ac2d36faed0e4e6a3f9be73d4ff893049652b69dc959a7d173097282dda6b",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "7f8273ae1e35b485dc353e2ac9d09c8cd4a04cb7b043b6b86722acb524b25a24",
+      "topic": "公交专用道借用"
+    },
+    "JS014": {
+      "identity": "6d3b93213845504a850c2a059798367278417992eac722fa60fa8b9b2e9b9fc2",
+      "meaning": "2a3e7954fcedc0dbf01094641bd22a02b1e2cbf73ba1b5c7a8833edefd710af1",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "aafa029fb6a7acb99fbc2433b0c29c8a236bc0b23985a8da753e8e7821e39621",
+      "topic": "多车道车型限制"
+    },
+    "JS015": {
+      "identity": "872dfc1c3e8df4fb39a048d28e3ccaed745dc2ccf12a315c546f4ad24a4e0e4b",
+      "meaning": "7b1e989fdd6964322001a045d000e58575289fa325ec66d43b799d1e213f1d7f",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "fc266c50d5e74a1b4b5f82bb8782a2c5db78fb9804c531ea3aa2afef6840399c",
+      "topic": "车位停放方向"
+    },
+    "JS016": {
+      "identity": "13d58ad206dc956e92a1b0b4856c10128a1bfa963698243ba72072da5b1d1912",
+      "meaning": "1541c509d78d432f77a04adb9be8ccd4126f7c6787f820480dc8ac9ba680bf5d",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "e9f1e02f94dde268a9ffdf417e1d0b03e18d240ac0761e9056aec0806854d6d3",
+      "topic": "停车时长"
+    },
+    "JS017": {
+      "identity": "f3e1ba56707fef29ce0b814b2d6667f394fc3c98fb6e93eaa55c9aeb58569637",
+      "meaning": "19440c92cbe65e850361634cf6043566b595f4a5ae3de2ffc3c73b01a619db19",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "3ace33e99b9d6121a80dd170d46442d8c2c4983ab6cc431eaadee2fb07d6eba9",
+      "topic": "无照明临停"
+    },
+    "JS018": {
+      "identity": "7c21527f486a5cec88b2eb6191c02bfa50bcccb2d196e9b64532b1abf6a10586",
+      "meaning": "4a2e341ebf5cad67b62b27f8a54fd8a1fdffcf95c3815596f8c910028a9d9373",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "9cf5ce5a06bc0d87aaf8ea551677fdf9d6f9bbe01d9a8a9112c8e5526fda8c12",
+      "topic": "自动驾驶接管"
+    },
+    "JS019": {
+      "identity": "5f21054154a1a4155f9dbab83fcd8c2a756ef00cac1c1bb1d702c05fa0efdd50",
+      "meaning": "fbbc188f1ac24ffe86660f7192980d293cac0864131fc1c84c70a2c4005a79b3",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "2491e8db809cf315e2b95b14fab4ed89f600cd5a09937f36457d699807705e26",
+      "topic": "信号放行后路口清空"
+    },
+    "JS020": {
+      "identity": "2e0cf3edb57695c388b9a24ed22639f5274b3050de16ebe75e8378629b9e644e",
+      "meaning": "6c5a7765bb58637113bb2547fe2ba729bf80be2be2baffdda405a2890c7e43d2",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "1022ae0a99867ba3911711ddb853e1bf01c852adf19fe41b668c08fa0a18b774",
+      "topic": "驾驶证扣留期间"
+    },
+    "JS021": {
+      "identity": "eef94bfdfbc8285843a60aa8b99a3df36415b08b64f5f39afa91176984fa91d6",
+      "meaning": "86c69e5969e81f95cb244dba691037e69fc889150db06d3cbe39d84918a3ef1e",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "e83476049c9dec5da2c5eb7546c793555d6454a0aa4cef236c90b06bef37dcfd",
+      "topic": "道路救助基金"
+    },
+    "JS022": {
+      "identity": "1be6434f6c7b4b1b50806ec89e51f16d8196b198bab85d1c298a26e4e35322a9",
+      "meaning": "991862b0d70402fbce5656ceff7beda30f92470a7d87ca27ab7fbb9ccad079aa",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "JIANGSU",
+      "sha256": "677a236c6391b7a7f1b5599d7ed360e2112f052416fabea18d57b0bfb40effc3",
+      "topic": "视频快处车辆条件"
+    },
+    "M001": {
+      "identity": "ce647e64cf0b4726eb5da83fe4e473b15dfafecfd8cdc6c2480607f5b2b22c8e",
+      "meaning": "521c0df13aa48207a5545927667da9ef832e51c5a6ca8da408a3d1892851ec0f",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "b80bd283c9c2b8e55bc7f1e68ae9a4509041e945b487a34ca8a84a96df6270db",
+      "topic": "期满换证"
+    },
+    "M002": {
+      "identity": "98f4ee97430666ecb491da8ba80d7346630f9ebcb63ec6e0d5faee3b0cf1f54d",
+      "meaning": "21a72511b2901834ed3815672a4cf7af0d196ff3a1dc6b0507c327a4812651d1",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "81f79fae9de00c8874f171e52efddbf25f8c189dd7e4627b4fc30034c0472a4c",
+      "topic": "实习标志"
+    },
+    "M003": {
+      "identity": "114ec9ce6db93592247753fda102fe1ceca766ba2c989363be91e645eba1a29b",
+      "meaning": "3fc47cb7411d632eb117364c07d7514ac4888ad6d7fbe947c486cbb5e557fa16",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "e69f2fe2cdeeb3d50aeb801c93aa4d37942aa8cae3960794064ee1baf8215401",
+      "topic": "电子驾驶证"
+    },
+    "M004": {
+      "identity": "91e9f46894529584c00456a16775f5c8cc03eb1308185517ab0330d8c348c08e",
+      "meaning": "25abe838f3138c18b7a573a46c48d2c04a627531847b91d1bc49d9c3f0180ad6",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "abf66757f0be332d458d139a8ff8861661d4dd5cc75eb603ce93cd14d33bff89",
+      "topic": "补证后原证效力"
+    },
+    "M005": {
+      "identity": "3db26bda37fc47a85c29f53d9ace5633b4f36b20a0641414886477de2bd55fb6",
+      "meaning": "1adafea8d6883a8286e27ce785c3545377246812301c5a1548b751fd172f7bca",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "d6c409e9569d8d88b693bdee454ff194b82b021d390ed7ea0b0c383168d12d70",
+      "topic": "新车临时号牌"
+    },
+    "M006": {
+      "identity": "e56dc2cb27fff8ad6ee84696b6240c1089166edd5ddfa3e0db3c06c337e25f02",
+      "meaning": "6cc4e666dc0a40f6b3cc2711edb05cab2163c39555363f72ecabf986b0c5a4bd",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "9727ece2ac075503e38f3b428afa0666533a6f50821bc67c7807737a46dbec22",
+      "topic": "初领年龄"
+    },
+    "M007": {
+      "identity": "e07e6abd217bf6477faf111524e20daf9db135028f3d4dafda4fca9c78e49a09",
+      "meaning": "7f669b59badaa1771df6bebb9e2dc01811fdf4e6a8091ccef32ad140e97b01c4",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "36ced002569d0af88d1c047b4da72304a4486625fba79bedcd1e793e3e1d0374",
+      "topic": "高龄初领能力测试"
+    },
+    "M008": {
+      "identity": "b31485d54f376af22a8b10a00ac7c2914583b0b435d47f38c117e93c39e7fc80",
+      "meaning": "4187593ad599af558ea3691f0b416dee164722d07e83c12b3676041314b780f8",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "713a324635515626c4b00be8865a384a1ccaf05747cfc6e818ddccb8cd7557e3",
+      "topic": "矫正视力要求"
+    },
+    "M009": {
+      "identity": "0120674ad07b4e8566d1c2b2d32739bc2a1b41a30374d287c69157e941926865",
+      "meaning": "91f4b4d504f7eda8e1f5a1f9c708d6ac4ffe6987234611a161eeb88a6659244f",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "384b8a3de624c1fd95b82107626a82189564f4353bd8529e28577c7000517d53",
+      "topic": "听力辅助设备"
+    },
+    "M010": {
+      "identity": "899e5ba1f2c1bde3b07f904e681ae5bc72e74f849af5b1fb4f19d0d4e7b0c557",
+      "meaning": "9090d7a698d99276c7cf38de7ff141527d01216044117bf94ab6f0927337925f",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "9142527eed78267bdd49256308f4d913d44f7d40967c98dc75f0eb1788a1c147",
+      "topic": "涉毒申领限制"
+    },
+    "M011": {
+      "identity": "e3fc0c13864068b5a6fd3da5caf6d25fad9d94b0502070bce6c4fa9141da7f15",
+      "meaning": "c58b7386c3c884c301c1cca5f204260616913013a9867ab35c4c7d3bcb638a66",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "8b3b2f2566b683a5e22c27ade5ceb90dff59b297eb86e4619e3433ce8c259d2b",
+      "topic": "异地初次申领"
+    },
+    "M012": {
+      "identity": "c071ce4ae5760416ad1cf8188630a57c8520fb2a38089273f98d7f81b6d04344",
+      "meaning": "848eaf8257d0ff8ff92dcf2e3df42d0ac61c7ccbb43e833dcef6174a53dac575",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "c15ed6aae15ad23ca907fbe226af6656dc89436332301c28aeba19f8a0107365",
+      "topic": "申领身体条件证明"
+    },
+    "M013": {
+      "identity": "c0d1643a4dd255546f89a6b150e5e22d59521c0f9c9834eb8a47288300532313",
+      "meaning": "c6589129a373f7e689c753811e1824f587fcf9b623a36c142393026ecc1ab319",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "73cdcda4b6c9f4bd701c927d8d6c200acc00efef03290dbe2fa15ad0c18bd719",
+      "topic": "科目一合格线"
+    },
+    "M014": {
+      "identity": "f5e406b5244bcf9dbeda18d005a7d65eac34c23af0b4466fa9bcb17aa4eb6425",
+      "meaning": "fe94f68c37cc9c0a6a440481327a03e04045cb8f6a11ba9fca90fe694b0fd43f",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "06e954a8c73650cff3fa61952bd55f4ef060d9f627d05e9635e676d78d96ea78",
+      "topic": "变更考试地"
+    },
+    "M015": {
+      "identity": "a2e3f626e2a22c2f50d976289f170a35444867712ea2b26a67e54313dbf22ba5",
+      "meaning": "d0c70e0557b2914ff523af922f052ccbd5fc1bd020e1c74e12ab538df722dbc1",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "f9e08b68c9c9eac9ff2fdf48129e6dc7fa398f79b77693d9c59f4c3e7954dcde",
+      "topic": "学习驾驶证明有效期"
+    },
+    "M016": {
+      "identity": "f9a1e4846ec2dcfd912f6e7b3686d94613edb81121d444ff4e4ca0290fb10386",
+      "meaning": "a2f5eeb5ba7d4fe568fc223842bb33e911a127777848829302e2ac4e0cfbd895",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "738377f4b963cc21c098b2add43f32bcdc0da314a67c17c54f415c5776169de2",
+      "topic": "道路学车条件"
+    },
+    "M017": {
+      "identity": "1357b268b9b21c1fe9b77541b2f79c91948f71b6abee4146a0909d406cc58e44",
+      "meaning": "0e0e58cbe5ff922b0178c5bfd092d4df4e7c3b1e09d0e96d5351f6eacbf6f00b",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "532943f25fd4e56a2555301b08cb07624d4910b464eb42d682a93e236921d4ee",
+      "topic": "科目二预约起算"
+    },
+    "M018": {
+      "identity": "ab61c9ca2077086449989d5e8e06ef6fa710f22dde56fbeb320780fe8fbea2bd",
+      "meaning": "2f0868e10420b6c4e6b52009907bc13030cf4e4ba4a13d2d08fee1dc4e22279e",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "089b8a54ddeb547e250952d32f25e639f4e99267566a48246b438b1f20fba43b",
+      "topic": "考试缺席处理"
+    },
+    "M019": {
+      "identity": "d41bf724d794cc15427acc687d6bdd338686c5f1f4046ac419009df10208e2a0",
+      "meaning": "099fce2f633ff230a61538ac77a768b62d13913731fabcf458ebe6fdf684fb7d",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "b96839daa9e278c52ae9d58a8f4280896fe466f1156253ad5bcea826d33540e9",
+      "topic": "科目一补考"
+    },
+    "M020": {
+      "identity": "d9ddeb6e8d82151d25c51d1a9ca3ebd88a2292e96b8261a7b0ea80f7eced2b41",
+      "meaning": "a283c8d4b553c661440d8d39dfa0b232a635adc5a0c450578729af8ac7f0181a",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "991512cc3375b905c9631e49fefd1e761c92357124b8898602defcb0aa4b188b",
+      "topic": "领证前教育"
+    },
+    "M021": {
+      "identity": "9c2f05da2f6246d05ea8a83318d250019f89c9c78d951a8169dd2677cf851c91",
+      "meaning": "b2f63f504ba365f80ba18b7c35f06492724de9c24e058519a672090947622109",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "c947c37365545fa8021367dacd9d2c9b71009c425b49f390bb4216b3df07906d",
+      "topic": "换证有效期"
+    },
+    "M022": {
+      "identity": "61192917d26ed5657f16dea0937495671707407d9a4a6917d01a7802721daf7f",
+      "meaning": "9367484945cd76e51c73582cc04e322e2d2b5d654649159c7351603da58c2603",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "df6d159ffc61094ac62e5767632f65479a851bbf6d7ad7ec8d3bc516f83f83de",
+      "topic": "驾驶人联系电话备案"
+    },
+    "M023": {
+      "identity": "d94632ef4e3974e9830b49f6ebdf379a5033b41711774e5f65ac9032fd9ba935",
+      "meaning": "37a3a8a6584e29a8b09d126678738f3b6e1f5918538386e83247f71ed14f82c6",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "27ca23612cb90bcdba95266b04559074d6ca7f4e3b734f47215b2be69bcd5db1",
+      "topic": "高龄驾驶人体检"
+    },
+    "M024": {
+      "identity": "8d5e73d74c68f9412e06e33607ec6ba0c913b5fd9d3bf4f5420b06b085ea3031",
+      "meaning": "a5cd570fe8fca68d556a3d797b0d61226cf7ac7469e1f5739f2012137c0f8137",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "42b31a2c6714cd2098a822a4ec8a7663dd0aff91378aeddd7b06555132be8da9",
+      "topic": "延期换证与驾驶"
+    },
+    "M025": {
+      "identity": "d4c2612a5d29319dd700b47b08fb38ed72c25d5c7b986601b95bea3d79554abe",
+      "meaning": "abec34bd4033a0555b1da8c02220ed03450d794d1eb5dd08489ee7ec7cc7ed2d",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "4fa9f9a4de90c54cce21c318ed1a80daac8f9c569ca0a58595b5ef10574d6ee2",
+      "topic": "实习期高速陪同"
+    },
+    "M026": {
+      "identity": "cd491bc9e2efc6ab908d214a893eff01854d636484e1dbdba2fcdc7b53c345bd",
+      "meaning": "7fc02ab70dfe70c238ffd5bf6324135e89a9e7d79609ed7254f0c550f04b88fd",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "864e8f7f6672be1e6523673e88b85452f5ce71d8435ccbd6f5911d6015cd5453",
+      "topic": "实习期牵引挂车"
+    },
+    "M027": {
+      "identity": "b058a9a3688a08a3a76479e89d1e207668c3dfd95625f5f49e0976c6eb1b5d4b",
+      "meaning": "0cfefd7b877977f88b2bb9e126abfd29e7ebe2bce6f44096399c2f62fe6cb403",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "4081a70190084760c1ba2d277533b9c3ee8dfaa7b9af3a0aa126d1cebcb8ccb4",
+      "topic": "暂扣期间申请补证"
+    },
+    "M028": {
+      "identity": "6c9a3640680e5bb50982701c9f298806c1e2bfb54e6e533bbf283ca07a9f1ab8",
+      "meaning": "e59a341f47e7227dada5c634c37043922575d055ca48e43a5c3b979ebf6360cb",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "974abf998e8cf5049c05f6674aca7d105fdbcd33f466935f2c15941e07323593",
+      "topic": "逾期注销后恢复资格"
+    },
+    "M029": {
+      "identity": "b2d4602ca033bdbd321c75328faec58494da6beb20345d664f39e347d24a4c10",
+      "meaning": "57de993bc76e0e487d76e972de66352849b5f0d3cd051b8a6811fdc03909ce4c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "ec717f2f2e474c4a84e7f77786e7bd36be94a77a5763868adf943cad7bd6a9ae",
+      "topic": "按准驾车型驾驶"
+    },
+    "M030": {
+      "identity": "73c2329d9bde4b6b35340b537df570ce306d0208b4a81c7b7a517d92337322a5",
+      "meaning": "2305728e09f1734e5f30505b2ed57d631435e1132ca9f02b7f888b167a11b175",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "80ef24e728b38c103f7a87fb678a8ae2b1fc6237f0f6255e704d75aefcba3718",
+      "topic": "驾驶证扣留权限"
+    },
+    "M031": {
+      "identity": "cf4a77575e7bc0a57b1ccc5031cb9cb7cdebb512a55e9311795730949fb87cb8",
+      "meaning": "6b77182976d7b09477a05b60b326912aea3d5f7ff51b800b1d58f5f8cdbb2096",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "e4b9fd56c27642a20f9382728f2fee520e52cd67ecf5e93a3fb3f2f0354c4a2e",
+      "topic": "出车前安全检查"
+    },
+    "M032": {
+      "identity": "9ef5f378ada3bfc65e2050819ba3fd81047ee54f97679afc82c31cd50facee6d",
+      "meaning": "573050da2626059a3c64083bde16665cf39788d656cf92e6a9f5ec31a914c4b3",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "9c36be1d324c9264958a0fb52ff9ce3d0a01e2ff184101b102fa533cd3b16878",
+      "topic": "号牌清晰完整"
+    },
+    "M033": {
+      "identity": "23027d88968b0a7d4c6c1ac3e5707f2e4dc37628ea9721d55db598e044357d88",
+      "meaning": "95a0aa2323d156ccca34fb3b6772b3abe7905072851eea84887bb353a14fb496",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "8655236a8201233952d748eff3347dbbede7e238101be81e896f2c475cbae250",
+      "topic": "机动车强制保险"
+    },
+    "M034": {
+      "identity": "34fa3718f772479515d7a14302be7642fe0f736b1586c992698c680eb4ee763d",
+      "meaning": "08dee1c6c8e0c43aecddf4e7dc7263892aeba831467f85fb8b45ee181f920afa",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "d1b9a0570d25aa6a1d8691d9d9ee6283f858c179dd493d20f75cfc8dd3795d0b",
+      "topic": "车身改色登记"
+    },
+    "M035": {
+      "identity": "71e4ee982554347c226bd67b57aca7116a8ee04f9b0af892996a9a1ecf3cf7cd",
+      "meaning": "b11681a0619d9edf41625a86e34db476a276ddbd6efffa09b0151a6671d79c9d",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "b580cc52bb18766e24066af90a2d208f945954477458dd4f966d21a04848bfe1",
+      "topic": "加装车顶行李架"
+    },
+    "M036": {
+      "identity": "e3ac03c7664af55968d31a743ba3006f957bba4bdf72c96007faf26ffce6068d",
+      "meaning": "016522244033d95c4ac0cb003a469fa47f15c2cbd519cc44feb06196621b0ba2",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "c319e0abb908e8aaad5dbb2e2558d8fc8e5d45b144b37e01e6faeab07a6f3ad5",
+      "topic": "车内装饰与登记"
+    },
+    "M037": {
+      "identity": "aeed1ec648c53fd840b74a5acb540db502cf0ad8547f4587e62792465a9a6ca9",
+      "meaning": "1eba9db1acb7df8415faefda26115d9f7e9811a68e11d1a4f34564e9f34a791a",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "c18af9c10d46ed01557dff11674e0db05c496f366a4bd50d7ca9596695c0d281",
+      "topic": "二手车转让时限"
+    },
+    "M038": {
+      "identity": "0b05ad9b3ae484c9e7bf40dd01060ba0d5158ad952ee8356236693de2dcda649",
+      "meaning": "e900de14f9f247a6bfbbcff8528630c12a383c05287b1056149fea8d8bff69c4",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "55aa712997fbc6013458abde5534ef17eb2e0529d49565c9a486a80de57c0245",
+      "topic": "申请沿用原号牌号码"
+    },
+    "M039": {
+      "identity": "ae205d7058aca90b50ce6bcc788f7c7213b0149293ff8a27b4df748425673476",
+      "meaning": "20eb7c0257ccf7f320a9ca9b84a19be06858eec467b25aef39a55a99f65b28bd",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "9ee288dd37e570526fdc98ebfbcc4135638bca1aab2cece2758e143c2172236a",
+      "topic": "报废车辆注销"
+    },
+    "M040": {
+      "identity": "dbe4f6a5a42533f8c37d764882595a4a867712158ea270b86a21c4dcb2399d23",
+      "meaning": "0c158ad0d6fe6d305bf99065d8d05f08423e0e135dfed74bce4dd5217c3a304d",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "d0158b59a0e953724ed5abfebd5be04208b7241659e4fbb1612386d85df237cb",
+      "topic": "申领检验合格标志"
+    },
+    "M041": {
+      "identity": "8889fd4988c92a7349c58a28d9b9e0c468b5f80d266b535f4a00f312f21cf61a",
+      "meaning": "d7cac5ebb26c2c5bc117aa5a3cc64c03cfd2c31fd16fca73150345af1c372e3c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "a599d42de56a9f2d1172862ea52e8075c5e7f4f69a6d61fecd76ca27cd8ce33f",
+      "topic": "抵押期间转让登记"
+    },
+    "M042": {
+      "identity": "d65c11502ab1d2f37a884a8b58eb3d6abd61a0f426066f3238d3c30164725b32",
+      "meaning": "24550fb5e5039fbcf19f91931b662b5ebac94886ec729c5e2ff25f6b38cefe9e",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "b855721db9364e1cb67038ecfcefef9fec1047cfc3e1b378add64c1a01ab77a9",
+      "topic": "警车专用标志灯具"
+    },
+    "M043": {
+      "identity": "488ae59787b765f50744486b981119028c60ee12d30ac809eda9143b97366219",
+      "meaning": "ef01064a09481cce9a4eee2b8d213ca717476bfd93732244eed4f9a44cbd50da",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "999d10f745225fef8a151626b70d718769634097a947d187bc4d8390da6aabbc",
+      "topic": "转让前处理违法"
+    },
+    "M044": {
+      "identity": "dfe6a4177641e8d4e66380c7368fd07204d9f0e71a75fcca3f2c0728daf52994",
+      "meaning": "6c64e629c4a6313747c4f329827efec71fef30fc05a9b7b79eef87d15cc83ad9",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "176d8231b2b17da87d83182b3eaa2843fcfc87a8548a1336bc04cb6c0e95db97",
+      "topic": "补领号牌与号码"
+    },
+    "NJ001": {
+      "identity": "bbccbd1e00352dc0da61b67dcf87ae6cb1dfaa6f3ae4290a085d03553ba07e4f",
+      "meaning": "acc229a0c5a24c3ec887830344819a057af69964c483c7617bb039fe6de04f62",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NANJING",
+      "sha256": "c80cf43cf62e61ac5b326b1f73735ff5577a465992811c40e909d14ec04e1795",
+      "topic": "进入待转区"
+    },
+    "NJ002": {
+      "identity": "a839afa3c8f80936c74d2426011cbb8a336a3843d784a51fd03e36c83f0a88cd",
+      "meaning": "28b4e99488f6418e59fdbba1e13f09b06243f50d1e83cb84a1cdeacce3ef9a3f",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NANJING",
+      "sha256": "e2ef4619cc0771eb73aff4dc60dfcb0152912d79e23368216b1499e894034372",
+      "topic": "城市道路限速"
+    },
+    "NJ003": {
+      "identity": "58dec7ae3f770a482926aa929122c6654f497ba3e5d20c98e95a00fc20eca40e",
+      "meaning": "811b14cdd7a9505e8468c27af41456bad8de9a79c3a2f694c858b6df2df19971",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NANJING",
+      "sha256": "67d9dac2a5429903a5336161c67c1b3e8d681a778270a29e268dad2fbc50568d",
+      "topic": "落客平台"
+    },
+    "NJ004": {
+      "identity": "d4da6135c522e60f9dcf32ed5afaeb4d43854f7320a5fb55f16ed4765d8d6f42",
+      "meaning": "f5d8d2bc9721f19bc38ef01174f886e3c794aa6afcad7f1fe3feda0293e9e2ea",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NANJING",
+      "sha256": "7ee79c2378efa0a07a7340c14e59b7f82536ddcb4ac50cb86f6d2081cc5c2768",
+      "topic": "手持设备"
+    },
+    "NJ005": {
+      "identity": "7ff0fd5bebcfb9024db5ba8e3570d72c67a3fee402c7732b87f36bb906308f1a",
+      "meaning": "d32f9702900dea1582ff300abc687f7b5d2ade60c2b8984f0e98f0f7630224ca",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NANJING",
+      "sha256": "ce24e409412463a61d2aab2ddb08434f5eb34a6ce13451eb7dac96d5d183a1a3",
+      "topic": "牵引所在车道"
+    },
+    "NJ006": {
+      "identity": "d77c7957034d6932c008fcfba0a0dc2fa0262ecd528624c9ceda54c1ddc3bacd",
+      "meaning": "7e5b44f2a852bb993ee9f0f37b98f53f5206f5d351fa205552feebb383b8f199",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NANJING",
+      "sha256": "f2182270386711094fd058199dc83ad11d455a80a2c5c5fd6fabd064716cf450",
+      "topic": "专用停车位"
+    },
+    "NJ007": {
+      "identity": "613d2741626ee59ade072c5196235c741a706bed0394a1009eba85d299f8c871",
+      "meaning": "b13420cb9305501c9ee9178ad5d6f17e8da647412076c7e452927e3dcaf7fc78",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NANJING",
+      "sha256": "b81f4a9f3142aeb9bbbcfd52a9e2d7dc5dbae1b9cc7c5d6de91d81c90e1fa38d",
+      "topic": "借公交道右转"
+    },
+    "NJ008": {
+      "identity": "fb9ec8bd312e17b10feeaed80df74b952b8d106c40d7d9c655f10fd00d9b177b",
+      "meaning": "8b5fba8712f0bca7d4b5e90127045161dd3a42f2ccb196547f8ea43375c0f033",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NANJING",
+      "sha256": "a1ba7f21249d4a60e70d9879c25f4c857f4796bda5e75b6a8306136f51b51296",
+      "topic": "严重超员事故"
+    },
+    "P001": {
+      "identity": "87d7110742be33fda5b436169b0054c60a23396696258a2225930e7d9e22a5e8",
+      "meaning": "500bdc38a06f84693e36f5f2d745001ab273e3289bc9c3b2b793edaec5af9533",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "5bda0e26f36ad1d77ae130572360dca7f2b85acb64b61e72cd5f5cae98a02d5b",
+      "topic": "高速公路超速记分"
+    },
+    "P002": {
+      "identity": "5eefa589909541fab980f002b63c8d20284511adf28e1d08555064770bde042f",
+      "meaning": "3d7ab1b8ae1ff7fdfe0c757586be6eb9686ae5817a3f0fb1c044a0efda5f9bef",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "ebe4d4f289ad932656f07ef04b841c60db37c5005f639d79c7d365fcb7aae606",
+      "topic": "使用其他车辆号牌"
+    },
+    "P003": {
+      "identity": "503eb2c391aed6fbc6c881afa52d36558551ac472207d064ca99fcc70734249d",
+      "meaning": "40e99e9332c94790c6ce694a91766d43b642e78a827e860dd6a5fd54a42da83b",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "f525b16c6f4509d0cfe186d4a0b85e8113be0ac50a1b53f562a1233f8fed8ae3",
+      "topic": "接听手持电话"
+    },
+    "P004": {
+      "identity": "48fd153ad73bcba0af45f232410c375989cfd001ab83be8168202b765145578d",
+      "meaning": "db87208092b49bf8c9c42fa53aac0007015d094132d6b37e99c6861cce7d4003",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "f86e5461a0faf02c8e9da5d1cbbe214d7a2844c0dc17a5648bf418664999e4a0",
+      "topic": "驾驶人未系安全带"
+    },
+    "P005": {
+      "identity": "e4e6ef2e02d6d61b0d9fd08801ab0ec83221d83b70bd03a47083d3d04fc4076f",
+      "meaning": "1be0f088171f68b0195994b09d5d737260bce64029e35eda762453f8d22999bc",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "f2c25f8b1298461b2d6e0fe5c60c416aa757ea9ec2b5d176f27017eac5426b57",
+      "topic": "处罚撤销后的记分"
+    },
+    "P006": {
+      "identity": "c5774c63f16fc30f76fb4d46fbd20d09cc69a9358d13a152a9b59f75a0b418d0",
+      "meaning": "a1f33449a560ede114d019fd94f873ccdaabb49eec13be72e6934f4759882a7c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "13ac5f5e60071e6ad37fdba5a40cd28283148f8e43076066315ff46bc3a6e98c",
+      "topic": "逾期未缴罚款的记分结转"
+    },
+    "P007": {
+      "identity": "a6e9e6da4f6f4e676b64de2bc7ab791449ae7a29aa9ac88d27c78aa3232240fb",
+      "meaning": "9599c73b2df23286505952b2e466363e1640f7ba23803782d9b22564ab8f3ffe",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "d5f518aa517ae38c00e1fc6d65a7d127cdbbfb8d06b85a38acaa461649b5da0b",
+      "topic": "记分周期起点"
+    },
+    "P008": {
+      "identity": "7c7fae9e86e516e37c94cc0cf9f85c7cd0fe86981518280b905ae55332f0a6bd",
+      "meaning": "fce841bd6a7d15254d51e125525ccad5148e1197ca7cf5586662f48f71aec8d5",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "9b652e1dc87c698e64b898bba6b4a4b40283ac088f9d0a95afa1fa50e40e1022",
+      "topic": "记分与处罚的时间"
+    },
+    "P009": {
+      "identity": "4d190e834403d528558b07313229fdaeb376b4a338bcf79fa58b964c7655caa9",
+      "meaning": "d02b7b6e1c9170209d29b1dcaeaa3e642bfcb23db2dd5b978c90762ab0e7c859",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "aaa660b51cf1a6b3e5d735b3c5ed12225c2c3dc383e3090859d4ec19964d315a",
+      "topic": "同车多起违法累计记分"
+    },
+    "P010": {
+      "identity": "c430d6273eaf0f5b8062948a6c01d7e21f5eee270ccc52272b0786f60f0c1dcb",
+      "meaning": "a2ad6a8d3604e267448e516735bf1c97165cef2223a99bf6dbf4f68af2031456",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "1cdfba22c5943c45d4fa47d5695403817cf1e3190ba79edf0ce63678f1b7b95b",
+      "topic": "轻微违法警告"
+    },
+    "P011": {
+      "identity": "29294c3c3563f31d6d41b490907a097d63b08e0f14b9f13b2f05feeb09165e8b",
+      "meaning": "f78270f6b83d4ecfbcbec8e50345b59a96aad641c29950ff9aa6641b78f399d1",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "b8e0da8a712e66284f09bbd7d4a6ceb79dc68a328cebb885b37285f2b769b027",
+      "topic": "收钱代人接受记分"
+    },
+    "P012": {
+      "identity": "ce3bafc33389441e834b10e9bf4b031412eb34b37376de75c5c7870ccfe99256",
+      "meaning": "f8bd1cd8d3c03c5c3dd535e221ef66c9e204b0b1d1df48f46a2782b476dd1271",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "bb04f37aae582ba15104b06fc0c55b554794d99a9f0b678eccbd1f59d5dcf6b7",
+      "topic": "高速公路倒车"
+    },
+    "P013": {
+      "identity": "0d55bd9c31c336df99c298ce78755d2ba878f9c8be5e937a9f4c6150d6e61eb7",
+      "meaning": "ffbd11e4441fc684e7d08c307218c3a86372ad9427d0daadb8ea6282a912204b",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "88dc4662cede6e51d4f9fed89f2dda5b46fb23ea81e4f90a4c4ca01d13382a85",
+      "topic": "城市快速路违法停车"
+    },
+    "P014": {
+      "identity": "b1b8c86bfd783ffab5052e0c0879fc820ccf0ad8bd436a9984931eab6238a412",
+      "meaning": "0fbb4cff62da4ab2122d65787b813b454a38603934ecb52e133fb2fba9401c15",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "c1bfb321641d3ff61a90fb25f383be27445ac58302c22ee000a4b96ef141f20f",
+      "topic": "驾驶超出准驾范围的车辆"
+    },
+    "P015": {
+      "identity": "140eed2f159835e4b4cba97aa7e1a4c286fc61567cd58b8d3c489056a7e713d3",
+      "meaning": "b30ca08571f3afea3f86002466fe63699f5beefd8faabafc00c2090728248289",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "2efa6493c42f213f7ae88552e017faed865d88994766f1f98a007b56061b3526",
+      "topic": "五座家用车超员"
+    },
+    "P016": {
+      "identity": "9603321ebf76a4f5c0bf718e5d7fea4773ad751e13dea27d2b0bf6c631cccfae",
+      "meaning": "082fd9f91b63248e8ab699b969523f95cce0b574b5d8051649ab08d493d4af7f",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "f9decda1f912514a6a6509dfb4de19497be8b51c7946dc5685253235debafd61",
+      "topic": "七座车超员分档"
+    },
+    "P017": {
+      "identity": "f987c2d4091634117481924da33813e661d2a02b84c67dc12fcd4a31749e488c",
+      "meaning": "f0e6bce70b96f7175d7bd73dbff10a23eec1d2c8b33b2deaa9ea7b030188a123",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "0d75407e9ebc59a5e40f5aa56c4fc132aa42d0c58670bcc3e2e95ff464290bb9",
+      "topic": "违反信号灯指示"
+    },
+    "P018": {
+      "identity": "b786713290b740d1f340e44ecc360453c1b3d8e2dad7c8842b52929b7a773838",
+      "meaning": "059d85ccc2afd2e3f544450167d8c3c79e0a1b6ac04cd2bb051ab36586b13ace",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "d203cd4fbc5e11e62fe39c37fbf15e5f6d9d61cd4bb077a3e40c058ea66d9afc",
+      "topic": "应急车道行驶"
+    },
+    "P019": {
+      "identity": "0d47553704964390a129fa32119c476d99efc64f3447ed2d7080497e575f5f46",
+      "meaning": "52a77c84f8b2d76b9075abe104b1388a66411444646bc39253c4a7e0722f1687",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "aca07aacd7bba687eb49d41242f948d604698de89584dc1e4ec85494849f8677",
+      "topic": "高速公路分车道行驶"
+    },
+    "P020": {
+      "identity": "320370410331d654ade31e3b5df61c33c710e9cb89663c6b5023271d590ef23e",
+      "meaning": "23d5fd7aef86d46df80371402db4678077fcce8b06f089300ca09d9d4b0fa9bc",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "44e6aac49de6fac6b07d8e7ee24537a2a4b5d244ac789082958297109b40961d",
+      "topic": "不同道路上的逆行"
+    },
+    "P021": {
+      "identity": "7a87d19cef6f77331c1fe54ed0ee43eedc6385020d95a47b937a05d7c2ce0400",
+      "meaning": "69e4a4d04572550ce111be35556fe7bd85aed9d8c6f0609023a36daa75b0166a",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "f483861411f240604f00666b502eb017c861169af7973000bd72923cb45c9e8e",
+      "topic": "穿插排队车辆"
+    },
+    "P022": {
+      "identity": "80395687dad927cec460a3aec515d8999fd5d6ca9c077912ab05daab17549b50",
+      "meaning": "abb2c925e156505c35bec556ade44487155e1bbe8e924b1bc730eb962c5787f1",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "f18599871f9f53ba2e1bcd593b44d78e8fba08fa4645a511a42edfd302a10f9b",
+      "topic": "人行横道未让行"
+    },
+    "P023": {
+      "identity": "acc1e173c23c26fe0fa1deecb1e6cc139e4726ddfde7cbd6272f27e20cbc68ca",
+      "meaning": "5287998d0f1c85e891b941dc79d0337f7a3ef44cba5e8b79763bde150e2d0fff",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "f3e6316ccb62d6917b4b99e2afbf30cf35d1de103853350ea0353df11aa63629",
+      "topic": "未按规定避让校车"
+    },
+    "P024": {
+      "identity": "b61b7eb21cff92611470acd1c12a435a091cf77565712ceb56839691888d0879",
+      "meaning": "91e7cf2009db2ce7def4db9a0c9b2674a04e457619318210016a0b640573a38c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "b77d56b04c1fa2f6d82c05dfe5db5d28ef78fd3842c7951a704a3508a0c1b938",
+      "topic": "故障停车警示"
+    },
+    "P025": {
+      "identity": "304c81b9ef173a87b696a3ddf0844c70c51ede3bf6496e1a42aaa42e0c87bf9a",
+      "meaning": "b683977f9002b706bf5f5c7a473797a7a606554cc16e8b0dd2a65c0a7dc21b9d",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "4d4e723fef95bb3a1f16028646a952afaa814d42975565f2bc89392739ca492d",
+      "topic": "高速公路低速违法"
+    },
+    "P026": {
+      "identity": "2f68935f8d02641feb7d47c130a785a96485b5218bd885a924e98ee32c91c2c2",
+      "meaning": "a7c233d5cc3459d2046dbe671204e7c78ea0971fc1430aaaa548e5cbf792472a",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "d801b2c0c3b8256c627d74bf9c4266efb1b1c3ed98e7572e8c7b840b60c4af81",
+      "topic": "禁令标志记分"
+    },
+    "P027": {
+      "identity": "77ffbf7844703c8403836df846384579871b8d76ac72484d1877908850b6917d",
+      "meaning": "024a2c98359e92a6aff96fc99a7260ac432fc387631257f89f9fc9cda20186f5",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "814c08eaebae2e1686f635ea421f7ce6bcf9b456ec31984f9f924c8ba4e5bafb",
+      "topic": "家用车逾期未检上路"
+    },
+    "P028": {
+      "identity": "6b824d0003a212e619916208a9e144e4d03fc4f79cb5b148fa89404a525198dc",
+      "meaning": "efdc9755a33a02230d5979239d03ac5eff8c630b0155622a6b7223be39b0ccfd",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "ca7c116976a3ad4cff20dcf4d48cd60f9c5478950349be2a684c06191e4bd8b1",
+      "topic": "夜间会车违规用灯"
+    },
+    "P029": {
+      "identity": "841d0a88e7db55f0fe83ec7e76cc886cd73158145b9108316691b3973e4af6a0",
+      "meaning": "0c66d51b169465cf687e04fa01d953abc8cdc844d668834fcbc048178bd39391",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "a654d0b56d6cbaa9594c66ed220b077d5214d3a6f2c64e13f56981fd655b0fe3",
+      "topic": "记满12分的处理"
+    },
+    "P030": {
+      "identity": "4f91c172898d4de71bdf3307f4e5dcc4eab1fcf6ef906b3cfb1811577de80bdd",
+      "meaning": "54867a03a14cfb39f04fa273336d993869477429dfe6af337f87e216b2a7c764",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "c646ba141f348bd6dc05ce822092221ca952e45cc8b8e5c87ca771ceb7f6dfd1",
+      "topic": "一个周期累计24分"
+    },
+    "P031": {
+      "identity": "ba73e889115a3e5f708f5bba99f9ca12fa243b50d1afa1b52b327038fee0ea57",
+      "meaning": "116fc2ccb979af3f2cd54e81c207da8d6188cf22229f5d7b414d90312d81f0f4",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "3608c6c10c07e7d1403a8fb1ddffafd1791f32aa61387438f615f495c674bb84",
+      "topic": "学法减分上限"
+    },
+    "P032": {
+      "identity": "6a13000b10340f2c148056010e62a995a5d3f52e1fabe7d2fb6601fcb62892a3",
+      "meaning": "4f1c2e82e381395db55bd3ed70a494713f8f5bc7245740dd7cf80fa9912a2ad8",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "572c9adccbb5ead30caeb8ba5821f569986ce07406fc2de52c30762d304dc2f1",
+      "topic": "实习期申请学法减分"
+    },
+    "P033": {
+      "identity": "cef071e09590eb3fb80e4ac66f2480dbd849f150f6e6a901ec7f3b20889501d7",
+      "meaning": "cd8541eb4f11e01143e4987934f2443d15502b5c1421efa16dec3bcab04a8548",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "8102202ab24a99fae61766ba242a89d6186b8e25126b6c919e5338fd9d4824d5",
+      "topic": "网上学习扣减分值"
+    },
+    "P034": {
+      "identity": "0afa262491304770146ee347976071a65de69d1283df18c8f72ce050b573aad9",
+      "meaning": "642e87ff3a451ae2a52caa0ee769e3360377f4c66430f9cdabe449d456c9b823",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "23fe03b427963dc0790fabea438a424a97dcd508bc9ec77b779199599907f8f7",
+      "topic": "学法减分弄虚作假"
+    },
+    "P035": {
+      "identity": "8a2d6cb0b088cb678495fa7c8f00b5a4dc5e88ca69096617e88c1ff0e7480b98",
+      "meaning": "ba94af77c538b3a92697244cbeecb4df3179afd1ec882674737057a2d7138bf3",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "4d9c0449b73f3d60c3d2246b2d74bdc1b8f211c1be7fd3bbbdb0df8d00555331",
+      "topic": "付费请人代受处罚"
+    },
+    "P036": {
+      "identity": "44e852ef0780c06327f6ef1ebf3133738b2957525d23a89defbf1e871c154124",
+      "meaning": "ac5302137892cc2f0c846f4b741fa28db7f8856e1c62c751863336e768101fc3",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "3d1e64235835b48de1f8eea377394552ff1cb3b6b32b0b05951f7908f68d34ba",
+      "topic": "交通违法处罚种类"
+    },
+    "P037": {
+      "identity": "31b68213ecfa58f3d0e295ab9a4df3f21fa3f64984561c6dce8e81122a9b00e4",
+      "meaning": "af01cb8025c7c5546afcb2fb9e8235ce11776b2327b430cc919ec2acc8cd8b85",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "60b33619ef893ac14e56f8b3bd9c9435809116dbfbb2a7b2821f0ae31582ade1",
+      "topic": "首次饮酒驾驶非营运车"
+    },
+    "P038": {
+      "identity": "f95faf3eac1ad4ec532844faa9342c64ad6f2c447535c5b1623fdc2039a4427a",
+      "meaning": "0ac78656e1374e8bff9a5c1003ecd9c8678c097afdf5be40aba22710d46767fc",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "ab542ed759873764ed4f4b1bd61664366829ca9da7845710ad1f8e9e1912f21c",
+      "topic": "再次饮酒驾驶"
+    },
+    "P039": {
+      "identity": "351b2f02a22ff0896047990b1b3e38965d361b42ea9c2a867cf57e0909ed6fbf",
+      "meaning": "682713138780d9b5720b10665eafe38cf308f4ed7ff5307aba1f6d06d052f0e2",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "85570df12cfdb1e53332be84c777d15eeb78917e74d7a1bf160f0b4e67d0e7f2",
+      "topic": "醉驾非营运车辆禁驾期"
+    },
+    "P040": {
+      "identity": "3c515a4e277627b50def90f68081f1e6fbfb5ee2431a61eb5630d56088ffb65b",
+      "meaning": "34d2f89946bb8e3583662df59e1db4a5b10b1fb478143208a9c9397b4b3cf9a9",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "70f1eb1a80002a384d1ea93ba3d0f51c3e56f855aec9568290cba4cee2fbde47",
+      "topic": "酒后重大事故禁驾"
+    },
+    "P041": {
+      "identity": "8c385ebd2097e082301ef5b0b98ce3f9b197856144ca662963718c968e09eee9",
+      "meaning": "deac6d13ebb88da447c7f8bcd4b4e7a545e490a86478a3a1727b7bc826d74cbe",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "4b559c20861e641283bea2b4e38ef97d8b95118f802848e534877d0ad425d4fe",
+      "topic": "违停拖移费用"
+    },
+    "P042": {
+      "identity": "7d17db67649c8ee8f19fed037640a647271a12d95668d312e68cec64eab0a9a8",
+      "meaning": "674985311970bdde43a7bdc172d1d25e0a925e37f628f6eb8a3af34d187aee11",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "b8de15c3951615c535d6c1ef2a43ebb2a17e5464f2909217027800e1eeb5fedd",
+      "topic": "无号牌上路扣车"
+    },
+    "P043": {
+      "identity": "8e8495b67b7b6c022d45fb14d1ce51f473fd49dc3eca0281f2f6c7299a05d5fb",
+      "meaning": "cdf7210653b1dba7e173c51c7661045c912bab95b0e61717e309fc7ba62eafc4",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "2bea990f17de8c7556b10a9262b42f625c2bda89bc85af94fd994dc03bbe99e7",
+      "topic": "使用伪造驾驶证"
+    },
+    "P044": {
+      "identity": "77f111f0512bab0f2a812c0180054ab8cef8e9bf889c9b30d1dc507af0a39190",
+      "meaning": "adb9f3ef4e3f87ff911c3242c5fe6eafeafe6bb2c89a44f265ac10d7971dae3f",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "becb28b0ba6b4cec9022c16eabf301ca00788aba372d1bb20def09dbbe442933",
+      "topic": "私装警报器"
+    },
+    "P045": {
+      "identity": "c9ca237019fc3a9a0409296b0f77b89d7904f25bdcdd0196028e599211e48767",
+      "meaning": "49b2e1bce0841ea02f4a3fcdadcaa9f618c099a2dfd72da390f728718eaf3bb1",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "d9b64091442721fcb3accfa9a3f50ce0fc788565b7aa3169bc5c62ef533c2910",
+      "topic": "交车给无证人员"
+    },
+    "P046": {
+      "identity": "f733bdfc2002b5a8f2dc53e30e831e615dd8f9f1b7a2ef3f5ab36e7aa8fa6d19",
+      "meaning": "f4b251985a3e3a7722c0783bc12b2185539748bdf706d07a2f3ddc302ffb8155",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "bf5747db1143ba06601a890447f1b8d9a2655c4237600b01a20353770a4a1774",
+      "topic": "无证驾驶拘留期限"
+    },
+    "P047": {
+      "identity": "3a21e2c2be8db46ac60d8246a10179a7bb976992762538cd4190f5cf348bffc1",
+      "meaning": "6f3c19055fa31494b69c2bf48496184ee55f06230aa1c001cfcc4a235e1de592",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "4805be486e7b473b099a57ac285875849fadb6eaca20576d0af1b0cdbe58ed7c",
+      "topic": "强闯交通管制"
+    },
+    "P048": {
+      "identity": "5f6a795cfdcac4e3c2a49b30ab30a844c24101e09693ae6f3b5a3828de0bca8c",
+      "meaning": "a3d7b0e71593a7dbe384b1185b2cde6f87e47497523f1cb19f3e56e27920c351",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "7d66eec48ce93897cff031149abc1f14cc32d90ed5108d98810e298682b5bd5a",
+      "topic": "驾驶报废车上路"
+    },
+    "P049": {
+      "identity": "64e52bd0b03ab8f9016b5897b9a06163f6783deacb415647147a176f2b6a89f5",
+      "meaning": "a0264f406a5211ca6cead75b7630cfeb69ad72b326f3e1bdca322704d58d5df6",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "31e220f58875c812fcca174efb62b2edaf1c1c5ace292ebe345cd3eb70e5ee5c",
+      "topic": "当场处罚决定"
+    },
+    "P050": {
+      "identity": "e87baf17358fb5b5356e3248871e505e80a806c59ef57ae034cc65b06bc81c5f",
+      "meaning": "4fb6ac920065fd0e6925f2bd92023783de486059d7f5fe5ebb9aac8ef8526a6b",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "b07454028480357383dce351bc971a005ad387cef59d2b52bb50bf6eb3db907e",
+      "topic": "缴纳罚款期限"
+    },
+    "P051": {
+      "identity": "8a2fcdb248ce016e382959d04c400d502aaf9c44effd0094bbed466cda6f2570",
+      "meaning": "aff82eb2a5faa3aee6cde68207331b82bce3114821849694a3f3a96635042086",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "1121eaf41e1ac8ac8acc2d43c83b25ddb22f92cd86cacb2de27625b45f45c488",
+      "topic": "罚款逾期加处比例"
+    },
+    "P052": {
+      "identity": "948c1b195ad374f007b91dec8e47506cbbba1d0ac7db519d81b6040c13e5f187",
+      "meaning": "e68eaebaa5b2281c6cdd0bd9214a73821aaae377d2c8db9a2fa6af9c2c493d74",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "8c3adb4fb8de03f5dd863512476de820ca941e2d339c84159704ec678fbc770a",
+      "topic": "交通罚款收据"
+    },
+    "P053": {
+      "identity": "37cda5adcb61e91fc8090657b0b1f5cdbf0699a821a514b4108cb0a982b8a1a4",
+      "meaning": "a4936ae15e4e797f1b9716a4a00d967a6c5144b55b974bb3b2f98b955ee560d6",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "750210bf57399a0edcde7cef029e51a4982cd4474a69e64473e7f36a52b0fdb6",
+      "topic": "扣留机动车的凭证"
+    },
+    "P054": {
+      "identity": "b786a5dd9ab3c371ade927d03377e0adf3be9087ba26f027239b7bebce0ec1cf",
+      "meaning": "0e99c60cb4783949e74fcbc2d42685ee0bb8906cf0baf20aa028bf3d8ddae396",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "cc8bc9c84467d68bd7934b22f94064e0859a05d751eb2e612291e75ff9613af2",
+      "topic": "先予扣留折抵暂扣期限"
+    },
+    "P055": {
+      "identity": "99f1f253f44f55266478a3c3117b7f8d7fe1ee8c61d8dc72a7453061f2dfb1fc",
+      "meaning": "7cf6af5f403abfa2ab6289ca0c2e4e9ce09b7b7fa205eb5e122e0f2a00dddb01",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "9eb583c15f131d2c1987bdad5948d6a4f191a2802ec036ae8b91070603dfba32",
+      "topic": "先予扣证后的处理期限"
+    },
+    "P056": {
+      "identity": "c2f1daf4a529e3981a0d63d02cccfa373340b48b69d31961806ca0cb591eb85d",
+      "meaning": "f062d254913e309913ed43ca152b57cb111bc289286606a07062d1fe323a6417",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "f8ff221195836448bee11c888ed154e9103abf0af17e3db12ddc5b891c3e7d0b",
+      "topic": "轻微违法现场纠正"
+    },
+    "P057": {
+      "identity": "3e7dc766b1637b79e896a178569ae874da355b800259615b1e08c2481b3347ea",
+      "meaning": "26437c14b16bf4fbfc4bd0e7feca65e8d28c18c5c11de01a57fc8a76dc6842d6",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "159883788be52a9cee4ee26d120c11519bb07b893e6767c89dba7a32854e1d91",
+      "topic": "普通道路超速达到20%的记分"
+    },
+    "P058": {
+      "identity": "7d9838efab4a35b912a491cffda505a5db664866c81a02446d444bf2a3cb9acc",
+      "meaning": "a32660df26322941bc0434813b0bffbbc8f04d7d7ae282c2e66e70f76509e63c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "72fd788757e2aa2b2c0b5885e163435f6d1a0fa04e5b64e76fcfa608ea8e840b",
+      "topic": "普通道路超速达到50%的记分"
+    },
+    "P059": {
+      "identity": "2a382ca6e4c2b4e46f678d80a3af4afc5a3284c90cd5ad176899d6dda3b9ae6a",
+      "meaning": "195ef9b88ed91b35476c997a9fd93865f1ae8b5d6688a10bbc77ebd9c5715c74",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "b0b350ad94ee2c196334c2af2264cf0bf6028ca575af42eb21f58f8c6eb2b7c7",
+      "topic": "高速公路超速达到50%的记分"
+    },
+    "P060": {
+      "identity": "971526debfceb8b3e61f7ea46676e188c8e5b40f79baee3874c867a9fca9326a",
+      "meaning": "b9aaf1fabf68733f935650f58b6efd390b3026d1cfc06693bb2fe3a2bc8ace08",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "b6c9cdf336ec367af754ad3867d6eb87f56934247c21f2d626dbb3a7db427ee2",
+      "topic": "普通道路违规倒车记分"
+    },
+    "SZ001": {
+      "identity": "6b31cb908fd169210f4512483a6a03507e4d4be3926b116de99c3083783dd74b",
+      "meaning": "ffa2bbd729e2c044f6adf78a60b1945fb976789dbd8f891f27682f4dfc9be955",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "SUZHOU_CITYWIDE",
+      "sha256": "e5ab65e3915a578ffe6486f11b164ff4abfc5ccd672bb513407a60156ffdd446",
+      "topic": "儿童乘坐位置"
+    },
+    "SZ002": {
+      "identity": "efb3568bb40a4f2bb07f8d6c838414ca1413f362978e57454008319072e8f890",
+      "meaning": "a2a5af92b98ed6c9e6eea9de2701011c69295582ac614d9528cff23ff1ae8dfc",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "SUZHOU_CITYWIDE",
+      "sha256": "ff6778f2709610097a5bbbdae1fb451e3c72ac534e362eb318caa2a8fb195047",
+      "topic": "快速路拖车"
+    },
+    "SZ003": {
+      "identity": "488fe9fd78adff3a9b1ee9935e19d5c61663487f2c4d2dc99feba71691470f1a",
+      "meaning": "f2a78317816809ffcbb64f54fdc8a188e8642f935d6450dc8aa5af843b3c7c0a",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "SUZHOU_CITYWIDE",
+      "sha256": "1d71e97277899b9f5f85fe6f785e8633370fdd24c024b8ff2c47284b341a52e2",
+      "topic": "临时停车灯光"
+    },
+    "SZ004": {
+      "identity": "0f84456f1fe1f025d05bb83b9f094e85dc8b8a9e6ca270c9edfe23fbf36f0965",
+      "meaning": "14e9788d1fe7cb38f24f7688d29756d5e42aff7821e8a47eb76aadb33ab3a110",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "SUZHOU_CITYWIDE",
+      "sha256": "c0986be782b796413469eaf67d3d91927d78c535f5ae87dd7c3f0bcabfee91fb",
+      "topic": "驾车吸烟"
+    },
+    "SZ005": {
+      "identity": "70ad4ce4304c406dec63c7b9a8f73c91df1a343aabe5d6efb63e043c659eacd7",
+      "meaning": "5f78089173e7193386740938fc7b7c24d24c59e43fec007c6ffae40d4f8c025c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "SUZHOU_CITYWIDE",
+      "sha256": "f0276edb474f88209f25d62604a0689b307e2c1e47c15a27c5e07d5fcf2247a9",
+      "topic": "路口掉头"
+    },
+    "SZ006": {
+      "identity": "1ddf8bcf4dc233ff4692232a7efebbec4bcfa625f354f7a2637e17edc738123f",
+      "meaning": "9df977d8b5b0a01dde81943143b42a4b14802371322a8338c8420c63495d9540",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "SUZHOU_CITYWIDE",
+      "sha256": "53a5dd3df3e5b2c62d19a77ac9b07085d525ae77d5aea6ce3a4e133e84038f92",
+      "topic": "行车物品伸出车外"
+    },
+    "SZ007": {
+      "identity": "ec3a78d79991601a81755a18ca8b29a13e13fc1744db47ac72f9437d9c310936",
+      "meaning": "7a200b42340b05153fe4c2b0a52398378e68d58c1b5682ef0572a312aa643ca4",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "SUZHOU_CITYWIDE",
+      "sha256": "58635d0c6b5648422d77279c85c6aca4a3f0a3afcdc5f849fe2d29679f086ca5",
+      "topic": "快速路上下客"
+    },
+    "SZ008": {
+      "identity": "b9447c923bfdf48ed2d6260bb1009d393a2dee14096fad4588f19e6d0387b849",
+      "meaning": "1bcdcc2693bf6210e922af29d42f54c398dd749eb752fc2e4cb39dd22d0917c4",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "SUZHOU_CITYWIDE",
+      "sha256": "9cbe1e1b82a45c1e8759a8f7e9eb4e86d3a58c91fdc9d5861c11387647c3ee1d",
+      "topic": "事故在线处理例外"
+    },
+    "T001": {
+      "identity": "100c1ba5332f169452c2af376133b9cbeae53329ca80950e32a9d9012a4d76cb",
+      "meaning": "2aa483b2c7a7d9d0110e05bffc3539a05417fb37872c63ee0e1f70b084b2e591",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "8cee2bdd7ee25b6f69e88e6707acdc235d724a03feeb46a4a238493e50ae1020",
+      "topic": "红灯直行"
+    },
+    "T002": {
+      "identity": "ce403bd8406672a1d1f1174702015e05412580be378349f2996b594575c8eb39",
+      "meaning": "1560c727145811cb9542413c5e5d3669e18efb20b339b9658a066df94a77291d",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "0bb2a0e8d5b30d8e513db2750857f09fed89ddd75e080503f177f756d56a2718",
+      "topic": "同向车道白色实线"
+    },
+    "T003": {
+      "identity": "863f4490192b849aa62964f66d4b5db082bd9d800ed2d890b84deff16038f83f",
+      "meaning": "fd982138c332aeda11c9d307fbaa3da7ac9dada5dd21a7e43a079b62468d33c5",
+      "review": "2026-12-23",
+      "revision": 2,
+      "scope": "NATIONAL",
+      "sha256": "c34de535f0ba3993983a4df68ab63e815ce65fcc4504fbb8e99dc8fa7c837442",
+      "topic": "路口堵塞"
+    },
+    "T004": {
+      "identity": "7ec75da54604db17b8017c2ae4845d4c62270530fc5e6f2a536c744a9c5d4405",
+      "meaning": "69c380ed1611fb0a514546949e17659172446baeba40124987cb0f6be357bb18",
+      "review": "2026-12-23",
+      "revision": 2,
+      "scope": "NATIONAL",
+      "sha256": "90d9040ccb3eafb9dc4b943abb2d9c152707603499fe7bbab862f6ddfb2e9b94",
+      "topic": "窄桥限速"
+    },
+    "T005": {
+      "identity": "9b1f448a526242475a5bf9b0deb5aaf623694a11d3f59a60264c72b3dbc625da",
+      "meaning": "757d2e7c3779609d29062d7bbd3dcbce15ced94ae40008d703e76cc6230fc3b4",
+      "review": "2026-12-23",
+      "revision": 2,
+      "scope": "NATIONAL",
+      "sha256": "b6f071997aaa90fec638b386558df8fbe833dcfece1f75399c6b9799b30a4a1c",
+      "topic": "无信号路口让行"
+    },
+    "T006": {
+      "identity": "cb89ee2e72f5436736614002f2be539b2a657971da243c2e6394777a04b576f1",
+      "meaning": "c14901409f47fe33603a55345ff18b04de3147583c2ccf637cb8874a674a95b5",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "25ccaa37b206f23840677cd82dbb4c489576c73344f470b8d689c06c0faf357d",
+      "topic": "车道减少时交替通行"
+    },
+    "T007": {
+      "identity": "0f5460d2ae1e19b8c2eaf75f12cca4d7e62abdcb4c9c2fc403c2856382dc092e",
+      "meaning": "01a597d1da9ccfe7e3d60e4a6c84a425caf8e13fe4b80aa88c38c5fd4d78d785",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "81a2333e0a4058d630eba15888327409e2c85ed38680e4d3eea445bc36909a2b",
+      "topic": "临时停车距离"
+    },
+    "T008": {
+      "identity": "c1583d40ae601a000d9a5ef796ee4a155783afd78d2208d00506ad03c9efe424",
+      "meaning": "f15fdabd0aff19fead60658c65fde2603e5991eb4b20a188020c9e90d2da24ee",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "c7389306256945f5ac4ea222947028230cf69b1a67b34708696a8a0a0d477a3f",
+      "topic": "公路单车道限速"
+    },
+    "T009": {
+      "identity": "f250069849bf30639b5c0c2a3c983f033c3375c08d35ba1c5552eb23a05d9e1c",
+      "meaning": "05cbab4742d2c9146ca79eb8da2ddfac6dbc61c1b8977e715a0ccfdfe915f0bb",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "c5d2989499ba5c745cd36501d09652b016bd5a64e2bfab538a0f0febcfc2cd46",
+      "topic": "雨天降低车速"
+    },
+    "T010": {
+      "identity": "cb4b7c52f4a1eb4028fdc69623572d6e906affd6b4727b991398134b92c77bc3",
+      "meaning": "3e3711a5035fd92abceeccdf51f84cecb81a3c69cc5f269926a5d1e244b4bb1e",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "bdcac3244d3de7d3afa483e4079c782506b88d358681e6538201099183eff1d8",
+      "topic": "高速公路分车道最低车速"
+    },
+    "T011": {
+      "identity": "9f91d996f668d8260f385ea4ebbef11cc7c4df50a3bdc864bbb95fe445deae7b",
+      "meaning": "6a04988e84d01e9c21789683d90edaccc590a43e79aa21a2084a71060b4f132d",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "49a23d319e0a08a85dadb031c0b66c58f49c6ecc9679ad2b63b6438f1817769c",
+      "topic": "高速低能见度限速"
+    },
+    "T012": {
+      "identity": "d72bda1306cf13ee5f00cf55e68131f18ea6d1fdce29394c6cf6b784326c2c62",
+      "meaning": "111747a9ff1a7022780122a40e13c56d9eb33ed4321a4e20eec61d927e920729",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "afdb5161d198c3a80b7137115a04f897973977865721f6faa972ab9dda0f5e81",
+      "topic": "最高限速标志"
+    },
+    "T013": {
+      "identity": "d58daed9663800cdd8c809a4941506d5d5f385fe651c9e8564a2b3247ac8c292",
+      "meaning": "855408a1e5883fe8030ea464304e7832cffcfffc0fb7e9002576424950cefac7",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "219bb1d90adc79f15c9e0b011653ca653afc38b7c9607a4ea5ba4a62f9410415",
+      "topic": "交警现场指挥"
+    },
+    "T014": {
+      "identity": "73a66031146ead63fb0faa856fbe1362d611c568194a96142aa5f95db13aa374",
+      "meaning": "05368a07d3827b47febd4a33d3de2df6e265c51cac321bc3dfeea3ff6773628a",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "a87759249b23f79725d4db4d48654692fccc46cabf2cf4940e315650f152fab8",
+      "topic": "黄灯持续闪烁"
+    },
+    "T015": {
+      "identity": "158bc5d61a52fa7e06276216a7bed9fcef7c9ddd0a0823b57e7cfb47f2c22b6e",
+      "meaning": "cb830f0b7fb273cefe6e5bccf79ccebdbcc528e1660911489ad0a0159c453ff5",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "b8fe0ac1add5017d4dc8e7b35d2f63ac77a68d5e6d4edcf01e3a966d3d7521d9",
+      "topic": "黄灯亮起时的位置"
+    },
+    "T016": {
+      "identity": "aeff1ce5830fb9ad96929309c35c759d74fbf733eef55fc24d97246e64e540a2",
+      "meaning": "29f569161d724d5dd232779770d759256ebfea9448960bfabb5a7ee30919e8ed",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "9366c500eae25170e892be9b5d1703d7d1946be2ec82e95779cd2bcc86678b1e",
+      "topic": "铁路道口红灯"
+    },
+    "T017": {
+      "identity": "8e2ff9ae434e96cd65d26249a492335f474023e1b1a3210dbd379a3cd974886f",
+      "meaning": "216d91724ccfcfd2f38cfb6edf23bbcf14d44fd77d24cecc801b921efc09451c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "881f5a0563c9bf11016a987024cf761fe4e47b9029c480a34a91b227818e7808",
+      "topic": "红色叉形车道灯"
+    },
+    "T018": {
+      "identity": "ca16bf1ba4f1e5901d1b8ca1cc639ee07805f7ab08a30500b175c8a046fdbde0",
+      "meaning": "9671019b8e66b9a6fa68ea901ee394a4b3ccd60491707be3b91bd07e35435042",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "521a44be7b7a3c3e01f21b7326db001b5c16f83274895d70db6b32016fccbab2",
+      "topic": "方向指示灯箭头"
+    },
+    "T019": {
+      "identity": "da8a774bb50428d302f98a44bf8ae68fab2c7f8e75108aa375ac315deead1587",
+      "meaning": "ee0c807e51c5b9b5e109f713ffb37a2a6306bb7786b221c6b2a6d5f261c10ac2",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "e998c02769bcba4ba2967e1b219f94fd75959d1afb2fb3a295c6192ed2d87ebc",
+      "topic": "环形路口让行"
+    },
+    "T020": {
+      "identity": "3165d953d030bc0b50036b14c4f71f2673a15749f3010563c70f79e02e35e7fb",
+      "meaning": "c6d642618b86a7ec3b3b343a6335422f94dc518db9035403692b02a7a0d9156e",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "65c72154295043491c6c9b3a7593b6e11092a6203667a274ae0024cc91b15c60",
+      "topic": "对向车辆转弯让行"
+    },
+    "T021": {
+      "identity": "881a218b6db348473782933a938c84e730bf7d122b00092320047e4a8ac81d7d",
+      "meaning": "2456dbc75e6c6493d730b41c80b488353bbdc9e47c7e412c6155e13ee342884b",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "67f7b7cc74211a1931fb0d3f180f544cda93d902ee918ad8898b047f645ead64",
+      "topic": "路口导向车道"
+    },
+    "T022": {
+      "identity": "5d42cb049f8d12c865fff331c22b153e6c302c19b8862c5b97fa0f2381769e87",
+      "meaning": "5fd28c702b42a881ce91bdcd5bbd0304b887e696170558fdabba2adc9eb5ac0c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "01f7f3730a1158e76e063b4dfb65e8fa2c26781159096db9fc5b02dec72f24cb",
+      "topic": "网状线内排队"
+    },
+    "T023": {
+      "identity": "39db29a1ba596f57cbe4daaf38c3753b7c734f7db245616ffe2b070885dbb230",
+      "meaning": "9025fcfb62de77c98c74686b870c66692614b8ad58bc4fd10e84d9904bb55b3f",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "5de44ec667572c6ab437cb2dadbbfb2b873f4ff4f158461b36744086571b6ed5",
+      "topic": "禁止左转与掉头"
+    },
+    "T024": {
+      "identity": "498249f2992b4441e94e2779ca80a44718c976e48ab6f40549a547f43f92c609",
+      "meaning": "3d1f282d811faf303cd470172a64a62595d35843028b980a4278670b784e1f90",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "14ff33754deadd8168cebac6c8145c10565220efc022d8d747c03eab12000aae",
+      "topic": "夜间路口左转用灯"
+    },
+    "T025": {
+      "identity": "64693e780636ee4de7ea8e10266b85c72181d312f205b1fff1893ed9104ce31f",
+      "meaning": "f20a055179a424199cee3765ed5d61277a0f336310923eea652490b1b7636271",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "d7df5859d1e8eab800300115c19a95b1f2f7eb74b139b5fb58439de8aabc1af6",
+      "topic": "夜间通过急弯"
+    },
+    "T026": {
+      "identity": "96d014bce3f6acd531f503e0fc33a3f29905133ac9aa6b01af9a8de051c619f9",
+      "meaning": "3af601e189abf445c4f89973a75cc124f66f0f1a8686da59704991b9f71c482c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "4742aba878990caf9605be980360e0e31d5eefc170f22d8b91bddc42f74bdc6b",
+      "topic": "雾天行驶用灯"
+    },
+    "T027": {
+      "identity": "029f53f0895b3177da6dc2cf22371c5811b2357606865ae79ef02c219ceb8705",
+      "meaning": "eb2a4aff668a34e83d88f7ac068ab72cbdf595d63a8b3591470664d6622bd897",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "1473f7deb7ac9f2ad0bfd650c500b9d24d1b69a5370b3cd59d0ff8bd166cfc8c",
+      "topic": "驶离停车地点用灯"
+    },
+    "T028": {
+      "identity": "6faa4f540c01566e1961fb162cacf03493da042f67f2d01eb4b06f04f131b2fc",
+      "meaning": "a00c2c76b0348caf77a9477d3df1ad973727357ad42707379fd759746a6f19bd",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "7786d069e9569d14215a54bf5b65e44eee7f2fc089e575e9dffd7c9ece71d5eb",
+      "topic": "跟车距离的判断"
+    },
+    "T029": {
+      "identity": "31a8e43c1488e84c8b4c687c273a03cccd8f2021c2766877fd4a9d622ded363f",
+      "meaning": "2b813c24f2da5a17ab1a691e625161ea96f57bc388b169157b04e45a7cdae19b",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "8feeee1e94f8851ff5593f31f59bd4da02dd91d6b2d2ab3154a963b44cc2bbeb",
+      "topic": "前车正在掉头"
+    },
+    "T030": {
+      "identity": "fbbf0287259879a358f0d370116f9d2f3dd8e4c046cf52c41486b2fd9f3c5c78",
+      "meaning": "6dcc98f68175ab35c826cdf77af63d66a52dc20fe3553a5b658c0885e0dc5477",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "3f102da686740d86244d2cf24c0e3fa93252303d10c2dc3476f41f759bf30c79",
+      "topic": "超车时可能遇到对向车"
+    },
+    "T031": {
+      "identity": "c6420c1b72c4584ab82690708ea70f9e3681f5a0a042f3fa16643b170de73af8",
+      "meaning": "0614a214c4d1ac050272d45c5efc1be40b5d32da57057753010485a82002fe62",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "bcb96d7cf8bae41c2c442a8e71dbacef36b0b2c3b414074511b56445a031ffba",
+      "topic": "超车后返回车道"
+    },
+    "T032": {
+      "identity": "d8517abae4786f0387f6d6b9863512525ba447c1294348797d3aafa32ff4fab0",
+      "meaning": "2dfa57279fa61ca3a39c13100d43ba7a6da15920957aea8dc335494a10af697c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "9f378dd8adba96caee224a5968c1d5c07106ca810598fed6668cf9ed25c963b5",
+      "topic": "配合后车安全超越"
+    },
+    "T033": {
+      "identity": "fe39496cda3bc1210e5ce9ad95e1463977b32ac61ea2fad88c8495f779335fa6",
+      "meaning": "9dcef152c4ba3e526e6ff44c4ff3b028bd8b7fae44b116e3ddbab25b3e148e1e",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "722632536d1b545aa8e3bd4a3ba8dd833289b36637210d92e6f9a518c8b051c7",
+      "topic": "排队时借道抢行"
+    },
+    "T034": {
+      "identity": "ff4bca03aa2b7de2fb4e1a4d40a45b5603d44eda696fe2242064329a92574f72",
+      "meaning": "bca3c5eef37487512619360eb555fca74885ce86e0e694d062eadbd834a5760b",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "4a75cd1c57d0ccd615da4ca57f097e8bd9a60da5be8d46357cad4024c38b7093",
+      "topic": "行人正在过街"
+    },
+    "T035": {
+      "identity": "8ae3b2a391eed3db0fdfa7dcd15a5719130791153acdf2af21bf37b6b44bdd94",
+      "meaning": "72b05c48ebfe3f0fa19e4ca9beff6a5ac0b59972be1e623e9798e9d177e5d9b5",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "21645da4c8ecf2a3432f8ea655f6421d9d89ff8b0054df18e4e287b0499aa3e3",
+      "topic": "没有交通信号时避让行人"
+    },
+    "T036": {
+      "identity": "148691973743c0f67196d3deec4703ae44e27288f54d5221a4cb8570b38aa01c",
+      "meaning": "1aa0f5f9886ac674d7b9f75f127f959944b6ca6d9f1eeb2ff3d9cf025301a096",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "fc8c4891d47ecc38032c3bf30ed7f1623b9435f3128fb02fd1d2af3eca74d260",
+      "topic": "紧急任务车辆通行"
+    },
+    "T037": {
+      "identity": "58f76d8962a67bf1ab15eec38f35b5efdab382b43ab3611c7fc92b837e0d3a10",
+      "meaning": "3a3505f9347ef8a6e44c7e5338cf697c7df4acb30e4b0f4b0f3c0cf1bbc9491f",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "1f21bbaee4dfa3d16bd939b42490f5af97e95e5b485ed11ab1bc9fee4322f2e7",
+      "topic": "无人管理的铁路道口"
+    },
+    "T038": {
+      "identity": "4c4961dc36b8f15415c57faaae40270f0a95e15311f22060223daddad8aedcb1",
+      "meaning": "975d98e729b40624eab89c6113e69137b378a7547d3984af4da260c3c5bd5043",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "6cea4007ef2d8402d42cdfbbfdc017bc05c7f07b8ec1909662b581e388d4cd45",
+      "topic": "变道时的让行义务"
+    },
+    "T039": {
+      "identity": "5965fd98e38dfbfc915859dbde2619c7f7be4eaa2367b1acc5a35280ba786ec1",
+      "meaning": "34535fe204364a16985f1c64bf20efb1e10cd613cb9682f650880d90b355e453",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "e623e0390bad18a45c80d9faef85ac8cdda89a4dbac43e012c5f30685f694dab",
+      "topic": "障碍路段会车"
+    },
+    "T040": {
+      "identity": "1788d74c0d824941ef87d0525b11d1c9715206923537d08569b2295ef73811f3",
+      "meaning": "570fbb798ad5258d95706f1c1f1ee48ead68e502534c30abdf5ad3ec0321c022",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "e6f80fe3bc07d2320cb335b978750eeae019bc68f78551f2aef72e2fef447b50",
+      "topic": "狭窄坡路会车的例外"
+    },
+    "T041": {
+      "identity": "2661d04e2ce3011b252c579d16db66e7297edcd2f3404ac17f37b887f92e6832",
+      "meaning": "7c908026685b7097061783f355c0d9ed5f7314e51d389ee0eb83e7f1220bf5b7",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "8cdd8f84a9a47f6059de799d84a005a073d79d57f9b7585454041253ab24a572",
+      "topic": "临崖山路会车"
+    },
+    "T042": {
+      "identity": "5a2924593ae8b70b3be1b03e0850e99dbd27cbdbe1815f5ff7d611c1ccfea3b1",
+      "meaning": "8a5d05bac017285ff2be62a1654ea36d0094eb127d3874b6bf97d5836df95914",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "df9ecffb68cd8ecff9f622b07a11b435ba286d19caa5bb5506f06a1f399bf0f7",
+      "topic": "选择掉头地点"
+    },
+    "T043": {
+      "identity": "a3961450814e527814d57a92654c7a1aa6f6f1c28e2a68abe5c1eeebd446ec5d",
+      "meaning": "44d18f9360845426ea5954e0c928c53823ca67cc3c5f75399d63a7df0cf69b4d",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "2eb4068f6083d39189601902ef9f489a68b7647bc00eedf2594ac7539603335c",
+      "topic": "单行路倒车"
+    },
+    "T044": {
+      "identity": "fc8e139f756681075589aa249eac97eb7a861f4fe53fd7c161e97cfc80037ef4",
+      "meaning": "1d3ad15b4e4b8c1e2d05d9d1af7c49bed8ba9cd6a7fae1ee43d045969c6d345f",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "a5ceb5bd39fb9d48bace4b5ed2aac1f70baf91eb6df7cb2f122c3a3f530eb947",
+      "topic": "停车开门前观察"
+    },
+    "T045": {
+      "identity": "fa8d70f73812305379d3fe9fe600327bfb36049a52ab93387fb75cca7ce9da09",
+      "meaning": "a7232fc16758c80dce56bc3b3bf9ea6668394bf5570f6ae5791e19ee37879d97",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "01647070fb6ab67109f56427bb9a63dd5ebaa29439d18b431c581bc2a7a2dfa8",
+      "topic": "路边临时停车时离车"
+    },
+    "T046": {
+      "identity": "b5379dfadb981e9521e729f3d8e1d14e692fd27957b0835155756c00113993e8",
+      "meaning": "b257e732617874e2788d69563943bb9e050be28c898fe88114be329bb803dc43",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "33d0bb915f9da09d5f175cf97bb0edaa526338b850acf5c3f58e944cbaa8f7b4",
+      "topic": "人行道停放车辆"
+    },
+    "T047": {
+      "identity": "9ca58f2d351981ecf63a9d807a34705a6187fa29134e576fbc8f5920349211ae",
+      "meaning": "110cfe45bb204f0a8d77c4ae819add109fb87743f63d62dc38901d494822eb75",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "9889c36ad759e7d9e43590c8a548250c5cd1a50d4ddfe720b957798fe66311f4",
+      "topic": "通过漫水桥"
+    },
+    "T048": {
+      "identity": "90c67ee3f6c3d9fb1e5f0d0401c8c3b21f1f84deabfd9b08883b5322a2f3da0f",
+      "meaning": "e0746f038045bde8e809b1868917d19dd18488f3aeb6c7a5a7c180de2c45f8c4",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "94c87967d47f28689a5a4201258feb8c4cecdbc28820127dc3242a75dd2b1f95",
+      "topic": "长途驾驶停车休息"
+    },
+    "T049": {
+      "identity": "b918083b8d217751004c94655cb998de067594c8f24d00174b959b9f432d7a33",
+      "meaning": "f0dea5c0a584dd60a3c867cc5831de0c6aed068543d86fe648bffe1014eb7e3e",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "a9c870bc3a038e8d5666a8576d22d4b04ac8efad774e7034115a72740fda28e9",
+      "topic": "下陡坡时的挡位"
+    },
+    "T050": {
+      "identity": "52b12482754854b60a95fcf121b009b75f6210573a402988cfde56da21c19555",
+      "meaning": "1471d01397c153b217e3f096b1e1abaee74bb7fa45c2df14b29f3099ad2cd737",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "b6056193c5d6f076e63d0d8144943474432093bc2418e0d9f40f8098d49c000b",
+      "topic": "车窗附近的视线遮挡"
+    },
+    "T051": {
+      "identity": "fe2e8dcbe16bbe6663fe3c7c009ce2df473fb4fca3e637be5bd2dfa1fdcfe792",
+      "meaning": "16f34afa8dc08d63717b76a5a6d227f28f0eac48fa8dd95e63dfda5dedde6ffa",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "4245189bc9c30a499b8892cf23f0803db10b7808d159fcf38096c793ee1fdf9b",
+      "topic": "高速公路入口合流"
+    },
+    "T052": {
+      "identity": "386a11f25991e5936f50d6face646476e1ed7bee3920773940648fc99a47ca73",
+      "meaning": "175f49cffb7a01e9f545351efba7459130873e14cbe87732527cdd0c8785f791",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "915b769685915e003545737432f5a7430247e69ba82d401f3de1f258c6d9adc8",
+      "topic": "错过高速公路出口"
+    },
+    "T053": {
+      "identity": "5b4aa56976259e8500b55d82544b340aac25c92dc10e4e931ec928c1eae1b88f",
+      "meaning": "a2fd360c7c4c5d3005c37337513cc376826e96c5d86ed36afc9ec433002749ab",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "0d11733be08507ba754bf7946e3bae819930da5e914d430b932b2583de18357a",
+      "topic": "应急车道接打电话"
+    },
+    "T054": {
+      "identity": "ff0ea886d16bb6fec7a338514e6a101086abe33d8f7805cefb55e544d3cd61f7",
+      "meaning": "d66efe0766a2fbabc3b87940fbbcdf67fb4cdac2c32df83ccbfc1a17852404d5",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "e3798ecad6f0001a94989d836ab79e485fb388438cad9d4b86fc5d44f5c250fe",
+      "topic": "减速车道超车"
+    },
+    "T055": {
+      "identity": "5edc9de7fcec80f9313348b8c4bd165e49170fc163db467aab86607d0eb36bee",
+      "meaning": "a4e3e2cd920a5e85d31adb49907e79bc7f35d8a418b838ff2db8e02b0fa7b8b5",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "db9c1aa41b0366dec2a84b00a6dbf43cc97b5807d09dff7136000db8bf744bb1",
+      "topic": "高速公路试车"
+    },
+    "T056": {
+      "identity": "418da52e1a90e1c9608c2ef98c5d706418cf9cd3b3b6d00aee7587f76680f72c",
+      "meaning": "53aede3a5ccf7ae9a161da655ab2e7c26576e2a41e76fd8982af049aa9995bd9",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "9fe28db65beea5b106bc686a6076d264b97e47129848dff25cf683d9a684b9dd",
+      "topic": "车顶行李架装载高度"
+    },
+    "T057": {
+      "identity": "e80cf3376a313f7c27af6b5da1c3b53bc3fd054db009071b889ba0dc87c24ce1",
+      "meaning": "070110d9a77ba533ec04bb09161ddbc3b51145fa0df125457a4ba6e908144605",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "b12b07e06adfdf0659f296616265ee1a1a50570139208e2d649bcff85c91040c",
+      "topic": "无中心线公路限速"
+    },
+    "T058": {
+      "identity": "425ecf323c96c6d072bd21b9ff163b32ddd36719200adfb83309673db8abee21",
+      "meaning": "123ae7c7d443e259a0b3a47ac85319cff5879c309fcadb71a71f5a3bdf72f74c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "f137fe6bfbcf0aebf7dcb78300e2bf8c64477088a6b3fcc4a48119d5dfa9fa3c",
+      "topic": "冰雪路面与路段限速"
+    },
+    "T059": {
+      "identity": "940283545124150f6f7949aae3e0d10c31d25690c9bb184809c9f474f8518431",
+      "meaning": "a8def7b7a8e6e464ffb7d3bfede0cddcec04dd379fab9edb6ddc920f1fbc5248",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "b90dc2504563f56eec358afdb3e59c787ad416bb7a5c3ae13b4bb0b79433be5a",
+      "topic": "高速两车道左侧最低车速"
+    },
+    "T060": {
+      "identity": "c99715e4bbf74ccbd7317b681a4f3ff157320c6253b4665eb15856ce284a9ef0",
+      "meaning": "b123510493904ab16ac69089ca391ff59dc4c32126380bf67e3cd7a81098b93e",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "a7abe3c2f33a64d42ef0a6177dde5c1a3ecd0ec091679a257683334e8d5242e1",
+      "topic": "车道最低限速标志优先"
+    },
+    "T061": {
+      "identity": "e89929ca0f4132615a1610229c6dc0a4746842aed4ee5725ec583dddb00ee401",
+      "meaning": "42626168e2f8b4249417aa494ceb03358e5577ce13d9963f26e1a9ad71ad8827",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "89da646a968b0932fa6c87712031cdcf55b99dd66ee6af3a3c97ced15859b796",
+      "topic": "高速车速超过100公里时的车距"
+    },
+    "T062": {
+      "identity": "20a25966f572a493cfc75329c6a4917c14d8f4505180f00fc0a1b02dd4e188e8",
+      "meaning": "ea15d71b61d9a240c840a95de8d44ab5725dcd1bf35293a2356fc6133cf30d11",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "f4e2ed10b86bc8587a2f4e90ded0cc9bd10bdfb192d5f166e8a11595ffa59998",
+      "topic": "高速车速低于100公里时的车距"
+    },
+    "T063": {
+      "identity": "9673222f0d7f7eee1f34c40e7eab31d2e21b96290373ab572f0556a94343b675",
+      "meaning": "3dd525b4ae250679090719a05871fe9c11ada25c433bd14e5e7f47d64928dc44",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "67dfce50df41231ca2df2dbb0766fb8d6236ad21246966133f90f8ecd9b4ad85",
+      "topic": "高速能见度150米时的车距"
+    },
+    "T064": {
+      "identity": "913958cb2fb2bc2eb12712d9dfd3ed18a5317c529b78ca475bc0b77c9e8ed0b5",
+      "meaning": "3af8bae342c37d58b50d5c6f9b068e95712d3d096fcb2a00970a1520060ab660",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "2647f0e8527cd34c18cb1bd720b4d4a769bc771ef888828ebec119713b5eac5f",
+      "topic": "高速能见度80米时的灯光和车速"
+    },
+    "T065": {
+      "identity": "b8cb91345f61b0fa15fc266b5ab06137f7ab4b12d15a43af6a97c89e6316ceee",
+      "meaning": "3830ebc39e8c869acf458215f8991c1b08309f043b8e9500430d1b22e9a17273",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "ef4c39c33aa43415a24e3df891cff1499c744eda1b728dfb103100a78caa9ca0",
+      "topic": "圆形红灯时右转让行"
+    },
+    "T066": {
+      "identity": "da4f72c878593e9f4a4d4338925e417586b0d819bffd9ff71c3e5c18fa1aab72",
+      "meaning": "9c722a94c1604bf7e10c888da1def503f6b1547a95a9cfb24072e749c75226b1",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "d6400485c00dab0aeaf91e4940a693802233f89f976234fb69204d238d229458",
+      "topic": "未划停止线的等候位置"
+    },
+    "T067": {
+      "identity": "88b9e6bde44c5391197b88c224be0fd24f8a1aa089d5c0eda7a0b202be30d98a",
+      "meaning": "bfda503bcef6953d6e27d7d4559b64820f9ec8fdff1ba9dd63b6b19fb1af71a2",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "3c649cfd81a0b4a80ebedf877d983f346ad0d0d3def14fc74e0f403f3b38fbf8",
+      "topic": "右转时遇同车道前车等灯"
+    },
+    "T068": {
+      "identity": "03e6338a1830f83da29ba4c7272551f8581f36704f2d4b5c74e94d39d2a44aea",
+      "meaning": "97dc54c3abbab83989db5e9bea49bbaf4afcd1fd62d240fdef10aaf48f9f30b6",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "f1431772b5d92a90234dcc49553eda815a25fb85e446b2438901e14ce0fbe1e7",
+      "topic": "左转与路口中心点"
+    },
+    "T069": {
+      "identity": "d4f6a67d8ade5608e43bbcbc94967d4ade57deb928f78cd38a2e893892224f78",
+      "meaning": "d4dc6916c39ee9a9b0118e3b473593854ef9aafbcc92de9ecc4c24136b6c0622",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "d3fcbf31f1b592e8fd6234531c421aba41cd7ef99292f6446d795092daa56251",
+      "topic": "无信号灯路口的优先通行标志"
+    },
+    "T070": {
+      "identity": "61bd5e662f3eef54fd8612aeda28949dfd140487c5584c67017e18de28c451a0",
+      "meaning": "bff854cd80a17fd8c31f9e40d2ca55a48086fd7d4ee325655e69f39e4828cba9",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "0e57ae2f15465d34d8601bf8ec202909c81a6b2c6e241b5dc499cf9a99209e08",
+      "topic": "绿灯左转遇对向直行车"
+    },
+    "T071": {
+      "identity": "191095361f41265cf635414d393f5971df26354093aa0ae65eef21f9a47daad6",
+      "meaning": "b5cd32636286740fb4d2d1b5d2886efff6f13d4f1fa67b5392496c819454582c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "960c0108cec3107199f5768091c4a1a0d881f9a63af935442baf21dc8aeb550f",
+      "topic": "辅助标志的归类"
+    },
+    "T072": {
+      "identity": "005c67547524d3e1d1753817a3401011ee7995a67db3ecb85235cf33e04600a8",
+      "meaning": "334b55e3cc038734663aeaf82a76848e7c240f0b1897de3dc3b4b633369f41d1",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "b541b250a18356b7642b9873bd258db0168ff0c913b1b605b84cbf2dcc905801",
+      "topic": "禁止标线与禁令标志"
+    },
+    "T073": {
+      "identity": "fe0ef3ff3808b3f45508f8dce09b90cbf8e97a0f4a67e12bccf96dd28bffa00c",
+      "meaning": "f8f388fdb494dac03deae1d7be7a349dda2bb702caf839e3c8d0c93c0fae1ef3",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "bae8c8ecd9f2a1804d5107d5cd3083a25abc6b483a9c50a19d70faa2b9f06755",
+      "topic": "禁鸣路段催促前车"
+    },
+    "T074": {
+      "identity": "d71a4989a42425d7105a79e3ff37646b1ffccf1dedabe1c77f84bc93da913224",
+      "meaning": "c7d46292d6d00bd38bb2a365b5971dfab973618479c13dbf6159e20bf594219e",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "2b57214a9873918260b24dc1d58f3df23957ccf026b65c1b6ef529bf4963b941",
+      "topic": "人行横道上的排队限制"
+    },
+    "T075": {
+      "identity": "1ea96a3c47742e293aa17bb9166974c9cb8f7daf27c6d3fd6cd2fbe6c761ef28",
+      "meaning": "0c19f34629bebbf7e0bfaccee39da5f1c40f0b0832150895993959d3b4dd834d",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "16fff4ca78acdd42a2527b38f2ba3c3b81ed35cef66132d61ee1ccba6bfd6586",
+      "topic": "无人过街时的减速义务"
+    },
+    "T076": {
+      "identity": "2b343c43018158550f72a947b5bccc00ed53ab2339028e7eddac29647aaab212",
+      "meaning": "eb6f4ab19b5ae67399bb62b3dc60a1ae5962eb9471c3ebf3b90aa80f7c1324c0",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "49588d70af9ceedc1462e0c7b963d6a8c4628efc13115313abea863fd6a5a66d",
+      "topic": "避让使用盲杖的行人"
+    },
+    "T077": {
+      "identity": "7399f56ef3e82591732f8c739ba41387cb2144149b96b1fab377e9ab9910566a",
+      "meaning": "78f3e946291f6bd2487e14cda4e1d0dec793b80977f6f28130e5703844ada702",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "d50f158d52e8bc3dd6ac316ce71a0d7abfcfdd890227b922f5deb93408df96a2",
+      "topic": "障碍侧车辆已经进入窄段"
+    },
+    "T078": {
+      "identity": "ff07cfc440100250269e32ad6ed4463445fbf903a845a0a5adb075c42f4fc909",
+      "meaning": "9d79bda257cb353b832ddaf7546a8f4ad9f9f820c1cf0353e2037c85f6c9ed5f",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "a21a513549729eb71dc4d29a1c66879a4a713f62da899c27fe9c6e621fab7894",
+      "topic": "夜间会车改用近光灯的距离"
+    },
+    "T079": {
+      "identity": "6a3daa87b0b3578b321cfa3a49006914bc34e5cc7966df38775881f3f4dc4aef",
+      "meaning": "7b0d810f64d4832350505582ffd699864c93b5d2b5ce18593c974ba14e815d0c",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "2bddf9139ef521d7bb9e1bfe499a5ac88ff7086ae0940d36d550d75400939c2d",
+      "topic": "超越执行紧急任务的救护车"
+    },
+    "T080": {
+      "identity": "374435e0c68d33c20ba4348493675953f2ee3bad106bc4137f32dddf76038e92",
+      "meaning": "7d2f04af54707fc310a70c1d38fe9be1e056944377a65f5a69986d53bee33bb0",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "4ed337baefa6d64b145f0e25504bcb5fb6b0999e8dc52f653e752b3025408ebc",
+      "topic": "隧道内视线受阻时超车"
+    },
+    "T081": {
+      "identity": "e25e65c26931a8e48de045ec4d395fe4b0a8d63dd86e542128fbd662508f8091",
+      "meaning": "73a73f6c8e658f31cb05f7dc1a114c134fad4cb7aab714c8f6d7307b308625d1",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "d71c472e049d26f7f9b69666dc4c2841dc544a74f9aee9946db882593617e64f",
+      "topic": "非机动车道受阻时的让行"
+    },
+    "T082": {
+      "identity": "57f1ab7662c290d0c61dfb9f2a0cb75e63f397aa98ef19d933afbdfa11115bcb",
+      "meaning": "b2837d998e31b8fce4a2802e29764c3e5ede7511b35f26a4360d0133994a42a9",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "55ae6593118be156a54e3414b3c477017a85549784884905e49f376e46f19cd1",
+      "topic": "高速公路出口灯光与减速顺序"
+    },
+    "T083": {
+      "identity": "d630bf5ec7f30666b7e5424257ef60464cf2c700aae2cbab52ed002584f84d29",
+      "meaning": "3455d596629d046fe6946c4569102b4dea15627c87cc69c51a33d2f86c96a9a1",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "790973d6cfaba5ca6efbe4a96e4f9380e365beece850e35a3255661cf8f72a40",
+      "topic": "故障车能安全移走时的处置"
+    },
+    "T084": {
+      "identity": "442532456d59d4df00cf51bf6749f4050b784ee683ae09faccd9e4b7dc2dbf02",
+      "meaning": "17eba373c1dd2ad3972f4ffe544a4e9c9cd783fbd2552a17690500b13157db0d",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "797698aa7addd1d0997cbe50f05e48512ee8f0c09bc6a90ead674dc8a81be4a9",
+      "topic": "普通道路故障警告标志的位置"
+    },
+    "T085": {
+      "identity": "e1f93785b259e517a90b72d2f722b419988798bb0e67fe347fbd6afe15bc638d",
+      "meaning": "6982691492c119eab554c16eaffc504eddd6abea29af9038b32a0d5bdec528dd",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "8d4b03836ec87f73c16bebdee5fe0deac5124e7a7b78ce495101fb1db4f62a53",
+      "topic": "高速公路故障警告标志的位置"
+    },
+    "T086": {
+      "identity": "6db4b33f1962c394ed7405b35619081af08394a4658dfd24bed6e861bbac4cb0",
+      "meaning": "5d8dafc041ea991bcb8002c8fa310777bb8b3c474a62a8a84a8487984dc6aea6",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "9b312e55e8b265afde11361c80be16a1f669094392d99bd2e9570bd53a3ffac5",
+      "topic": "软连接牵引的两车间距"
+    },
+    "T087": {
+      "identity": "9c4341d1e6e9124ef0b6e52386ecb72db92e1dba4e2e05e45bb326ab9748b765",
+      "meaning": "f8e16c714654fc64e37fd811a9eaec74a02b63c0e5af406f795ece16115880eb",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "e3691eceb84a7bfb0d9e01f1a5e9b030858270184c6537e2516b8ccd979ddcee",
+      "topic": "被牵引车制动失效时的连接方式"
+    },
+    "T088": {
+      "identity": "869640ee6f6478900179b47e84182fdbb10f0ac7ee6ecb8dccf9be9b2d28e69f",
+      "meaning": "1c58d01b3595ff6373e191a503cac8e69e888f7cbe53dfd97238ec8b072fc480",
+      "review": "2026-12-23",
+      "revision": 1,
+      "scope": "NATIONAL",
+      "sha256": "a09045a6c0b6c1830253b0eda4821b0a2937e814fd15e42e0575637de84238cc",
+      "topic": "转向失效时的清障方式"
+    }
+  },
+  "media": {
+    "JS001.png": "960a37b69fd72b24a7a3b2e936dad0d0997e32d7ceb8b24f47e5b54908950295",
+    "JS004.png": "ff42d3ad11b8b14fb1a417c2fe2c1e77c7eabcdba7bec7cee0e3e8895178d4df",
+    "T001.png": "729e5a08298d0dde82814693f1af428b2a848f720deec59b86d7a4789533fe81",
+    "T002.png": "f1c53582f88eb983c2ea44a40f5189913a96748679fa17fdc8da28e6db186dca",
+    "T003.png": "13f569b1a2c33f0fd029fc8e3a80f1d55e3a4d20583c972191058aa0c82377fd",
+    "T005.png": "4dd8972d2f66189000b5ed43cf733aa3178e0baef6740388cef46b0aab5b1297",
+    "T017.png": "40ad89fca71a9e4a111643c4f1132239ccb8d5dc35925e4d25d1c3d6544b7f7a",
+    "T018.png": "d280a2fac9630ba5d6024ce7852934b3902421d7a84b91272a0616bd1950f414",
+    "T034.png": "ab38a54262b5817da6675b9f1a49839d70e28cf6aaa171d0a482698b0454090a",
+    "T039.png": "60e68bdfb4df4f02208b7ca6a3e2a27553edd2dcc5729cf6a5b6298091c27722",
+    "T044.png": "75f35e5bd8b347575e1915588fed34cd5200b01e2a3506f105f0e31d745ac70b",
+    "T056.png": "fda606ec957d5982d9e1ce35af828b83ba0364c4c6d22f71029462891bd91873",
+    "T065.png": "6f8c9d498299849ab3002630adc8184e3c0d1e9dec22c3217237af85662cf856",
+    "T066.png": "2e8622caa270e719b3ac2cf91be0e214cea99b6d42c810c2a920b16b697a2966",
+    "T067.png": "62906b61a42f98d9b70be6098a2c305a19062a8666d2d0769292ed9b9c18363c",
+    "T070.png": "9c8474ba8f53c5fe85b23ecee3d021572d5561b20d30d86ed568603be5eaa7ed",
+    "T074.png": "c141c116a8390c41d74eb27679a044400adc8988e02eaab7dec5ce71cc615b59",
+    "T077.png": "1dce7415e4d3db8f48741940e0b0799ec4bd23229c5051127984218b4e06e3fa"
+  },
+  "previous": "20261223.3",
+  "previousDigest": "b30101222f1a1cf697e642e2a273c2400a1b7958a0bea95ee4a17a2bbe00ea02",
+  "references": {
+    "ABS操纵技巧指南 正文第一、二段": [
+      "B010"
+    ],
+    "ABS操纵技巧指南 正文第二段": [
+      "B011"
+    ],
+    "“老证新手”自驾出行，这些注意事项必须知道！ “05 安全习惯”第2点": [
+      "B012"
+    ],
+    "中华人民共和国道路交通安全法 第一百一十三条第一款": [
+      "P054"
+    ],
+    "中华人民共和国道路交通安全法 第一百一十二条第一款": [
+      "P053"
+    ],
+    "中华人民共和国道路交通安全法 第一百一十条第一、二款": [
+      "P055"
+    ],
+    "中华人民共和国道路交通安全法 第一百条第一、二款": [
+      "P048"
+    ],
+    "中华人民共和国道路交通安全法 第一百零七条第一、二款": [
+      "P049"
+    ],
+    "中华人民共和国道路交通安全法 第一百零九条第一项": [
+      "P051"
+    ],
+    "中华人民共和国道路交通安全法 第一百零八条第一款": [
+      "P050"
+    ],
+    "中华人民共和国道路交通安全法 第一百零八条第三款": [
+      "P052"
+    ],
+    "中华人民共和国道路交通安全法 第三十八条": [
+      "T013"
+    ],
+    "中华人民共和国道路交通安全法 第九十一条第一款": [
+      "P037",
+      "P038"
+    ],
+    "中华人民共和国道路交通安全法 第九十一条第二、四、五款": [
+      "P039"
+    ],
+    "中华人民共和国道路交通安全法 第九十一条第五款": [
+      "P040"
+    ],
+    "中华人民共和国道路交通安全法 第九十七条": [
+      "P044"
+    ],
+    "中华人民共和国道路交通安全法 第九十三条第二款": [
+      "P041"
+    ],
+    "中华人民共和国道路交通安全法 第九十九条第一款第一项、第二款": [
+      "P046"
+    ],
+    "中华人民共和国道路交通安全法 第九十九条第一款第二项、第二款": [
+      "P045"
+    ],
+    "中华人民共和国道路交通安全法 第九十九条第一款第六项、第二款": [
+      "P047"
+    ],
+    "中华人民共和国道路交通安全法 第九十五条第一款": [
+      "P042"
+    ],
+    "中华人民共和国道路交通安全法 第九十六条第一款": [
+      "P043"
+    ],
+    "中华人民共和国道路交通安全法 第二十一条": [
+      "M031"
+    ],
+    "中华人民共和国道路交通安全法 第五十三条第一款、第二款": [
+      "T036"
+    ],
+    "中华人民共和国道路交通安全法 第五十二条": [
+      "T083"
+    ],
+    "中华人民共和国道路交通安全法 第五十六条第一款": [
+      "T046"
+    ],
+    "中华人民共和国道路交通安全法 第八十七条第二款": [
+      "P056"
+    ],
+    "中华人民共和国道路交通安全法 第八十八条": [
+      "P036"
+    ],
+    "中华人民共和国道路交通安全法 第六十八条第一款": [
+      "T085"
+    ],
+    "中华人民共和国道路交通安全法 第六十四条第二款": [
+      "T076"
+    ],
+    "中华人民共和国道路交通安全法 第十一条第二款": [
+      "M032"
+    ],
+    "中华人民共和国道路交通安全法 第十七条": [
+      "M033"
+    ],
+    "中华人民共和国道路交通安全法 第十九条第五款": [
+      "M030"
+    ],
+    "中华人民共和国道路交通安全法 第十九条第四款": [
+      "M029"
+    ],
+    "中华人民共和国道路交通安全法 第十五条第一款": [
+      "M042"
+    ],
+    "中华人民共和国道路交通安全法 第四十七条第一款": [
+      "T034",
+      "T075"
+    ],
+    "中华人民共和国道路交通安全法 第四十七条第二款": [
+      "T035"
+    ],
+    "中华人民共和国道路交通安全法 第四十三条": [
+      "T028"
+    ],
+    "中华人民共和国道路交通安全法 第四十三条第一项": [
+      "T029"
+    ],
+    "中华人民共和国道路交通安全法 第四十三条第三项": [
+      "T079"
+    ],
+    "中华人民共和国道路交通安全法 第四十三条第二项": [
+      "T030"
+    ],
+    "中华人民共和国道路交通安全法 第四十三条第四项": [
+      "T080"
+    ],
+    "中华人民共和国道路交通安全法 第四十二条第一、二款": [
+      "T009"
+    ],
+    "中华人民共和国道路交通安全法 第四十五条第一款": [
+      "T033"
+    ],
+    "中华人民共和国道路交通安全法 第四十六条": [
+      "T037"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第七十九条第一款": [
+      "T051"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第七十九条第二款": [
+      "T082"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第七十八条第一、三款": [
+      "T010",
+      "T059"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第七十八条第三款": [
+      "T060"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第七十条第二款": [
+      "T081"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第三十八条、第五十一条第五项": [
+      "T001"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第三十八条第一款第一项、第五十一条第七项": [
+      "T070"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第三十八条第一款第二项": [
+      "T015"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第三十八条第三款": [
+      "T065"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第三十条第一款": [
+      "T071"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第三十条第一款、第二款": [
+      "T072"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第五十一条第一项": [
+      "T021"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第五十一条第七项": [
+      "T020"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第五十一条第三项": [
+      "T068"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第五十一条第三项、第五十七条第一项": [
+      "T024"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第五十一条第二项、第五十二条": [
+      "T019"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第五十一条第五项": [
+      "T066"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第五十一条第六项": [
+      "T067"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第五十七条第一、二项": [
+      "T027"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第五十三条第一款": [
+      "T003"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第五十三条第三款": [
+      "T006"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第五十三条第二款": [
+      "T022",
+      "T074"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第五十九条第一款": [
+      "T025"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第五十二条第一、二项": [
+      "T069"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第五十二条第二项": [
+      "T005"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第五十八条": [
+      "T026"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第五十四条第二款": [
+      "T056"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第五十条": [
+      "T043"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第八十一条第一款第一至三项": [
+      "T011",
+      "T064"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第八十一条第一款第一项": [
+      "T063"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第八十二条第一项、第四项": [
+      "T052"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第八十二条第二项": [
+      "T054"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第八十二条第五项": [
+      "T055"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第八十二条第四项": [
+      "T053"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第八十条": [
+      "T061",
+      "T062"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第六十一条第一款第三项": [
+      "T086"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第六十一条第一款第四项": [
+      "T087"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第六十一条第三款": [
+      "T088"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第六十三条第二、三项": [
+      "T007"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第六十三条第五项": [
+      "T045"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第六十三条第四项": [
+      "T044"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第六十二条第七项": [
+      "T048"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第六十二条第二项": [
+      "T050"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第六十二条第八项": [
+      "T073"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第六十二条第四项": [
+      "T049"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第六十四条": [
+      "T047"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第六十条": [
+      "T084"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第四十一条": [
+      "T018"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第四十七条": [
+      "T031",
+      "T032"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第四十三条": [
+      "T016"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第四十九条第一款": [
+      "T023"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第四十九条第一款、第二款": [
+      "T042"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第四十二条": [
+      "T014"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第四十五条": [
+      "T012"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第四十五条、第四十六条第四项": [
+      "T058"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第四十五条第一、二项": [
+      "T008",
+      "T057"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第四十五条第一项、第四十六条第一项": [
+      "T004"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第四十八条第三项": [
+      "T040"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第四十八条第二项": [
+      "T039",
+      "T077"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第四十八条第五项": [
+      "T078"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第四十八条第四项": [
+      "T041"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第四十四条第二款": [
+      "T038"
+    ],
+    "中华人民共和国道路交通安全法实施条例 第四十条第二项": [
+      "T017"
+    ],
+    "公路交通标志和标线设置规范 第8.3.2条第1、2项": [
+      "T002"
+    ],
+    "南京市公安局《轻微道路交通事故视频快处知识》 问题 2 第 1 项": [
+      "JS022"
+    ],
+    "南京市公安局《轻微道路交通事故视频快处知识》 问题 3": [
+      "JS006"
+    ],
+    "南京市道路交通安全条例 第三十九条第一项": [
+      "NJ002"
+    ],
+    "南京市道路交通安全条例 第三十九条第九项": [
+      "NJ005"
+    ],
+    "南京市道路交通安全条例 第三十九条第五项": [
+      "NJ001"
+    ],
+    "南京市道路交通安全条例 第三十九条第十二项": [
+      "NJ003"
+    ],
+    "南京市道路交通安全条例 第三十九条第四项": [
+      "NJ004"
+    ],
+    "南京市道路交通安全条例 第四十三条第一项": [
+      "NJ006"
+    ],
+    "南京市道路交通安全条例 第四十二条第二款第二项": [
+      "NJ007"
+    ],
+    "南京市道路交通安全条例 第四十八条第三项": [
+      "NJ008"
+    ],
+    "如何系好安全带？ 第二节“调整安全带”": [
+      "B014"
+    ],
+    "如何系好安全带？ 第四节“确认安全带锁扣已扣”": [
+      "B022"
+    ],
+    "安全提示｜仪表盘这些灯亮了，千万要小心！ “刹车系统故障灯”段": [
+      "B009"
+    ],
+    "安全提示｜仪表盘这些灯亮了，千万要小心！ “发动机故障灯”段": [
+      "B007"
+    ],
+    "安全提示｜仪表盘这些灯亮了，千万要小心！ “安全带指示灯”段": [
+      "B004"
+    ],
+    "安全提示｜仪表盘这些灯亮了，千万要小心！ “机油报警灯”段": [
+      "B006"
+    ],
+    "安全提示｜仪表盘这些灯亮了，千万要小心！ “水温指示灯”段": [
+      "B002"
+    ],
+    "安全提示｜仪表盘这些灯亮了，千万要小心！ “电瓶报警”段": [
+      "B008"
+    ],
+    "安全提示｜仪表盘这些灯亮了，千万要小心！ “胎压报警灯”段": [
+      "B003"
+    ],
+    "安全提示｜仪表盘这些灯亮了，千万要小心！ “车门未关提示灯”段": [
+      "B005"
+    ],
+    "安全气囊≠安全带 正文第1至3段": [
+      "B001"
+    ],
+    "新手上路养成15个开车习惯 行车前“习惯一”第1、2点": [
+      "B021"
+    ],
+    "新手上路养成15个开车习惯 行车前“习惯一”第3点": [
+      "B020"
+    ],
+    "机动车交通事故责任强制保险条例 第三十一条第一款": [
+      "A022"
+    ],
+    "机动车交通事故责任强制保险条例 第二十一条第一款": [
+      "A021"
+    ],
+    "机动车登记规定 第三十七条第一款第一项、第三十八条第一、二款": [
+      "M039"
+    ],
+    "机动车登记规定 第二十三条第七项": [
+      "M035"
+    ],
+    "机动车登记规定 第二十五条第一款": [
+      "M037"
+    ],
+    "机动车登记规定 第二十五条第二款": [
+      "M043"
+    ],
+    "机动车登记规定 第二十六条第三款": [
+      "M041"
+    ],
+    "机动车登记规定 第五十一条第一、二款": [
+      "M044"
+    ],
+    "机动车登记规定 第五十四条第一款": [
+      "M040"
+    ],
+    "机动车登记规定 第十六条第一款第一至三项、第二十二条第一款第一项": [
+      "M036"
+    ],
+    "机动车登记规定 第十六条第一款第一项及第二款、第二十三条第七项": [
+      "M034"
+    ],
+    "机动车登记规定 第四十六条第二项、第四十七条第一款": [
+      "M005"
+    ],
+    "机动车登记规定 第四十四条": [
+      "M038"
+    ],
+    "机动车驾驶证申领和使用规定 第七十七条第一款": [
+      "M026"
+    ],
+    "机动车驾驶证申领和使用规定 第七十五条": [
+      "M024"
+    ],
+    "机动车驾驶证申领和使用规定 第七十六条": [
+      "M002"
+    ],
+    "机动车驾驶证申领和使用规定 第七十六条第一款、第七十七条第二款": [
+      "M025"
+    ],
+    "机动车驾驶证申领和使用规定 第七十四条第一款": [
+      "M023"
+    ],
+    "机动车驾驶证申领和使用规定 第三十九条第三款": [
+      "M014"
+    ],
+    "机动车驾驶证申领和使用规定 第三十八条第一项": [
+      "M013"
+    ],
+    "机动车驾驶证申领和使用规定 第三十条第一款、第七十九条第一款第八项及第三款": [
+      "M028"
+    ],
+    "机动车驾驶证申领和使用规定 第二十三条": [
+      "M012"
+    ],
+    "机动车驾驶证申领和使用规定 第二十二条第二项": [
+      "M011"
+    ],
+    "机动车驾驶证申领和使用规定 第八十一条第一款": [
+      "M022"
+    ],
+    "机动车驾驶证申领和使用规定 第六十一条": [
+      "M003"
+    ],
+    "机动车驾驶证申领和使用规定 第六十三条第一款": [
+      "M001"
+    ],
+    "机动车驾驶证申领和使用规定 第六十九条第三款": [
+      "M027"
+    ],
+    "机动车驾驶证申领和使用规定 第六十九条第二款": [
+      "M004"
+    ],
+    "机动车驾驶证申领和使用规定 第六十条第一款": [
+      "M020"
+    ],
+    "机动车驾驶证申领和使用规定 第十三条、第六十二条": [
+      "M021"
+    ],
+    "机动车驾驶证申领和使用规定 第十五条第一款第二项": [
+      "M010"
+    ],
+    "机动车驾驶证申领和使用规定 第十四条第一项第1目、第一百一十条第二款": [
+      "M006"
+    ],
+    "机动车驾驶证申领和使用规定 第十四条第二项第2目、第一百一十条第二款": [
+      "M008"
+    ],
+    "机动车驾驶证申领和使用规定 第十四条第二项第4目": [
+      "M009"
+    ],
+    "机动车驾驶证申领和使用规定 第十四条第二项第9目": [
+      "M007"
+    ],
+    "机动车驾驶证申领和使用规定 第四十一条第一款": [
+      "M015"
+    ],
+    "机动车驾驶证申领和使用规定 第四十七条第一款": [
+      "M019"
+    ],
+    "机动车驾驶证申领和使用规定 第四十三条第一、二项": [
+      "M017"
+    ],
+    "机动车驾驶证申领和使用规定 第四十二条第一款": [
+      "M016"
+    ],
+    "机动车驾驶证申领和使用规定 第四十六条、第一百一十条第一款": [
+      "M018"
+    ],
+    "江苏省道路交通安全条例 第三十一条第三款": [
+      "JS007"
+    ],
+    "江苏省道路交通安全条例 第三十一条第二、三款": [
+      "JS008"
+    ],
+    "江苏省道路交通安全条例 第三十条第四项": [
+      "JS020"
+    ],
+    "江苏省道路交通安全条例 第五十一条": [
+      "JS011",
+      "JS019"
+    ],
+    "江苏省道路交通安全条例 第五十三条第一款": [
+      "JS013"
+    ],
+    "江苏省道路交通安全条例 第五十九条第二款": [
+      "JS018"
+    ],
+    "江苏省道路交通安全条例 第五十二条第一款": [
+      "JS004"
+    ],
+    "江苏省道路交通安全条例 第五十二条第三款": [
+      "JS012"
+    ],
+    "江苏省道路交通安全条例 第五十二条第二款": [
+      "JS005"
+    ],
+    "江苏省道路交通安全条例 第五十五条第二款": [
+      "JS014"
+    ],
+    "江苏省道路交通安全条例 第五十六条第三款": [
+      "JS017"
+    ],
+    "江苏省道路交通安全条例 第五十六条第二款": [
+      "JS015",
+      "JS016"
+    ],
+    "江苏省道路交通安全条例 第五十条第一项": [
+      "JS010"
+    ],
+    "江苏省道路交通安全条例 第五十条第三项": [
+      "JS003"
+    ],
+    "江苏省道路交通安全条例 第五十条第四项": [
+      "JS001"
+    ],
+    "江苏省道路交通安全条例 第六十四条第二款第三项": [
+      "JS021"
+    ],
+    "江苏省道路交通安全条例 第四十九条": [
+      "JS002"
+    ],
+    "江苏省道路交通安全条例 第四十八条第二款": [
+      "JS009"
+    ],
+    "注意调整座椅和反光镜 避免驾车危险 “调整好座椅后就可以调反光镜了”段": [
+      "B018"
+    ],
+    "自动挡挡位字母代表什么? 第一点“P挡”": [
+      "B016"
+    ],
+    "自动挡挡位字母代表什么? 第一至第四点“P、R、N、D挡”": [
+      "B017"
+    ],
+    "苏州市道路交通安全条例 第三十三条第一项": [
+      "SZ007"
+    ],
+    "苏州市道路交通安全条例 第三十三条第二项": [
+      "SZ002"
+    ],
+    "苏州市道路交通安全条例 第三十五条第一项": [
+      "SZ004"
+    ],
+    "苏州市道路交通安全条例 第三十五条第九项": [
+      "SZ003"
+    ],
+    "苏州市道路交通安全条例 第三十五条第二项": [
+      "SZ006"
+    ],
+    "苏州市道路交通安全条例 第三十五条第六项": [
+      "SZ001"
+    ],
+    "苏州市道路交通安全条例 第三十五条第四项": [
+      "SZ005"
+    ],
+    "苏州市道路交通安全条例 第四十条第五项": [
+      "SZ008"
+    ],
+    "道路交通事故处理程序规定 第一百一十二条第一项": [
+      "A015"
+    ],
+    "道路交通事故处理程序规定 第七十一条第一款、第一百一十二条第五项": [
+      "A018"
+    ],
+    "道路交通事故处理程序规定 第三条第一、二款": [
+      "A004"
+    ],
+    "道路交通事故处理程序规定 第二十一条": [
+      "A003"
+    ],
+    "道路交通事故处理程序规定 第二十条第一款": [
+      "A010"
+    ],
+    "道路交通事故处理程序规定 第二十条第二款": [
+      "A011"
+    ],
+    "道路交通事故处理程序规定 第五十七条": [
+      "A019"
+    ],
+    "道路交通事故处理程序规定 第五十八条第二款": [
+      "A020"
+    ],
+    "道路交通事故处理程序规定 第六十一条第一款、第二款": [
+      "A016"
+    ],
+    "道路交通事故处理程序规定 第六十七条": [
+      "A017"
+    ],
+    "道路交通事故处理程序规定 第六十条第一款第三项": [
+      "A014"
+    ],
+    "道路交通事故处理程序规定 第六十条第一款第二项": [
+      "A013"
+    ],
+    "道路交通事故处理程序规定 第十三条、第十四条第二项": [
+      "A002"
+    ],
+    "道路交通事故处理程序规定 第十三条第一款、第十九条第一款": [
+      "A008"
+    ],
+    "道路交通事故处理程序规定 第十三条第一款第二项、第二款": [
+      "A001"
+    ],
+    "道路交通事故处理程序规定 第十三条第一款第五项、第二款": [
+      "A006"
+    ],
+    "道路交通事故处理程序规定 第十九条第三款": [
+      "A009"
+    ],
+    "道路交通事故处理程序规定 第十五条": [
+      "A005"
+    ],
+    "道路交通事故处理程序规定 第十六条第一款第二、三、四项": [
+      "A007"
+    ],
+    "道路交通事故处理程序规定 第十六条第二款": [
+      "A012"
+    ],
+    "道路交通安全违法行为记分管理办法 第三十一条第二款": [
+      "P034"
+    ],
+    "道路交通安全违法行为记分管理办法 第三十条第一款": [
+      "P035"
+    ],
+    "道路交通安全违法行为记分管理办法 第三条": [
+      "P007"
+    ],
+    "道路交通安全违法行为记分管理办法 第九条第一项、第十条第一项": [
+      "P016"
+    ],
+    "道路交通安全违法行为记分管理办法 第九条第三项、第十条第十一项、第十一条第三项、第八条第六项": [
+      "P013"
+    ],
+    "道路交通安全违法行为记分管理办法 第九条第五项": [
+      "P014"
+    ],
+    "道路交通安全违法行为记分管理办法 第二十七条第一、二款": [
+      "P033"
+    ],
+    "道路交通安全违法行为记分管理办法 第二十二条第一、二款": [
+      "P030"
+    ],
+    "道路交通安全违法行为记分管理办法 第二十五条、第二十六条、第二十七条第一款、第三条": [
+      "P031"
+    ],
+    "道路交通安全违法行为记分管理办法 第二十八条": [
+      "P010"
+    ],
+    "道路交通安全违法行为记分管理办法 第二十六条第三项": [
+      "P032"
+    ],
+    "道路交通安全违法行为记分管理办法 第八条第七项、第三十条第二款": [
+      "P011"
+    ],
+    "道路交通安全违法行为记分管理办法 第八条第三项、第九条第四项、第十一条第十项": [
+      "P002"
+    ],
+    "道路交通安全违法行为记分管理办法 第八条第五项、第九条第二项、第十条第三项、第十一条第二项": [
+      "P059"
+    ],
+    "道路交通安全违法行为记分管理办法 第八条第五项、第十条第三项、第十一条第二项": [
+      "P001"
+    ],
+    "道路交通安全违法行为记分管理办法 第八条第六项": [
+      "P012"
+    ],
+    "道路交通安全违法行为记分管理办法 第八条第六项、第十一条第四项": [
+      "P020"
+    ],
+    "道路交通安全违法行为记分管理办法 第十一条第一项、第十条第一项、第八条第四项": [
+      "P015"
+    ],
+    "道路交通安全违法行为记分管理办法 第十一条第七项、第十二条第四项、第十条第八项": [
+      "P022"
+    ],
+    "道路交通安全违法行为记分管理办法 第十一条第三项、第十条第十一项、第九条第三项": [
+      "P019"
+    ],
+    "道路交通安全违法行为记分管理办法 第十一条第二项、第十条第三项、第九条第二项、第八条第五项": [
+      "P057"
+    ],
+    "道路交通安全违法行为记分管理办法 第十一条第五项": [
+      "P021"
+    ],
+    "道路交通安全违法行为记分管理办法 第十一条第八项": [
+      "P023"
+    ],
+    "道路交通安全违法行为记分管理办法 第十一条第六项": [
+      "P003"
+    ],
+    "道路交通安全违法行为记分管理办法 第十一条第十一项、第十二条第三项": [
+      "P024"
+    ],
+    "道路交通安全违法行为记分管理办法 第十一条第十五项": [
+      "P025"
+    ],
+    "道路交通安全违法行为记分管理办法 第十七条第一款": [
+      "P029"
+    ],
+    "道路交通安全违法行为记分管理办法 第十三条": [
+      "P008"
+    ],
+    "道路交通安全违法行为记分管理办法 第十二条第七项、第十一条第十二项": [
+      "P027"
+    ],
+    "道路交通安全违法行为记分管理办法 第十二条第三项、第十一条第十一项": [
+      "P028"
+    ],
+    "道路交通安全违法行为记分管理办法 第十二条第九项": [
+      "P004"
+    ],
+    "道路交通安全违法行为记分管理办法 第十二条第二项、第八条第六项": [
+      "P060"
+    ],
+    "道路交通安全违法行为记分管理办法 第十二条第四项、第十条第八项、第十一条第四项": [
+      "P026"
+    ],
+    "道路交通安全违法行为记分管理办法 第十五条": [
+      "P006"
+    ],
+    "道路交通安全违法行为记分管理办法 第十六条": [
+      "P005"
+    ],
+    "道路交通安全违法行为记分管理办法 第十四条第一、二款、第三条": [
+      "P009"
+    ],
+    "道路交通安全违法行为记分管理办法 第十条第三项、第十一条第二项、第九条第二项、第八条第五项": [
+      "P058"
+    ],
+    "道路交通安全违法行为记分管理办法 第十条第八项、第十二条第四项": [
+      "P017"
+    ],
+    "道路交通安全违法行为记分管理办法 第十条第十一项": [
+      "P018"
+    ],
+    "驾驶汽车安全第一 教你正确的开车姿势 “眼睛到处看”段": [
+      "B019"
+    ],
+    "驾驶汽车安全第一 教你正确的开车姿势 “身体满座椅”第二段": [
+      "B015"
+    ],
+    "驾驶汽车安全第一 教你正确的开车姿势 “鞋子一定要合适”段": [
+      "B013"
+    ]
+  },
+  "retired": {},
+  "schema": 1,
+  "scope": {
+    "JIANGSU": 22,
+    "NANJING": 8,
+    "NATIONAL": 236,
+    "SUZHOU_CITYWIDE": 8
+  },
+  "version": "20261223.4",
+  "visible": {
+    "KUNSHAN": 266,
+    "NANJING": 266,
+    "both": 258,
+    "unselected": 236
+  }
+}

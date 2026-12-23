@@ -5,6 +5,7 @@ import com.jimmyyuyao.drivinglicensecn.domain.StudyState
 import com.jimmyyuyao.drivinglicensecn.domain.bank.*
 import com.jimmyyuyao.drivinglicensecn.domain.practice.*
 import com.jimmyyuyao.drivinglicensecn.domain.recall.*
+import com.jimmyyuyao.drivinglicensecn.domain.selftest.*
 import com.tencent.kuikly.core.module.Module
 import com.tencent.kuikly.core.annotations.Page
 import com.tencent.kuikly.core.base.*
@@ -45,6 +46,10 @@ internal class StudyHomePage : Pager() {
     private var timer: String? = null
     private var storageTimer: String? = null
     private var listening = false
+    private var clockTimer: String? = null
+    private var visible = false
+    internal var exam by observable(SelfTestSession())
+        private set
     internal var practice by observable(PracticeView())
         private set
     internal var review by observable(ReviewSession())
@@ -57,7 +62,7 @@ internal class StudyHomePage : Pager() {
         super.createExternalModules().orEmpty() + (PracticeModule.NAME to PracticeModule())
 
     private fun syncBack() {
-        val active = state.canGoBack || review.active || practice.screen != Screen.HOME
+        val active = state.canGoBack || exam.active || review.active || practice.screen != Screen.HOME
         if (active == listening) return
         listening = active
         if (active) getBackPressHandler().addCallback(backCallback)
@@ -65,7 +70,7 @@ internal class StudyHomePage : Pager() {
     }
 
     private fun renderPractice(next: PracticeView) {
-        if (next.screen == Screen.QUESTION && next.round != null && next.round?.region != state.region) {
+        if (!exam.active && next.screen == Screen.QUESTION && next.round != null && next.round?.region != state.region) {
             state = state.select(next.round?.region)
         }
         practice = next
@@ -89,20 +94,60 @@ internal class StudyHomePage : Pager() {
     }
 
     internal fun practiceAction(action: PracticeFlow.() -> Unit) {
+        if (exam.active) return
         update { this }
         flow.action()
     }
     internal fun reviewAction(token: Long, change: ReviewSession.(ReviewCatalog) -> ReviewSession) {
         update { this }
-        if (review.epoch != token || practice.screen != Screen.HOME || state.group != null) return
+        if (exam.active || review.epoch != token || practice.screen != Screen.HOME || state.group != null) return
         val source = catalog
         review = review.change(source).normalize(source)
         syncBack()
     }
 
+    internal fun testAction(token: Long, action: TestAction) {
+        if (exam.epoch != token) return
+        if (!exam.active && (practice.screen != Screen.HOME || review.active || state.group != null)) return
+        val now = DateTime.currentTimestamp()
+        state = state.refresh(ChinaDate.today(now))
+        transition(action, now)
+        if (::flow.isInitialized) flow.refresh()
+    }
+
+    private fun transition(action: TestAction, now: Long) {
+        val next = exam.act(action, now, state.region, { day -> state.snapshotOn(day, state.region) })
+        val moved = next.epoch != exam.epoch
+        exam = next
+        if (moved) {
+            stopClock()
+            syncBack()
+        }
+        if (!visible || !next.running || clockTimer != null) return
+        // Refresh at the next second boundary. Time is measured from the deadline, never by callbacks.
+        val delay = (next.deadline - now - (next.remainingSeconds - 1) * 1000L).coerceIn(1L, 1000L)
+        clockTimer = setTimeout(delay.toInt()) {
+            if (visible && exam.epoch == next.epoch && exam.running) {
+                clockTimer = null
+                val tick = DateTime.currentTimestamp()
+                val current = state.refresh(ChinaDate.today(tick))
+                val changedDay = current !== state
+                if (changedDay) state = current
+                transition(TestAction.Tick, tick)
+                if (changedDay && ::flow.isInitialized) flow.refresh()
+            }
+        }
+    }
+
+    private fun stopClock() {
+        clockTimer?.let { clearTimeout(it) }
+        clockTimer = null
+    }
+
     private val backCallback = object : BackPressCallback() {
         override fun handleOnBackPressed() {
             when {
+                exam.active -> testAction(exam.epoch, TestAction.Back)
                 practice.screen != Screen.HOME -> flow.back()
                 review.active -> reviewAction(review.epoch) { back() }
                 else -> update { back() }
@@ -134,8 +179,9 @@ internal class StudyHomePage : Pager() {
     }
 
     internal fun update(action: StudyState.() -> StudyState) {
-        val next = state.refresh(ChinaDate.today(DateTime.currentTimestamp())).action()
-        state = next
+        val now = DateTime.currentTimestamp()
+        state = state.refresh(ChinaDate.today(now)).action()
+        if (exam.active) transition(TestAction.Tick, now)
         if (review.active && practice.screen == Screen.HOME) review = review.normalize(catalog)
         syncBack()
         if (::flow.isInitialized) flow.refresh()
@@ -159,16 +205,21 @@ internal class StudyHomePage : Pager() {
 
     override fun pageDidAppear() {
         super.pageDidAppear()
+        visible = true
         update { this }
         scheduleRefresh()
     }
 
     override fun pageDidDisappear() {
+        visible = false
+        stopClock()
         stopRefresh()
         super.pageDidDisappear()
     }
 
     override fun pageWillDestroy() {
+        visible = false
+        stopClock()
         stopRefresh()
         storageTimer?.let { clearTimeout(it) }
         if (::flow.isInitialized) flow.destroy()
@@ -187,7 +238,9 @@ internal class StudyHomePage : Pager() {
                 val current = page.state
                 val view = page.practice
                 // A late storage acknowledgement must not reset the scroll position of a recall card.
-                if (view.screen == Screen.HOME && page.review.active) {
+                if (page.exam.active) {
+                    listOf(page.pageData.pageViewWidth, page.exam.epoch, page.exam.notice, current.snapshot, current.region)
+                } else if (view.screen == Screen.HOME && page.review.active) {
                     listOf(page.pageData.pageViewWidth, page.review.epoch, page.review.sheet, current.snapshot)
                 } else {
                     listOf(page.pageData.pageViewWidth, current.group, current.category, current.page, current.selected,
@@ -198,7 +251,8 @@ internal class StudyHomePage : Pager() {
             }) {
                 val width = page.pageData.pageViewWidth.coerceIn(280f, 540f)
                 val inset = if (width < 360f) 20f else 24f
-                if (page.practice.screen != Screen.HOME) practiceScreen(page, width, inset)
+                if (page.exam.active) selfTestScreen(page, width, inset)
+                else if (page.practice.screen != Screen.HOME) practiceScreen(page, width, inset)
                 else if (page.review.active) reviewScreen(page, width, inset)
                 else if (page.state.group == null) home(page, width, inset)
                 else bankScreen(page, width, inset)

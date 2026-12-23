@@ -1498,5 +1498,149 @@
     "method": "独立遮答、条款与江苏适用性核对、逐项错因复核，见 docs/review/content.md",
     "sha256": "2647f0e8527cd34c18cb1bd720b4d4a769bc771ef888828ebec119713b5eac5f",
     "status": "accepted"
+  },
+  "T065": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核、原色图与替代描述核对，见 docs/self-test/content.md",
+    "sha256": "ef4c39c33aa43415a24e3df891cff1499c744eda1b728dfb103100a78caa9ca0",
+    "status": "accepted"
+  },
+  "T066": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核、原色图与替代描述核对，见 docs/self-test/content.md",
+    "sha256": "d6400485c00dab0aeaf91e4940a693802233f89f976234fb69204d238d229458",
+    "status": "accepted"
+  },
+  "T067": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核、原色图与替代描述核对，见 docs/self-test/content.md",
+    "sha256": "3c649cfd81a0b4a80ebedf877d983f346ad0d0d3def14fc74e0f403f3b38fbf8",
+    "status": "accepted"
+  },
+  "T068": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核，见 docs/self-test/content.md",
+    "sha256": "f1431772b5d92a90234dcc49553eda815a25fb85e446b2438901e14ce0fbe1e7",
+    "status": "accepted"
+  },
+  "T069": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核，见 docs/self-test/content.md",
+    "sha256": "d3fcbf31f1b592e8fd6234531c421aba41cd7ef99292f6446d795092daa56251",
+    "status": "accepted"
+  },
+  "T070": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核、原色图与替代描述核对，见 docs/self-test/content.md",
+    "sha256": "0e57ae2f15465d34d8601bf8ec202909c81a6b2c6e241b5dc499cf9a99209e08",
+    "status": "accepted"
+  },
+  "T071": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核，见 docs/self-test/content.md",
+    "sha256": "960c0108cec3107199f5768091c4a1a0d881f9a63af935442baf21dc8aeb550f",
+    "status": "accepted"
+  },
+  "T072": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核，见 docs/self-test/content.md",
+    "sha256": "b541b250a18356b7642b9873bd258db0168ff0c913b1b605b84cbf2dcc905801",
+    "status": "accepted"
+  },
+  "T073": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核，见 docs/self-test/content.md",
+    "sha256": "bae8c8ecd9f2a1804d5107d5cd3083a25abc6b483a9c50a19d70faa2b9f06755",
+    "status": "accepted"
+  },
+  "T074": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核、原色图与替代描述核对，见 docs/self-test/content.md",
+    "sha256": "2b57214a9873918260b24dc1d58f3df23957ccf026b65c1b6ef529bf4963b941",
+    "status": "accepted"
+  },
+  "T075": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核，见 docs/self-test/content.md",
+    "sha256": "16fff4ca78acdd42a2527b38f2ba3c3b81ed35cef66132d61ee1ccba6bfd6586",
+    "status": "accepted"
+  },
+  "T076": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核，见 docs/self-test/content.md",
+    "sha256": "49588d70af9ceedc1462e0c7b963d6a8c4628efc13115313abea863fd6a5a66d",
+    "status": "accepted"
+  },
+  "T077": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核、原色图与替代描述核对，见 docs/self-test/content.md",
+    "sha256": "d50f158d52e8bc3dd6ac316ce71a0d7abfcfdd890227b922f5deb93408df96a2",
+    "status": "accepted"
+  },
+  "T078": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核，见 docs/self-test/content.md",
+    "sha256": "a21a513549729eb71dc4d29a1c66879a4a713f62da899c27fe9c6e621fab7894",
+    "status": "accepted"
+  },
+  "T079": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核，见 docs/self-test/content.md",
+    "sha256": "2bddf9139ef521d7bb9e1bfe499a5ac88ff7086ae0940d36d550d75400939c2d",
+    "status": "accepted"
+  },
+  "T080": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核，见 docs/self-test/content.md",
+    "sha256": "4ed337baefa6d64b145f0e25504bcb5fb6b0999e8dc52f653e752b3025408ebc",
+    "status": "accepted"
+  },
+  "T081": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核，见 docs/self-test/content.md",
+    "sha256": "d71c472e049d26f7f9b69666dc4c2841dc544a74f9aee9946db882593617e64f",
+    "status": "accepted"
+  },
+  "T082": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核，见 docs/self-test/content.md",
+    "sha256": "55ae6593118be156a54e3414b3c477017a85549784884905e49f376e46f19cd1",
+    "status": "accepted"
+  },
+  "T083": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核，见 docs/self-test/content.md",
+    "sha256": "790973d6cfaba5ca6efbe4a96e4f9380e365beece850e35a3255661cf8f72a40",
+    "status": "accepted"
+  },
+  "T084": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核，见 docs/self-test/content.md",
+    "sha256": "797698aa7addd1d0997cbe50f05e48512ee8f0c09bc6a90ead674dc8a81be4a9",
+    "status": "accepted"
+  },
+  "T085": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核，见 docs/self-test/content.md",
+    "sha256": "8d4b03836ec87f73c16bebdee5fe0deac5124e7a7b78ce495101fb1db4f62a53",
+    "status": "accepted"
+  },
+  "T086": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核，见 docs/self-test/content.md",
+    "sha256": "9b312e55e8b265afde11361c80be16a1f669094392d99bd2e9570bd53a3ffac5",
+    "status": "accepted"
+  },
+  "T087": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核，见 docs/self-test/content.md",
+    "sha256": "e3691eceb84a7bfb0d9e01f1a5e9b030858270184c6537e2516b8ccd979ddcee",
+    "status": "accepted"
+  },
+  "T088": {
+    "date": "2026-12-23",
+    "method": "独立遮答、两地适用性及错项复核，见 docs/self-test/content.md",
+    "sha256": "a09045a6c0b6c1830253b0eda4821b0a2937e814fd15e42e0575637de84238cc",
+    "status": "accepted"
   }
 }

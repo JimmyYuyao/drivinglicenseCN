@@ -2,22 +2,31 @@
 
 2026-12-23 · 参见[方案取舍](research.md)、[决策记录](../decisions.md)和[练习与复习规则](rules.md)。本机按一个学习者设计。应用不主动上传学习记录，无账户、跨设备合并或完整作答流水。仅改选还没有提交，退出后不保留勾选。
 
-## 用户何时可以放心退出
+## 日常练习何时可以放心退出
 
 建轮、提交、前进、移出失效题和结算都产生一份候选状态。写入后会重新打开文件核对，再显示已确认的反馈或下一步。中断前未收到确认时，重开应用或重试会先读取两份文件。若目标状态已写成，就从该状态继续。仅在确定未写成时才考虑再次提交，答题记录不会因回复迟到而重复增加。设备电源故障、系统清理、卸载重装和系统备份还原均不在保证范围内。
 
+## 限时自测的保存边界
+
+0.5.0 的[限时自测会话](../../shared/src/commonMain/kotlin/com/jimmyyuyao/drivinglicensecn/domain/selftest/SelfTestSession.kt)只在当前页面内存中保存考区、卷长、题序、选择、截止时刻和结果。改选覆盖本卷草稿。交卷后可在本次成绩页和错选、未答题详情间往返。主动放弃、从成绩返回首页、页面重建或进程终止后均无法找回本卷。
+
+切到后台会暂停界面刷新，截止时刻保持不变。回到原页面时按设备时间核对剩余时长，超时按原截止时刻复核整卷后自动交卷。系统时间调快可能提前交卷，回拨到已观测时间之前会中止本卷。交卷后才失效的题只影响回看。详见[计分和失效规则](rules.md#限时自测)。
+
+自测不调用练习提交，不占用未完练习的位置，也不写已练数、错题本或成绩历史。若已完成读回且题库和适用性未变，可在自测前后比较 `practice-a` 与 `practice-b` 的存在状态及字节摘要，两者都应保持原样。换库、跨日或缺图时，练习仍按自身规则清理失效内容，必要时会更新文件。[自测会话测试](../../shared/src/commonTest/kotlin/com/jimmyyuyao/drivinglicensecn/domain/SelfTestTest.kt)覆盖异地未完轮次、迟到的读取回执、记录异常和练习独立清理。
+
 ## 错题本、背诵与升级
 
-0.4.0 沿用 `DLCP1` 和原有两份文件。[错题本](../../shared/src/commonMain/kotlin/com/jimmyyuyao/drivinglicensecn/domain/recall/Review.kt)从有效题和逐题汇总中读取上次判定、累计错次和最近错选，不另存错题副本。错题筛选、页码、背诵位置、是否揭晓及返回路径只保留在当前会话。题库和适用性不变时，查阅、翻卡、查看错因、进入重练设置或取消替换均不写练习文件。换库和跨日复核仍单独执行。读取失败时，普通背诵和题库查阅可用，依赖记录的入口须等待恢复。
+0.5.0 沿用 `DLCP1` 和原有两份文件。[错题本](../../shared/src/commonMain/kotlin/com/jimmyyuyao/drivinglicensecn/domain/recall/Review.kt)从有效题和逐题汇总中读取上次判定、累计错次和最近错选，不另存错题副本。错题筛选、页码、背诵位置、是否揭晓及返回路径只保留在当前会话。题库和适用性不变时，查阅、翻卡、查看错因、进入重练设置或取消替换均不写练习文件。题库可用时，即使读取练习记录失败，也能查阅题库、按范围背诵和做限时自测。依赖记录的入口须等待恢复。
 
-[JournalTest](../../shared/src/commonTest/kotlin/com/jimmyyuyao/drivinglicensecn/domain/JournalTest.kt)用独立构造的 0.3.0 文件验证两条升级路径。样本是南京的全国通行练习，首题 T001 已提交 B 并停在反馈页。
+[JournalTest](../../shared/src/commonTest/kotlin/com/jimmyyuyao/drivinglicensecn/domain/JournalTest.kt)使用两种合成样本。独立构造的 0.3.0 文件中，南京的全国通行练习首题 T001 已提交 B 并停在反馈页。0.4.0 样本从上次新增的 T057、T058 建轮，首题 T057 已提交 A。
 
 | 升级情形 | 共享层恢复结果 |
 | --- | --- |
 | 仅更新应用，题库保持 `20261223.2` | 原文件不变。主动续练后恢复南京、原题序 T001–T010 和 T001 错选 B 的反馈 |
-| 0.3.0 → 0.4.0，题库换成 `20261223.3` | 保存新版本并结束旧轮，提示题库已更新。T001 错次仍为 1，最近错选 B 保留原题库版本。重新开练使用现行题目，未勾选任何选项 |
+| 0.3.0 → 0.5.0，题库从 `20261223.2` 升至 `20261223.4` | 保存新版本并结束旧轮，提示题库已更新。T001 错次仍为 1，最近错选 B 保留原题库版本。重新开练使用现行题目，未勾选任何选项 |
+| 0.4.0 → 0.5.0，题库从 `20261223.3` 升至 `20261223.4` | 旧轮结束，已提交的汇总原样保留。T057 仍可从待重练找到 |
 
-原 238 题的身份均未改变。错题展示时核对题号、修订、范围和选项标识，不按新答案重新判分。跨版本单测使用内存存储，设备覆盖安装和冷启动需另行验证。
+本次保留 0.4.0 的 250 题及其原修订，另加 T065–T088。错题展示时核对题号、修订、范围和选项标识，不按新答案重新判分。跨版本单测使用内存存储，设备覆盖安装和冷启动另行验证。此前 0.3.0 → 0.4.0 换库保留 238 道原题的记录见[第四阶段报告](../review/verification.md)。
 
 ## 两份独立快照
 
@@ -46,6 +55,7 @@
 
 | 样本 | 单份文件 | 单个桥接字段含标记 | 写请求估算 |
 | --- | ---: | ---: | ---: |
+| 0.5.0 的 `JournalTest.fullBankCapacityAndLimit`，274 个题号，每题 9,999,999,999 次作答及错答，另带一轮十题未交 | 29,338 字节 | 39,121 字节 | 约 117,427 字节 |
 | 0.4.0 的 `JournalTest.fullBankCapacityAndLimit`，250 个题号，每题 9,999,999,999 次作答及错答，另带一轮十题未交 | 26,794 字节 | 35,729 字节 | 约 107,251 字节 |
 | 同版按格式复算，250 行、14 字符题号、18 字符版本、10 位修订、19 位计数、苏州全市范围、十题已交 | 53,749 字节 | 71,669 字节 | 约 215,071 字节 |
 | 0.3.0 历史测试，238 个题号，同等次数及未交轮次 | 25,522 字节 | 34,033 字节 | 约 102,163 字节 |
@@ -56,7 +66,7 @@
 
 ## 复现验证
 
-从仓库根目录运行 `python scripts/check_entries.py` 及 `python -m unittest discover -s scripts -p test_check_entries.py`，检查名称、注册及 iOS 目标。通过 `.\gradlew.bat -p checks test --tests "*JournalTest"` 核对编解码和假存储，报告在 checks/build/test-results/test。静态检查无法证明原生模块能被调用。
+从仓库根目录运行 `python scripts/check_entries.py` 及 `python -m unittest discover -s scripts -p test_check_entries.py`，检查名称、注册及 iOS 目标。通过 `.\gradlew.bat -p checks test --tests "*JournalTest" --tests "*SelfTestTest"` 核对编解码、假存储和自测隔离，报告在 checks/build/test-results/test。静态检查无法证明原生模块能被调用。
 
 在[已核对序列号的 Android 测试实例](../android.md)中执行如下 PowerShell 命令。先确认 `$adb` 指向 Android SDK 的 adb.exe，`$serial` 为专用模拟器，测试会重启被测应用进程。
 
@@ -69,4 +79,4 @@
 
 [Android 设备文件测试](../../androidApp/src/androidTest/java/com/jimmyyuyao/drivinglicensecn/PracticeStorageChecks.kt)使用全新缓存子目录和合成内容，未指向用户练习文件。覆盖首次读取、中文换行、128 KiB 边界、超限、空文件、短数据替换长数据、无效目录、不同槽冲突、后台写入顺序及主线程回调。
 
-0.3.0 在雷电 9.5.39.0、Android 9 上取得 `PracticeStorageChecks PASS (160 ms)`，该版最终调试包复跑为 359 ms。这是整组设备测试的耗时，验证同进程文件重新打开及原生回执。应用桥接和杀进程恢复见[第三阶段实测](verification.md)。0.4.0 的设备验证单列在[第四阶段验证记录](../review/verification.md)。
+0.3.0 在雷电 9.5.39.0、Android 9 上取得 `PracticeStorageChecks PASS (160 ms)`，该版最终调试包复跑为 359 ms。这是整组设备测试的耗时，验证同进程文件重新打开及原生回执。应用桥接和杀进程恢复见[第三阶段实测](verification.md)。0.4.0 的设备验证见[第四阶段验证记录](../review/verification.md)。0.5.0 的升级、自测和设备文件核对见[第五阶段验证记录](../self-test/verification.md)。

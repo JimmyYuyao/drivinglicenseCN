@@ -142,6 +142,7 @@ internal fun Panel.practiceEntry(p: StudyHomePage) {
                 }
             }
             reviewEntry(p, data != null)
+            selfTestEntry(p)
             View { attr { height(22f) } }
             divider(p)
         }
@@ -337,7 +338,11 @@ private fun Panel.question(p: StudyHomePage, v: PracticeView, w: Float) {
         vif({ item.media == null || p.practice.loaded }) {
             heading(p, item.stem, 21f, 16f)
             View { attr { height(8f) } }
-            for (option in item.options) choice(p, v, option)
+            for (option in item.options) {
+                answerChoice(p, option, { p.practice.choice == option.id }) {
+                    p.practiceAction { select(v.epoch, option.id) }
+                }
+            }
             action(p, "提交答案", enabled = { p.practice.canSubmit }) { submit(v.epoch) }
         }
     }
@@ -374,9 +379,10 @@ private fun Panel.scene(p: StudyHomePage, v: PracticeView, item: BankItem, width
     }
 }
 
-private fun Panel.choice(p: StudyHomePage, v: PracticeView, option: BankOption) {
+internal fun Panel.answerChoice(
+    p: StudyHomePage, option: BankOption, selected: () -> Boolean, choose: () -> Unit,
+) {
     val letter = option.id.uppercase()
-    fun selected() = p.practice.choice == option.id
     View {
         attr {
             flexDirectionRow(); alignItemsCenter(); marginTop(10f)
@@ -387,7 +393,7 @@ private fun Panel.choice(p: StudyHomePage, v: PracticeView, option: BankOption) 
             accessibilityRole(AccessibilityRole.BUTTON)
             accessibility("$letter　${option.text}" + if (selected()) "，已选中" else "")
         }
-        event { click { p.practiceAction { select(v.epoch, option.id) } } }
+        event { click { choose() } }
         View {
             attr {
                 size(30f, 30f); borderRadius(15f); marginRight(12f); allCenter()

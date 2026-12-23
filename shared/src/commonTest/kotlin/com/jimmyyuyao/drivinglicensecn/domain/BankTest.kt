@@ -25,17 +25,17 @@ class BankTest {
         val cn = ids(null)
         val nj = ids(ExamRegion.NANJING)
         val ks = ids(ExamRegion.KUNSHAN)
-        assertEquals(250, items.size)
-        assertEquals(212, cn.size)
-        assertEquals(234, (nj intersect ks).size)
-        assertEquals(242, nj.size)
-        assertEquals(242, ks.size)
+        assertEquals(274, items.size)
+        assertEquals(236, cn.size)
+        assertEquals(258, (nj intersect ks).size)
+        assertEquals(266, nj.size)
+        assertEquals(266, ks.size)
         assertEquals(items.map { it.id }.toSet(), nj union ks)
         assertEquals((1..8).map { "SZ00$it" }.toSet(), ks - nj)
         assertEquals((1..8).map { "NJ00$it" }.toSet(), nj - ks)
         assertEquals((1..22).map { "JS" + it.toString().padStart(3, '0') }.toSet(), (nj intersect ks) - cn)
         assertTrue(cn.all { it in nj && it in ks })
-        assertEquals(12, items.count { it.media != null })
+        assertEquals(18, items.count { it.media != null })
         assertTrue(items.all { it.answer.mistake == null && it.options.count { opt -> opt.mistake == null } == 1 })
     }
 
@@ -44,7 +44,7 @@ class BankTest {
         val previous = mapOf("M" to 44, "T" to 56, "P" to 56, "A" to 22, "B" to 22).flatMap { (prefix, count) ->
             (1..count).map { prefix + it.toString().padStart(3, '0') }
         }.toSet()
-        val traffic = (57..64).map { "T0$it" }
+        val traffic = (57..88).map { "T0$it" }
         val penalty = (57..60).map { "P0$it" }
         assertEquals(emptySet(), previous - current.keys)
         assertEquals((traffic + penalty).toSet(), current.keys - previous)
@@ -53,6 +53,33 @@ class BankTest {
             assertEquals(1, item.revision)
             assertEquals(if (id in traffic) "通行" else "处罚", item.category)
         }
+    }
+
+    @Test fun newScenesHaveOriginalMediaAndAreAvailableInBothExamRegions() {
+        val items = PublishedBank.items
+        val ids = (65..88).map { "T0$it" }
+        val batch = items.filter { it.id in ids }
+        assertEquals(10, batch.count { it.options.size == 2 })
+        assertEquals(14, batch.count { it.options.size == 4 })
+        assertEquals(52, batch.sumOf { it.options.size - 1 })
+        assertEquals(586, items.sumOf { it.options.size - 1 })
+        assertEquals(setOf("T065", "T066", "T067", "T070", "T074", "T077"),
+            batch.filter { it.media != null }.map { it.id }.toSet())
+        for (region in ExamRegion.entries) {
+            val current = BankIndex.load(PublishedBank.version, PublishedBank.asOf, items)
+                .query(PublishedBank.asOf, region)
+            assertTrue(batch.all { current.find(it.ref(current.version)) == it })
+        }
+    }
+
+    @Test fun timedSnapshotChecksTheDeadlineWithoutRevivingMissingPictures() {
+        val old = first.copy(until = "2026-12-24")
+        val picture = nanjing.copy(media = "assets://bank/NJ.png", alt = "场景")
+        val state = session(old, picture).select(ExamRegion.NANJING)
+            .imageFailed(picture.media!!).refresh("2026-12-24")
+        assertTrue(state.snapshot.items.isEmpty())
+        assertEquals(listOf(old), state.snapshotOn(today, ExamRegion.NANJING).items)
+        assertSame(state.snapshot, state.snapshotOn("2026-12-24", ExamRegion.NANJING))
     }
 
     @Test fun onlyCommonSubjectOneInitialBothVehicles() {

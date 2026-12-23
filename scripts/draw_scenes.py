@@ -1,4 +1,5 @@
 """Draw the project's schematic road scenes from primitives. Optional author tool: Pillow."""
+from argparse import ArgumentParser
 from math import cos, sin, pi
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -30,13 +31,14 @@ def arrow(x, y, color=PAINT, up=True):
     line([(x-17,y-6*dy), (x,y-26*dy), (x+17,y-6*dy)], color, 7)
 
 
-def car(x,y,paint=ORANGE,angle=0):
+def car(x,y,paint=ORANGE,angle=0,scale=1):
     def piece(a,b,c,d,color,r=0):
         def rotate(h,v):
-            return x+round(h*cos(angle)-v*sin(angle)), y+round(h*sin(angle)+v*cos(angle))
+            return (x+round(scale*(h*cos(angle)-v*sin(angle))),
+                    y+round(scale*(h*sin(angle)+v*cos(angle))))
         left,top=rotate(a,b)
         right,bottom=rotate(c,d)
-        rect(min(left,right),min(top,bottom),max(left,right),max(top,bottom),color,r)
+        rect(min(left,right),min(top,bottom),max(left,right),max(top,bottom),color,r*scale)
     piece(-46,-78,46,86,"#455468",21)
     for t in (-50,32):
         piece(-46,t,46,t+24,"#23344a",5)
@@ -89,6 +91,8 @@ def light(x,y,active=0):
 
 
 def save(key):
+    if selected and key not in selected:
+        return
     OUT.mkdir(exist_ok=True,parents=True)
     image.resize((W,H),Image.Resampling.LANCZOS).save(OUT / (key+".png"),optimize=True)
 
@@ -254,6 +258,133 @@ def extra():
     save("T056")
 
 
+def street(top, bottom, left=None, right=None):
+    """Plan view. The paving outside the road is a sidewalk, with no edge paint."""
+    lawn()
+    paving = "#eaf1f5"
+    rect(0, top-20, W, bottom+20, paving)
+    if left is not None:
+        rect(left-20, 0, right+20, H, paving)
+        rect(left, 0, right, H, PAVEMENT)
+    rect(0, top, W, bottom, PAVEMENT)
+
+
+def zebra(x, y, count):
+    for i in range(count):
+        rect(x, y+i*36, x+114, y+i*36+19, PAINT)
+
+
+def intended_turn(x, y, radius, end, direction):
+    # Both vehicles' intentions use the same colour. These are not pavement arrows.
+    path = [(x, y+24)]
+    for i in range(25):
+        theta = i*pi/48
+        path.append((x+direction*radius*(1-cos(theta)), y-radius*sin(theta)))
+    finish = y-radius
+    path.append((end, finish))
+    line(path, "#ffedac", 8)
+    line([(end-22*direction, finish-21), (end, finish),
+          (end-22*direction, finish+21)], "#ffedac", 8)
+
+
+def right_turn_pedestrian():
+    street(43, 276, 206, 532)
+    zebra(595, 60, 6)
+    rect(740, 56, 750, 151, PAINT)
+    rect(376, 311, 519, 321, PAINT)
+    car(448, 434)
+    intended_turn(448, 270, 71, 570, 1)
+    # Walking figure over the crossing, distinct from the signal and car.
+    circ(653, 158, 17, "#122f49")
+    line([(653, 180), (653, 216)], "#044d80", 19)
+    line([(624, 204), (651, 180), (680, 203)], "#044d80", 11)
+    for sign in (-1, 1):
+        line([(653, 209), (653+sign*20, 244)], "#122f49", 11)
+    light(818, 32)
+    save("T065")
+
+
+def unmarked_stop():
+    street(90, 288, 307, 659)
+    car(569, 433)
+    arrow(569, 208, "#ffedac")
+    light(787, 54)
+    save("T066")
+
+
+def waiting_in_line():
+    street(10, 123, 301, 640)
+    rect(480, 141, 627, 151, PAINT)
+    car(553, 248, BLUE)
+    car(553, 442)
+    arrow(553, 75, "#ffedac")
+    light(762, 33)
+    save("T067")
+
+
+def left_turn():
+    street(182, 352, 242, 640)
+    rect(254, 166, 434, 174, PAINT)
+    rect(448, 361, 628, 369, PAINT)
+    car(540, 455, scale=0.84)
+    car(341, 81, BLUE, pi, scale=0.84)
+    intended_turn(540, 304, 77, 398, -1)
+    arrow(341, 258, "#ffedac", up=False)
+    light(775, 67, 2)
+    save("T070")
+
+
+def queue_at_crossing():
+    street(96, 440)
+    zebra(344, 113, 9)
+    rect(292, 278, 304, 428, PAINT)
+    rect(498, 108, 510, 258, PAINT)
+    car(185, 355, ORANGE, pi/2)
+    for x in (577, 794):
+        car(x, 355, BLUE, pi/2)
+    save("T074")
+
+
+def alongside_obstruction():
+    street(92, 448)
+    rect(307, 273, 617, 448, "#e1a75e", 5)
+    for x in (309, 578):
+        rect(x, 276, x+36, 445, "#e66229", 4)
+        for y in range(289, 433, 40):
+            line([(x+6, y+14), (x+30, y)], PAINT, 10)
+    car(456, 182, ORANGE, pi/2)
+    car(833, 182, BLUE, -pi/2)
+    for x, d in ((580, 1), (704, -1)):
+        line([(x-d*21, 182), (x+d*20, 182)], "#ffedac", 7)
+        line([(x+d*3, 164), (x+d*21, 182), (x+d*3, 200)], "#ffedac", 7)
+    save("T077")
+
+
+selected = set()
+new_scenes = {
+    "T065": right_turn_pedestrian,
+    "T066": unmarked_stop,
+    "T067": waiting_in_line,
+    "T070": left_turn,
+    "T074": queue_at_crossing,
+    "T077": alongside_obstruction,
+}
 if __name__ == "__main__":
-    pilot()
-    extra()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("ids", nargs="*", help="Only render these question IDs (default: all)")
+    parser.add_argument("--output", type=Path, default=OUT, help="Directory for the generated PNG files")
+    args = parser.parse_args()
+    OUT = args.output
+    selected = set(args.ids)
+    batches = [(pilot, {"T001", "T002"}),
+               (extra, {"JS001", "JS004", "T003", "T005", "T017", "T018",
+                        "T034", "T039", "T044", "T056"})]
+    unknown = selected.difference(new_scenes, *(keys for _, keys in batches))
+    if unknown:
+        parser.error("unknown question IDs: " + ", ".join(sorted(unknown)))
+    for draw, keys in batches:
+        if not selected or selected & keys:
+            draw()
+    for key, draw in new_scenes.items():
+        if not selected or key in selected:
+            draw()

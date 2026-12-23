@@ -80,6 +80,24 @@ class JournalTest {
         assertEquals(1L, flow.view.progress?.serial)
     }
 
+    @Test fun migratingFrom040KeepsMistakesFromTheLastExpansion() {
+        val v4 = "20261223.3"
+        val old = BankIndex.load(v4, "2026-12-23", PublishedBank.items.filter { it.id in listOf("T057", "T058") })
+            .query("2026-12-23", null)
+        val before = Practice(v4).start(old, null, Filter(), Mode.NEW, 1)
+        val answered = before.submit(old, 1, before.round!!.current, "a", true)
+        val disk = Memory(Slots(b = RecordFormat.encode(Checkpoint(2, answered))))
+        val current = BankIndex.load(version, PublishedBank.asOf, PublishedBank.items)
+        val flow = PracticeFlow(disk, version, { current.query(PublishedBank.asOf, it) }) {}
+        flow.load()
+        assertNull(flow.view.round)
+        assertContains(flow.view.notice, "原轮次已结束")
+        val saved = RecordFormat.recover(disk.files, version).current.progress
+        assertEquals(version, saved.version)
+        assertEquals(answered.records, saved.records)
+        assertEquals(listOf("T057"), saved.candidates(bank, Filter(), Mode.REVIEW).map { it.id })
+    }
+
     @Test fun feedbackAndNextRestoreAcrossRestart() {
         val disk = Memory()
         for (state in listOf(first, answered, next)) {
@@ -160,7 +178,7 @@ class JournalTest {
         }
         val point = Checkpoint(count * rows.size + 1, first.copy(records = rows, serial = count * rows.size))
         val data = RecordFormat.encode(point)
-        assertEquals(250, rows.size)
+        assertEquals(274, rows.size)
         println("${rows.size} records: ${data.encodeToByteArray().size} bytes")
         assertEquals(point, RecordFormat.recover(Slots(data), version).current)
         val oversized = (1..2000).associate { i ->

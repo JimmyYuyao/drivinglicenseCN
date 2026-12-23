@@ -250,5 +250,131 @@
     },
     "name": "T056.png",
     "sha256": "fda606ec957d5982d9e1ce35af828b83ba0364c4c6d22f71029462891bd91873"
+  },
+  "T065": {
+    "alt": "橙车准备右转，圆形信号灯为红色。转入道路的人行横道上有一名行人正在过街。",
+    "standard": "实施条例第三十八条。圆形红灯、右转方向和横道上的行人。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-23",
+      "evidence": "scripts/draw_scenes.py 原创道路情境示意图 T065"
+    },
+    "name": "T065.png",
+    "sha256": "6f8c9d498299849ab3002630adc8184e3c0d1e9dec22c3217237af85662cf856"
+  },
+  "T066": {
+    "alt": "橙车准备直行，圆形信号灯为红色。前方路口没有停止线或人行横道，橙车尚在路口外。",
+    "standard": "实施条例第五十一条第五项。无停止线时的路口范围。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-23",
+      "evidence": "scripts/draw_scenes.py 原创道路情境示意图 T066"
+    },
+    "name": "T066.png",
+    "sha256": "2e8622caa270e719b3ac2cf91be0e214cea99b6d42c810c2a920b16b697a2966"
+  },
+  "T067": {
+    "alt": "圆形信号灯为红色，蓝车在停止线前等待直行，橙车在同一车道的蓝车之后。",
+    "standard": "实施条例第五十一条第六项。同车道前后位置与放行信号。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-23",
+      "evidence": "scripts/draw_scenes.py 原创道路情境示意图 T067"
+    },
+    "name": "T067.png",
+    "sha256": "62906b61a42f98d9b70be6098a2c305a19062a8666d2d0769292ed9b9c18363c"
+  },
+  "T070": {
+    "alt": "圆形信号灯为绿色，橙车准备左转，对向蓝车准备直行，两车行进方向相交。",
+    "standard": "实施条例第三十八条、第五十一条第七项。圆形绿灯下对向直行与左转。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-23",
+      "evidence": "scripts/draw_scenes.py 原创道路情境示意图 T070"
+    },
+    "name": "T070.png",
+    "sha256": "9c8474ba8f53c5fe85b23ecee3d021572d5561b20d30d86ed568603be5eaa7ed"
+  },
+  "T074": {
+    "alt": "橙车朝右行驶，前方两辆蓝车排队，队尾与人行横道之间的空隙短于一辆车。横道上无人。",
+    "standard": "实施条例第五十三条第二款。队尾与人行横道的相对位置。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-23",
+      "evidence": "scripts/draw_scenes.py 原创道路情境示意图 T074"
+    },
+    "name": "T074.png",
+    "sha256": "c141c116a8390c41d74eb27679a044400adc8988e02eaab7dec5ce71cc615b59"
+  },
+  "T077": {
+    "alt": "道路没有中心线。橙车向右行驶，已在本侧障碍物旁的窄段内，对向蓝车在窄段以外。",
+    "standard": "实施条例第四十八条第二项、江苏条例第五十二条。障碍、已驶入的橙车和未进入的蓝车。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-23",
+      "evidence": "scripts/draw_scenes.py 原创道路情境示意图 T077"
+    },
+    "name": "T077.png",
+    "sha256": "1dce7415e4d3db8f48741940e0b0799ec4bd23229c5051127984218b4e06e3fa"
   }
 }

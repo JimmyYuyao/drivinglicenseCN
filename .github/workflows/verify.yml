@@ -29,10 +29,14 @@ jobs:
         env:
           BASE_COMMIT: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
         run: |
+          python3 -m venv "$RUNNER_TEMP/bank-tools"
+          source "$RUNNER_TEMP/bank-tools/bin/activate"
+          python3 -m pip install --only-binary=:all: Pillow==13.0.0
           python3 -m unittest discover -s scripts
           python3 scripts/check_entries.py
           python3 scripts/question_bank.py check --base "$BASE_COMMIT"
           python3 scripts/recall.py check
+          python3 scripts/self_test_bank.py
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -48,6 +52,7 @@ jobs:
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.JournalTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.PracticeFlowTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.ReviewTest.xml
+          test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.SelfTestTest.xml
       - name: Check Android SDK 34
         run: |
           if [[ ! -f "$ANDROID_HOME/platforms/android-34/android.jar" || ! -x "$ANDROID_HOME/build-tools/34.0.0/aapt2" ]]; then

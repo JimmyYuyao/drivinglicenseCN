@@ -40,8 +40,11 @@ data class StudyState(
     val canGoBack get() = group != null
     val cover = if (night) "assets://home/jiangsu-night.png" else "assets://home/jiangsu.png"
 
-    fun snapshotFor(region: ExamRegion?) =
-        if (region == this.region) snapshot else bank.query(day, region, missing)
+    fun snapshotFor(region: ExamRegion?) = snapshotOn(day, region)
+
+    // A background test can expire before the day on which the app becomes visible again.
+    fun snapshotOn(day: String, region: ExamRegion?) =
+        if (day == this.day && region == this.region) snapshot else bank.query(day, region, missing)
 
     fun select(region: ExamRegion?): StudyState =
         if (region == this.region) this else home().copy(region = region)
