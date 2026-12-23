@@ -56,3 +56,15 @@ Test-Path (Join-Path $env:OHOS_SDK_HOME 'native\sysroot')
 ## 题库原生验收
 
 `:shared:stageOhosAssets` 同步整个共享资源目录，包含 resfile/bank 的 12 张题图。该输出目录仅存生成资源，手工维护的图片应放回共享源目录。核对文件清单与摘要，再打 HAP 并在设备上检查 resourceDir/bank 可枚举。进入全国通行题 T001，断网查看大图，展开解析并切换明暗。通过手势依次返回题目、目录、首页。核对昆山分组与江苏共用内容。Windows 上共享编译和资源校验通过，因缺少 OHOS SDK 未生成 libshared.so 或 HAP。
+
+## 离线练习的文件与回执
+
+[Index.ets](../ohosApp/entry/src/main/ets/pages/Index.ets) 从当前 Ability 上下文取得应用沙箱 `filesDir`，由 [StudyRuntime.ets](../ohosApp/entry/src/main/ets/kuikly/StudyRuntime.ets) 在自定义模块表注册 [KRPracticeModule](../ohosApp/entry/src/main/ets/kuikly/KRPracticeModule.ets)。固定的 practice-a、practice-b 文件与包内题库资源分开，不能由页面参数指定路径。应用不主动传输学习数据，系统备份和设备迁移行为需在目标系统单独验证。
+
+按 [Kuikly 2.22.0 模块约定](https://github.com/Tencent-TDS/KuiklyUI/blob/2.22.0/docs/DevGuide/expand-native-api.md)，异步模块从 UI 线程接收调用，实例共用串行 Promise 队列。使用 [fileIo](https://github.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-core-file-kit/js-apis-file-fs.md) 的异步接口。仅文件明确不存在时解释为缺失。写前核对两个文件的全部字节，截断并写入非活跃的那份，核对完整写入长度，执行 fsync 并关闭文件，然后重新读取两份。短写和异常时不得报告成功。桥接字节使用 [Base64Helper](https://github.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-arkts/js-apis-util.md)。
+
+1. 在完整 SDK 中构建并验证 ArkTS 类型、原生模式注册和首次无文件回执。确认页面不会在文件 I/O 时失去响应。
+2. 断网建立一轮练习，先在待作答阶段退出，再从反馈页结束进程后进入，核对题位、选项与已练数。切换页面及前后台，验证销毁后旧回执不更新新页。
+3. 在隔离应用及合成记录中模拟写入中断、目录不可访问和过新格式，核对[回退与阻止写入规则](practice/storage.md)。只记录步骤、结果与耗时，不打印文件内容。
+
+当前已对照 2.22.0 公开接口并执行静态绑定检查。缺少完整鸿蒙 SDK，尚未验证 ArkTS 编译、HAP、回执顺序、实际文件及进程重启。

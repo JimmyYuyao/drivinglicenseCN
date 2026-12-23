@@ -70,3 +70,15 @@ test -s "$APP/home/jiangsu.png" && test -s "$APP/home/jiangsu-night.png" && echo
 ## 题库原生验收
 
 在已安装的 App 内核对资源根目录下的 bank 子目录和发行清单中的 12 张 PNG，避免资源目录扁平化。宿主读取该目录的文件列表并传给共享页，缺少的题图会导致相应题被移出可用集合。断网打开 T001，轻点看大图，检查返回、展开解释、后台恢复和明暗切换。用小屏机型复核长题、分类筛选和滚动。Windows 已成功生成包含两个目录的 Pod 描述与占位框架，实际 CocoaPods 安装、编译和设备验证仍需 macOS。
+
+## 离线练习的文件与回执
+
+按 [Kuikly 2.22.0 原生扩展](https://github.com/Tencent-TDS/KuiklyUI/blob/2.22.0/docs/DevGuide/expand-native-api.md)约定，[KRPracticeModule.m](../iosApp/iosApp/KRPracticeModule.m) 中的 Objective-C 类名和方法名必须与共享模块一致。该文件加入 iosApp 目标的 Compile Sources，由运行时按类名找到。检查 `KRBaseModule` 头文件、`KR_PARAM_KEY`、`KR_CALLBACK_KEY` 和 `transact:`，不能只看项目导航器中的文件名。
+
+应用在 `Library/Application Support/Practice/` 中保留 [practice-a 和 practice-b](practice/storage.md)。目录请求[排除备份](https://developer.apple.com/documentation/foundation/urlresourcekey/isexcludedfrombackupkey?language=objc)。进程内串行队列执行文件读写，检查 [NSData 原子写入](https://developer.apple.com/documentation/foundation/nsdata/writingoptions/atomic)的返回结果，再读取两份并核对，主线程向仍存在的模块回复。目录、属性、权限或读取失败应保留数据，禁用继续写入。
+
+1. 在 macOS 构建并安装调试包，确认运行时可找到 `KRPracticeModule`。开一轮通行专项，提交并看到反馈，验证后台文件访问不阻塞主线程。
+2. 在测试模拟器运行 `xcrun simctl terminate "$UDID" com.jimmyyuyao.drivinglicensecn` 再启动。确认首页未预选城市，主动继续后恢复原考区、题位、反馈与计数。切换系统主题和前后台，不能重复计数。
+3. 在 Xcode 仅核对练习目录的备份排除属性、文件个数和长度，不采集用户答案。用独立测试容器和合成记录验证单份截断、权限错误和两份都损坏时的处理。
+
+Windows 目前只完成源码、Xcode 引用和静态入口检查，尚未验证 Objective-C 编译、运行时注册、文件保护、备份属性、异步回执与重启恢复。

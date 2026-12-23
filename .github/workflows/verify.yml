@@ -43,6 +43,9 @@ jobs:
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.RegionsTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.StudyStateTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.BankTest.xml
+          test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.PracticeTest.xml
+          test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.JournalTest.xml
+          test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.PracticeFlowTest.xml
       - name: Check Android SDK 34
         run: |
           if [[ ! -f "$ANDROID_HOME/platforms/android-34/android.jar" || ! -x "$ANDROID_HOME/build-tools/34.0.0/aapt2" ]]; then

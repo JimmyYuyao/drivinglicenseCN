@@ -34,3 +34,7 @@
 ## 第二阶段
 
 本页保留第一阶段的数据。最新的题库、三端接入及设备复测记录见[第二阶段验证报告](question-bank/verification.md)。
+
+## 后续阶段
+
+题库编写和验证见[第二阶段报告](question-bank/verification.md)。0.3.0 的练习、断网升级、存储异常及分平台验证见[第三阶段报告](practice/verification.md)。

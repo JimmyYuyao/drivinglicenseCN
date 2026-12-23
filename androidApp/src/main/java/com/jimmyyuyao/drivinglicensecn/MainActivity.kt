@@ -7,12 +7,19 @@ import android.widget.FrameLayout
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
+import com.tencent.kuikly.core.render.android.IKuiklyRenderExport
 import com.tencent.kuikly.core.render.android.adapter.KuiklyRenderAdapterManager
 import com.tencent.kuikly.core.render.android.expand.KuiklyRenderViewBaseDelegator
 import com.tencent.kuikly.core.render.android.expand.KuiklyRenderViewBaseDelegatorDelegate
 
 class MainActivity : AppCompatActivity(), KuiklyRenderViewBaseDelegatorDelegate {
     private val render = KuiklyRenderViewBaseDelegator(this)
+
+    override fun registerExternalModule(kuiklyRenderExport: IKuiklyRenderExport) {
+        super.registerExternalModule(kuiklyRenderExport)
+        val app = applicationContext
+        kuiklyRenderExport.moduleExport("KRPracticeModule") { KRPracticeModule(app) }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

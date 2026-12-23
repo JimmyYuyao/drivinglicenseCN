@@ -13,6 +13,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = Path("content/question-bank")
+ANDROID_BUILD = Path("androidApp/build.gradle.kts")
 ASSETS = Path("shared/src/commonMain/assets/bank")
 GEN = Path("shared/src/commonMain/kotlin/com/jimmyyuyao/drivinglicensecn/domain/bank/generated/PublishedBank.kt")
 SCOPE = {"JS": "JIANGSU", "NJ": "NANJING", "SZ": "SUZHOU_CITYWIDE", "KS": "KUNSHAN"}
@@ -301,17 +302,55 @@ def verify_apk(path, images):
 
 
 def verify_history(root, base):
-    require(re.fullmatch(r"[0-9a-f]{40}", base), "baseline commit required")
-    if base != "0" * 40:
-        result = subprocess.run(["git", "diff", "--no-renames", "--diff-filter=DMRT", "--quiet",
-                                 base, "--", (DATA / "releases").as_posix()], cwd=root)
-        require(result.returncode == 0, "published history changed or unavailable")
+    require(re.fullmatch(r"[0-9a-f]{40}", base) and base != "0" * 40, "baseline commit required")
+    kind = subprocess.run(["git", "cat-file", "-t", base], cwd=root, capture_output=True)
+    require(kind.returncode == 0 and kind.stdout.strip() == b"commit", "baseline commit unavailable")
+    result = subprocess.run(["git", "diff", "--no-renames", "--diff-filter=DMRT", "--quiet",
+                             base, "--", (DATA / "releases").as_posix()], cwd=root, stderr=subprocess.PIPE)
+    require(result.returncode != 1, "published history changed")
+    require(result.returncode == 0, "baseline unavailable")
 
 
-def run(root, mode, apk=None):
+def baseline_file(root, base, path):
+    result = subprocess.run(["git", "show", f"{base}:{path.as_posix()}"], cwd=root, capture_output=True)
+    require(result.returncode == 0, "baseline file unavailable")
+    return result.stdout.decode("utf-8")
+
+
+def version_code(gradle):
+    # Only one literal assignment is supported. Do not match a commented-out value.
+    values = re.findall(r"^[ \t]*versionCode[ \t]*=(.*)$", gradle, re.MULTILINE)
+    require(len(values) == 1, "expected one Android versionCode")
+    value = values[0].split("//", 1)[0].strip()
+    require(re.fullmatch(r"[1-9][0-9]*", value), "invalid Android versionCode")
+    return int(value)
+
+
+def verify_build(root, config, frozen, base):
+    current = version_code((root / ANDROID_BUILD).read_text(encoding="utf-8"))
+    first = config["androidCode"]
+    require(type(first) is int and first > 0, "invalid androidCode")
+    require(current >= first, "Android versionCode below bank's first build")
+    new_release = not frozen
+    if base is not None:
+        baseline = json.loads(baseline_file(root, base, DATA / "release.json"))
+        prior = version_code(baseline_file(root, base, ANDROID_BUILD))
+        require(current >= prior, "Android versionCode regression")
+        require(version(config["version"]) >= version(baseline["version"]), "bank version regression")
+        if config["version"] != baseline["version"]:
+            # A new manifest can already exist in a checked-out PR or push.
+            require(current > prior, "new bank requires a newer Android versionCode")
+            new_release = True
+    if new_release:
+        require(current == first, "bank's first build must match Android versionCode")
+
+
+def run(root, mode, apk=None, base=None):
     directory = root / DATA
     config = read(directory / "release.json")
     version(config["version"])
+    if base is not None:
+        verify_history(root, base)
     items, similar = load_items(root, config)
     if mode == "inspect":
         for key, x in items.items():
@@ -319,12 +358,10 @@ def run(root, mode, apk=None):
         for group in similar:
             print("Review similar:", ",".join(group))
         return
+    path = directory / "releases" / (config["version"] + ".json")
+    verify_build(root, config, path.is_file(), base)
     prev = previous_release(directory, config)
     manifest, code = publish(root, config, items, prev)
-    build_file = (root / "androidApp/build.gradle.kts").read_text(encoding="utf-8")
-    require(re.search(r'\bversionCode\s*=\s*' + str(config["androidCode"]) + r'\b', build_file),
-            "Android versionCode")
-    path = directory / "releases" / (config["version"] + ".json")
     if path.exists():
         require(path.read_bytes() == encode(manifest), "release frozen, issue a new version")
     if apk:
@@ -345,12 +382,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=["inspect", "build", "check"], default="check", nargs="?")
     parser.add_argument("--apk", type=Path)
-    parser.add_argument("--base", help="reject edits to previously committed release manifests")
+    parser.add_argument("--base", help="check build numbers and frozen manifests against a trusted commit SHA")
     args = parser.parse_args()
     try:
-        if args.base:
-            verify_history(ROOT, args.base)
-        run(ROOT, args.mode, args.apk)
+        run(ROOT, args.mode, args.apk, args.base)
     except (ValueError, KeyError, IndexError, OSError, TypeError, AttributeError) as error:
         print(str(error) if type(error) is ValueError else "Invalid source or missing file", file=sys.stderr)
         sys.exit(1)

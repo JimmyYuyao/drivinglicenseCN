@@ -6,7 +6,7 @@
 
 | 文件 | 如何编辑 |
 | --- | --- |
-| `release.json` | 输入文件白名单、科目 1、初领、C1/C2 交集、核查日、内容版本、Android 构建号、前版、撤回原因、缺口和覆盖门槛。目标数组依次为全库、南京、两地交集、昆山、未选 |
+| `release.json` | 输入文件白名单、科目 1、初领、C1/C2 交集、核查日、内容版本、首发 Android 构建号、前版、撤回原因、缺口和覆盖门槛。目标数组依次为全库、南京、两地交集、昆山、未选 |
 | 输入 JSON | `sources` 的键仅在文件内有效。写明发布机构的原文 URL、文件标题、版本和适用起日。`questions` 中用 `source` 和 `article` 指向具体条款。发布方可从原文链接和文号复核。科普提示采用发表日期 |
 | `rights.json` | 本项目自编题干、选项与解析的共同创作声明。每题通过摘要绑定这三项记录。需要单独授权的内容不能套用，先评审新数据和发布渠道 |
 | `media.json` | 题号对应同名 PNG、替代说明、核图依据、创作声明和 SHA-256。源图在 shared/src/commonMain/assets/bank，按实际发行清单一对一核验，未引用文件也会阻断构建 |
@@ -19,11 +19,30 @@
 
 自第二版起，题干、每个标识对应的选项文本和正确选项 ID 一并固化进 identity 摘要，已发行题文或选项语义变化须另起新号。若只需在编辑源中对调前两项，用 `choiceIds` 明确指定原标识顺序，例如 `bacd`，同时递增修订、重新审核。题目首次录入时默认 `abcd` 或 `ab`。CI 用 `check --base` 对比基线提交，拒绝删除或修改既有发行清单。更新覆盖目标后同步调整 BankTest 的真实题库断言和 BankViews.kt 的首页覆盖提示。
 
+## 应用升级和题库换版
+
+`androidCode` 记录首次搭载该题库的 Android 构建号。题库冻结后此值保持不变。应用的当前构建号来自 [Android 配置](../../androidApp/build.gradle.kts)中的单行正整数 `versionCode`。
+
+| 操作 | 应用构建号 | 题库与检查 |
+| --- | --- | --- |
+| 只更新应用 | 例如从 3 升至 4 | 保留 20261223.2 及首发号 3，原题、审核记录、题图和生成代码不变。复用同一版本时允许重复检查，构建号不得低于首发号或基线 |
+| 发布新题库 | 以构建 4 为基线，下一次至少为 5 | 递增内容版本，首发号必须与当次应用构建号相等。保留既有清单并追加本次清单 |
+
+在仓库根目录用 PowerShell 执行。先确认本地跟踪的 `origin/main` 为本次变更前的可信提交，若已切换基线，应改用已核实的旧提交号。
+
+```powershell
+$base = git rev-parse origin/main
+python scripts/question_bank.py check
+python scripts/question_bank.py check --base $base
+```
+
+本地直接 `check` 核对生成结果、清单链和首发号下限。新清单首次生成时也会检查首发号相等。带 `--base` 额外检查相对基线的两个版本、首次发行关系和既有清单不可变，即使新清单已经生成也会检查。基线必须是本地可读取的完整 Git 提交号，且包含应用及题库配置。CI 取拉取请求的目标提交、推送前的提交或手动运行的当前提交。手动对同一提交检查只能证明可重复性，不能替代与升级前的比较。
+
 ## 编审、构建、回退
 
 1. 内容维护者每周查阅主管部门及标准平台，每月和发版前完整复核来源表。出现修订、纠错或权利变化，按清单 `references` 找出所有关联题并核对题图、选项和解析。草案先观察。`from` 含当日，`until` 为首个失效日，统一按北京时间取所有依据与许可的交集。
 2. 增加合格的自编条目。优先从限定条件不同的考点出发。遮住答案和解析独立解题，再复看理由和干扰项。核查题目唯一解、时效和地区例外，按条文逐组比对近义题。急救知识未获专业审校前不得纳入。合成测试只用临时目录。
 3. 用 `python scripts/question_bank.py inspect` 获取待审摘要和同条文提示。来源、图片或内容变化后，由复核者确认再写审核记录。使用 `python scripts/draw_scenes.py` 可从原创几何图元重绘示意图，需要 Pillow，仅用于维护原图，构建使用已审核 PNG。不同 Pillow 版本的渲染差异也要重新核图。
 4. 确定更高的 `YYYYMMDD.N` 与对应的应用构建号，`previous` 指向最近清单。更正文案应增加 `revision`。改变答案、关键条件或范围则新增题号并在 `retire` 给旧题登记 `reason` 和可选 `replacement`。删去退役题、对应的现行审核和不再使用的图。
-5. 运行 `python scripts/question_bank.py build` 生成当前完整清单和共享 Kotlin 源码，再运行 `python scripts/question_bank.py check` 比对。仅在编审完成后冻结新版本。用 `python -m unittest discover -s scripts` 验证失败路径。编译后执行 `python scripts/question_bank.py check --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk`。核对新增、修订、撤回、分组覆盖及本地截图。
+5. 运行 `python scripts/question_bank.py build --base $base` 生成当前完整清单和共享 Kotlin 源码，再运行 `python scripts/question_bank.py check --base $base` 比对。仅在编审完成后冻结新版本。用 `python -m unittest discover -s scripts` 验证失败路径。编译后执行 `python scripts/question_bank.py check --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk`。核对新增、修订、撤回、分组覆盖及本地截图。
 6. 更新失败时保留合格版本，不混装新旧图片。若发现严重错误先停发。需要以旧版为底稿时，从最新清单往前核对更正和退役，按当日有效性重审，递增应用和内容版本重新发包。已退役的 ID 不得再用。离线设备只知道预置失效日，临时勘误需更新应用。暂不提供网络更新。

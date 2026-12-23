@@ -15,7 +15,7 @@ private typealias Container = ViewContainer<*, *>
 private val ContentScope.displayName: String
     get() = if (this == ContentScope.SUZHOU_CITYWIDE) "苏州全市（含昆山）" else label
 
-private fun Container.caption(page: StudyHomePage, value: String, gap: Float = 0f) {
+internal fun Container.caption(page: StudyHomePage, value: String, gap: Float = 0f) {
     Text {
         attr {
             text(value)
@@ -28,7 +28,7 @@ private fun Container.caption(page: StudyHomePage, value: String, gap: Float = 0
     }
 }
 
-private fun Container.divider(page: StudyHomePage) {
+internal fun Container.divider(page: StudyHomePage) {
     View { attr { height(1f); backgroundColor(page.colors.edge) } }
 }
 
@@ -45,15 +45,16 @@ internal fun Container.bankDirectory(page: StudyHomePage) {
             attr { marginTop(24f); marginBottom(14f) }
             Text {
                 attr {
-                    text(state.bankStatus)
-                    accessibility(state.bankStatus)
+                    val label = if (snapshot.status == BankStatus.AVAILABLE) "查阅题库" else state.bankStatus
+                    text(label)
+                    accessibility(label)
                     fontSize(20f)
                     fontWeightBold()
                     color(page.colors.ink)
                 }
             }
             if (snapshot.status == BankStatus.AVAILABLE) {
-                val hint = if (state.region == null) "选择考试地后可查看地方题。" else "按适用范围查看题目和解析。"
+                val hint = if (state.region == null) "选择考试地后可查看地方题。" else "查阅不计入练习。"
                 caption(page, "非官方学习题。$hint", 5f)
                 View { attr { height(12f) } }
                 ContentScope.entries.forEach { scope ->
@@ -393,6 +394,10 @@ private fun Container.explanation(page: StudyHomePage, item: BankItem) {
     }
     View { attr { height(22f) } }
     divider(page)
+    referenceInfo(page, item)
+}
+
+internal fun Container.referenceInfo(page: StudyHomePage, item: BankItem) {
     caption(page, "考点　" + item.topic, 16f)
     caption(page, "考查范围　" + item.scope.label, 4f)
     item.jurisdiction?.let { caption(page, "规则适用　$it", 4f) }
@@ -400,7 +405,7 @@ private fun Container.explanation(page: StudyHomePage, item: BankItem) {
     caption(page, "复核于 ${item.reviewed}　修订 ${item.revision}", 4f)
 }
 
-private fun Container.paragraph(page: StudyHomePage, value: String, option: String? = null) {
+internal fun Container.paragraph(page: StudyHomePage, value: String, option: String? = null) {
     View {
         attr { marginTop(10f); flexDirectionRow() }
         if (option != null) {

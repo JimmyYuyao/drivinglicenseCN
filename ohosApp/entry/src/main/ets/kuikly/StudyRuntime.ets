@@ -6,6 +6,7 @@ import {
   KuiklyNativeManager
 } from '@kuikly-open/render';
 import nativeEntry from 'libentry.so';
+import { KRPracticeModule } from './KRPracticeModule';
 
 class StudyRuntime extends KuiklyNativeManager {
   protected loadNative(): number {
@@ -16,6 +17,8 @@ class StudyRuntime extends KuiklyNativeManager {
 export const runtime = new StudyRuntime();
 
 export class StudyDelegate extends IKuiklyViewDelegate {
+  filesDir: string = '';
+
   // Kuikly registers and releases the environment callback for this delegate.
   onConfigurationUpdate(config: Configuration): void {
     super.onConfigurationUpdate(config);
@@ -33,6 +36,8 @@ export class StudyDelegate extends IKuiklyViewDelegate {
   }
 
   getCustomRenderModuleCreatorRegisterMap(): Map<string, KRRenderModuleExportCreator> {
-    return new Map<string, KRRenderModuleExportCreator>();
+    const modules = new Map<string, KRRenderModuleExportCreator>();
+    modules.set('KRPracticeModule', () => new KRPracticeModule(this.filesDir));
+    return modules;
   }
 }

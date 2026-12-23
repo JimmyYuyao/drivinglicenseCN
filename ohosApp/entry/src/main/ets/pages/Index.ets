@@ -15,6 +15,7 @@ struct Index {
   aboutToAppear(): void {
     const context = this.getUIContext().getHostContext() as common.UIAbilityContext | undefined;
     const mode = context?.config.colorMode;
+    this.delegate.filesDir = context?.filesDir ?? '';
     this.initialNightMode = mode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK;
     if (context) {
       try {

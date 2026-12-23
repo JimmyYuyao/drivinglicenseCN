@@ -3,6 +3,8 @@ package com.jimmyyuyao.drivinglicensecn
 import com.jimmyyuyao.drivinglicensecn.domain.ExamRegion
 import com.jimmyyuyao.drivinglicensecn.domain.StudyState
 import com.jimmyyuyao.drivinglicensecn.domain.bank.*
+import com.jimmyyuyao.drivinglicensecn.domain.practice.*
+import com.tencent.kuikly.core.module.Module
 import com.tencent.kuikly.core.annotations.Page
 import com.tencent.kuikly.core.base.*
 import com.tencent.kuikly.core.base.attr.AccessibilityRole
@@ -40,8 +42,49 @@ internal class StudyHomePage : Pager() {
     internal val colors get() = if (state.night) nightColors else dayColors
     internal var loaded by observable("")
     private var timer: String? = null
+    private var storageTimer: String? = null
+    private var listening = false
+    internal var practice by observable(PracticeView())
+        private set
+    internal lateinit var flow: PracticeFlow
+        private set
+
+    override fun createExternalModules(): Map<String, Module> =
+        super.createExternalModules().orEmpty() + (PracticeModule.NAME to PracticeModule())
+
+    private fun syncBack() {
+        val active = state.canGoBack || practice.screen != Screen.HOME
+        if (active == listening) return
+        listening = active
+        if (active) getBackPressHandler().addCallback(backCallback)
+        else getBackPressHandler().removeCallback(backCallback)
+    }
+
+    private fun renderPractice(next: PracticeView) {
+        if (next.screen == Screen.QUESTION && next.round != null && next.round?.region != state.region) {
+            state = state.select(next.round?.region)
+        }
+        practice = next
+        if (!next.busy) {
+            storageTimer?.let { clearTimeout(it) }
+            storageTimer = null
+        } else if (storageTimer == null) {
+            storageTimer = setTimeout(8000) {
+                storageTimer = null
+                flow.timeout()
+            }
+        }
+        syncBack()
+    }
+
+    internal fun practiceAction(action: PracticeFlow.() -> Unit) {
+        update { this }
+        flow.action()
+    }
     private val backCallback = object : BackPressCallback() {
-        override fun handleOnBackPressed() = update { back() }
+        override fun handleOnBackPressed() {
+            if (practice.screen != Screen.HOME) flow.back() else update { back() }
+        }
     }
 
     override fun created() {
@@ -56,16 +99,22 @@ internal class StudyHomePage : Pager() {
             day = ChinaDate.today(DateTime.currentTimestamp()),
             missing = library.missingAssets(files),
         )
+        val store = getModule<PracticeModule>(PracticeModule.NAME)
+        if (store != null) {
+            flow = PracticeFlow(store, PublishedBank.version, { state.snapshotFor(it) }, ::renderPractice)
+            renderPractice(practice)
+            flow.load()
+        } else {
+            practice = PracticeView(busy = false, notice = "当前设备无法保存练习，请先查阅题库。")
+        }
         scheduleRefresh()
     }
 
     internal fun update(action: StudyState.() -> StudyState) {
         val next = state.refresh(ChinaDate.today(DateTime.currentTimestamp())).action()
-        if (next.canGoBack != state.canGoBack) {
-            if (next.canGoBack) getBackPressHandler().addCallback(backCallback)
-            else getBackPressHandler().removeCallback(backCallback)
-        }
         state = next
+        syncBack()
+        if (::flow.isInitialized) flow.refresh()
     }
 
     private fun stopRefresh() {
@@ -97,6 +146,8 @@ internal class StudyHomePage : Pager() {
 
     override fun pageWillDestroy() {
         stopRefresh()
+        storageTimer?.let { clearTimeout(it) }
+        if (::flow.isInitialized) flow.destroy()
         super.pageWillDestroy()
     }
 
@@ -110,11 +161,16 @@ internal class StudyHomePage : Pager() {
             attr { backgroundColor(page.colors.paper) }
             vbind({
                 val current = page.state
-                listOf(page.pageData.pageViewWidth, current.group, current.category, current.page, current.selected, current.enlarged)
+                val view = page.practice
+                listOf(page.pageData.pageViewWidth, current.group, current.category, current.page, current.selected,
+                    current.enlarged, view.screen, view.epoch, view.ref, view.problem, view.notice,
+                    if (view.screen == Screen.HOME) null else current.snapshot,
+                    if (view.screen == Screen.QUESTION) view.round?.queue else null)
             }) {
                 val width = page.pageData.pageViewWidth.coerceIn(280f, 540f)
                 val inset = if (width < 360f) 20f else 24f
-                if (page.state.group == null) home(page, width, inset)
+                if (page.practice.screen != Screen.HOME) practiceScreen(page, width, inset)
+                else if (page.state.group == null) home(page, width, inset)
                 else bankScreen(page, width, inset)
             }
         }
@@ -148,6 +204,7 @@ internal class StudyHomePage : Pager() {
                             cityButton(page, ExamRegion.NANJING)
                             cityButton(page, ExamRegion.KUNSHAN)
                         }
+                        practiceEntry(page)
                         bankDirectory(page)
                     }
                 }

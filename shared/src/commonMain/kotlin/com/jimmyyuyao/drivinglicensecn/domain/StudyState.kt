@@ -40,7 +40,10 @@ data class StudyState(
     val canGoBack get() = group != null
     val cover = if (night) "assets://home/jiangsu-night.png" else "assets://home/jiangsu.png"
 
-    fun select(region: ExamRegion): StudyState =
+    fun snapshotFor(region: ExamRegion?) =
+        if (region == this.region) snapshot else bank.query(day, region, missing)
+
+    fun select(region: ExamRegion?): StudyState =
         if (region == this.region) this else home().copy(region = region)
 
     fun withAppearance(night: Boolean): StudyState = if (this.night == night) this else copy(night = night)

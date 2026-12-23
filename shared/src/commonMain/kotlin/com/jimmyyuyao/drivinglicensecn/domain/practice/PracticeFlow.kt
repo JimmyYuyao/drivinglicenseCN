@@ -1,0 +1,225 @@
+package com.jimmyyuyao.drivinglicensecn.domain.practice
+
+import com.jimmyyuyao.drivinglicensecn.domain.ExamRegion
+import com.jimmyyuyao.drivinglicensecn.domain.bank.*
+
+enum class Screen { HOME, SETUP, REPLACE, QUESTION, RESULT, REVIEW }
+
+data class PracticeView(
+    val progress: Practice? = null,
+    val screen: Screen = Screen.HOME,
+    val mode: Mode = Mode.NEW,
+    val filter: Filter = Filter(),
+    val choice: String? = null,
+    val loaded: Boolean = false,
+    val zoom: Boolean = false,
+    val details: Boolean = false,
+    val result: Round? = null,
+    val review: Attempt? = null,
+    val busy: Boolean = true,
+    val problem: Boolean = false,
+    val notice: String = "",
+    val epoch: Long = 0,
+) {
+    val round get() = progress?.round
+    val ready get() = !busy && !problem && progress != null
+    val ref get() = when (screen) {
+        Screen.QUESTION -> round?.current
+        Screen.REVIEW -> review?.ref
+        else -> null
+    }
+    val feedback get() = when (screen) {
+        Screen.QUESTION -> round?.takeIf { it.feedback }?.answers?.lastOrNull()
+        Screen.REVIEW -> review
+        else -> null
+    }
+    val canSubmit get() = screen == Screen.QUESTION && ready && feedback == null && choice != null
+}
+
+/** Coordinates navigation and storage. Only a confirmed snapshot may change visible results. */
+class PracticeFlow(
+    store: PracticeStore,
+    version: String,
+    private val bank: (ExamRegion?) -> BankSnapshot,
+    private val changed: (PracticeView) -> Unit,
+) {
+    private val journal = PracticeJournal(store, version)
+    var view = PracticeView()
+        private set
+    private var pending: PracticeView? = null
+
+    private fun show(next: PracticeView) {
+        if (next == view) return
+        view = next
+        changed(next)
+    }
+
+    private fun PracticeView.move(screen: Screen, message: String = "") =
+        copy(screen = screen, choice = null, loaded = false, zoom = false, details = false,
+            result = null, review = null, notice = message, epoch = epoch + 1)
+
+    fun destroy() = journal.cancel()
+
+    fun timeout() {
+        if (!journal.busy) return
+        journal.cancel()
+        failed()
+    }
+
+    private fun failed() {
+        show(view.copy(busy = false, problem = true, notice = if (pending == null)
+            "暂时读不到练习记录。你仍可查阅题库。" else "尚未确认保存。请重试，核对上次进度。"))
+    }
+
+    fun load() {
+        if (journal.busy) return
+        show(view.copy(busy = true, problem = false, notice = ""))
+        journal.load { ok ->
+            if (!ok) return@load failed()
+            val recovered = journal.recovery!!
+            val saved = recovered.current.progress
+            val waiting = pending
+            pending = null
+            val restored = when {
+                waiting?.progress == saved -> waiting
+                view.progress == saved -> view.copy(notice = "已核对进度，上一步尚未保存，请重新操作。")
+                else -> view.move(Screen.HOME)
+            }
+            val note = if (recovered.rolledBack) "已恢复上一份记录，最近一步可能需要重做。" else restored.notice
+            show(restored.copy(progress = saved, busy = false, problem = false, notice = note))
+            refresh()
+        }
+    }
+
+    private fun save(target: PracticeView) {
+        val candidate = target.progress ?: return
+        if (!view.ready || candidate == view.progress) return
+        pending = target
+        show(view.copy(busy = true, notice = ""))
+        journal.save(candidate) { ok ->
+            if (!ok) failed() else {
+                pending = null
+                show(target.copy(busy = false, problem = false))
+                refresh()
+            }
+        }
+    }
+
+    fun refresh() {
+        if (!view.ready) return
+        val state = view.progress ?: return
+        val review = view.review
+        if (view.screen == Screen.REVIEW && review != null && bank(view.result?.region).find(review.ref) == null) {
+            show(view.move(Screen.RESULT, "这道题已不可用。").copy(result = view.result))
+            return
+        }
+        val active = state.round
+        val snapshot = bank(active?.region)
+        val next = state.reconcile(snapshot)
+        if (next == state) return
+        val message = if (state.version != next.version) "题库已更新，原轮次已结束。未改题的进度仍保留。"
+            else "已移除暂不可用的题目，不计为答错。"
+        val updated = view.copy(progress = next)
+        val target = when {
+            view.screen == Screen.REPLACE && next.round == null -> updated.move(Screen.SETUP, message)
+            view.screen != Screen.QUESTION -> updated.copy(notice = message)
+            next.round == null -> updated.move(Screen.RESULT, message).copy(result = active)
+            next.round.current == active?.current -> updated.copy(notice = message)
+            else -> updated.move(Screen.QUESTION, message)
+        }
+        save(target)
+    }
+
+    fun setup(mode: Mode = Mode.NEW) {
+        if (view.ready) show(view.move(Screen.SETUP).copy(mode = mode, filter = Filter()))
+    }
+
+    fun configure(filter: Filter, mode: Mode) {
+        if (view.ready && view.screen == Screen.SETUP) show(view.copy(filter = filter, mode = mode, notice = ""))
+    }
+
+    fun start(region: ExamRegion?, confirm: Boolean = false) {
+        if (confirm != (view.screen == Screen.REPLACE)) return
+        if (!view.ready || view.screen !in listOf(Screen.SETUP, Screen.REPLACE)) return
+        val state = view.progress!!
+        val pool = bank(region)
+        if (state.candidates(pool, view.filter, view.mode).isEmpty()) {
+            show(view.move(Screen.SETUP, "这个范围暂时没有可练的题目。"))
+            return
+        }
+        if (state.round != null && view.screen != Screen.REPLACE) {
+            show(view.move(Screen.REPLACE))
+            return
+        }
+        val next = state.start(pool, region, view.filter, view.mode, journal.recovery!!.current.generation + 1,
+            replace = view.screen == Screen.REPLACE)
+        if (next != state) save(view.move(Screen.QUESTION).copy(progress = next))
+    }
+
+    fun resume() {
+        refresh()
+        if (view.ready && view.screen == Screen.HOME && view.round != null) show(view.move(Screen.QUESTION))
+    }
+
+    fun select(epoch: Long, option: String) {
+        val active = view.round ?: return
+        if (!view.ready || epoch != view.epoch || view.screen != Screen.QUESTION || active.feedback || view.zoom) return
+        val item = bank(active.region).find(active.current) ?: return
+        if ((item.media == null || view.loaded) && item.options.any { it.id == option }) show(view.copy(choice = option))
+    }
+
+    fun submit(epoch: Long) {
+        val state = view.progress ?: return
+        val r = state.round ?: return
+        if (!view.canSubmit || view.epoch != epoch || view.zoom) return
+        val next = state.submit(bank(r.region), r.id, r.current, view.choice!!, view.loaded)
+        if (next != state) save(view.move(Screen.QUESTION).copy(progress = next))
+    }
+
+    fun advance(epoch: Long) {
+        if (view.screen != Screen.QUESTION || view.epoch != epoch || !view.ready || view.zoom) return
+        val state = view.progress ?: return
+        val r = state.round ?: return
+        val next = state.advance(r.id, r.current)
+        if (next == state) return
+        val destination = if (next.round == null) view.move(Screen.RESULT).copy(result = r)
+            else view.move(Screen.QUESTION)
+        save(destination.copy(progress = next))
+    }
+
+    fun review(attempt: Attempt) {
+        val result = view.result ?: return
+        if (view.screen == Screen.RESULT && attempt in result.answers && !attempt.correct &&
+            bank(result.region).find(attempt.ref) != null) {
+            show(view.move(Screen.REVIEW).copy(result = result, review = attempt))
+        }
+    }
+
+    fun image(epoch: Long, ref: BankRef) {
+        if (view.epoch == epoch && view.ref == ref) show(view.copy(loaded = true))
+    }
+
+    fun zoom(epoch: Long) {
+        if (view.epoch == epoch && view.loaded && view.ready)
+            show(view.copy(zoom = true, epoch = epoch + 1))
+    }
+
+    fun details(epoch: Long) {
+        if (view.ready && view.epoch == epoch && view.feedback != null) show(view.copy(details = !view.details))
+    }
+
+    fun back() {
+        if (view.busy) return
+        if (view.problem) {
+            pending = null
+            show(view.move(Screen.HOME, "请先核对保存状态，再继续练习。"))
+            return
+        }
+        show(when {
+            view.zoom -> view.copy(zoom = false, epoch = view.epoch + 1)
+            view.screen == Screen.REVIEW -> view.move(Screen.RESULT).copy(result = view.result)
+            view.screen == Screen.REPLACE -> view.move(Screen.SETUP)
+            else -> view.move(Screen.HOME)
+        })
+    }
+}

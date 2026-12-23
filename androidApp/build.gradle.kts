@@ -9,9 +9,10 @@ android {
     defaultConfig {
         applicationId = "com.jimmyyuyao.drivinglicensecn"
         minSdk = 23
+        testInstrumentationRunner = "com.jimmyyuyao.drivinglicensecn.PracticeStorageChecks"
         targetSdk = 34
-        versionCode = 3
-        versionName = "0.2.0"
+        versionCode = 4
+        versionName = "0.3.0"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

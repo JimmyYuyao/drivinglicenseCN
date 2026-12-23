@@ -34,7 +34,28 @@ class CandidateTest(unittest.TestCase):
         self.write("release", self.config)
         app = self.root / "androidApp"
         app.mkdir()
-        (app / "build.gradle.kts").write_text("versionCode = 1")
+        self.set_version_code(1)
+
+    def set_version_code(self, number):
+        (self.root / qb.ANDROID_BUILD).write_text(f"versionCode = {number}\n", encoding="utf-8")
+
+    def git(self, *args):
+        return subprocess.check_output(["git", "-c", "core.autocrlf=false", *args],
+                                       cwd=self.root, text=True).strip()
+
+    def commit_fixture(self):
+        self.git("add", ".")
+        self.git("-c", "user.name=test", "-c", "user.email=test@example.invalid", "commit", "-qm", "snapshot")
+        return self.git("rev-parse", "HEAD")
+
+    def initial_release(self):
+        self.config["androidCode"] = 3
+        self.write("release", self.config)
+        self.set_version_code(3)
+        self.approve_fixture()
+        qb.run(self.root, "build")
+        self.git("init", "-q")
+        return self.commit_fixture()
 
     def write(self, name, data):
         (self.dir / (name + ".json")).write_bytes(qb.encode(data))
@@ -195,23 +216,71 @@ class CandidateTest(unittest.TestCase):
             self.load()
 
     def test_committed_history_is_append_only(self):
-        def git(*args):
-            return subprocess.check_output(["git", *args], cwd=self.root, text=True).strip()
-        git("init", "-q")
+        baseline = self.initial_release()
         path = self.dir / "releases/20260101.1.json"
-        path.parent.mkdir()
-        path.write_text("{}")
-        git("add", "content")
-        git("-c", "user.name=test", "-c", "user.email=test@example.invalid", "commit", "-qm", "snapshot")
-        baseline = git("rev-parse", "HEAD")
         path.with_name("20260101.2.json").write_text("{}")
         qb.verify_history(self.root, baseline)
         path.write_text('{"retired":{}}')
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, "published history changed"):
             qb.verify_history(self.root, baseline)
         path.unlink()
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, "published history changed"):
             qb.verify_history(self.root, baseline)
+
+    def test_application_upgrade_preserves_the_frozen_bank(self):
+        baseline = self.initial_release()
+        self.set_version_code(4)
+        qb.run(self.root, "check")
+        qb.run(self.root, "build", base=baseline)
+        self.assertEqual(self.git("diff", "--name-only"), qb.ANDROID_BUILD.as_posix())
+        upgraded = self.commit_fixture()
+        qb.run(self.root, "check", base=upgraded)
+        self.set_version_code(3)
+        with self.assertRaisesRegex(ValueError, "versionCode regression"):
+            qb.run(self.root, "check", base=upgraded)
+        self.set_version_code(2)
+        with self.assertRaisesRegex(ValueError, "below bank's first build"):
+            qb.run(self.root, "check")
+
+    def test_new_bank_needs_its_own_first_build(self):
+        self.initial_release()
+        self.set_version_code(4)
+        baseline = self.commit_fixture()
+        self.config.update(previous="20260101.1", version="20260101.2", androidCode=4)
+        self.write("release", self.config)
+        new_path = self.dir / "releases/20260101.2.json"
+        with self.assertRaisesRegex(ValueError, "newer Android versionCode"):
+            qb.run(self.root, "build", base=baseline)
+        self.set_version_code(5)
+        with self.assertRaisesRegex(ValueError, "must match"):
+            qb.run(self.root, "build")
+        self.assertFalse(new_path.exists())
+        self.config.update(androidCode=5)
+        self.write("release", self.config)
+        qb.run(self.root, "build", base=baseline)
+        published = self.commit_fixture()
+        qb.run(self.root, "check", base=baseline)
+        qb.run(self.root, "check", base=published)
+        self.set_version_code(6)
+        with self.assertRaisesRegex(ValueError, "must match"):
+            qb.run(self.root, "check", base=baseline)
+        qb.run(self.root, "check", base=published)
+        self.write("release", dict(self.config, version="20260101.1", previous=None, androidCode=3))
+        with self.assertRaisesRegex(ValueError, "bank version regression"):
+            qb.run(self.root, "check", base=published)
+
+    def test_invalid_or_missing_baseline_rejected(self):
+        self.initial_release()
+        for invalid in ("", "HEAD", "0" * 40, "f" * 40, self.git("rev-parse", "HEAD^{tree}")):
+            with self.subTest(base=invalid), self.assertRaisesRegex(ValueError, "baseline"):
+                qb.run(self.root, "check", base=invalid)
+
+    def test_version_code_must_be_unambiguous(self):
+        self.assertEqual(qb.version_code("// versionCode = 9\n    versionCode = 4 // current"), 4)
+        for value in ("// versionCode = 4", "versionCode = 4\nversionCode=3", "versionCode = 4 - 1",
+                      "versionCode=0", "versionCode=-3"):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "versionCode"):
+                qb.version_code(value)
 
 
 if __name__ == "__main__":
