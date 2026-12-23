@@ -44,5 +44,32 @@ python scripts/question_bank.py check --base $base
 2. 增加合格的自编条目。优先从限定条件不同的考点出发。遮住答案和解析独立解题，再复看理由和干扰项。核查题目唯一解、时效和地区例外，按条文逐组比对近义题。急救知识未获专业审校前不得纳入。合成测试只用临时目录。
 3. 用 `python scripts/question_bank.py inspect` 获取待审摘要和同条文提示。来源、图片或内容变化后，由复核者确认再写审核记录。使用 `python scripts/draw_scenes.py` 可从原创几何图元重绘示意图，需要 Pillow，仅用于维护原图，构建使用已审核 PNG。不同 Pillow 版本的渲染差异也要重新核图。
 4. 确定更高的 `YYYYMMDD.N` 与对应的应用构建号，`previous` 指向最近清单。更正文案应增加 `revision`。改变答案、关键条件或范围则新增题号并在 `retire` 给旧题登记 `reason` 和可选 `replacement`。删去退役题、对应的现行审核和不再使用的图。
-5. 运行 `python scripts/question_bank.py build --base $base` 生成当前完整清单和共享 Kotlin 源码，再运行 `python scripts/question_bank.py check --base $base` 比对。仅在编审完成后冻结新版本。用 `python -m unittest discover -s scripts` 验证失败路径。编译后执行 `python scripts/question_bank.py check --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk`。核对新增、修订、撤回、分组覆盖及本地截图。
+5. 在独立候选目录运行 `python scripts/question_bank.py build --base $base` 生成当前完整清单和共享 Kotlin 源码，再运行 `python scripts/question_bank.py check --base $base` 比对。同步核查[精选背诵专题](#精选背诵专题)，仅在编审完成后冻结新版本。用 `python -m unittest discover -s scripts` 验证失败路径。编译后执行 `python scripts/question_bank.py check --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk`。核对新增、修订、撤回、分组覆盖及本地截图。
 6. 更新失败时保留合格版本，不混装新旧图片。若发现严重错误先停发。需要以旧版为底稿时，从最新清单往前核对更正和退役，按当日有效性重审，递增应用和内容版本重新发包。已退役的 ID 不得再用。离线设备只知道预置失效日，临时勘误需更新应用。暂不提供网络更新。
+
+## 精选背诵专题
+
+[专题清单](../recall/topics.json)是六个专题的唯一编排来源。每组包含稳定标识 `id`、显示名称 `title` 与有序数组 `refs`。例如 `["T004", 2]` 绑定 T004 的修订 2。题干、题图、选项、理由及依据均从当前题库读取，专题不增加题库总数。完整范围背诵与精选专题相互独立。
+
+| 专题 | 原库 238 题 | 扩充库 250 题 | 相邻对照示例 |
+| --- | ---: | ---: | --- |
+| 记分易混 | 22 | 26 | P001、P057 对比道路类型 |
+| 酒驾责任 | 4 | 4 | P037、P038 对比首次和再次 |
+| 车速与距离 | 8 | 16 | T008、T057 对比中心线条件 |
+| 信号与让行 | 16 | 16 | T003、T022 对比路口排队情境 |
+| 仪表提示 | 8 | 8 | B004、B005 对比安全带和车门提示 |
+| 证件与期限 | 11 | 11 | M001、M024 对比期满换证与延期 |
+
+只对已冻结的原库 `20261223.2` 跳过整批扩充编号 T057–T064、P057–P060，保留其余 69 张的相对顺序。扩充版必须完整包含 81 张。当天因地区、有效期或题图缺失而不能学习的题，运行时仍应按当前有效集合过滤。
+
+题库编审通过并生成候选版本后，从仓库根目录执行以下命令。只验收已有产物时跳过 `build`。
+
+```powershell
+python scripts/recall.py build
+python scripts/recall.py check
+python -m unittest discover -s scripts -p test_recall.py
+```
+
+[专题工具](../../scripts/recall.py)复用题库只读校验并按本批核准的成员集合检查清单。组名、标识、顺序、成员或修订有误时先修正来源。未审、退役、重复、跨组复用、空组及缺组会阻止生成。校验通过后，`build` 只更新 [RecallTopics.kt](../../shared/src/commonMain/kotlin/com/jimmyyuyao/drivinglicensecn/domain/recall/RecallTopics.kt)。`check` 逐字节比对专题和成员顺序，不能代替带基线的题库检查。
+
+题目升级或退役时，复核与相邻题对照的教学目的，再明确调整清单的题号、修订和位置。脚本不会自动改绑新题。若批准的专题成员、数量或顺序约束发生变化，同时维护检查规则、[反例与编排测试](../../scripts/test_recall.py)和本表，在候选目录通过全部检查后再一并交付。专题检查失败时，保留先前合格的整套题库与索引。

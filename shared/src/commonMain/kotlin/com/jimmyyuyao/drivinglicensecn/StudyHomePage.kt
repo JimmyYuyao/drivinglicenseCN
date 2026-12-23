@@ -4,6 +4,7 @@ import com.jimmyyuyao.drivinglicensecn.domain.ExamRegion
 import com.jimmyyuyao.drivinglicensecn.domain.StudyState
 import com.jimmyyuyao.drivinglicensecn.domain.bank.*
 import com.jimmyyuyao.drivinglicensecn.domain.practice.*
+import com.jimmyyuyao.drivinglicensecn.domain.recall.*
 import com.tencent.kuikly.core.module.Module
 import com.tencent.kuikly.core.annotations.Page
 import com.tencent.kuikly.core.base.*
@@ -46,6 +47,9 @@ internal class StudyHomePage : Pager() {
     private var listening = false
     internal var practice by observable(PracticeView())
         private set
+    internal var review by observable(ReviewSession())
+        private set
+    internal val catalog get() = ReviewCatalog(state.snapshot, practice.progress.takeUnless { practice.problem })
     internal lateinit var flow: PracticeFlow
         private set
 
@@ -53,7 +57,7 @@ internal class StudyHomePage : Pager() {
         super.createExternalModules().orEmpty() + (PracticeModule.NAME to PracticeModule())
 
     private fun syncBack() {
-        val active = state.canGoBack || practice.screen != Screen.HOME
+        val active = state.canGoBack || review.active || practice.screen != Screen.HOME
         if (active == listening) return
         listening = active
         if (active) getBackPressHandler().addCallback(backCallback)
@@ -65,6 +69,13 @@ internal class StudyHomePage : Pager() {
             state = state.select(next.round?.region)
         }
         practice = next
+        if (review.active) {
+            review = when {
+                next.screen == Screen.QUESTION -> review.close()
+                next.screen == Screen.HOME -> review.normalize(catalog)
+                else -> review
+            }
+        }
         if (!next.busy) {
             storageTimer?.let { clearTimeout(it) }
             storageTimer = null
@@ -81,9 +92,21 @@ internal class StudyHomePage : Pager() {
         update { this }
         flow.action()
     }
+    internal fun reviewAction(token: Long, change: ReviewSession.(ReviewCatalog) -> ReviewSession) {
+        update { this }
+        if (review.epoch != token || practice.screen != Screen.HOME || state.group != null) return
+        val source = catalog
+        review = review.change(source).normalize(source)
+        syncBack()
+    }
+
     private val backCallback = object : BackPressCallback() {
         override fun handleOnBackPressed() {
-            if (practice.screen != Screen.HOME) flow.back() else update { back() }
+            when {
+                practice.screen != Screen.HOME -> flow.back()
+                review.active -> reviewAction(review.epoch) { back() }
+                else -> update { back() }
+            }
         }
     }
 
@@ -113,6 +136,7 @@ internal class StudyHomePage : Pager() {
     internal fun update(action: StudyState.() -> StudyState) {
         val next = state.refresh(ChinaDate.today(DateTime.currentTimestamp())).action()
         state = next
+        if (review.active && practice.screen == Screen.HOME) review = review.normalize(catalog)
         syncBack()
         if (::flow.isInitialized) flow.refresh()
     }
@@ -162,14 +186,20 @@ internal class StudyHomePage : Pager() {
             vbind({
                 val current = page.state
                 val view = page.practice
-                listOf(page.pageData.pageViewWidth, current.group, current.category, current.page, current.selected,
-                    current.enlarged, view.screen, view.epoch, view.ref, view.problem, view.notice,
-                    if (view.screen == Screen.HOME) null else current.snapshot,
-                    if (view.screen == Screen.QUESTION) view.round?.queue else null)
+                // A late storage acknowledgement must not reset the scroll position of a recall card.
+                if (view.screen == Screen.HOME && page.review.active) {
+                    listOf(page.pageData.pageViewWidth, page.review.epoch, page.review.sheet, current.snapshot)
+                } else {
+                    listOf(page.pageData.pageViewWidth, current.group, current.category, current.page, current.selected,
+                        current.enlarged, view.screen, view.epoch, view.ref, view.problem, view.notice,
+                        if (view.screen == Screen.HOME) null else current.snapshot,
+                        if (view.screen == Screen.QUESTION) view.round?.queue else null)
+                }
             }) {
                 val width = page.pageData.pageViewWidth.coerceIn(280f, 540f)
                 val inset = if (width < 360f) 20f else 24f
                 if (page.practice.screen != Screen.HOME) practiceScreen(page, width, inset)
+                else if (page.review.active) reviewScreen(page, width, inset)
                 else if (page.state.group == null) home(page, width, inset)
                 else bankScreen(page, width, inset)
             }

@@ -1043,6 +1043,30 @@
     "sha256": "f8ff221195836448bee11c888ed154e9103abf0af17e3db12ddc5b891c3e7d0b",
     "status": "accepted"
   },
+  "P057": {
+    "date": "2026-12-23",
+    "method": "独立遮答、条款与江苏适用性核对、逐项错因复核，见 docs/review/content.md",
+    "sha256": "159883788be52a9cee4ee26d120c11519bb07b893e6767c89dba7a32854e1d91",
+    "status": "accepted"
+  },
+  "P058": {
+    "date": "2026-12-23",
+    "method": "独立遮答、条款与江苏适用性核对、逐项错因复核，见 docs/review/content.md",
+    "sha256": "72fd788757e2aa2b2c0b5885e163435f6d1a0fa04e5b64e76fcfa608ea8e840b",
+    "status": "accepted"
+  },
+  "P059": {
+    "date": "2026-12-23",
+    "method": "独立遮答、条款与江苏适用性核对、逐项错因复核，见 docs/review/content.md",
+    "sha256": "b0b350ad94ee2c196334c2af2264cf0bf6028ca575af42eb21f58f8c6eb2b7c7",
+    "status": "accepted"
+  },
+  "P060": {
+    "date": "2026-12-23",
+    "method": "独立遮答、条款与江苏适用性核对、逐项错因复核，见 docs/review/content.md",
+    "sha256": "b6c9cdf336ec367af754ad3867d6eb87f56934247c21f2d626dbb3a7db427ee2",
+    "status": "accepted"
+  },
   "SZ001": {
     "date": "2026-12-23",
     "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
@@ -1425,6 +1449,54 @@
     "date": "2026-12-23",
     "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
     "sha256": "9fe28db65beea5b106bc686a6076d264b97e47129848dff25cf683d9a684b9dd",
+    "status": "accepted"
+  },
+  "T057": {
+    "date": "2026-12-23",
+    "method": "独立遮答、条款与江苏适用性核对、逐项错因复核，见 docs/review/content.md",
+    "sha256": "b12b07e06adfdf0659f296616265ee1a1a50570139208e2d649bcff85c91040c",
+    "status": "accepted"
+  },
+  "T058": {
+    "date": "2026-12-23",
+    "method": "独立遮答、条款与江苏适用性核对、逐项错因复核，见 docs/review/content.md",
+    "sha256": "f137fe6bfbcf0aebf7dcb78300e2bf8c64477088a6b3fcc4a48119d5dfa9fa3c",
+    "status": "accepted"
+  },
+  "T059": {
+    "date": "2026-12-23",
+    "method": "独立遮答、条款与江苏适用性核对、逐项错因复核，见 docs/review/content.md",
+    "sha256": "b90dc2504563f56eec358afdb3e59c787ad416bb7a5c3ae13b4bb0b79433be5a",
+    "status": "accepted"
+  },
+  "T060": {
+    "date": "2026-12-23",
+    "method": "独立遮答、条款与江苏适用性核对、逐项错因复核，见 docs/review/content.md",
+    "sha256": "a7abe3c2f33a64d42ef0a6177dde5c1a3ecd0ec091679a257683334e8d5242e1",
+    "status": "accepted"
+  },
+  "T061": {
+    "date": "2026-12-23",
+    "method": "独立遮答、条款与江苏适用性核对、逐项错因复核，见 docs/review/content.md",
+    "sha256": "89da646a968b0932fa6c87712031cdcf55b99dd66ee6af3a3c97ced15859b796",
+    "status": "accepted"
+  },
+  "T062": {
+    "date": "2026-12-23",
+    "method": "独立遮答、条款与江苏适用性核对、逐项错因复核，见 docs/review/content.md",
+    "sha256": "f4e2ed10b86bc8587a2f4e90ded0cc9bd10bdfb192d5f166e8a11595ffa59998",
+    "status": "accepted"
+  },
+  "T063": {
+    "date": "2026-12-23",
+    "method": "独立遮答、条款与江苏适用性核对、逐项错因复核，见 docs/review/content.md",
+    "sha256": "67dfce50df41231ca2df2dbb0766fb8d6236ad21246966133f90f8ecd9b4ad85",
+    "status": "accepted"
+  },
+  "T064": {
+    "date": "2026-12-23",
+    "method": "独立遮答、条款与江苏适用性核对、逐项错因复核，见 docs/review/content.md",
+    "sha256": "2647f0e8527cd34c18cb1bd720b4d4a769bc771ef888828ebec119713b5eac5f",
     "status": "accepted"
   }
 }

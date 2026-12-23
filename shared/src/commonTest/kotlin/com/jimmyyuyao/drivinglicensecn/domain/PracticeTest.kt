@@ -34,14 +34,14 @@ class PracticeTest {
 
     @Test fun publishedScopesAndNationalCategoriesUseActualIds() {
         fun ids(bank: BankSnapshot) = initial.candidates(bank, all, Mode.NEW).map { it.id }.toSet()
-        assertEquals(200, ids(cn).size)
-        assertEquals(230, ids(nj).size)
-        assertEquals(230, ids(ks).size)
-        assertEquals(222, (ids(nj) intersect ids(ks)).size)
-        assertEquals(238, (ids(nj) union ids(ks)).size)
+        assertEquals(212, ids(cn).size)
+        assertEquals(242, ids(nj).size)
+        assertEquals(242, ids(ks).size)
+        assertEquals(234, (ids(nj) intersect ids(ks)).size)
+        assertEquals(250, (ids(nj) union ids(ks)).size)
         assertEquals(8, (ids(nj) - ids(ks)).count { it.startsWith("NJ") })
         assertEquals(8, (ids(ks) - ids(nj)).count { it.startsWith("SZ") })
-        val counts = mapOf("管理" to 44, "通行" to 56, "处罚" to 56, "事故" to 22, "基础" to 22)
+        val counts = mapOf("管理" to 44, "通行" to 64, "处罚" to 60, "事故" to 22, "基础" to 22)
         for ((category, total) in counts) {
             val group = Filter(ContentScope.NATIONAL, category)
             val actual = initial.candidates(nj, group, Mode.NEW)
@@ -92,7 +92,7 @@ class PracticeTest {
         assertFalse(after.active.feedback)
         assertNull(after.active.region)
         assertSame(after, after.start(ks, ExamRegion.KUNSHAN, all, Mode.NEW, 3))
-        assertEquals(200, after.candidates(cn, all, Mode.RANDOM).size)
+        assertEquals(212, after.candidates(cn, all, Mode.RANDOM).size)
     }
 
     @Test fun t001RequiresAnImageAndExplicitValidChoiceAndIgnoresDuplicateEvents() {

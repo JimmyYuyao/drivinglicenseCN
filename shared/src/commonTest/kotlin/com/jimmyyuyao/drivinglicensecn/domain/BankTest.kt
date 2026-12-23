@@ -25,17 +25,34 @@ class BankTest {
         val cn = ids(null)
         val nj = ids(ExamRegion.NANJING)
         val ks = ids(ExamRegion.KUNSHAN)
-        assertEquals(238, items.size)
-        assertEquals(200, cn.size)
-        assertEquals(222, (nj intersect ks).size)
-        assertEquals(230, nj.size)
-        assertEquals(230, ks.size)
+        assertEquals(250, items.size)
+        assertEquals(212, cn.size)
+        assertEquals(234, (nj intersect ks).size)
+        assertEquals(242, nj.size)
+        assertEquals(242, ks.size)
         assertEquals(items.map { it.id }.toSet(), nj union ks)
-        assertTrue((ks - nj).all { it.startsWith("SZ") || it.startsWith("KS") })
-        assertTrue((nj - ks).all { it.startsWith("NJ") })
+        assertEquals((1..8).map { "SZ00$it" }.toSet(), ks - nj)
+        assertEquals((1..8).map { "NJ00$it" }.toSet(), nj - ks)
+        assertEquals((1..22).map { "JS" + it.toString().padStart(3, '0') }.toSet(), (nj intersect ks) - cn)
         assertTrue(cn.all { it in nj && it in ks })
         assertEquals(12, items.count { it.media != null })
         assertTrue(items.all { it.answer.mistake == null && it.options.count { opt -> opt.mistake == null } == 1 })
+    }
+
+    @Test fun nationalExpansionUsesFreshIdsAndRetainsThePreviousSet() {
+        val current = PublishedBank.items.filter { it.scope == ContentScope.NATIONAL }.associateBy { it.id }
+        val previous = mapOf("M" to 44, "T" to 56, "P" to 56, "A" to 22, "B" to 22).flatMap { (prefix, count) ->
+            (1..count).map { prefix + it.toString().padStart(3, '0') }
+        }.toSet()
+        val traffic = (57..64).map { "T0$it" }
+        val penalty = (57..60).map { "P0$it" }
+        assertEquals(emptySet(), previous - current.keys)
+        assertEquals((traffic + penalty).toSet(), current.keys - previous)
+        for (id in traffic + penalty) {
+            val item = current.getValue(id)
+            assertEquals(1, item.revision)
+            assertEquals(if (id in traffic) "通行" else "处罚", item.category)
+        }
     }
 
     @Test fun onlyCommonSubjectOneInitialBothVehicles() {

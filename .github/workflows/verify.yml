@@ -32,6 +32,7 @@ jobs:
           python3 -m unittest discover -s scripts
           python3 scripts/check_entries.py
           python3 scripts/question_bank.py check --base "$BASE_COMMIT"
+          python3 scripts/recall.py check
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -46,6 +47,7 @@ jobs:
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.PracticeTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.JournalTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.PracticeFlowTest.xml
+          test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.ReviewTest.xml
       - name: Check Android SDK 34
         run: |
           if [[ ! -f "$ANDROID_HOME/platforms/android-34/android.jar" || ! -x "$ANDROID_HOME/build-tools/34.0.0/aapt2" ]]; then

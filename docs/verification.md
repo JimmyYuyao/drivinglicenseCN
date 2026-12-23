@@ -38,3 +38,5 @@
 ## 后续阶段
 
 题库编写和验证见[第二阶段报告](question-bank/verification.md)。0.3.0 的练习、断网升级、存储异常及分平台验证见[第三阶段报告](practice/verification.md)。
+
+0.4.0 的错题本、背诵、换库、雷电 12 次冷启动及 Android 15 隔离包测试见[第四阶段报告](review/verification.md)。

@@ -9,20 +9,20 @@ import com.tencent.kuikly.core.directives.vbind
 import com.tencent.kuikly.core.directives.vif
 import com.tencent.kuikly.core.views.*
 
-private typealias Panel = ViewContainer<*, *>
+internal typealias Panel = ViewContainer<*, *>
 private val Mode.title get() = when (this) {
     Mode.NEW -> "顺序练新题"
     Mode.RANDOM -> "随机练习"
     Mode.REVIEW -> "错题重练"
 }
-private val Filter.title get() = when {
+internal val Filter.title get() = when {
     category != null -> "全国 · $category"
     scope == ContentScope.SUZHOU_CITYWIDE -> "苏州全市（含昆山）"
     else -> scope?.label ?: "全部适用题"
 }
 private val Round.city get() = region?.label ?: "仅全国"
 
-private fun Panel.heading(p: StudyHomePage, title: String, size: Float = 22f, gap: Float = 0f) {
+internal fun Panel.heading(p: StudyHomePage, title: String, size: Float = 22f, gap: Float = 0f) {
     Text {
         attr {
             text(title)
@@ -94,8 +94,8 @@ private fun Panel.progressLine(p: StudyHomePage, total: Int, completed: Int, w: 
 internal fun Panel.practiceEntry(p: StudyHomePage) {
     vbind({ p.practice to p.state.snapshot }) {
         val v = p.practice
-        val data = v.progress
         val bank = p.state.snapshot
+        val data = v.confirmedFor(bank.version)
         if (bank.status == BankStatus.AVAILABLE) View {
             attr { marginTop(20f) }
             when {
@@ -121,24 +121,29 @@ internal fun Panel.practiceEntry(p: StudyHomePage) {
                             p.state.region == null || p.state.region == round.region -> "继续${round.city}练习"
                             else -> "切回${round.city}并继续"
                         }
-                        caption(p, "${round.filter.title}　${round.mode.title}　已交 ${round.answers.size}/${round.queue.size}", 10f)
+                        View {
+                            attr { flexDirectionRow(); alignItemsCenter(); marginTop(6f) }
+                            View {
+                                attr { flex(1f) }
+                                caption(p, round.filter.title)
+                                caption(p, "${round.mode.title}　已交 ${round.answers.size}/${round.queue.size}")
+                            }
+                            View {
+                                attr {
+                                    height(48f); paddingLeft(8f); allCenter()
+                                    accessibilityRole(AccessibilityRole.BUTTON); accessibility("换种练法")
+                                }
+                                event { click { if (p.practice.epoch == v.epoch) p.practiceAction { setup() } } }
+                                Text { attr { text("换种练法"); fontSize(15f); fontWeightSemiBold(); color(p.colors.rim) } }
+                            }
+                        }
                         action(p, restore) { resume() }
                     }
-                    if (round != null || errors > 0) View {
-                        attr { flexDirectionRow() }
-                        if (round != null) View {
-                            attr { flex(1f) }
-                            action(p, "换种练法", false) { setup() }
-                        }
-                        if (errors > 0) View {
-                            attr { flex(1f); if (round != null) marginLeft(10f) }
-                            action(p, "错题重练", false) { setup(Mode.REVIEW) }
-                        }
-                    }
-                    View { attr { height(22f) } }
-                    divider(p)
                 }
             }
+            reviewEntry(p, data != null)
+            View { attr { height(22f) } }
+            divider(p)
         }
     }
 }
@@ -160,10 +165,12 @@ internal fun Panel.practiceScreen(p: StudyHomePage, w: Float, inset: Float) {
         else -> p.state.region?.label ?: "仅全国"
     }
     val backTitle = when {
+        view.problem -> "返回首页"
         view.zoom -> "返回题目"
         view.screen == Screen.QUESTION -> "退出练习"
         view.screen == Screen.REVIEW -> "返回结果"
         view.screen == Screen.REPLACE -> "返回设置"
+        view.fromMistakes -> "返回错题本"
         else -> "返回首页"
     }
     View {

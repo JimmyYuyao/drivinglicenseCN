@@ -85,8 +85,10 @@ class PracticeFlowTest {
         assertTrue(flow.view.problem)
         assertNull(flow.view.progress)
         flow.setup()
+        flow.setupFromMistakes(Filter(ContentScope.NANJING))
         flow.resume()
         assertEquals(Screen.HOME, flow.view.screen)
+        assertFalse(flow.view.fromMistakes)
         assertEquals(0, disk.writes)
         disk.fail = false
         flow.load()
@@ -273,6 +275,144 @@ class PracticeFlowTest {
         assertNull(resumed.view.choice)
         assertNull(resumed.view.feedback)
         assertEquals(1L, resumed.view.progress!!.serial)
+    }
+
+    @Test fun mistakeBookUsesTheMostRecentTenAcrossTheWholeFilter() {
+        val filter = Filter(ContentScope.NATIONAL, "管理")
+        rows = (101..112).map { first.copy(id = "X$it") } + second.copy(category = "通行")
+        val flow = open()
+        for (count in listOf(10, 2)) {
+            flow.begin(filter = filter)
+            repeat(count) {
+                flow.answer()
+                flow.next()
+            }
+        }
+        // A more recent mistake in another category must not displace a selected item.
+        flow.begin()
+        flow.answer()
+        flow.next()
+        flow.back()
+        val saved = disk.files
+        flow.setupFromMistakes(filter)
+        assertEquals(Screen.SETUP, flow.view.screen)
+        assertTrue(flow.view.fromMistakes)
+        assertEquals(Mode.REVIEW, flow.view.mode)
+        assertEquals(filter, flow.view.filter)
+        assertEquals(saved, disk.files)
+        flow.start(null)
+        val round = assertNotNull(flow.view.round)
+        assertEquals((112 downTo 103).map { "X$it" }, round.queue.map { it.id })
+        assertEquals(Mode.REVIEW, round.mode)
+        assertEquals(filter, round.filter)
+        assertEquals(Screen.QUESTION, flow.view.screen)
+        assertFalse(flow.view.fromMistakes)
+        assertNull(flow.view.feedback)
+        assertNull(flow.view.choice)
+        flow.setupFromMistakes(Filter())
+        assertEquals(Screen.QUESTION, flow.view.screen)
+        assertEquals(round, open().view.round)
+    }
+
+    @Test fun cancellingReplacementFromTheBookPreservesItsFilterAndOriginalRound() {
+        rows = listOf(first, local)
+        val flow = open()
+        val filter = Filter(ContentScope.NANJING)
+        flow.begin(ExamRegion.NANJING, filter)
+        flow.answer()
+        flow.next()
+        flow.begin()
+        flow.answer()
+        flow.back()
+        val original = flow.view.round
+        val saved = disk.files
+        flow.setupFromMistakes(filter)
+        flow.start(ExamRegion.NANJING)
+        assertEquals(Screen.REPLACE, flow.view.screen)
+        assertTrue(flow.view.fromMistakes)
+        flow.back()
+        assertEquals(Screen.SETUP, flow.view.screen)
+        assertTrue(flow.view.fromMistakes)
+        assertEquals(filter, flow.view.filter)
+        flow.back()
+        assertEquals(Screen.HOME, flow.view.screen)
+        assertFalse(flow.view.fromMistakes)
+        assertEquals(saved, disk.files)
+        assertEquals(original, open().view.round)
+        flow.setup(Mode.REVIEW)
+        assertEquals(Filter(), flow.view.filter)
+        assertFalse(flow.view.fromMistakes)
+        flow.back()
+        flow.setupFromMistakes(filter)
+        flow.start(ExamRegion.NANJING)
+        flow.start(ExamRegion.NANJING, confirm = true)
+        assertFalse(flow.view.fromMistakes)
+        assertEquals(listOf(local.ref(version)), flow.view.round!!.queue)
+        assertEquals(2L, flow.view.progress!!.serial)
+    }
+
+    @Test fun expiredMistakeCannotReplaceAnUnfinishedRoundOrWidenTheFilter() {
+        rows = listOf(local.copy(until = tomorrow), first)
+        val flow = open()
+        val filter = Filter(ContentScope.NANJING)
+        flow.begin(ExamRegion.NANJING, filter)
+        flow.answer()
+        flow.next()
+        flow.begin()
+        flow.answer()
+        flow.back()
+        val saved = disk.files
+        flow.setupFromMistakes(filter)
+        flow.start(ExamRegion.NANJING)
+        assertEquals(Screen.REPLACE, flow.view.screen)
+        today = tomorrow
+        flow.start(ExamRegion.NANJING, confirm = true)
+        assertEquals(Screen.SETUP, flow.view.screen)
+        assertTrue(flow.view.fromMistakes)
+        assertTrue(flow.view.notice.isNotBlank())
+        assertEquals(filter, flow.view.filter)
+        assertEquals(saved, disk.files)
+        assertEquals(first.id, open().view.round!!.current.id)
+    }
+
+    @Test fun mistakeBookLeavesOnlyAfterAConfirmedReplacement() {
+        val flow = open()
+        flow.begin()
+        flow.answer()
+        flow.back()
+        val original = flow.view.round
+        val saved = disk.files
+        val filter = Filter(ContentScope.NATIONAL, "管理")
+        flow.setupFromMistakes(filter)
+        flow.start(null)
+        disk.fail = true
+        flow.start(null, confirm = true)
+        assertTrue(flow.view.problem)
+        assertTrue(flow.view.fromMistakes)
+        assertEquals(saved, disk.files)
+        disk.fail = false
+        flow.load()
+        assertEquals(original, flow.view.round)
+        assertEquals(Screen.REPLACE, flow.view.screen)
+        assertTrue(flow.view.fromMistakes)
+        assertEquals(filter, flow.view.filter)
+        disk.delay = true
+        flow.start(null, confirm = true)
+        assertTrue(flow.view.busy)
+        assertTrue(flow.view.fromMistakes)
+        val late = disk.takeReply()
+        flow.timeout()
+        disk.delay = false
+        flow.load()
+        val confirmed = flow.view
+        assertEquals(Screen.QUESTION, confirmed.screen)
+        assertFalse(confirmed.fromMistakes)
+        assertEquals(filter, confirmed.round!!.filter)
+        assertEquals(Mode.REVIEW, confirmed.round!!.mode)
+        assertEquals(1L, confirmed.progress!!.serial)
+        assertNull(confirmed.feedback)
+        late()
+        assertEquals(confirmed, flow.view)
     }
 
     @Test fun replacementRequiresExplicitConfirmationAndKeepsSubmittedHistory() {
@@ -537,6 +677,30 @@ class PracticeFlowTest {
         assertEquals(0L, flow.view.progress!!.serial)
         assertTrue(flow.view.progress!!.records.isEmpty())
         assertNull(open().view.round)
+    }
+
+    @Test fun theHomeScreenWaitsForUpgradeConfirmationAndRecoveryBeforeShowingCounts() {
+        val flow = open()
+        flow.begin()
+        flow.answer()
+        flow.next()
+        version = "20261224.1"
+        assertNull(flow.view.confirmedFor(version))
+        disk.delay = true
+        val updated = open()
+        disk.takeReply().invoke()
+        assertTrue(updated.view.busy)
+        assertNull(updated.view.confirmedFor(version))
+        val late = disk.takeReply()
+        updated.timeout()
+        assertTrue(updated.view.problem)
+        updated.load()
+        assertNull(updated.view.confirmedFor(version))
+        late()
+        assertNull(updated.view.confirmedFor(version))
+        disk.takeReply().invoke()
+        assertEquals(1L, updated.view.confirmedFor(version)!!.serial)
+        assertFalse(updated.view.notice.contains("轮次"))
     }
 
     @Test fun aBankUpgradeClosesTheOldRoundButUnchangedMistakesCanBeRetried() {

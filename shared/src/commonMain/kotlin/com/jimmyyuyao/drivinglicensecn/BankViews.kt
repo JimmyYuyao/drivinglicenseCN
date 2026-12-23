@@ -424,7 +424,7 @@ internal fun Container.paragraph(page: StudyHomePage, value: String, option: Str
             attr {
                 flex(1f)
                 text(value)
-                accessibility(value)
+                accessibility(if (option == null) value else "$option　$value")
                 fontSize(16f)
                 lineHeight(26f)
                 color(page.colors.ink)

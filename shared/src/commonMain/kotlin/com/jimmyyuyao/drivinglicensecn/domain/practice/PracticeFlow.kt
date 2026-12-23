@@ -20,9 +20,12 @@ data class PracticeView(
     val problem: Boolean = false,
     val notice: String = "",
     val epoch: Long = 0,
+    // Only the setup/confirmation screens need the in-session return destination.
+    val fromMistakes: Boolean = false,
 ) {
     val round get() = progress?.round
     val ready get() = !busy && !problem && progress != null
+    fun confirmedFor(version: String) = progress?.takeIf { ready && it.version == version }
     val ref get() = when (screen) {
         Screen.QUESTION -> round?.current
         Screen.REVIEW -> review?.ref
@@ -56,6 +59,7 @@ class PracticeFlow(
 
     private fun PracticeView.move(screen: Screen, message: String = "") =
         copy(screen = screen, choice = null, loaded = false, zoom = false, details = false,
+            fromMistakes = fromMistakes && (screen == Screen.SETUP || screen == Screen.REPLACE),
             result = null, review = null, notice = message, epoch = epoch + 1)
 
     fun destroy() = journal.cancel()
@@ -117,8 +121,11 @@ class PracticeFlow(
         val snapshot = bank(active?.region)
         val next = state.reconcile(snapshot)
         if (next == state) return
-        val message = if (state.version != next.version) "题库已更新，原轮次已结束。未改题的进度仍保留。"
-            else "已移除暂不可用的题目，不计为答错。"
+        val message = when {
+            state.version == next.version -> "已移除暂不可用的题目，不计为答错。"
+            active == null -> "题库已更新，未改题的进度仍保留。"
+            else -> "题库已更新，原轮次已结束。未改题的进度仍保留。"
+        }
         val updated = view.copy(progress = next)
         val target = when {
             view.screen == Screen.REPLACE && next.round == null -> updated.move(Screen.SETUP, message)
@@ -131,7 +138,12 @@ class PracticeFlow(
     }
 
     fun setup(mode: Mode = Mode.NEW) {
-        if (view.ready) show(view.move(Screen.SETUP).copy(mode = mode, filter = Filter()))
+        if (view.ready) show(view.move(Screen.SETUP).copy(mode = mode, filter = Filter(), fromMistakes = false))
+    }
+
+    fun setupFromMistakes(filter: Filter) {
+        if (!view.ready || view.screen != Screen.HOME) return
+        show(view.move(Screen.SETUP).copy(mode = Mode.REVIEW, filter = filter, fromMistakes = true))
     }
 
     fun configure(filter: Filter, mode: Mode) {

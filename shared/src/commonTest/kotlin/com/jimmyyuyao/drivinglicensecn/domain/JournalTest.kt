@@ -15,6 +15,17 @@ class JournalTest {
     private val one = RecordFormat.encode(Checkpoint(1, first))
     private val two = RecordFormat.encode(Checkpoint(2, answered))
 
+    // Synthetic 0.3.0 file, independent of the current encoder. T001 was just answered B.
+    private val priorVersion = "20261223.2"
+    private val priorData = """
+        DLCP1|222|f01e38c0
+        2|20261223.2|1|1
+        1|1|20261223.2,T001,1,NATIONAL,b,0,1|20261223.2,T001,1,NATIONAL,b,0,1
+        1|NANJING|NATIONAL|通行|NEW|1
+        T001,1|T002,1|T003,2|T004,2|T005,2|T006,1|T007,1|T008,1|T009,1|T010,1
+        20261223.2,T001,1,NATIONAL,b,0,1
+    """.trimIndent() + "\n"
+
     private class Memory(var files: Slots = Slots()) : PracticeStore {
         var drop = false
         var fail = false
@@ -27,6 +38,46 @@ class JournalTest {
             late = { done(reply) }
             if (!drop) done(reply)
         }
+    }
+
+    @Test fun upgradingOnlyTheAppKeepsTheOriginalFeedbackAndQueue() {
+        val disk = Memory(Slots(b = priorData))
+        val queue = (1..10).map { "T" + it.toString().padStart(3, '0') }
+        val previous = BankIndex.load(priorVersion, "2026-12-23", PublishedBank.items.filter { it.id in queue })
+        val flow = PracticeFlow(disk, priorVersion, { previous.query("2026-12-23", it) }) {}
+        flow.load()
+        assertEquals(Screen.HOME, flow.view.screen)
+        flow.resume()
+        assertEquals(ExamRegion.NANJING, flow.view.round?.region)
+        assertEquals(queue, flow.view.round?.queue?.map { it.id })
+        assertEquals("T001", flow.view.ref?.id)
+        assertEquals("b", flow.view.feedback?.option)
+        assertFalse(assertNotNull(flow.view.feedback).correct)
+        assertEquals(Slots(b = priorData), disk.files)
+    }
+
+    @Test fun expandingTheBankEndsOnlyTheRoundAndRetainsTheOriginalMistake() {
+        assertNotEquals(priorVersion, version)
+        val disk = Memory(Slots(b = priorData))
+        val current = BankIndex.load(version, PublishedBank.asOf, PublishedBank.items)
+        val flow = PracticeFlow(disk, version, { current.query(PublishedBank.asOf, it) }) {}
+        flow.load()
+        assertContains(flow.view.notice, "题库已更新")
+        assertNull(flow.view.round)
+        val migrated = RecordFormat.recover(disk.files, version).current
+        assertEquals(3L, migrated.generation)
+        assertEquals(flow.view.progress, migrated.progress)
+        assertEquals(version, migrated.progress.version)
+        val record = assertNotNull(migrated.progress.matches(bank.items.single { it.id == "T001" }))
+        assertEquals(1L, record.wrong)
+        assertEquals("b", record.error?.option)
+        assertEquals(priorVersion, record.error?.ref?.version)
+        flow.setupFromMistakes(Filter(ContentScope.NATIONAL, "通行"))
+        flow.start(ExamRegion.NANJING)
+        assertEquals(BankRef(version, "T001", 1), flow.view.ref)
+        assertNull(flow.view.feedback)
+        assertNull(flow.view.choice)
+        assertEquals(1L, flow.view.progress?.serial)
     }
 
     @Test fun feedbackAndNextRestoreAcrossRestart() {
@@ -109,7 +160,8 @@ class JournalTest {
         }
         val point = Checkpoint(count * rows.size + 1, first.copy(records = rows, serial = count * rows.size))
         val data = RecordFormat.encode(point)
-        println("238 records: ${data.encodeToByteArray().size} bytes")
+        assertEquals(250, rows.size)
+        println("${rows.size} records: ${data.encodeToByteArray().size} bytes")
         assertEquals(point, RecordFormat.recover(Slots(data), version).current)
         val oversized = (1..2000).associate { i ->
             val key = "M${10000000 + i}"
