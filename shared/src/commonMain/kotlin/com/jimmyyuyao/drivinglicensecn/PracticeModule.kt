@@ -17,6 +17,11 @@ internal class PracticeModule : Module(), PracticeStore {
 
     private var sequence = 0L
 
+    // Hosts may keep the previous pair until the next request. This only saves
+    // resending two large strings. Every reply still contains both complete slots.
+    private var lastPair: Pair<String, Slots>? = null
+    private var packets = emptyMap<String, String>()
+
     override fun moduleName() = NAME
 
     private fun pack(value: String?): String {
@@ -43,16 +48,31 @@ internal class PracticeModule : Module(), PracticeStore {
         val request = (++sequence).toString()
         val sent = runCatching {
             val args = JSONObject().put("request", request).put("op", if (expected == null) "read" else "write")
+            args.put("reusePair", "1")
+            val encoded = mutableMapOf<String, String>()
+            fun packet(raw: String?): String = if (raw == null) "-" else
+                encoded.getOrPut(raw) { packets[raw] ?: pack(raw) }
             if (expected != null) {
                 require(slot in 0..1 && !content.isNullOrEmpty())
                 args.put("slot", slot.toString())
-                args.put("a", pack(expected.a)).put("b", pack(expected.b)).put("value", pack(content))
+                val previous = lastPair?.takeIf { it.second == expected }
+                if (previous == null) args.put("a", packet(expected.a)).put("b", packet(expected.b))
+                else args.put("previous", previous.first)
+                args.put("value", packet(content))
             }
             asyncToNativeMethod("transact", args) { result ->
                 val files = runCatching {
                     val reply = requireNotNull(result)
                     require(reply.optString("request") == request)
-                    Slots(unpack(reply.optString("a")), unpack(reply.optString("b")))
+                    val a = reply.optString("a")
+                    val b = reply.optString("b")
+                    val next = if (expected != null && a == packet(if (slot == 0) content else expected.a) &&
+                        b == packet(if (slot == 1) content else expected.b)) {
+                        if (slot == 0) expected.copy(a = content) else expected.copy(b = content)
+                    } else Slots(unpack(a), unpack(b))
+                    lastPair = reply.optString("pair").takeIf { it.startsWith("p-") }?.let { it to next }
+                    packets = listOfNotNull(next.a?.let { it to a }, next.b?.let { it to b }).toMap()
+                    next
                 }.getOrNull()
                 done(files)
             }

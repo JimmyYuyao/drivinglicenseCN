@@ -148,16 +148,29 @@ class JournalTest {
     }
 
     @Test fun partialWriteAndUnknownFormats() {
-        val prior = RecordFormat.recover(Slots(one, two.dropLast(15)), version)
+        val prior = RecordFormat.recover(Slots(priorData, priorData.dropLast(15)), version)
         assertTrue(prior.rolledBack)
-        assertEquals(Checkpoint(1, first), prior.current)
+        assertEquals(2L, prior.current.generation)
         assertEquals(1, prior.nextSlot)
         assertFails { RecordFormat.recover(Slots("broken", "broken"), version) }
-        for (format in listOf("DLCP2", "DLCP9999999999")) {
-            assertFails { RecordFormat.recover(Slots(one, two.replaceFirst("DLCP1", format)), version) }
+        assertFails { RecordFormat.recover(Slots(one, two.dropLast(15)), version) }
+        for (format in listOf("DLCP3", "DLCP9999999999")) {
+            assertFails { RecordFormat.recover(Slots(one, two.replaceFirst("DLCP2", format)), version) }
         }
-        assertTrue(RecordFormat.recover(Slots(one, one.replaceFirst("通行", "事故")), version).rolledBack)
+        assertFails { RecordFormat.recover(Slots(one, one.replaceFirst("通行", "事故")), version) }
         assertFails { RecordFormat.recover(Slots(two, RecordFormat.encode(Checkpoint(2, next))), version) }
+    }
+
+    @Test fun migrationMaySeedAnEmptyTestSectionAtTheOriginalGeneration() {
+        val point = RecordFormat.recover(Slots(priorData), version).current
+        val seed = RecordFormat.encode(point)
+        assertTrue(seed.startsWith("DLCP2|"))
+        for (slots in listOf(Slots(priorData, seed), Slots(seed, priorData))) {
+            val restored = RecordFormat.recover(slots, version)
+            assertEquals(point, restored.current)
+            assertEquals(if (slots.a == seed) 1 else 0, restored.nextSlot)
+            assertFalse(restored.legacy)
+        }
     }
 
     @Test fun overlappingWritersCannotLoseAnswers() {
@@ -178,7 +191,7 @@ class JournalTest {
         }
         val point = Checkpoint(count * rows.size + 1, first.copy(records = rows, serial = count * rows.size))
         val data = RecordFormat.encode(point)
-        assertEquals(274, rows.size)
+        assertEquals(300, rows.size)
         println("${rows.size} records: ${data.encodeToByteArray().size} bytes")
         assertEquals(point, RecordFormat.recover(Slots(data), version).current)
         val oversized = (1..2000).associate { i ->

@@ -46,6 +46,22 @@ class SelfTestTest {
 
     private fun SelfTestSession.submit() = step(Sheet).step(Submit).step(Confirm)
 
+    @Test fun bothCitiesHaveTheReviewedSupplyByCategoryAndType() {
+        for (region in ExamRegion.entries) {
+            val items = bank.query(day, region).items
+            assertEquals(292, items.size)
+            assertEquals(listOf(20, 36, 29, 13, 12, 14), categories.map { category ->
+                items.count { it.category == category && it.options.size == 2 }
+            })
+            assertEquals(listOf(30, 52, 37, 19, 16, 14), categories.map { category ->
+                items.count { it.category == category && it.options.size == 4 }
+            })
+            assertEquals(setOf("JS006", "JS022"), items.filter {
+                it.category == "事故" && it.scope != ContentScope.NATIONAL
+            }.map { it.id }.toSet())
+        }
+    }
+
     @Test fun actualPapersRespectBothQuotasForEverySeedInBothRegions() {
         for (region in ExamRegion.entries) for (mode in TestMode.entries) {
             val snapshot = bank.query(day, region)

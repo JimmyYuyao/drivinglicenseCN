@@ -25,11 +25,11 @@ class BankTest {
         val cn = ids(null)
         val nj = ids(ExamRegion.NANJING)
         val ks = ids(ExamRegion.KUNSHAN)
-        assertEquals(274, items.size)
-        assertEquals(236, cn.size)
-        assertEquals(258, (nj intersect ks).size)
-        assertEquals(266, nj.size)
-        assertEquals(266, ks.size)
+        assertEquals(300, items.size)
+        assertEquals(262, cn.size)
+        assertEquals(284, (nj intersect ks).size)
+        assertEquals(292, nj.size)
+        assertEquals(292, ks.size)
         assertEquals(items.map { it.id }.toSet(), nj union ks)
         assertEquals((1..8).map { "SZ00$it" }.toSet(), ks - nj)
         assertEquals((1..8).map { "NJ00$it" }.toSet(), nj - ks)
@@ -37,6 +37,25 @@ class BankTest {
         assertTrue(cn.all { it in nj && it in ks })
         assertEquals(18, items.count { it.media != null })
         assertTrue(items.all { it.answer.mistake == null && it.options.count { opt -> opt.mistake == null } == 1 })
+    }
+
+    private val progressIds = (45..50).map { "M0$it" } + (61..66).map { "P0$it" } +
+        (23..30).map { "A0$it" } + (23..28).map { "B0$it" }
+
+    @Test fun textExpansionIsReviewedForBothLicensesWithAllMistakesExplained() {
+        val items = PublishedBank.items
+        val batch = items.filter { it.id in progressIds }
+        assertEquals(progressIds.toSet(), batch.map { it.id }.toSet())
+        assertEquals(10, batch.count { it.options.size == 2 })
+        assertEquals(16, batch.count { it.options.size == 4 })
+        assertEquals(58, batch.sumOf { it.options.count { option -> !option.mistake.isNullOrBlank() } })
+        assertTrue(batch.all {
+            it.scope == ContentScope.NATIONAL && it.revision == 1 && it.media == null &&
+                it.initial && it.licenses == setOf("C1", "C2") && it.reviewed == PublishedBank.asOf
+        })
+        assertEquals(128, items.count { it.options.size == 2 })
+        assertEquals(172, items.count { it.options.size == 4 })
+        assertEquals(644, items.sumOf { it.options.size - 1 })
     }
 
     @Test fun nationalExpansionUsesFreshIdsAndRetainsThePreviousSet() {
@@ -47,7 +66,7 @@ class BankTest {
         val traffic = (57..88).map { "T0$it" }
         val penalty = (57..60).map { "P0$it" }
         assertEquals(emptySet(), previous - current.keys)
-        assertEquals((traffic + penalty).toSet(), current.keys - previous)
+        assertEquals((traffic + penalty + progressIds).toSet(), current.keys - previous)
         for (id in traffic + penalty) {
             val item = current.getValue(id)
             assertEquals(1, item.revision)
@@ -62,7 +81,7 @@ class BankTest {
         assertEquals(10, batch.count { it.options.size == 2 })
         assertEquals(14, batch.count { it.options.size == 4 })
         assertEquals(52, batch.sumOf { it.options.size - 1 })
-        assertEquals(586, items.sumOf { it.options.size - 1 })
+        assertEquals(586, items.filterNot { it.id in progressIds }.sumOf { it.options.size - 1 })
         assertEquals(setOf("T065", "T066", "T067", "T070", "T074", "T077"),
             batch.filter { it.media != null }.map { it.id }.toSet())
         for (region in ExamRegion.entries) {

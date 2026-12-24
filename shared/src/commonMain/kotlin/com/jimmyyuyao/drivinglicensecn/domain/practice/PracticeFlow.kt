@@ -50,10 +50,13 @@ class PracticeFlow(
     var view = PracticeView()
         private set
     private var pending: PracticeView? = null
+    private var reserved: Practice? = null
+    internal var tests: TestFlow? = null
 
     private fun show(next: PracticeView) {
         if (next == view) return
         view = next
+        if (next.ready) tests?.confirmed(next.progress!!)
         changed(next)
     }
 
@@ -72,7 +75,7 @@ class PracticeFlow(
 
     private fun failed() {
         show(view.copy(busy = false, problem = true, notice = if (pending == null)
-            "暂时读不到练习记录。你仍可查阅题库。" else "尚未确认保存。请重试，核对上次进度。"))
+            "学习记录无法核验，请重读或更新应用。仍可查阅题库。" else "尚未确认保存。请重试，核对上次进度。"))
     }
 
     fun load() {
@@ -95,22 +98,37 @@ class PracticeFlow(
         }
     }
 
+    internal fun saveTest(value: Practice, terminal: Boolean, note: String) =
+        commit(view.copy(progress = value, notice = note), terminal)
+
     private fun save(target: PracticeView) {
-        val candidate = target.progress ?: return
-        if (!view.ready || candidate == view.progress) return
+        val value = target.progress ?: return
+        if (!view.ready || tests?.checkClock() == true) return
+        commit(target.copy(progress = tests?.stamp(value) ?: value), false)
+    }
+
+    private fun commit(target: PracticeView, terminal: Boolean): Boolean {
+        val candidate = target.progress ?: return false
+        if (!view.ready || candidate == view.progress) return false
+        if (reserved?.let { RecordFormat.draftOnly(it, candidate) } != true && !RecordFormat.fits(candidate)) {
+            show(view.copy(notice = "无法为完整成绩预留空间。请先清理历史成绩或更新应用。"))
+            return false
+        }
+        reserved = candidate.takeIf { it.ledger.draft != null }
         pending = target
         show(view.copy(busy = true, notice = ""))
-        journal.save(candidate) { ok ->
+        journal.save(candidate, terminal) { ok ->
             if (!ok) failed() else {
                 pending = null
                 show(target.copy(busy = false, problem = false))
                 refresh()
             }
         }
+        return true
     }
 
     fun refresh() {
-        if (!view.ready) return
+        if (!view.ready || tests?.checkClock() == true) return
         val state = view.progress ?: return
         val review = view.review
         if (view.screen == Screen.REVIEW && review != null && bank(view.result?.region).find(review.ref) == null) {
@@ -122,6 +140,8 @@ class PracticeFlow(
         val next = state.reconcile(snapshot)
         if (next == state) return
         val message = when {
+            state.version != next.version && view.notice.contains("作废") -> if (active == null) view.notice
+                else "题库已更新，原自测作废，未完练习结束。已交记录保留。"
             state.version == next.version -> "已移除暂不可用的题目，不计为答错。"
             active == null -> "题库已更新，未改题的进度仍保留。"
             else -> "题库已更新，原轮次已结束。未改题的进度仍保留。"

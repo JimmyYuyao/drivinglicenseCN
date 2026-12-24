@@ -1,0 +1,446 @@
+package com.jimmyyuyao.drivinglicensecn.domain
+
+import com.jimmyyuyao.drivinglicensecn.domain.bank.*
+import com.jimmyyuyao.drivinglicensecn.domain.practice.*
+import com.jimmyyuyao.drivinglicensecn.domain.selftest.*
+import kotlin.test.*
+
+class TestFlowTest {
+    /** Separate the physical write from the acknowledgement, including either half of a terminal save. */
+    private class Disk : PracticeStore {
+        var files = Slots()
+        var writes = 0
+        var readsFail = false
+        var reject = -1
+        var delay = -1
+        private var pending: (() -> Unit)? = null
+
+        override fun read(done: (Slots?) -> Unit) = done(if (readsFail) null else files)
+
+        override fun write(expected: Slots, slot: Int, content: String, done: (Slots?) -> Unit) {
+            writes++
+            assertEquals(expected, files)
+            if (writes == reject) return done(null)
+            files = if (slot == 0) files.copy(a = content) else files.copy(b = content)
+            val snapshot = files
+            if (writes == delay) pending = { done(snapshot) } else done(snapshot)
+        }
+
+        fun acknowledge() {
+            val callback = requireNotNull(pending)
+            pending = null
+            callback()
+        }
+    }
+
+    private val city = ExamRegion.NANJING
+    private val other = ExamRegion.KUNSHAN
+    private val original = BankIndex.load(PublishedBank.version, PublishedBank.asOf, PublishedBank.items)
+
+    private inner class Device {
+        val disk = Disk()
+        var now = 1798077600000L // 2026-12-24 10:00 Beijing
+        var region: ExamRegion? = city
+        var bank = original
+        var practiceItem: BankItem? = null
+        lateinit var practice: PracticeFlow
+        lateinit var tests: TestFlow
+        val session get() = tests.session
+        val progress get() = requireNotNull(practice.view.progress)
+        val ledger get() = progress.ledger
+        val paper get() = requireNotNull(ledger.draft).paper
+        val item get() = requireNotNull(bank.query(ChinaDate.today(now), region).find(requireNotNull(session.current)))
+
+        init { restart() }
+
+        fun restart() {
+            if (::practice.isInitialized) practice.destroy()
+            practice = PracticeFlow(disk, bank.version, { city ->
+                val pool = bank.query(ChinaDate.today(now), city)
+                practiceItem?.let { pool.copy(items = listOf(it)) } ?: pool
+            }) {}
+            tests = TestFlow(practice, { now }, { day, city -> bank.query(day, city) }, { region }, { region = it }) {}
+            practice.load()
+        }
+
+        fun act(vararg actions: TestAction) {
+            for (action in actions) tests.act(session.epoch, action)
+        }
+
+        fun open(mode: TestMode = TestMode.SHORT) {
+            act(TestAction.Open, TestAction.Configure(mode), TestAction.Start)
+            assertEquals(TestPage.QUESTION, session.page)
+            assertEquals(mode.count, paper.rows.size)
+            assertEquals(now + mode.seconds * 1000L, paper.deadline)
+        }
+
+        fun loadImage() {
+            item.media?.let { act(TestAction.Image(it)) }
+        }
+
+        fun answer(correct: Boolean): String {
+            val option = if (correct) item.correct else item.options.first { it.id != item.correct }.id
+            loadImage()
+            act(TestAction.Select(option))
+            return option
+        }
+
+        fun later() = act(TestAction.Back, TestAction.Later)
+        fun submit() = act(TestAction.Sheet, TestAction.Submit, TestAction.Confirm)
+
+        fun inspectFullHistory(id: Long) {
+            repeat(20) {
+                open()
+                now += 1000
+                submit()
+                act(TestAction.Back)
+            }
+            region = other
+            open(TestMode.LONG)
+            later()
+            act(TestAction.History, TestAction.ScoresBy(city, TestMode.SHORT), TestAction.Detail(id))
+            assertEquals(TestPage.RESULT, session.page)
+            assertEquals(20, ledger.scores.size)
+            assertEquals(ledger.scores.single { it.paper.id == id }.paper.start, session.startedAt)
+        }
+    }
+
+    @Test fun bothLengthsResumeTheSamePaperAfterProcessLossAndCannotReplacePractice() {
+        for (mode in TestMode.entries) with(Device()) {
+            practice.setup()
+            practice.start(city)
+            val originalRound = assertNotNull(progress.round)
+            practice.back()
+            open(mode)
+            val queue = session.queue
+            val end = paper.deadline
+            answer(false)
+            act(TestAction.Go(mode.count - 1))
+            answer(true)
+            act(TestAction.Go(0))
+            val revised = answer(true)
+            val cursor = if (mode == TestMode.LONG) 72 else 12
+            act(TestAction.Go(cursor), TestAction.Sheet)
+            val answers = session.answers
+            assertEquals(2, answers.size)
+            assertEquals(revised, answers[queue.first()])
+            now += 100000
+            region = other
+            restart()
+            assertEquals(TestPage.HOME, session.page)
+            act(TestAction.Open, TestAction.Start)
+            assertEquals(TestPage.HOME, session.page)
+            assertEquals(1L, ledger.high)
+            assertEquals(other, region)
+            act(TestAction.Resume)
+            assertEquals(city, region)
+            assertEquals(TestPage.QUESTION, session.page)
+            assertEquals(cursor, session.index)
+            assertEquals(queue, session.queue)
+            assertEquals(answers, session.answers)
+            assertEquals(end, session.deadline)
+            assertFalse(session.loaded || session.zoom)
+            assertNull(session.result)
+            assertEquals(mode.seconds - 100, session.remainingSeconds)
+            val count = disk.writes
+            repeat(5) { now += 1000; act(TestAction.Tick) }
+            assertEquals(count, disk.writes)
+            later()
+            assertEquals(now, ledger.draft?.observed)
+            act(TestAction.Resume, TestAction.Back, TestAction.Confirm)
+            assertEquals(TestPage.QUIT, session.page)
+            act(TestAction.Abandon, TestAction.Back)
+            assertEquals(TestPage.QUIT, session.page)
+            act(TestAction.Abandon, TestAction.Confirm)
+            restart()
+            assertEquals(TestLedger(high = 1), ledger)
+            assertEquals(originalRound, progress.round)
+            assertEquals(disk.files.a, disk.files.b)
+            open()
+            assertEquals(2L, paper.id)
+        }
+    }
+
+    @Test fun aDueExamSettlesBeforeDailyCorrectionWithoutReplacingTheCurrentQuestion() = with(Device()) {
+        open()
+        val question = item
+        answer(false)
+        later()
+        practiceItem = question
+        practice.setup()
+        practice.start(city)
+        val current = practice.view
+        practice.image(current.epoch, assertNotNull(current.ref))
+        practice.select(current.epoch, question.correct)
+        now = paper.deadline
+        practice.submit(current.epoch)
+        assertEquals(TestPage.HOME, session.page)
+        assertEquals(Screen.QUESTION, practice.view.screen)
+        assertEquals(question.correct, practice.view.choice)
+        assertTrue(ledger.scores.single().timedOut)
+        assertEquals(0L, progress.serial)
+        assertEquals(listOf(question), progress.candidates(original.query(ChinaDate.today(now), city), Filter(), Mode.REVIEW))
+        practice.submit(practice.view.epoch)
+        assertTrue(practice.view.feedback!!.correct)
+        restart()
+        assertTrue(progress.mistake(question)!!.history.last.correct)
+        assertEquals(1L, progress.serial)
+        assertEquals(1L, progress.mistake(question)!!.history.wrong)
+        assertEquals(1, ledger.scores.size)
+    }
+
+    @Test fun expiryDuringClearConfirmationRequiresReviewOfTheNewHistory() = with(Device()) {
+        open()
+        val question = item
+        answer(false)
+        submit()
+        act(TestAction.Back)
+        region = other
+        open(TestMode.LONG)
+        later()
+        val filter = ScoreFilter(city, TestMode.SHORT)
+        act(TestAction.History, TestAction.ScoresBy(city, TestMode.SHORT), TestAction.Clear)
+        val stale = session.epoch
+        assertEquals(TestPage.CLEAR, session.page)
+        now = paper.deadline
+        act(TestAction.Confirm)
+        assertEquals(TestPage.HISTORY, session.page)
+        assertEquals(filter, session.history)
+        assertTrue(session.notice.isNotEmpty())
+        assertEquals(listOf(2L, 1L), ledger.scores.map { it.paper.id })
+        assertEquals(1, ledger.visible(filter).size)
+        tests.act(stale, TestAction.Confirm)
+        act(TestAction.Clear, TestAction.Back)
+        assertEquals(2, ledger.scores.size)
+        act(TestAction.Clear, TestAction.Confirm)
+        restart()
+        assertEquals(2L, ledger.high)
+        assertTrue(ledger.scores.isEmpty())
+        assertEquals(1L, progress.mistake(question)!!.history.wrong)
+        assertEquals(disk.files.a, disk.files.b)
+    }
+
+    @Test fun arrivalOfScoreTwentyOneKeepsTheNewestPreviousDetailOpen() = with(Device()) {
+        inspectFullHistory(20)
+        val detail = session
+        now = paper.deadline
+        act(TestAction.Tick)
+        assertEquals((21L downTo 2L).toList(), ledger.scores.map { it.paper.id })
+        assertEquals(TestPage.RESULT, session.page)
+        assertEquals(detail.queue, session.queue)
+        assertEquals(detail.startedAt, session.startedAt)
+        assertEquals(detail.result, session.result)
+        act(TestAction.Back)
+        assertEquals(TestPage.HISTORY, session.page)
+        assertEquals(detail.history, session.history)
+    }
+
+    @Test fun arrivalOfScoreTwentyOneClosesOnlyTheEvictedDetailAndKeepsFilters() = with(Device()) {
+        inspectFullHistory(1)
+        val old = session
+        now = paper.deadline
+        act(TestAction.Tick)
+        assertEquals(TestPage.HISTORY, session.page)
+        assertEquals(old.history, session.history)
+        assertEquals(19, ledger.visible(assertNotNull(session.history)).size)
+        assertNull(session.result)
+        assertTrue(session.queue.isEmpty())
+        tests.act(old.epoch, TestAction.SwitchCity)
+        act(TestAction.Detail(1))
+        assertEquals(other, region)
+        assertEquals(TestPage.HISTORY, session.page)
+    }
+
+    @Test fun delayedSelectionAtTheLastMillisecondIsIncludedOnceAndCannotBeReplaced() {
+        for (timeout in listOf(true, false)) with(Device()) {
+            open()
+            val end = paper.deadline
+            val previous = session.epoch
+            now = end - 1
+            disk.delay = disk.writes + 1
+            val choice = answer(false)
+            assertTrue(practice.view.busy)
+            assertNull(session.choice)
+            now = end
+            act(TestAction.Go(1), TestAction.Select(item.correct), TestAction.Back, TestAction.Tick)
+            assertTrue(ledger.scores.isEmpty())
+            if (timeout) {
+                practice.timeout()
+                assertTrue(practice.view.problem)
+                practice.load()
+            }
+            disk.acknowledge()
+            tests.act(previous, TestAction.Confirm)
+            val result = ledger.scores.single()
+            assertTrue(result.timedOut)
+            assertEquals(end, result.finished)
+            assertEquals(choice, result.paper.rows.first().option)
+            assertEquals(1, result.summary().wrong)
+            assertEquals(19, result.summary().unanswered)
+            restart()
+            assertEquals(listOf(result), ledger.scores)
+            assertNull(ledger.draft)
+        }
+    }
+
+    @Test fun unconfirmedChoiceAndFailedManualSubmitAreResolvedFromDiskAtDeadline() {
+        for (manual in listOf(false, true)) with(Device()) {
+            open()
+            val end = paper.deadline
+            now = end - 1
+            if (manual) answer(false)
+            disk.reject = disk.writes + 1
+            if (manual) submit() else answer(false)
+            assertTrue(practice.view.problem)
+            assertNull(session.result)
+            now = end + 5000
+            disk.readsFail = true
+            practice.load()
+            assertTrue(practice.view.problem)
+            assertTrue(ledger.scores.isEmpty())
+            disk.readsFail = false
+            practice.load()
+            val score = ledger.scores.single()
+            assertTrue(score.timedOut)
+            assertEquals(end, score.finished)
+            assertEquals(if (manual) 1 else 0, score.summary().wrong)
+            assertEquals(if (manual) 19 else 20, score.summary().unanswered)
+        }
+    }
+
+    @Test fun retryAfterEitherTerminalWriteReusesTheOriginalSubmissionAndIgnoresLateReplies() {
+        for (half in 1..2) with(Device()) {
+            open()
+            val question = item
+            answer(false)
+            val end = paper.deadline
+            now += 1000
+            val submitted = now
+            disk.delay = disk.writes + half
+            submit()
+            assertTrue(practice.view.busy)
+            assertNull(session.result)
+            assertTrue(ledger.scores.isEmpty())
+            practice.timeout()
+            now = end + 1
+            practice.load()
+            assertEquals(TestPage.RESULT, session.page)
+            assertEquals(disk.files.a, disk.files.b)
+            assertFalse(ledger.scores.single().timedOut)
+            assertEquals(submitted, ledger.scores.single().finished)
+            act(TestAction.Back)
+            open()
+            val confirmed = progress
+            disk.acknowledge()
+            assertEquals(confirmed, progress)
+            assertEquals(2L, paper.id)
+            assertEquals(1L, progress.mistake(question)!!.history.wrong)
+        }
+    }
+
+    @Test fun historyCanBeReadDuringMissingBankAndRestoresOnlyTheOriginalRegion() = with(Device()) {
+        open()
+        answer(false)
+        submit()
+        act(TestAction.Back)
+        region = other
+        open()
+        later()
+        val before = ledger
+        bank = BankIndex.unavailable
+        restart()
+        act(TestAction.Resume)
+        assertEquals(TestPage.HOME, session.page)
+        act(TestAction.History, TestAction.Detail(1))
+        assertEquals(TestPage.RESULT, session.page)
+        assertEquals(before.scores.single().summary(), session.result)
+        act(TestAction.Review(0))
+        assertEquals(TestPage.RESULT, session.page)
+        assertEquals(before, ledger)
+        bank = original
+        act(TestAction.Back, TestAction.Detail(1), TestAction.Review(0))
+        assertEquals(TestPage.RESULT, session.page)
+        assertEquals(other, region)
+        act(TestAction.SwitchCity, TestAction.Review(0))
+        assertEquals(city, region)
+        assertEquals(TestPage.REVIEW, session.page)
+        act(TestAction.Back, TestAction.Back, TestAction.Back, TestAction.Resume)
+        assertEquals(other, region)
+        assertEquals(TestPage.QUESTION, session.page)
+        assertEquals(before, ledger)
+    }
+
+    @Test fun corruptedPeerCannotResurrectTheOtherDraftOrRemoveTheScore() = with(Device()) {
+        open()
+        answer(false)
+        disk.delay = disk.writes + 1
+        submit()
+        val files = disk.files
+        val damaged = if (files.a!!.contains("\nT|")) files.copy(a = "damaged") else files.copy(b = "damaged")
+        disk.files = damaged
+        val writes = disk.writes
+        restart()
+        assertTrue(practice.view.problem)
+        assertNull(practice.view.progress)
+        act(TestAction.History, TestAction.Resume, TestAction.Start)
+        assertEquals(TestPage.HOME, session.page)
+        assertEquals(writes, disk.writes)
+        assertEquals(damaged, disk.files)
+        disk.files = files
+        practice.load()
+        disk.acknowledge()
+        assertEquals(1, ledger.scores.size)
+        assertNull(ledger.draft)
+        assertEquals(disk.files.a, disk.files.b)
+    }
+
+    @Test fun bankOrRuleChangesInvalidateEvenAnExpiredDraftWithoutRegrading() {
+        for (rule in listOf(false, true)) with(Device()) {
+            open()
+            answer(false)
+            now = paper.deadline + 1
+            if (rule) {
+                val draft = ledger.draft!!.copy(paper = paper.copy(rule = "old-rule"))
+                val point = Checkpoint(50, progress.copy(ledger = ledger.copy(draft = draft)))
+                val data = RecordFormat.encode(point)
+                disk.files = Slots(data, data)
+            } else bank = BankIndex.load("20990101.1", PublishedBank.asOf, PublishedBank.items)
+            restart()
+            assertEquals(TestLedger(high = 1), ledger)
+            assertTrue(practice.view.notice.contains("作废"))
+            assertEquals(bank.version, progress.version)
+        }
+    }
+
+    @Test fun clockRollbackInvalidatesAgainstBothLiveAndSavedObservations() {
+        for (cold in listOf(false, true)) with(Device()) {
+            open()
+            now += 5000
+            act(TestAction.Tick)
+            if (cold) later()
+            now--
+            if (cold) restart() else act(TestAction.Tick)
+            assertEquals(TestLedger(high = 1), ledger)
+            assertEquals(TestPage.HOME, session.page)
+            assertTrue(practice.view.notice.contains("时间回拨"))
+        }
+    }
+
+    @Test fun coldStartUsesBeijingDateAtDeadlineEvenWhenTheNextDayHasBegun() {
+        val midnight = 1798070400000L + 16 * 3600_000L
+        for (before in listOf(false, true)) with(Device()) {
+            now = midnight - TestMode.SHORT.seconds * 1000L - if (before) 1L else 0L
+            open()
+            val id = item.id
+            answer(true)
+            bank = BankIndex.load(PublishedBank.version, PublishedBank.asOf,
+                PublishedBank.items.map { if (it.id == id) it.copy(until = "2026-12-25") else it })
+            now = midnight + 10000
+            restart()
+            assertNull(ledger.draft)
+            assertEquals(if (before) 1 else 0, ledger.scores.size)
+            if (before) assertEquals(5, ledger.scores.single().summary().score)
+            else assertTrue(ledger.records.isEmpty())
+        }
+    }
+}

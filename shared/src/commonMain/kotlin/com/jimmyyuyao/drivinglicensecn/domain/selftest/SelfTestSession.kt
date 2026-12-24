@@ -4,9 +4,17 @@ import com.jimmyyuyao.drivinglicensecn.domain.ExamRegion
 import com.jimmyyuyao.drivinglicensecn.domain.bank.*
 import kotlin.random.Random
 
-enum class TestPage { HOME, SETUP, QUESTION, SHEET, SUBMIT, QUIT, RESULT, REVIEW }
+enum class TestPage { HOME, SETUP, QUESTION, SHEET, SUBMIT, QUIT, RESULT, REVIEW, HISTORY, CLEAR, ABANDON }
 
 sealed interface TestAction {
+    data object History : TestAction
+    data class ScoresBy(val city: ExamRegion?, val mode: TestMode?) : TestAction
+    data object Clear : TestAction
+    data class Detail(val id: Long) : TestAction
+    data object SwitchCity : TestAction
+    data object Resume : TestAction
+    data object Later : TestAction
+    data object Abandon : TestAction
     data object Open : TestAction
     data class Configure(val mode: TestMode) : TestAction
     data object Start : TestAction
@@ -23,6 +31,8 @@ sealed interface TestAction {
     data object ToggleReasons : TestAction
 }
 
+data class ScoreFilter(val city: ExamRegion? = null, val mode: TestMode? = null)
+
 data class TestResult(
     val score: Int,
     val correct: Int,
@@ -37,7 +47,7 @@ data class TestResult(
     internal fun canReview(index: Int) = index in wrongIndices || index in unansweredIndices
 }
 
-/** In-memory only. Each rendered control, image and timer captures the epoch of its source page. */
+/** Transient presentation. Each rendered control, image and timer captures the epoch of its source page. */
 data class SelfTestSession(
     val page: TestPage = TestPage.HOME,
     val mode: TestMode = TestMode.SHORT,
@@ -45,7 +55,7 @@ data class SelfTestSession(
     val epoch: Long = 0,
     val startedAt: Long = 0,
     val deadline: Long = 0,
-    private val observedAt: Long = 0,
+    val observedAt: Long = 0,
     val queue: List<BankRef> = emptyList(),
     val index: Int = 0,
     val answers: Map<BankRef, String> = emptyMap(),
@@ -54,6 +64,7 @@ data class SelfTestSession(
     val expanded: Boolean = false,
     val notice: String = "",
     val result: TestResult? = null,
+    val history: ScoreFilter? = null,
 ) {
     val active get() = page != TestPage.HOME
     val running get() = queue.isNotEmpty() && result == null
@@ -137,13 +148,15 @@ data class SelfTestSession(
             TestAction.Back -> move(when (page) {
                 TestPage.QUESTION -> TestPage.QUIT
                 TestPage.SUBMIT -> TestPage.SHEET
+                TestPage.ABANDON -> TestPage.QUIT
                 else -> TestPage.QUESTION
             })
             TestAction.Confirm -> when (page) {
                 TestPage.SUBMIT -> finish(items, timedOut = false)
-                TestPage.QUIT -> close()
+                TestPage.QUIT, TestPage.ABANDON -> close()
                 else -> this
             }
+            TestAction.Abandon -> if (page == TestPage.QUIT) move(TestPage.ABANDON) else this
             TestAction.Sheet -> if (page == TestPage.QUESTION) move(TestPage.SHEET) else this
             TestAction.Submit -> if (page == TestPage.SHEET) move(TestPage.SUBMIT) else this
             is TestAction.Go -> if (action.index in queue.indices &&

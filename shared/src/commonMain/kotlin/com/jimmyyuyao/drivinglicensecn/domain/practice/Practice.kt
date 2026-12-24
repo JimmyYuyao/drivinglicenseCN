@@ -3,14 +3,22 @@ package com.jimmyyuyao.drivinglicensecn.domain.practice
 import com.jimmyyuyao.drivinglicensecn.domain.ContentScope
 import com.jimmyyuyao.drivinglicensecn.domain.ExamRegion
 import com.jimmyyuyao.drivinglicensecn.domain.bank.BankItem
+import com.jimmyyuyao.drivinglicensecn.domain.bank.BankOption
 import com.jimmyyuyao.drivinglicensecn.domain.bank.BankRef
 import com.jimmyyuyao.drivinglicensecn.domain.bank.BankSnapshot
 import com.jimmyyuyao.drivinglicensecn.domain.bank.BankStatus
+import com.jimmyyuyao.drivinglicensecn.domain.selftest.TestMode
 import kotlin.random.Random
 
 enum class Mode { NEW, RANDOM, REVIEW }
 
-data class Filter(val scope: ContentScope? = null, val category: String? = null) {
+enum class MistakeOrigin { ALL, PRACTICE, TEST }
+
+data class Filter(
+    val scope: ContentScope? = null,
+    val category: String? = null,
+    val origin: MistakeOrigin = MistakeOrigin.ALL,
+) {
     internal fun accepts(item: BankItem): Boolean =
         item.scope != ContentScope.UNKNOWN && (scope == null || item.scope == scope) &&
             (category == null || (scope == ContentScope.NATIONAL && item.category == category))
@@ -29,6 +37,32 @@ data class Attempt(
 }
 
 data class History(val total: Long, val wrong: Long, val last: Attempt, val error: Attempt?)
+
+/** 仅用于查询。两种来源各自持久化，错题状态和最近错因分别取最新一次。 */
+data class MistakeHistory(
+    val practiceWrong: Long,
+    val testWrong: Long,
+    val last: Attempt,
+    val error: Attempt,
+    val errorPaperId: Long,
+    val errorMode: TestMode?,
+) {
+    val wrong get() = practiceWrong + testWrong
+}
+
+data class Mistake(val item: BankItem, val history: MistakeHistory) {
+    val wrongOption: BankOption get() = item.options.single { it.id == history.error.option }
+
+    fun matches(filter: Filter, corrected: Boolean) =
+        history.last.correct == corrected && filter.accepts(item) && when (filter.origin) {
+            MistakeOrigin.ALL -> true
+            MistakeOrigin.PRACTICE -> history.practiceWrong > 0
+            MistakeOrigin.TEST -> history.testWrong > 0
+        }
+}
+
+// 同一练习序号下，练习为卷号 0，每份自测都在它之后。各来源内部已分别保留最新记录。
+private fun TestMark.after(daily: Attempt?) = daily == null || attempt.serial >= daily.serial
 
 data class Round(
     val id: Long,
@@ -54,21 +88,45 @@ data class Practice(
     val serial: Long = 0,
     val records: Map<String, History> = emptyMap(),
     val round: Round? = null,
+    val ledger: TestLedger = TestLedger(),
 ) {
     fun matches(item: BankItem): History? = records[item.id]?.takeIf {
         it.last.matches(item) && it.error?.matches(item) != false
     }
 
+    private fun testRecord(item: BankItem) = ledger.records[item.id]?.takeIf {
+        it.last.attempt.matches(item) && it.error?.attempt?.matches(item) != false
+    }
+
+    fun mistake(item: BankItem): Mistake? {
+        val daily = matches(item)
+        val test = testRecord(item)
+        val practiceWrong = daily?.wrong ?: 0L
+        val testWrong = test?.wrong ?: 0L
+        if (practiceWrong < 0 || testWrong < 0 || practiceWrong > Long.MAX_VALUE - testWrong ||
+            practiceWrong + testWrong == 0L) return null
+        val last = test?.last?.takeIf { it.after(daily?.last) }?.attempt ?: daily?.last ?: return null
+        val mark = test?.error?.takeIf { it.after(daily?.error) }
+        val error = mark?.attempt ?: daily?.error ?: return null
+        if (error.correct) return null
+        return Mistake(item, MistakeHistory(practiceWrong, testWrong, last, error, mark?.paperId ?: 0, mark?.mode))
+    }
+
+    fun mistakes(bank: BankSnapshot): List<Mistake> {
+        if (bank.status != BankStatus.AVAILABLE || version != bank.version) return emptyList()
+        return bank.items.distinctBy { it.id }.mapNotNull(::mistake).sortedWith(
+            compareByDescending<Mistake> { it.history.error.serial }
+                .thenByDescending { it.history.errorPaperId }
+                .thenBy { it.item.id }
+        )
+    }
+
     fun candidates(bank: BankSnapshot, filter: Filter, mode: Mode): List<BankItem> {
         if (bank.status != BankStatus.AVAILABLE || version != bank.version) return emptyList()
+        if (mode == Mode.REVIEW) return mistakes(bank).filter { it.matches(filter, false) }.map { it.item }
+        if (filter.origin != MistakeOrigin.ALL) return emptyList()
         val pool = bank.items.filter(filter::accepts).distinctBy { it.id }
-        return when (mode) {
-            Mode.NEW -> pool.filter { matches(it) == null }.sortedBy { it.id }
-            Mode.RANDOM -> pool
-            Mode.REVIEW -> pool.mapNotNull { item ->
-                matches(item)?.last?.takeUnless { it.correct }?.let { it.serial to item }
-            }.sortedByDescending { it.first }.map { it.second }
-        }
+        return if (mode == Mode.NEW) pool.filter { matches(it) == null }.sortedBy { it.id } else pool
     }
 
     fun start(
@@ -99,6 +157,7 @@ data class Practice(
 
         val previous = matches(item)
         val answer = Attempt(ref, item.scope, choice, choice == item.correct, serial + 1)
+        if (!answer.correct && (previous?.wrong ?: 0L) >= Long.MAX_VALUE - (testRecord(item)?.wrong ?: 0L)) return this
         val history = History(
             (previous?.total ?: 0L) + 1,
             (previous?.wrong ?: 0L) + if (answer.correct) 0 else 1,

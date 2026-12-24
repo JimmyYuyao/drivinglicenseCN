@@ -42,6 +42,7 @@ internal class StudyHomePage : Pager() {
     internal var state by observable(StudyState())
         private set
     internal val colors get() = if (state.night) nightColors else dayColors
+    internal var scoreOffset = 0f
     internal var loaded by observable("")
     private var timer: String? = null
     private var storageTimer: String? = null
@@ -50,6 +51,9 @@ internal class StudyHomePage : Pager() {
     private var visible = false
     internal var exam by observable(SelfTestSession())
         private set
+    internal var remaining by observable(0)
+        private set
+    private lateinit var tests: TestFlow
     internal var practice by observable(PracticeView())
         private set
     internal var review by observable(ReviewSession())
@@ -74,6 +78,7 @@ internal class StudyHomePage : Pager() {
             state = state.select(next.round?.region)
         }
         practice = next
+        if (next.ready) scheduleClock()
         if (review.active) {
             review = when {
                 next.screen == Screen.QUESTION -> review.close()
@@ -107,34 +112,32 @@ internal class StudyHomePage : Pager() {
     }
 
     internal fun testAction(token: Long, action: TestAction) {
-        if (exam.epoch != token) return
+        if (!::tests.isInitialized || token != exam.epoch) return
         if (!exam.active && (practice.screen != Screen.HOME || review.active || state.group != null)) return
-        val now = DateTime.currentTimestamp()
-        state = state.refresh(ChinaDate.today(now))
-        transition(action, now)
-        if (::flow.isInitialized) flow.refresh()
+        if (practice.problem && action == TestAction.Back) return tests.leaveAfterFailure()
+        state = state.refresh(ChinaDate.today(DateTime.currentTimestamp()))
+        if (practice.ready && (action == TestAction.History || action is TestAction.ScoresBy)) scoreOffset = 0f
+        tests.act(token, action)
+        flow.refresh()
     }
 
-    private fun transition(action: TestAction, now: Long) {
-        val next = exam.act(action, now, state.region, { day -> state.snapshotOn(day, state.region) })
-        val moved = next.epoch != exam.epoch
-        exam = next
-        if (moved) {
+    private fun scheduleClock() {
+        val draft = practice.progress?.ledger?.draft
+        if (draft == null) {
             stopClock()
-            syncBack()
+            remaining = 0
+            return
         }
-        if (!visible || !next.running || clockTimer != null) return
-        // Refresh at the next second boundary. Time is measured from the deadline, never by callbacks.
-        val delay = (next.deadline - now - (next.remainingSeconds - 1) * 1000L).coerceIn(1L, 1000L)
+        val millis = draft.paper.deadline - DateTime.currentTimestamp()
+        remaining = ((millis + 999) / 1000).coerceIn(0, draft.paper.mode.seconds.toLong()).toInt()
+        if (!visible || clockTimer != null || remaining == 0) return
+        val delay = (millis - (remaining - 1) * 1000L).coerceIn(1L, 1000L)
         clockTimer = setTimeout(delay.toInt()) {
-            if (visible && exam.epoch == next.epoch && exam.running) {
-                clockTimer = null
-                val tick = DateTime.currentTimestamp()
-                val current = state.refresh(ChinaDate.today(tick))
-                val changedDay = current !== state
-                if (changedDay) state = current
-                transition(TestAction.Tick, tick)
-                if (changedDay && ::flow.isInitialized) flow.refresh()
+            clockTimer = null
+            if (visible) {
+                state = state.refresh(ChinaDate.today(DateTime.currentTimestamp()))
+                flow.refresh()
+                scheduleClock()
             }
         }
     }
@@ -170,6 +173,11 @@ internal class StudyHomePage : Pager() {
         val store = getModule<PracticeModule>(PracticeModule.NAME)
         if (store != null) {
             flow = PracticeFlow(store, PublishedBank.version, { state.snapshotFor(it) }, ::renderPractice)
+            tests = TestFlow(flow, { DateTime.currentTimestamp() },
+                { day, region -> state.snapshotOn(day, region) }, { state.region }, { state = state.select(it) }) {
+                exam = it
+                syncBack()
+            }
             renderPractice(practice)
             flow.load()
         } else {
@@ -181,7 +189,8 @@ internal class StudyHomePage : Pager() {
     internal fun update(action: StudyState.() -> StudyState) {
         val now = DateTime.currentTimestamp()
         state = state.refresh(ChinaDate.today(now)).action()
-        if (exam.active) transition(TestAction.Tick, now)
+        if (::tests.isInitialized && exam.active && !exam.running) tests.act(exam.epoch, TestAction.Tick)
+        scheduleClock()
         if (review.active && practice.screen == Screen.HOME) review = review.normalize(catalog)
         syncBack()
         if (::flow.isInitialized) flow.refresh()
@@ -239,14 +248,18 @@ internal class StudyHomePage : Pager() {
                 val view = page.practice
                 // A late storage acknowledgement must not reset the scroll position of a recall card.
                 if (page.exam.active) {
-                    listOf(page.pageData.pageViewWidth, page.exam.epoch, page.exam.notice, current.snapshot, current.region)
+                    listOf(page.pageData.pageViewWidth, page.exam.epoch, page.exam.notice, current.snapshot, current.region, view.problem,
+                        if (page.exam.page == TestPage.HISTORY) view.progress?.ledger?.scores else null)
                 } else if (view.screen == Screen.HOME && page.review.active) {
-                    listOf(page.pageData.pageViewWidth, page.review.epoch, page.review.sheet, current.snapshot)
+                    listOf(page.pageData.pageViewWidth, page.review.epoch, page.review.sheet, current.snapshot,
+                        if (page.review.fromBook) view.ready to view.progress?.ledger?.records else null)
                 } else {
                     listOf(page.pageData.pageViewWidth, current.group, current.category, current.page, current.selected,
                         current.enlarged, view.screen, view.epoch, view.ref, view.problem, view.notice,
                         if (view.screen == Screen.HOME) null else current.snapshot,
-                        if (view.screen == Screen.QUESTION) view.round?.queue else null)
+                        if (view.screen == Screen.QUESTION) view.round?.queue else null,
+                        if (view.feedback != null || view.screen == Screen.SETUP || view.screen == Screen.REPLACE)
+                            view.progress?.ledger?.records else null)
                 }
             }) {
                 val width = page.pageData.pageViewWidth.coerceIn(280f, 540f)
@@ -289,6 +302,7 @@ internal class StudyHomePage : Pager() {
                             cityButton(page, ExamRegion.KUNSHAN)
                         }
                         practiceEntry(page)
+                        scoreEntry(page)
                         bankDirectory(page)
                     }
                 }

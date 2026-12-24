@@ -22,13 +22,14 @@ internal class KRPracticeModule(private val app: Context) : KuiklyRenderBaseModu
     }
 
     private var disposed = false
+    private val files by lazy { PracticeFiles(app.noBackupFilesDir) }
 
     override fun call(method: String, params: String?, callback: KuiklyRenderCallback?): Any? {
         if (callback == null || disposed) return null
         queue.execute {
             val reply = runCatching {
                 require(method == "transact" && params != null)
-                PracticeFiles(app.noBackupFilesDir).transact(params)
+                files.transact(params)
             }.getOrElse { emptyMap() }
             main.post { if (!disposed) callback(reply) }
         }
@@ -43,6 +44,7 @@ internal class KRPracticeModule(private val app: Context) : KuiklyRenderBaseModu
 
 /** Caller serializes access. File contents are always raw bytes, without bridge framing. */
 internal class PracticeFiles(private val directory: File) {
+    private var previous: Map<String, String>? = null
     private val a = File(directory, "practice-a")
     private val b = File(directory, "practice-b")
 
@@ -98,7 +100,15 @@ internal class PracticeFiles(private val directory: File) {
         val request = args.get("request") as String
         val first = read(a)
         val second = read(b)
-        fun reply(x: String, y: String) = mapOf("request" to request, "a" to x, "b" to y)
+        // Only this module instance can resolve a cached comparison pair. Never
+        // accept a stale reference or use it in place of reading either file.
+        val prior = previous
+        previous = null
+        fun reply(x: String, y: String): Map<String, String> {
+            val result = mapOf("request" to request, "a" to x, "b" to y)
+            if (args.optString("reusePair") != "1") return result
+            return (result + ("pair" to "p-${pairIds.incrementAndGet()}")).also { previous = it }
+        }
         if (args.get("op") == "read") return reply(first, second)
         require(args.get("op") == "write")
         val target = when (args.get("slot")) {
@@ -106,7 +116,10 @@ internal class PracticeFiles(private val directory: File) {
             "1" -> b
             else -> error("invalid slot")
         }
-        if (first != args.get("a") || second != args.get("b")) return reply(first, second)
+        if (args.has("previous")) {
+            require(prior != null && !args.has("a") && !args.has("b") && args.get("previous") == prior["pair"])
+            if (first != prior["a"] || second != prior["b"]) return reply(first, second)
+        } else if (first != args.get("a") || second != args.get("b")) return reply(first, second)
         val value = args.get("value") as String
         replace(target, value)
         val x = read(a)
@@ -116,6 +129,7 @@ internal class PracticeFiles(private val directory: File) {
     }
 
     private companion object {
+        val pairIds = java.util.concurrent.atomic.AtomicLong()
         const val LIMIT = 128 * 1024
     }
 }

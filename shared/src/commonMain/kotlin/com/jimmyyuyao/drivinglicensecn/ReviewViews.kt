@@ -30,7 +30,7 @@ private fun Panel.button(
         event { click { if (enabled) p.reviewAction(token, perform) } }
         Text {
             attr {
-                text(label); fontSize(16f); fontWeightSemiBold()
+                text((if (selected) "✓ " else "") + label); fontSize(16f); fontWeightSemiBold()
                 color(when {
                     !enabled -> p.colors.muted
                     primary || selected -> Color.WHITE
@@ -161,12 +161,16 @@ private fun Panel.directory(p: StudyHomePage, v: ReviewSession, c: ReviewCatalog
         }, {
             button(p, "已纠正 ${done.size}", selected = v.corrected) { list(filter, true) }
         })
+        originPicker(p, v.filter.origin) { source ->
+            p.reviewAction(v.epoch) { list(filter.copy(origin = source), corrected) }
+        }
     }
     View { attr { height(14f) } }
     val range = if (book) "范围　${v.filter.title}" else "按范围背诵　共 ${c.items.size} 题"
     button(p, if (v.choosing) "收起范围　⌃" else "$range　⌄") { toggleRanges() }
     if (v.choosing) {
-        for (f in c.ranges) {
+        for (rangeFilter in c.ranges) {
+            val f = rangeFilter.copy(origin = v.filter.origin)
             val count = if (book) c.group(f, v.corrected).size else c.items.count(f::accepts)
             link(p, f.title, "$count 题") { if (book) list(f, corrected) else begin(it, range = f) }
         }
@@ -192,7 +196,8 @@ private fun Panel.bookList(
         caption(p, when {
             v.corrected -> "曾经答错的题，再次答对后可以在这里回看。"
             hasCorrected -> "切到「已纠正」，可以回看之前选错的原因。"
-            else -> "练习中答错的题会自动收在这里，也可以换个范围看看。"
+            v.filter.origin != MistakeOrigin.ALL -> "试试切换错题来源或范围。"
+            else -> "练习答错和自测交卷后错选的题会收在这里。也可以换个范围看看。"
         }, 8f)
         return
     }
@@ -204,10 +209,15 @@ private fun Panel.bookList(
             this
         }
     }
-    caption(p, if (v.corrected) "最近一次已答对，仍可回看错因。" else "按最近错答排序，点题目查看错因。", 16f)
+    caption(p, when {
+        v.filter.origin != MistakeOrigin.ALL -> "按曾经错过的来源筛选，状态和错次合并计算。"
+        v.corrected -> "最近一次已答对，仍可回看错因。"
+        else -> "按最近错答排序，点题目查看错因。"
+    }, 16f)
     for (row in rows.drop(v.sheet * StudyState.PAGE_SIZE).take(StudyState.PAGE_SIZE)) {
         val item = row.item
-        link(p, item.topic, "错 ${row.history.wrong} 次", "${item.id}　${item.scope.label}") {
+        val source = "最近错在${row.history.errorSource}"
+        link(p, item.topic, source, "${item.id}　${item.scope.label}　错 ${row.history.wrong} 次") {
             inspect(it, item.ref(c.bank.version))
         }
     }
@@ -241,8 +251,9 @@ private fun Panel.readItem(
         caption(p, "${item.id}　${item.scope.label}　${item.topic}")
         heading(p, if (v.corrected) "已纠正" else "待重练", 24f, 8f)
         caption(p, "累计答错 ${wrong.history.wrong} 次", 4f)
+        caption(p, "练习 ${wrong.history.practiceWrong} 次　自测 ${wrong.history.testWrong} 次", 4f)
         val opt = wrong.wrongOption
-        heading(p, "最近错选 ${opt.id.uppercase()}", 18f, 18f)
+        heading(p, "最近错选 ${opt.id.uppercase()}　来自${wrong.history.errorSource}", 18f, 18f)
         paragraph(p, opt.text)
         paragraph(p, opt.mistake.orEmpty())
         View { attr { height(16f) } }

@@ -7,8 +7,6 @@ import com.jimmyyuyao.drivinglicensecn.domain.practice.*
 
 enum class ReviewPage { HOME, BOOK, DETAIL, INDEX, CARD }
 
-data class Mistake(val item: BankItem, val history: History, val wrongOption: BankOption)
-
 /** The current bank owns the text. A past attempt contributes only its original decision and option ID. */
 class ReviewCatalog(
     val bank: BankSnapshot,
@@ -18,18 +16,9 @@ class ReviewCatalog(
     val available = bank.status == BankStatus.AVAILABLE
     val recorded = available && progress?.version == bank.version
     val items = if (available) bank.items else emptyList()
-    private val mistakes by lazy {
-        if (!recorded) emptyList() else items.mapNotNull { item ->
-            val history = progress?.matches(item) ?: return@mapNotNull null
-            val error = history.error ?: return@mapNotNull null
-            if (history.wrong <= 0 || error.correct) return@mapNotNull null
-            Mistake(item, history, item.options.single { it.id == error.option })
-        }.sortedWith(compareByDescending<Mistake> { it.history.error!!.serial }.thenBy { it.item.id })
-    }
+    private val mistakes by lazy { progress?.mistakes(bank).orEmpty() }
 
-    fun group(filter: Filter, corrected: Boolean): List<Mistake> = mistakes.filter {
-        it.history.last.correct == corrected && filter.accepts(it.item)
-    }
+    fun group(filter: Filter, corrected: Boolean) = mistakes.filter { it.matches(filter, corrected) }
 
     val ranges by lazy {
         buildList {
@@ -157,7 +146,8 @@ data class ReviewSession(
     fun normalize(c: ReviewCatalog): ReviewSession {
         if (!active) return this
         if (!c.available || fromBook && !c.recorded) return close()
-        val unavailable = "题目已不适用或题图不可用，已更新列表。"
+        val unavailable = if (fromBook && current?.let(c.bank::find) != null)
+            "错题状态已变化，已更新列表。" else "题目已不适用或题图不可用，已更新列表。"
         if (fromBook) {
             val rows = c.group(filter, corrected)
             val maxPage = (c.pages(this) - 1).coerceAtLeast(0)

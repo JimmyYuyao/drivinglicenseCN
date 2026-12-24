@@ -131,6 +131,54 @@
     "sha256": "f6c513d842fdaaad56f4d27dc17a5a2d175e3706cc5bfe104f5be756c4133752",
     "status": "accepted"
   },
+  "A023": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "007b4c615bd75c802b24483c7ec34f17cc97cea8f35533ae4ef0e86b43cff06a",
+    "status": "accepted"
+  },
+  "A024": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "b7b7e8f32d8826095778568e218d33ecbb56b50020556ed223517d71f5e876d1",
+    "status": "accepted"
+  },
+  "A025": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "699b145e6f66bec5c63e23129dbf5bf147f50781e609698ae72730dad7851e61",
+    "status": "accepted"
+  },
+  "A026": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "ad981233ba357d05382a923051d0ca0da3749c145471979e590247156a3b8883",
+    "status": "accepted"
+  },
+  "A027": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "6af7037343e612e6fa02202687b52777c9500cd1e98acf86643047b199b043ae",
+    "status": "accepted"
+  },
+  "A028": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "23b4ff998fc0bf5519fe168f72cd867f87dbbfacd902b9be6e8561fa98172ea4",
+    "status": "accepted"
+  },
+  "A029": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "17cf28b5273c2c083634fca1902cb94f85c8d0154c2d820f95d3fd1aff286690",
+    "status": "accepted"
+  },
+  "A030": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "4d09aa9fea59f2876b9ce7134da96100a70a13a73d5fa4343e8ebf581e6d8eae",
+    "status": "accepted"
+  },
   "B001": {
     "date": "2026-12-23",
     "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
@@ -261,6 +309,42 @@
     "date": "2026-12-23",
     "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
     "sha256": "29e212ef590ddf44296b7e8d4b9bd260b755aad13e2b312772c2231eae223fdf",
+    "status": "accepted"
+  },
+  "B023": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "f0cdb43cf660d1019f7233b9d2ea55eceda1b08e8075196a2781fb129f105576",
+    "status": "accepted"
+  },
+  "B024": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "1e133871a951548ebf5ed58eb353c6d023634c326397124171c19dc595d18c71",
+    "status": "accepted"
+  },
+  "B025": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "8ca07f01b9e447c5946e850406f68117bfd47e90017eafa468bda0fde021983a",
+    "status": "accepted"
+  },
+  "B026": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "ec124cb34134a4ef299ca89c7648e6a975a853c210a23bd198fc611045b44674",
+    "status": "accepted"
+  },
+  "B027": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "a7d68ea8338a8d43d003e679febed7baac694599c02c9e6a1ecd138ff076eb99",
+    "status": "accepted"
+  },
+  "B028": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "4d46213380dfc62990c433b098670dcb10a919325a2a69f1512f7b0618a096a7",
     "status": "accepted"
   },
   "JS001": {
@@ -657,6 +741,42 @@
     "date": "2026-12-23",
     "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
     "sha256": "176d8231b2b17da87d83182b3eaa2843fcfc87a8548a1336bc04cb6c0e95db97",
+    "status": "accepted"
+  },
+  "M045": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "0d12671239e75de92603f298d7c7d1c36b06b7ed09f3916c6803c1be23dfe7d9",
+    "status": "accepted"
+  },
+  "M046": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "21d759327d2431709a04c88f91d8f1e21eaffd2042f08df5cfbd8cc132e7578b",
+    "status": "accepted"
+  },
+  "M047": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "37361f2b3dac28205dc3b317966a4a2e386f72b268cc3f7d01ad1dce5c903568",
+    "status": "accepted"
+  },
+  "M048": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "bfe7b86ef4fafbf182c3859349f1203fc729e0e081b7da82898fc5f0e72ffb4e",
+    "status": "accepted"
+  },
+  "M049": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "85b7943f9c86fc95b9dd87e98b945bd493a74ce8a7aa366991be8dfc53a39a0d",
+    "status": "accepted"
+  },
+  "M050": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "143be056c11c90a9eb796b8f8241d8e14f9f5931679cb2af69871eafcc6211aa",
     "status": "accepted"
   },
   "NJ001": {
@@ -1065,6 +1185,42 @@
     "date": "2026-12-23",
     "method": "独立遮答、条款与江苏适用性核对、逐项错因复核，见 docs/review/content.md",
     "sha256": "b6c9cdf336ec367af754ad3867d6eb87f56934247c21f2d626dbb3a7db427ee2",
+    "status": "accepted"
+  },
+  "P061": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "d2e8acd8f6510c8e08ad0224b08e0cc716a0aa75844f95c9e0ec5f392e9bcda0",
+    "status": "accepted"
+  },
+  "P062": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "0586fdc21a7fc5d2686728316a825d156279a2c2870649df3188c15c75c219c2",
+    "status": "accepted"
+  },
+  "P063": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "830eb7a246e6c357d8bb928f36e5bfda2bd3351a943273a910434c7497f5e908",
+    "status": "accepted"
+  },
+  "P064": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "1f8c23b26c5d19c1b9e6699df7705675797a65ce9100dead8a964798ba853c2c",
+    "status": "accepted"
+  },
+  "P065": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "8a4ffe174a20bb1e9506c63fe2eeb9b86ef6e249b902e63ab532e1a380143537",
+    "status": "accepted"
+  },
+  "P066": {
+    "date": "2026-12-24",
+    "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
+    "sha256": "0978f8c2d2cd4d6c08a556733e3d0a4fb83ff0a27dd72a62daa87cb8e07a7ccd",
     "status": "accepted"
   },
   "SZ001": {

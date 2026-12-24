@@ -81,6 +81,21 @@ class PracticeStorageChecks : Instrumentation() {
         check(runCatching { files.transact(write("0", token(first), "-", "bad")) }.isFailure)
         check(a.readText() == first && b.delete())
 
+        // Even if the page knows the last pair, a newer write by a different
+        // page must win. The single-use reference cannot be replayed elsewhere.
+        val reuse = JSONObject(read).put("reusePair", "1").toString()
+        fun use(pair: String) = JSONObject().put("request", "5").put("op", "write")
+            .put("reusePair", "1").put("previous", pair).put("slot", "1").put("value", token("ok")).toString()
+        val pair = files.transact(reuse).getValue("pair")
+        check(runCatching { PracticeFiles(directory).transact(use(pair)) }.isFailure)
+        b.writeText("other")
+        val conflict = files.transact(use(pair))
+        check(conflict["b"] == token("other") && b.readText() == "other")
+        val success = files.transact(use(conflict.getValue("pair")))
+        check(success["a"] == token(first) && success["b"] == token("ok") && b.readText() == "ok")
+        check(runCatching { files.transact(use(pair)) }.isFailure)
+        check(b.delete())
+
         // Enter the native bridge on the UI thread and verify ordered background execution.
         val context = object : ContextWrapper(targetContext) {
             override fun getNoBackupFilesDir(): File {

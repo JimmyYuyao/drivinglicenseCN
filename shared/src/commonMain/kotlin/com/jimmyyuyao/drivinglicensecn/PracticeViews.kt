@@ -3,6 +3,7 @@ package com.jimmyyuyao.drivinglicensecn
 import com.jimmyyuyao.drivinglicensecn.domain.ContentScope
 import com.jimmyyuyao.drivinglicensecn.domain.bank.*
 import com.jimmyyuyao.drivinglicensecn.domain.practice.*
+import com.jimmyyuyao.drivinglicensecn.domain.selftest.TestMode
 import com.tencent.kuikly.core.base.*
 import com.tencent.kuikly.core.base.attr.AccessibilityRole
 import com.tencent.kuikly.core.directives.vbind
@@ -20,7 +21,46 @@ internal val Filter.title get() = when {
     scope == ContentScope.SUZHOU_CITYWIDE -> "苏州全市（含昆山）"
     else -> scope?.label ?: "全部适用题"
 }
+private val MistakeOrigin.label get() = when (this) {
+    MistakeOrigin.ALL -> "全部"
+    MistakeOrigin.PRACTICE -> "练习错过"
+    MistakeOrigin.TEST -> "自测错过"
+}
+private val Filter.description get() = if (origin == MistakeOrigin.ALL) title else "$title　${origin.label}"
+internal val MistakeHistory.errorSource get() = when (errorMode) {
+    null -> "练习"
+    TestMode.SHORT -> "短测"
+    TestMode.LONG -> "长卷"
+}
 private val Round.city get() = region?.label ?: "仅全国"
+
+internal fun Panel.originPicker(p: StudyHomePage, current: MistakeOrigin, select: (MistakeOrigin) -> Unit) {
+    View {
+        attr { flexDirectionRow(); marginTop(10f) }
+        MistakeOrigin.entries.forEachIndexed { i, origin ->
+            val selected = origin == current
+            View {
+                attr {
+                    if (i > 0) marginLeft(6f)
+                    flex(1f); height(48f); borderRadius(12f); allCenter()
+                    backgroundColor(if (selected) p.colors.tile else p.colors.paper)
+                    border(Border(if (selected) 2f else 1f, BorderStyle.SOLID,
+                        if (selected) p.colors.rim else p.colors.edge))
+                    accessibilityRole(AccessibilityRole.BUTTON)
+                    accessibility("错题来源，" + origin.label + if (selected) "，已选中" else "")
+                }
+                event { click { if (!selected) select(origin) } }
+                Text {
+                    attr {
+                        text((if (selected) "✓" else "") + origin.label)
+                        fontSize(14f); fontWeightSemiBold()
+                        color(if (selected) p.colors.rim else p.colors.ink)
+                    }
+                }
+            }
+        }
+    }
+}
 
 internal fun Panel.heading(p: StudyHomePage, title: String, size: Float = 22f, gap: Float = 0f) {
     Text {
@@ -125,7 +165,7 @@ internal fun Panel.practiceEntry(p: StudyHomePage) {
                             attr { flexDirectionRow(); alignItemsCenter(); marginTop(6f) }
                             View {
                                 attr { flex(1f) }
-                                caption(p, round.filter.title)
+                                caption(p, round.filter.description)
                                 caption(p, "${round.mode.title}　已交 ${round.answers.size}/${round.queue.size}")
                             }
                             View {
@@ -150,7 +190,7 @@ internal fun Panel.practiceEntry(p: StudyHomePage) {
 }
 
 private fun Panel.issue(p: StudyHomePage) {
-    heading(p, "练习记录需要核对", 19f)
+    heading(p, "学习记录需要核对", 19f)
     caption(p, p.practice.notice, 8f)
     action(p, "重新读取进度") { load() }
 }
@@ -206,8 +246,12 @@ internal fun Panel.practiceScreen(p: StudyHomePage, w: Float, inset: Float) {
                         if (round != null) {
                             caption(p, "将结束未完成的练习（${round.city}），已交的 ${round.answers.size} 道题仍计入学习记录。", 12f)
                         }
-                        heading(p, view.filter.title + "　" + view.mode.title, 17f, 24f)
-                        action(p, "结束原练习并开始") { start(p.state.region, confirm = true) }
+                        val count = view.progress?.candidates(p.state.snapshot, view.filter, view.mode)?.size ?: 0
+                        heading(p, view.filter.description, 17f, 24f)
+                        if (count > 0) {
+                            caption(p, "${view.mode.title}　共 ${minOf(count, Practice.LIMIT)} 题", 8f)
+                            action(p, "结束原练习并开始") { start(p.state.region, confirm = true) }
+                        } else caption(p, "这个范围已无可练的题目，原练习已保留。", 8f)
                         action(p, "取消", false) { back() }
                     }
                     Screen.QUESTION, Screen.REVIEW -> question(p, view, w - inset * 2)
@@ -226,7 +270,17 @@ private fun Panel.settings(p: StudyHomePage) {
     View {
         attr { flexDirectionRow(); marginTop(12f) }
         Mode.entries.forEachIndexed { i, mode ->
-            pick(p, mode.title, i, { p.practice.mode == mode }) { configure(view.filter, mode) }
+            pick(p, mode.title, i, { p.practice.mode == mode }) {
+                configure(if (mode == Mode.REVIEW) view.filter else view.filter.copy(origin = MistakeOrigin.ALL), mode)
+            }
+        }
+    }
+    vbind({ p.practice.mode to p.practice.filter.origin }) {
+        if (p.practice.mode == Mode.REVIEW) {
+            caption(p, "错题来源", 16f)
+            originPicker(p, p.practice.filter.origin) { source ->
+                if (p.practice.mode == Mode.REVIEW) p.flow.configure(p.practice.filter.copy(origin = source), Mode.REVIEW)
+            }
         }
     }
     heading(p, "练哪一组？", 20f, 24f)
@@ -237,24 +291,25 @@ private fun Panel.settings(p: StudyHomePage) {
         }
     }
     scopeList.forEach { filter ->
+        fun selected() = p.practice.filter.scope == filter.scope && p.practice.filter.category == null
         val count = bank.items.count(filter::accepts)
         View {
             attr {
                 height(51f); flexDirectionRow(); alignItemsCenter()
                 accessibilityRole(AccessibilityRole.BUTTON)
-                accessibility("${filter.title}，$count 题" + if (p.practice.filter == filter) "，已选中" else "")
+                accessibility("${filter.title}，$count 题" + if (selected()) "，已选中" else "")
             }
-            event { click { p.flow.configure(filter, p.practice.mode) } }
+            event { click { p.flow.configure(filter.copy(origin = p.practice.filter.origin), p.practice.mode) } }
             Text {
                 attr {
-                    text(if (p.practice.filter == filter) "●" else "○")
-                    width(26f); fontSize(18f); color(if (p.practice.filter == filter) p.colors.rim else p.colors.radio)
+                    text(if (selected()) "●" else "○")
+                    width(26f); fontSize(18f); color(if (selected()) p.colors.rim else p.colors.radio)
                 }
             }
             Text {
                 attr {
                     text(filter.title); flex(1f); fontSize(16f); fontWeightMedium()
-                    color(if (p.practice.filter == filter) p.colors.rim else p.colors.ink)
+                    color(if (selected()) p.colors.rim else p.colors.ink)
                 }
             }
             caption(p, "$count 题")
@@ -269,8 +324,9 @@ private fun Panel.settings(p: StudyHomePage) {
     View {
         attr { flexDirectionRow(); marginTop(8f) }
         classes.forEachIndexed { i, key ->
-            val f = Filter(national, key)
-            pick(p, key, i, { p.practice.filter == f }) { configure(f, view.mode) }
+            pick(p, key, i, { p.practice.filter.category == key }) {
+                configure(Filter(national, key, view.filter.origin), view.mode)
+            }
         }
     }
     vbind({ p.practice.filter to p.practice.mode }) {
@@ -391,9 +447,14 @@ internal fun Panel.answerChoice(
             border(Border(if (selected()) 2f else 1f, BorderStyle.SOLID, if (selected()) p.colors.rim else p.colors.edge))
             backgroundColor(if (selected()) p.colors.tile else p.colors.paper)
             accessibilityRole(AccessibilityRole.BUTTON)
-            accessibility("$letter　${option.text}" + if (selected()) "，已选中" else "")
+            opacity(if (p.practice.busy) 0.55f else 1f)
+            accessibility("$letter　${option.text}" + when {
+                p.practice.busy -> "，保存中暂不可用"
+                selected() -> "，已选中"
+                else -> ""
+            })
         }
-        event { click { choose() } }
+        event { click { if (p.practice.ready) choose() } }
         View {
             attr {
                 size(30f, 30f); borderRadius(15f); marginRight(12f); allCenter()
@@ -441,10 +502,11 @@ private fun Panel.feedback(p: StudyHomePage, v: PracticeView, item: BankItem, an
         heading(p, item.answer.text, 18f, 6f)
         paragraph(p, item.reason)
     }
-    val record = v.progress?.matches(item)
-    when {
-        !answer.correct -> caption(p, "已加入待重练，累计答错 ${record?.wrong} 次", 12f)
-        record != null && record.wrong > 0 -> caption(p, "这次答对了，已移出待重练。", 12f)
+    val record = v.progress?.mistake(item)?.history
+    if (record != null) {
+        val status = if (record.last.correct) "已纠正" else "待重练"
+        caption(p, "当前$status，累计答错 ${record.wrong} 次", 12f)
+        if (record.errorMode != null) caption(p, "最近一次错选来自${record.errorSource}。", 4f)
     }
     if (v.screen == Screen.QUESTION) {
         val r = v.round ?: return
@@ -478,7 +540,7 @@ private fun Panel.result(p: StudyHomePage, v: PracticeView) {
     val count = r.answers.size
     val correct = r.answers.count { it.correct }
     val failed = r.answers.filter { !it.correct && p.state.snapshot.find(it.ref) != null }
-    caption(p, "${r.filter.title}　${r.mode.title}")
+    caption(p, "${r.filter.description}　${r.mode.title}")
     heading(p, if (count > 0) "本轮练完了" else "本轮没有作答", 26f, 8f)
     if (count > 0) {
         heading(p, "答对 $correct 题　答错 ${count - correct} 题", 19f, 14f)

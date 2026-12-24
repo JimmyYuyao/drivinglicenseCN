@@ -4,8 +4,8 @@ package com.jimmyyuyao.drivinglicensecn.domain.bank
 import com.jimmyyuyao.drivinglicensecn.domain.ContentScope
 
 object PublishedBank {
-    const val version = "20261223.4"
-    const val asOf = "2026-12-23"
+    const val version = "20261224.1"
+    const val asOf = "2026-12-24"
     val items: List<BankItem> by lazy {
         buildList {
             part0()
@@ -31,6 +31,8 @@ object PublishedBank {
             part20()
             part21()
             part22()
+            part23()
+            part24()
         }
     }
 
@@ -305,6 +307,107 @@ object PublishedBank {
             null, null, jurisdiction = "全国"
         ))
         add(BankItem(
+            "A023", 1, ContentScope.NATIONAL, "事故", "因抢救变动现场的标记",
+            "道路上两车相撞，驾驶人已报警。抢救受伤人员时不得不移动现场物品。对被移动物品的原位置，应怎么处理？",
+            listOf(
+                BankOption("a", "标明原来的位置", null),
+                BankOption("b", "只记下移动的时间", "时间记录说明何时移动，不能说明原先放在哪里。"),
+                BankOption("c", "只记录移动后的新位置", "移动后的地点无法代替事故发生时的位置。"),
+                BankOption("d", "等双方协商赔偿时再凭记忆描述", "事后回忆容易偏差，也没有履行变动现场时标明位置的义务。")
+            ),
+            "a", "抢救受伤人员需要变动现场时，应标明原位置，帮助事后还原现场。不能为保留原状而耽误抢救。",
+            "中华人民共和国道路交通安全法 · 第七十条第一款（2021年修正）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "A024", 1, ContentScope.NATIONAL, "事故", "目击逃逸后的举报义务",
+            "小周在路边看见一辆车肇事逃逸，记下了车牌号。他没有卷入事故，也应向交管部门或交通警察举报。",
+            listOf(
+                BankOption("a", "正确", null),
+                BankOption("b", "错误", "有没有卷入事故不影响目击者的举报义务。")
+            ),
+            "a", "遇到肇事逃逸，目击者和其他知情人都应向交管部门或交警举报。小周可将记下的号牌提供给警方。",
+            "中华人民共和国道路交通安全法 · 第七十一条（2021年修正）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+    }
+
+    private fun MutableList<BankItem>.part2() {
+        add(BankItem(
+            "A025", 1, ContentScope.NATIONAL, "事故", "事故认定书的证据作用",
+            "一起道路交通事故调查结束，双方收到交管部门出具的交通事故认定书。这份文书在处理事故时有什么作用？",
+            listOf(
+                BankOption("a", "代替法院的民事判决", "交管部门出具认定书，作出民事判决的是法院，两者效力不同。"),
+                BankOption("b", "代替保险公司的赔款支付凭证", "认定书记录事故事实与责任，不能证明保险公司已经付款。"),
+                BankOption("c", "作为处理事故的证据", null),
+                BankOption("d", "直接作为双方达成的赔偿协议", "写明各方责任并不表示当事人已就赔偿达成一致。")
+            ),
+            "c", "交管部门把查明的事实、事故成因和各方责任写进认定书，处理这起事故时可用它作证据。",
+            "中华人民共和国道路交通安全法 · 第七十三条（2021年修正）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "A026", 1, ContentScope.NATIONAL, "事故", "赔偿争议的直接起诉权",
+            "交通事故已按要求报警并处理，双方只对损害赔偿金额有争议。必须先经交管部门调解，调解不成才能向法院提起民事诉讼。",
+            listOf(
+                BankOption("a", "正确", "调解是解决赔偿争议的一种选择，起诉前无须先取得调解不成的结果。"),
+                BankOption("b", "错误", null)
+            ),
+            "b", "事故发生时的处理义务已经履行。后续赔偿谈不拢，当事人可请求交管部门调解，也可直接向法院提起民事诉讼。",
+            "中华人民共和国道路交通安全法 · 第七十四条第一款（2021年修正）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "A027", 1, ContentScope.NATIONAL, "事故", "道路以外通行事故接报办理",
+            "轿车在不对社会车辆开放的封闭厂区内通行时与另一辆车相撞，事发地点已确认属于法律所称的道路以外。交管部门接到报案后应怎么办？",
+            listOf(
+                BankOption("a", "因地点在厂内，一律交厂方自行处理", "封闭管理不意味着接报后只能由厂方处理。"),
+                BankOption("b", "参照道路交通安全法的有关规定办理", null),
+                BankOption("c", "只有双方都同意才可受理报案", "接报后参照办理的条件中没有双方一致同意这一项。"),
+                BankOption("d", "先把事发地认定为公共停车场再处理", "公共停车场等公众通行场所本就可能属于道路，无需把封闭厂区改认成停车场。")
+            ),
+            "b", "车辆通行中发生事故，地点已确认在法定道路以外。交管部门收到报案，仍应参照道路交通安全法有关规定办理。",
+            "中华人民共和国道路交通安全法 · 第七十七条、第一百一十九条第一项（2021年修正）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "A028", 1, ContentScope.NATIONAL, "事故", "行人故意碰撞造成损失",
+            "经查明，交通事故中的损失完全由行人故意碰撞机动车造成。对于这项损失，机动车一方不承担赔偿责任。",
+            listOf(
+                BankOption("a", "正确", null),
+                BankOption("b", "错误", "普通疏忽与故意碰撞的处理不同。不能把一般过失情形下的分担办法套到这里。")
+            ),
+            "a", "本题已确认行人故意撞车并因此造成损失，符合法律规定的特殊情形，机动车一方不承担该损失的赔偿责任。",
+            "中华人民共和国道路交通安全法 · 第七十六条第二款（2021年修正）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "A029", 1, ContentScope.NATIONAL, "事故", "交强险无责任赔偿限额",
+            "小客车在道路交通事故中被认定无责任。只看交强险的责任限额设置，哪项说法正确？",
+            listOf(
+                BankOption("a", "只有被保险人负全责时才设赔偿限额", "即使无责任也有对应限额，不能把全责当作设立限额的前提。"),
+                BankOption("b", "无责任时赔偿限额由各市自行制定", "交强险限额全国统一，不能由事故所在城市另定。"),
+                BankOption("c", "无责任时法律规定不限赔偿金额", "无责任时也有上限，不能理解为赔多少都可以。"),
+                BankOption("d", "全国统一的限额中设有无责任赔偿限额", null)
+            ),
+            "d", "交强险在全国统一设置责任限额，其中包括被保险人无责任时的赔偿限额。具体损失能否获赔还要另行核定。",
+            "机动车交通事故责任强制保险条例 · 第二十三条第一款（2019年修订）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "A030", 1, ContentScope.NATIONAL, "事故", "交强险索赔材料的告知时限",
+            "事故发生后已报警并通知保险公司。今天保险公司收到被保险人的交强险赔偿申请。自收到申请之日起，保险公司应在几日内书面告知所需的证明和资料？",
+            listOf(
+                BankOption("a", "1日内", null),
+                BankOption("b", "3日内", "通知保险公司出险和提出赔偿申请是两个环节，收到申请后不能等到第3日才告知。"),
+                BankOption("c", "5日内", "5日是收到证明和资料后核定是否属于保险责任的时限。"),
+                BankOption("d", "10日内", "10日对应达成赔偿协议后的赔付时限，前提是已确定属于保险责任。")
+            ),
+            "a", "收到赔偿申请后，保险公司应在1日内书面告知被保险人所需材料。起点是收到申请，区别于事故报案或通知保险公司。",
+            "机动车交通事故责任强制保险条例 · 第二十七至二十九条（2019年修订）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
             "B001", 1, ContentScope.NATIONAL, "基础", "安全气囊与安全带",
             "前排配有安全气囊时，乘员只要坐直，就能靠气囊代替安全带。",
             listOf(
@@ -328,9 +431,6 @@ object PublishedBank {
             "安全提示｜仪表盘这些灯亮了，千万要小心！ · “水温指示灯”段（汕头市公安局2023年10月20日发布）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
-    }
-
-    private fun MutableList<BankItem>.part2() {
         add(BankItem(
             "B003", 1, ContentScope.NATIONAL, "基础", "胎压报警",
             "在市区行车时，胎压报警灯突然亮起并持续点亮，附近有安全停车处。应怎样处理？",
@@ -381,6 +481,9 @@ object PublishedBank {
             "安全提示｜仪表盘这些灯亮了，千万要小心！ · “机油报警灯”段（汕头市公安局2023年10月20日发布）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
+    }
+
+    private fun MutableList<BankItem>.part3() {
         add(BankItem(
             "B007", 1, ContentScope.NATIONAL, "基础", "发动机指示灯自检",
             "一辆燃油车接通电源自检时，发动机故障灯短暂亮起，启动后正常熄灭。仅凭自检时亮过灯，就能认定发动机已发生故障。",
@@ -479,9 +582,6 @@ object PublishedBank {
             "如何系好安全带？ · 第二节“调整安全带”（深圳市公安局交通警察局2024年11月25日发布）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
-    }
-
-    private fun MutableList<BankItem>.part3() {
         add(BankItem(
             "B015", 1, ContentScope.NATIONAL, "基础", "座椅前后距离",
             "停车调节驾驶座前后位置时，背部靠实座椅，踩到底制动踏板后膝盖仍能略微弯曲，比必须伸直腿才能勉强踩到底更合适。",
@@ -530,6 +630,9 @@ object PublishedBank {
             "注意调整座椅和反光镜 避免驾车危险 · “调整好座椅后就可以调反光镜了”段（北京交管局2010年9月19日发布）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
+    }
+
+    private fun MutableList<BankItem>.part4() {
         add(BankItem(
             "B019", 1, ContentScope.NATIONAL, "基础", "外后视镜的观察盲区",
             "准备变道时，外后视镜里没看到旁车，就能断定侧后方没有任何车辆。",
@@ -579,6 +682,78 @@ object PublishedBank {
             null, null, jurisdiction = "全国"
         ))
         add(BankItem(
+            "B023", 1, ContentScope.NATIONAL, "基础", "转向助力持续报警的风险",
+            "车辆还停在车位上，自检结束后，仪表上的转向助力报警灯一直亮着。它提示的直接风险是什么？",
+            listOf(
+                BankOption("a", "制动液液面一定过低", "仅凭转向助力报警，不能判定制动液不足。"),
+                BankOption("b", "轮胎气压一定过高", "胎压应另行测量，转向助力灯不能报告具体胎压。"),
+                BankOption("c", "转向助力可能时有时无，甚至消失", null),
+                BankOption("d", "转向灯灯泡一定损坏", "转向助力帮驾驶人转动方向盘，转向灯向车外提示方向，两者用途不同。")
+            ),
+            "c", "自检后仍报转向助力故障，转动方向盘时助力可能不稳定甚至完全消失。出发前应请专业人员排查。",
+            "安全提示｜仪表盘这些灯亮了，千万要小心！ · 转向助力报警灯（汕头市公安局2023年10月20日发布）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "B024", 1, ContentScope.NATIONAL, "基础", "脚垫移位阻碍踏板",
+            "驾驶位新铺的脚垫尺寸不合，脚一蹭就往前滑。即使停车时试踩刹车正常，行车中脚垫仍可能妨碍制动踏板踩下。",
+            listOf(
+                BankOption("a", "正确", null),
+                BankOption("b", "错误", "停车试踩时脚垫还没滑过去，不能据此保证途中也不会卡住踏板。")
+            ),
+            "a", "不合尺寸的脚垫向前滑动后可能卡进踏板下方，缩短制动踏板可踩下的行程。出发前应排除移位隐患。",
+            "关乎生命的选择 教您如何选到合适的脚垫 · 汽车脚垫选购技巧（北京交管局2014年12月3日发布）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "B025", 1, ContentScope.NATIONAL, "基础", "查找本车推荐胎压",
+            "准备按本次载荷给小客车的前轮补气。车门框上有清晰的原厂胎压标贴，车内也有使用手册。推荐胎压应以什么为准？",
+            listOf(
+                BankOption("a", "同尺寸轮胎在另一款车上的常用值", "轮胎尺寸相同，车辆载荷与厂家要求仍可能不同。"),
+                BankOption("b", "本车标贴或手册中对应载荷和轮位的数值", null),
+                BankOption("c", "充气机上次使用后留下的预设值", "充气机可能刚服务过别的车型，预设值不一定适合本车。"),
+                BankOption("d", "上次长途行驶结束时测得的胎压", "上次行驶后的读数是当时实测值，不能代替厂家给出的标准。")
+            ),
+            "b", "以本车门框标贴或使用手册为依据，按本次载荷查前轮对应数值，才能找到适用的推荐胎压。",
+            "夏日行车安全指南——燃油与新能源车辆注意事项及防自燃攻略 · 轮胎安全维护（烟台市机关事务管理局2025年8月8日发布）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "B026", 1, ContentScope.NATIONAL, "基础", "气囊展开区域的硬物风险",
+            "副驾驶座前方的气囊展开区域摆了一个金属小摆件。只要不挡驾驶人的视线，放在那里就没有安全隐患。",
+            listOf(
+                BankOption("a", "正确", "不挡视线只排除了遮挡问题，无法避免气囊弹开时硬物伤人。"),
+                BankOption("b", "错误", null)
+            ),
+            "b", "气囊展开很快，可能将附近的金属摆件弹向乘员。应让气囊展开区域保持空旷。",
+            "安全气囊两三事 · 气囊附近放置物品的风险（北京交管局2014年3月10日发布）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "B027", 1, ContentScope.NATIONAL, "基础", "车外转向信号检查",
+            "出发前，轿车停在安全位置，同伴可以帮忙查看车外灯光。想确认转向灯能正常向车外发出信号，怎样检查更可靠？",
+            listOf(
+                BankOption("a", "只看仪表上的转向箭头亮不亮", "仪表箭头显示车内提示，不能看出车外灯罩是否被泥污盖住。"),
+                BankOption("b", "只听车内有没有提示音", "提示音不能让你知道车外实际亮的是哪一侧、闪烁是否正常。"),
+                BankOption("c", "只看转向灯开关能否拨动", "开关拨得动只能说明操作机构可动，不能证明灯具正常发光。"),
+                BankOption("d", "检查灯罩有无污损，再分别开启左右转向灯，核对车外实际闪烁情况", null)
+            ),
+            "d", "灯罩脏污或破损会影响信号辨认。开启左右转向灯并从车外观察，还能确认相应的灯是否正常闪烁。",
+            "新手上路养成15个开车习惯 · 习惯一第3点（北京交管局2009年6月9日发布）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "B028", 1, ContentScope.NATIONAL, "基础", "安全带织带扭转",
+            "成年人系三点式安全带，肩带和腰带都经过正确位置，插扣也已锁牢。胸前的织带扭了一圈，可以保持这样出发。",
+            listOf(
+                BankOption("a", "正确", "锁扣牢固、路径正确，也不能消除织带扭转对安全带保护效果的影响。"),
+                BankOption("b", "错误", null)
+            ),
+            "b", "安全带应平顺贴合身体。出发前应把扭转的织带理平，再确认佩戴位置和锁扣。",
+            "新手上路养成15个开车习惯 · 习惯四第1点（北京交管局2009年6月9日发布）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
             "JS001", 2, ContentScope.JIANGSU, "地方", "同时变道",
             "在江苏，左、右车道各有一辆车同时准备变入中间空车道。按当地变道规则，谁应先让行？",
             listOf(
@@ -602,6 +777,9 @@ object PublishedBank {
             "江苏省道路交通安全条例 · 第四十九条（2023年修订）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "江苏全省"
         ))
+    }
+
+    private fun MutableList<BankItem>.part5() {
         add(BankItem(
             "JS003", 1, ContentScope.JIANGSU, "地方", "连续变道",
             "在江苏，即使同向三条车道都很空，也不能从最左侧一次连续变道至最右侧。",
@@ -626,9 +804,6 @@ object PublishedBank {
             "江苏省道路交通安全条例 · 第五十二条第一款（2023年修订）", "2026-12-23", "2026-12-23", null,
             "assets://bank/JS004.png", "橙车在窄段外，蓝车已由对向先行驶入。", jurisdiction = "江苏全省"
         ))
-    }
-
-    private fun MutableList<BankItem>.part4() {
         add(BankItem(
             "JS005", 1, ContentScope.JIANGSU, "地方", "跟车灯光",
             "在江苏夜间驾车，前车与你同向，相距约 80 米。即使这段路没有路灯，也不得开远光灯跟车。",
@@ -751,6 +926,9 @@ object PublishedBank {
             "江苏省道路交通安全条例 · 第五十五条第二款（2023年修订）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "江苏全省"
         ))
+    }
+
+    private fun MutableList<BankItem>.part6() {
         add(BankItem(
             "JS015", 1, ContentScope.JIANGSU, "地方", "车位停放方向",
             "江苏路边泊位的停车箭头与道路顺行方向一致。只要车身没有压线，逆着箭头停放也合规。",
@@ -773,9 +951,6 @@ object PublishedBank {
             "江苏省道路交通安全条例 · 第五十六条第二款（2023年修订）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "江苏全省"
         ))
-    }
-
-    private fun MutableList<BankItem>.part5() {
         add(BankItem(
             "JS017", 1, ContentScope.JIANGSU, "地方", "无照明临停",
             "在江苏，夜间无路灯照明，在停车场外的道路允许临停处已将车靠右停妥。按省条例，还应开启哪组灯光？",
@@ -898,6 +1073,9 @@ object PublishedBank {
             "机动车驾驶证申领和使用规定 · 第六十九条第二款（公安部令第172号修订）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
+    }
+
+    private fun MutableList<BankItem>.part7() {
         add(BankItem(
             "M005", 1, ContentScope.NATIONAL, "管理", "新车临时号牌",
             "新买的小客车尚未注册登记，车主想先把车开回家。为临时上路，应向车管所申领什么？",
@@ -924,9 +1102,6 @@ object PublishedBank {
             "机动车驾驶证申领和使用规定 · 第十四条第一项第1目、第一百一十条第二款（公安部令第172号修订）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
-    }
-
-    private fun MutableList<BankItem>.part6() {
         add(BankItem(
             "M007", 1, ContentScope.NATIONAL, "管理", "高龄初领能力测试",
             "72岁的陈先生想初次申领小型汽车驾驶证。其他条件都符合，通过记忆力、判断力、反应力等能力测试后就可以提出申请。",
@@ -1047,6 +1222,9 @@ object PublishedBank {
             "机动车驾驶证申领和使用规定 · 第四十二条第一款（公安部令第172号修订）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
+    }
+
+    private fun MutableList<BankItem>.part8() {
         add(BankItem(
             "M017", 1, ContentScope.NATIONAL, "管理", "科目二预约起算",
             "初次报考小型汽车或小型自动挡汽车驾驶证。从取得学习驾驶证明起，至少满多少天才能预约科目二考试？",
@@ -1071,9 +1249,6 @@ object PublishedBank {
             "机动车驾驶证申领和使用规定 · 第四十六条、第一百一十条第一款（公安部令第172号修订）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
-    }
-
-    private fun MutableList<BankItem>.part7() {
         add(BankItem(
             "M019", 1, ContentScope.NATIONAL, "管理", "科目一补考",
             "科目一第一次考试不合格，按规定，这次预约内还有几次补考机会？",
@@ -1196,6 +1371,9 @@ object PublishedBank {
             "机动车驾驶证申领和使用规定 · 第三十条第一款、第七十九条第一款第八项及第三款（公安部令第172号修订）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
+    }
+
+    private fun MutableList<BankItem>.part9() {
         add(BankItem(
             "M029", 1, ContentScope.NATIONAL, "管理", "按准驾车型驾驶",
             "朋友愿意借车，自己也会开。可驾驶证载明的准驾范围不包括这辆车，此时能开它上路吗？",
@@ -1220,9 +1398,6 @@ object PublishedBank {
             "中华人民共和国道路交通安全法 · 第十九条第五款（2021年修正）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
-    }
-
-    private fun MutableList<BankItem>.part8() {
         add(BankItem(
             "M031", 1, ContentScope.NATIONAL, "管理", "出车前安全检查",
             "借来的小轿车刚做完保养。上路前，驾驶人应该怎么做？",
@@ -1347,6 +1522,9 @@ object PublishedBank {
             "机动车登记规定 · 第五十四条第一款（公安部令第164号）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
+    }
+
+    private fun MutableList<BankItem>.part10() {
         add(BankItem(
             "M041", 1, ContentScope.NATIONAL, "管理", "抵押期间转让登记",
             "一辆轿车仍在抵押登记期间。买卖双方申请转让登记时，抵押权人也要一同申请。",
@@ -1371,9 +1549,6 @@ object PublishedBank {
             "中华人民共和国道路交通安全法 · 第十五条第一款（2021年修正）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
-    }
-
-    private fun MutableList<BankItem>.part9() {
         add(BankItem(
             "M043", 1, ContentScope.NATIONAL, "管理", "转让前处理违法",
             "二手车买卖双方签了协议，约定由原车主今后负责处理该车的交通违法记录。凭这份协议，可以先办转让登记再处理违法。",
@@ -1396,6 +1571,80 @@ object PublishedBank {
             ),
             "b", "补领的是丢失的号牌，车管所补发号牌时保持原号牌号码不变。",
             "机动车登记规定 · 第五十一条第一、二款（公安部令第164号）", "2026-12-23", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "M045", 1, ContentScope.NATIONAL, "管理", "红绿色盲与辨色力",
+            "初次申领小型汽车驾驶证。体检确认申请人有红绿色盲，只要双眼视力达标，就符合辨色力要求。",
+            listOf(
+                BankOption("a", "正确", "视力达标只能说明符合视力要求，不能抵消辨色力不合格。"),
+                BankOption("b", "错误", null)
+            ),
+            "b", "视力和辨色力需要分别检查。体检已确认红绿色盲，申请人不符合无红绿色盲这一条件。",
+            "机动车驾驶证申领和使用规定 · 第十四条第二项第3目（公安部令第172号修订）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "M046", 1, ContentScope.NATIONAL, "管理", "科目一合格后的核发期限",
+            "初次学开小客车，科目一刚考合格。按规定，车管所应在多长时间内核发学习驾驶证明？",
+            listOf(
+                BankOption("a", "1个工作日", null),
+                BankOption("b", "3个工作日", "核发这份证明的时限比3个工作日短，按1个工作日计算。"),
+                BankOption("c", "5个工作日", "五个工作日超过了核发时限，不能因为还没预约下一科就推迟。"),
+                BankOption("d", "10个工作日", "预约科目二需要等待的时间不能套到核发证明上。")
+            ),
+            "a", "初次申领时，以科目一合格为起点。核发学习驾驶证明的期限为一日，这里的“一日”按工作日计算。",
+            "机动车驾驶证申领和使用规定 · 第四十条第一款、第一百一十条第一款（公安部令第172号修订）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "M047", 1, ContentScope.NATIONAL, "管理", "驾驶技能考试预约上限",
+            "初次申领小客车驾驶证，在学习驾驶证明有效期内，科目二和科目三道路驾驶技能考试的预约次数分开计算，每项最多5次。",
+            listOf(
+                BankOption("a", "正确", null),
+                BankOption("b", "错误", "把两项合并算五次会少算机会。这里数的是预约次数，不是一次预约内的考试和补考次数。")
+            ),
+            "a", "两项考试各有五次预约机会。比如科目二用掉两次才考过，科目三道路驾驶技能考试仍可预约最多五次。",
+            "机动车驾驶证申领和使用规定 · 第四十七条第二款（公安部令第172号修订）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "M048", 1, ContentScope.NATIONAL, "管理", "证面损毁无法辨认时换证",
+            "驾驶证还有两年才到期，今天被水泡坏，证面已无法辨认。驾驶人应在多长时间内申请换证？",
+            listOf(
+                BankOption("a", "7日内", "提前在一周内申请可以，但法定期限并未缩短到7日。"),
+                BankOption("b", "15日内", "半个月就到期的说法过短。规定是30日，这里按自然日计算。"),
+                BankOption("c", "30日内", null),
+                BankOption("d", "90日内", "90日常见于期满前申请换证。本题证件尚未到期，损毁后不能等这么久。")
+            ),
+            "c", "证件还在，但损毁到无法辨认，属于损毁换证。应自发生这种情况起30日内向车管所申请。",
+            "机动车驾驶证申领和使用规定 · 第六十六条第一款第二项、第一百一十条第一款（公安部令第172号修订）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "M049", 1, ContentScope.NATIONAL, "管理", "实习期内违法满分的资格处理",
+            "小林刚初领小客车驾驶证，在实习期内多次交通违法，这些违法行为在本记分周期累计记满12分。他实习的准驾车型驾驶资格会怎样？",
+            listOf(
+                BankOption("a", "保留资格，实习期延长半年", "达到满分会失去该驾驶资格，不能靠延长半年保留资格。"),
+                BankOption("b", "保留资格，实习期重新计算", "重新计算实习期以资格仍然有效为前提，这里资格已被注销。"),
+                BankOption("c", "保留资格，暂时不能独自上高速", "实习期上高速的陪同要求不能替代满分后的资格处理。"),
+                BankOption("d", "注销该准驾车型驾驶资格", null)
+            ),
+            "d", "看的是违法发生的时间。实习期内的多次违法累计记满12分，实习的准驾车型驾驶资格会被注销。",
+            "机动车驾驶证申领和使用规定 · 第八十条（公安部令第172号修订）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "M050", 1, ContentScope.NATIONAL, "管理", "驾考舞弊后再次申领的限制",
+            "初次申领驾驶证，在科目二考试中舞弊被查实，尚未取得驾驶证。按规定，多长时间内不得再次申领？",
+            listOf(
+                BankOption("a", "6个月", "半年后仍在一年限制期内，不能再次申领。"),
+                BankOption("b", "1年", null),
+                BankOption("c", "3年", "三年的限制针对已用欺骗、贿赂等不正当手段取得驾驶证的情形。"),
+                BankOption("d", "5年", "考试中舞弊尚未领证，限制为一年，不能把期限拉长到五年。")
+            ),
+            "b", "申请人在考试中舞弊，尚未领到证件，除取消考试资格等处理外，一年内不得再申领。",
+            "机动车驾驶证申领和使用规定 · 第九十三条第二、三款（公安部令第172号修订）", "2026-12-24", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
         add(BankItem(
@@ -1424,6 +1673,9 @@ object PublishedBank {
             "南京市道路交通安全条例 · 第三十九条第一项（2019年施行）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "南京"
         ))
+    }
+
+    private fun MutableList<BankItem>.part11() {
         add(BankItem(
             "NJ003", 1, ContentScope.NANJING, "地方", "落客平台",
             "南京火车站的落客平台上，车辆刚送完人，可以顺便接一位候车的朋友上车。",
@@ -1520,9 +1772,6 @@ object PublishedBank {
             "道路交通安全违法行为记分管理办法 · 第八条第三项、第九条第四项、第十一条第十项（公安部令第163号）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
-    }
-
-    private fun MutableList<BankItem>.part10() {
         add(BankItem(
             "P003", 1, ContentScope.NATIONAL, "处罚", "接听手持电话",
             "开车行驶时手持手机接听来电，即使是对方拨来的，也要一次记3分。",
@@ -1571,6 +1820,9 @@ object PublishedBank {
             "道路交通安全违法行为记分管理办法 · 第十五条（公安部令第163号）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
+    }
+
+    private fun MutableList<BankItem>.part12() {
         add(BankItem(
             "P007", 1, ContentScope.NATIONAL, "处罚", "记分周期起点",
             "小周在9月第一次领到驾驶证，12月才买车。第一个记分周期从哪天起算？",
@@ -1667,9 +1919,6 @@ object PublishedBank {
             "道路交通安全违法行为记分管理办法 · 第九条第五项（公安部令第163号）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
-    }
-
-    private fun MutableList<BankItem>.part11() {
         add(BankItem(
             "P015", 1, ContentScope.NATIONAL, "处罚", "五座家用车超员",
             "一辆核定载客5人的家用轿车，连驾驶人在内实际坐了6人。驾驶人因超员一次记几分？",
@@ -1718,6 +1967,9 @@ object PublishedBank {
             "道路交通安全违法行为记分管理办法 · 第十条第十一项（公安部令第163号）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
+    }
+
+    private fun MutableList<BankItem>.part13() {
         add(BankItem(
             "P019", 1, ContentScope.NATIONAL, "处罚", "高速公路分车道行驶",
             "小客车在高速公路上不按规定车道行驶，未占用应急车道。就这项违法行为一次记几分？",
@@ -1812,9 +2064,6 @@ object PublishedBank {
             "道路交通安全违法行为记分管理办法 · 第十二条第四项、第十条第八项、第十一条第四项（公安部令第163号）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
-    }
-
-    private fun MutableList<BankItem>.part12() {
         add(BankItem(
             "P027", 1, ContentScope.NATIONAL, "处罚", "家用车逾期未检上路",
             "家用非营运小轿车已超过规定的安全技术检验期限，仍开上道路，这项行为一次记3分。",
@@ -1863,6 +2112,9 @@ object PublishedBank {
             "道路交通安全违法行为记分管理办法 · 第二十二条第一、二款（公安部令第163号）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
+    }
+
+    private fun MutableList<BankItem>.part14() {
         add(BankItem(
             "P031", 1, ContentScope.NATIONAL, "处罚", "学法减分上限",
             "一名符合条件的驾驶人按规定参加交通安全教育，申请扣减已有记分。在同一个记分周期内，累计最多可以扣减几分？",
@@ -1961,9 +2213,6 @@ object PublishedBank {
             "中华人民共和国道路交通安全法 · 第九十一条第一款（2021年修正）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
-    }
-
-    private fun MutableList<BankItem>.part13() {
         add(BankItem(
             "P039", 1, ContentScope.NATIONAL, "处罚", "醉驾非营运车辆禁驾期",
             "小李醉酒驾驶非营运家用轿车，未发生事故。驾驶证被吊销后，法定禁驾期限为多久？",
@@ -2012,6 +2261,9 @@ object PublishedBank {
             "中华人民共和国道路交通安全法 · 第九十五条第一款（2021年修正）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
+    }
+
+    private fun MutableList<BankItem>.part15() {
         add(BankItem(
             "P043", 1, ContentScope.NATIONAL, "处罚", "使用伪造驾驶证",
             "有人明知驾驶证是伪造的，仍用它开车上路，尚不构成犯罪。即使证件由别人伪造，使用者也会受到拘留和罚款处罚。",
@@ -2108,9 +2360,6 @@ object PublishedBank {
             "中华人民共和国道路交通安全法 · 第一百零八条第一款（2021年修正）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
-    }
-
-    private fun MutableList<BankItem>.part14() {
         add(BankItem(
             "P051", 1, ContentScope.NATIONAL, "处罚", "罚款逾期加处比例",
             "交通违法罚款200元，到期仍未缴纳。行政机关决定依法加处罚款，逾期第一天加罚多少元？",
@@ -2159,6 +2408,9 @@ object PublishedBank {
             "中华人民共和国道路交通安全法 · 第一百一十三条第一款（2021年修正）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
+    }
+
+    private fun MutableList<BankItem>.part16() {
         add(BankItem(
             "P055", 1, ContentScope.NATIONAL, "处罚", "先予扣证后的处理期限",
             "交警认为某项违法应暂扣驾驶证，依法先予扣留了证件。驾驶人无正当理由超过15日仍不去接受处理，驾驶证会怎样？",
@@ -2236,6 +2488,83 @@ object PublishedBank {
             null, null, jurisdiction = "全国"
         ))
         add(BankItem(
+            "P061", 1, ContentScope.NATIONAL, "处罚", "故意遮挡本车号牌记分",
+            "驾驶人用纸片故意盖住本车真实号牌上的一位数字，开车上路。这项违法行为一次记几分？",
+            listOf(
+                BankOption("a", "3分", "3分对应号牌安装不合规定，题中驾驶人主动遮住了号码。"),
+                BankOption("b", "6分", "这项违法行为列在9分一档，不能因为只盖一位就降到6分。"),
+                BankOption("c", "9分", null),
+                BankOption("d", "12分", "使用其他车辆号牌可记12分，这里用的是本车真牌。")
+            ),
+            "c", "用纸盖住一位数字已经是故意遮挡。开这样的车上路一次记9分，不要求整块号牌都被挡住。",
+            "道路交通安全违法行为记分管理办法 · 第九条第四项、第十一条第十项、第八条第三项（公安部令第163号）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "P062", 1, ContentScope.NATIONAL, "处罚", "仅号牌安装不合规的记分",
+            "一辆轿车前后均已挂上本车号牌，牌面清晰、无遮挡。上路后交警认定仅有号牌安装不符合规定这一项违法行为，应一次记3分。",
+            listOf(
+                BankOption("a", "正确", null),
+                BankOption("b", "错误", "未悬挂号牌或故意遮挡属于9分情形，题中已排除这些行为。")
+            ),
+            "a", "能读清号码也要按规定安装。两块本车号牌已经挂上，仅安装不合规，上路一次记3分。",
+            "道路交通安全违法行为记分管理办法 · 第十一条第十项、第九条第四项（公安部令第163号）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "P063", 1, ContentScope.NATIONAL, "处罚", "驾驶证暂扣期间驾车记分",
+            "驾驶证被依法暂扣，期限还没满，驾驶人又开家用轿车上路。仅就暂扣期间驾车这一行为，一次记几分？",
+            listOf(
+                BankOption("a", "6分", null),
+                BankOption("b", "3分", "开的是家用车也不能把暂扣期间驾车的记分减半。"),
+                BankOption("c", "9分", "暂扣期间驾车列在一次记6分的项目中，没有升到9分。"),
+                BankOption("d", "12分", "不能把导致暂扣的原违法记分与这次驾车的记分合并作答。")
+            ),
+            "a", "驾照还在暂扣期，驾驶人此时又驾车，单就这次驾车行为记6分。",
+            "道路交通安全违法行为记分管理办法 · 第十条第九项（公安部令第163号）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "P064", 1, ContentScope.NATIONAL, "处罚", "逃逸记分的伤情分界",
+            "甲、乙分别在两起事故后逃逸，均已认定逃逸且尚不构成犯罪。甲的事故仅致一人轻伤，乙的仅致一人轻微伤，伤情均经鉴定。两人因逃逸各记几分？",
+            listOf(
+                BankOption("a", "甲6分，乙6分", "甲造成的是轻伤，不能按轻微伤的6分处理。"),
+                BankOption("b", "甲12分，乙6分", null),
+                BankOption("c", "甲6分，乙12分", "两档颠倒了。轻伤比轻微伤更重，甲的记分高于乙。"),
+                BankOption("d", "甲12分，乙12分", "乙仅造成轻微伤，没有达到这项逃逸记12分的伤情门槛。")
+            ),
+            "b", "在已认定逃逸、尚不构成犯罪的前提下，轻伤已达到记12分的界线，轻微伤对应6分。伤情以鉴定为准。",
+            "道路交通安全违法行为记分管理办法 · 第八条第二项、第十条第十项（公安部令第163号）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "P065", 1, ContentScope.NATIONAL, "处罚", "首次饮酒驾车的记分",
+            "第一次饮酒后驾驶非营运家用小客车，未达醉酒标准，也没有发生事故，因此这次违法不会被记满12分。",
+            listOf(
+                BankOption("a", "正确", "把醉酒或肇事当成记12分的必要条件，会低估饮酒后驾车的后果。"),
+                BankOption("b", "错误", null)
+            ),
+            "b", "饮酒后驾驶机动车这一项就记12分。题中的首次饮酒驾车即使没有造成事故，也达到满分。",
+            "道路交通安全违法行为记分管理办法 · 第八条第一项（公安部令第163号）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+        add(BankItem(
+            "P066", 1, ContentScope.NATIONAL, "处罚", "首次满分教育的总学习天数",
+            "驾驶人只持小型汽车驾驶证，已过实习期，本周期首次累计达到12分，正好12分。本次满分教育中，交通安全法律法规和相关知识的学习总时长是几天？",
+            listOf(
+                BankOption("a", "2天", "2天是这类驾驶人现场学习天数的下限。"),
+                BankOption("b", "5天", "5天是现场和网络学习合计的最低天数，还要计入其余学习时间。"),
+                BankOption("c", "30天", "30天适用于大型客车、大型货车等指定车型驾驶人。"),
+                BankOption("d", "7天", null)
+            ),
+            "d", "仅持小型汽车驾驶证，本周期首次恰好记满12分，学习期共7天。现场、网络和自主学习都计入总时长。",
+            "道路交通安全违法行为记分管理办法 · 第十八条第一、二款、第十九条（公安部令第163号）", "2026-12-24", "2026-12-23", null,
+            null, null, jurisdiction = "全国"
+        ))
+    }
+
+    private fun MutableList<BankItem>.part17() {
+        add(BankItem(
             "SZ001", 1, ContentScope.SUZHOU_CITYWIDE, "地方", "儿童乘坐位置",
             "在昆山，11 岁的孩子已经能系好安全带，可以坐家庭轿车的副驾驶座位。",
             listOf(
@@ -2259,9 +2588,6 @@ object PublishedBank {
             "苏州市道路交通安全条例 · 第三十三条第二项（2022年修正）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "苏州全市"
         ))
-    }
-
-    private fun MutableList<BankItem>.part15() {
         add(BankItem(
             "SZ003", 1, ContentScope.SUZHOU_CITYWIDE, "地方", "临时停车灯光",
             "在昆山，白天能见度良好，机动车已按规定打灯靠右，在允许的路段临时停下后，按苏州市条例还应怎么使用灯光？",
@@ -2382,6 +2708,9 @@ object PublishedBank {
             "中华人民共和国道路交通安全法实施条例 · 第四十五条第一项、第四十六条第一项（2017年修订）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
+    }
+
+    private fun MutableList<BankItem>.part18() {
         add(BankItem(
             "T005", 2, ContentScope.NATIONAL, "通行", "无信号路口让行",
             "十字路口没有信号灯、标志、标线和交警指挥。你和右方来车同时到达，都要直行。你应怎样做？",
@@ -2408,9 +2737,6 @@ object PublishedBank {
             "中华人民共和国道路交通安全法实施条例 · 第五十三条第三款（2017年修订）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
-    }
-
-    private fun MutableList<BankItem>.part16() {
         add(BankItem(
             "T007", 1, ContentScope.NATIONAL, "通行", "临时停车距离",
             "小客车准备在路边临时停车接人。仅考虑与下列地点的距离，哪一处符合规定？",
@@ -2533,6 +2859,9 @@ object PublishedBank {
             "中华人民共和国道路交通安全法实施条例 · 第四十三条（2017年修订）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
+    }
+
+    private fun MutableList<BankItem>.part19() {
         add(BankItem(
             "T017", 1, ContentScope.NATIONAL, "通行", "红色叉形车道灯",
             "前方一条车道上方的车道信号灯亮起红色叉形灯，没有交警另行指挥。这表示什么？",
@@ -2559,9 +2888,6 @@ object PublishedBank {
             "中华人民共和国道路交通安全法实施条例 · 第四十一条（2017年修订）", "2026-12-23", "2026-12-23", null,
             "assets://bank/T018.png", "路口方向指示信号灯显示绿色向上箭头。", jurisdiction = "全国"
         ))
-    }
-
-    private fun MutableList<BankItem>.part17() {
         add(BankItem(
             "T019", 1, ContentScope.NATIONAL, "通行", "环形路口让行",
             "准备进入一处没有信号灯和交警指挥的环形路口。环内已有小轿车驶来，你应让它先行。",
@@ -2682,6 +3008,9 @@ object PublishedBank {
             "中华人民共和国道路交通安全法 · 第四十三条（2021年修正）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
+    }
+
+    private fun MutableList<BankItem>.part20() {
         add(BankItem(
             "T029", 1, ContentScope.NATIONAL, "通行", "前车正在掉头",
             "前车正在掉头，你见它移动得很慢，右侧暂时还有空隙，可以趁它没转过来时从右侧超车。",
@@ -2706,9 +3035,6 @@ object PublishedBank {
             "中华人民共和国道路交通安全法 · 第四十三条第二项（2021年修正）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
-    }
-
-    private fun MutableList<BankItem>.part18() {
         add(BankItem(
             "T031", 1, ContentScope.NATIONAL, "通行", "超车后返回车道",
             "依法从前车左侧超越后，只要自己的车头刚刚领先，就可以马上切回原车道。",
@@ -2829,6 +3155,9 @@ object PublishedBank {
             "中华人民共和国道路交通安全法实施条例 · 第四十八条第三项（2017年修订）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
+    }
+
+    private fun MutableList<BankItem>.part21() {
         add(BankItem(
             "T041", 1, ContentScope.NATIONAL, "通行", "临崖山路会车",
             "一段没有坡度的狭窄山路没有中心线和中央隔离设施。你靠山体行驶，对向小车靠临崖一侧行驶。两车都未进入只能容一车通过的路段，应怎样会车？",
@@ -2855,9 +3184,6 @@ object PublishedBank {
             "中华人民共和国道路交通安全法实施条例 · 第四十九条第一款、第二款（2017年修订）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
-    }
-
-    private fun MutableList<BankItem>.part19() {
         add(BankItem(
             "T043", 1, ContentScope.NATIONAL, "通行", "单行路倒车",
             "在单行路上沿规定方向行驶时错过了店门。即使车后暂时没人，也不能沿这条单行路倒回店门口。",
@@ -2980,6 +3306,9 @@ object PublishedBank {
             "中华人民共和国道路交通安全法实施条例 · 第八十二条第一项、第四项（2017年修订）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
+    }
+
+    private fun MutableList<BankItem>.part22() {
         add(BankItem(
             "T053", 1, ContentScope.NATIONAL, "通行", "应急车道接打电话",
             "高速公路上，车辆状况正常，驾驶人只想回一个普通工作电话。将车停入应急车道再拨号就符合规定。",
@@ -3002,9 +3331,6 @@ object PublishedBank {
             "中华人民共和国道路交通安全法实施条例 · 第八十二条第二项（2017年修订）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
-    }
-
-    private fun MutableList<BankItem>.part20() {
         add(BankItem(
             "T055", 1, ContentScope.NATIONAL, "通行", "高速公路试车",
             "维修厂修好了一辆小客车，持有相应驾驶证的师傅想专门上高速公路测试修理效果。下列说法正确的是哪一项？",
@@ -3129,6 +3455,9 @@ object PublishedBank {
             "中华人民共和国道路交通安全法实施条例 · 第八十一条第一款第一至三项（2017年修订）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
+    }
+
+    private fun MutableList<BankItem>.part23() {
         add(BankItem(
             "T065", 1, ContentScope.NATIONAL, "通行", "圆形红灯时右转让行",
             "如图，你驾驶橙车准备右转。路口没有禁右标志、单独的方向信号或交警指挥，图中行人已获放行。此时应怎么做？",
@@ -3155,9 +3484,6 @@ object PublishedBank {
             "中华人民共和国道路交通安全法实施条例 · 第五十一条第五项（2017年修订）", "2026-12-23", "2026-12-23", null,
             "assets://bank/T066.png", "橙车准备直行，圆形信号灯为红色。前方路口没有停止线或人行横道，橙车尚在路口外。", jurisdiction = "全国"
         ))
-    }
-
-    private fun MutableList<BankItem>.part21() {
         add(BankItem(
             "T067", 1, ContentScope.NATIONAL, "通行", "右转时遇同车道前车等灯",
             "如图，该车道允许直行和右转。蓝车正在等待直行放行信号，你驾驶橙车打算右转。即使路口没有禁止右转的标志，你也应依次停车等候。",
@@ -3278,6 +3604,9 @@ object PublishedBank {
             "中华人民共和国道路交通安全法 · 第六十四条第二款（2021年修正）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
+    }
+
+    private fun MutableList<BankItem>.part24() {
         add(BankItem(
             "T077", 1, ContentScope.NATIONAL, "通行", "障碍侧车辆已经进入窄段",
             "如图，橙车一侧有障碍。这段双向道路没有中心线或中央隔离设施，障碍处一次只能通过一辆车。根据两车所处的位置，谁应先通过？",
@@ -3304,9 +3633,6 @@ object PublishedBank {
             "中华人民共和国道路交通安全法实施条例 · 第四十八条第五项（2017年修订）", "2026-12-23", "2026-12-23", null,
             null, null, jurisdiction = "全国"
         ))
-    }
-
-    private fun MutableList<BankItem>.part22() {
         add(BankItem(
             "T079", 1, ContentScope.NATIONAL, "通行", "超越执行紧急任务的救护车",
             "同车道前方是一辆正在执行紧急任务的救护车。只要相邻车道空着，就可以从它左侧超车。",
