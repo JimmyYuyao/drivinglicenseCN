@@ -161,6 +161,129 @@ class TestFlowTest {
         }
     }
 
+    @Test fun upgradeFrom080KeepsFeedbackAndHistoryAndOnlyMigratesOnTheNextSave() {
+        for (expired in listOf(false, true)) with(Device()) {
+            open()
+            val missed = item
+            val wrong = answer(false)
+            submit()
+            act(TestAction.Back)
+            val score = ledger.scores.single()
+            practice.setupFromMistakes(Filter(origin = MistakeOrigin.TEST))
+            practice.start(city)
+            val step = practice.view
+            if (missed.media != null) practice.image(step.epoch, assertNotNull(step.ref))
+            practice.select(step.epoch, wrong)
+            practice.submit(step.epoch)
+            val feedback = assertNotNull(practice.view.feedback)
+            practice.back()
+            region = other
+            open(TestMode.LONG)
+            act(TestAction.Go(75))
+            val question = item
+            val choice = answer(false)
+            later()
+
+            // Freeze a DLCP2 snapshot with both kinds of active progress and an older score.
+            val before = progress
+            val deadline = paper.deadline
+            val old = RecordFormat.encodeV2(Checkpoint(50, before))
+            disk.files = Slots(old, old)
+            val initialWrites = disk.writes
+            region = null
+            now = if (expired) deadline + 1 else now + 10_000
+            restart()
+            if (expired) {
+                assertNull(ledger.draft)
+                assertEquals(listOf(2L, 1L), ledger.scores.map { it.paper.id })
+                val settled = ledger.scores.first()
+                assertTrue(settled.timedOut)
+                assertEquals(deadline, settled.finished)
+                assertEquals(1, settled.summary().wrong)
+                assertEquals(99, settled.summary().unanswered)
+                assertEquals(initialWrites + 2, disk.writes)
+                assertEquals(disk.files.a, disk.files.b)
+                assertTrue(assertNotNull(disk.files.a).startsWith("DLCP3|"))
+                val after = progress
+                restart()
+                assertEquals(initialWrites + 2, disk.writes)
+                assertEquals(after, progress)
+            } else {
+                assertEquals(before, progress)
+                act(TestAction.History, TestAction.Detail(score.paper.id), TestAction.Back, TestAction.Back)
+                act(TestAction.Resume)
+                assertEquals(other, region)
+                assertEquals(75, session.index)
+                assertEquals(question, item)
+                assertEquals(choice, session.choice)
+                assertEquals(deadline, session.deadline)
+                assertEquals(initialWrites, disk.writes)
+                assertEquals(Slots(old, old), disk.files)
+                answer(true)
+                assertEquals(initialWrites + 1, disk.writes)
+                val compact = RecordFormat.encode(Checkpoint(51, progress))
+                assertEquals(setOf(old, compact), setOf(disk.files.a, disk.files.b))
+                restart()
+                assertEquals(question.correct, ledger.draft!!.paper.rows[75].option)
+                assertEquals(initialWrites + 1, disk.writes)
+            }
+            assertEquals(before.round, progress.round)
+            assertEquals(before.records, progress.records)
+            assertEquals(score, ledger.scores.last())
+            practice.resume()
+            assertEquals(feedback, practice.view.feedback)
+        }
+    }
+
+    @Test fun repeatedChangesOnALongPaperMatchFullEncodingAfterEachConfirmation() = with(Device()) {
+        open()
+        answer(false)
+        submit()
+        act(TestAction.Back)
+        open(TestMode.LONG)
+        val start = RecordFormat.recover(disk.files, bank.version).current.generation
+        fun checkCurrentBytes() {
+            val current = RecordFormat.recover(disk.files, bank.version).current
+            assertEquals(progress, current.progress)
+            assertTrue(RecordFormat.encode(current) in listOf(disk.files.a, disk.files.b))
+        }
+        repeat(100) { i ->
+            if (i == 25) {
+                later()
+                practice.setup()
+                practice.start(city)
+                practice.back()
+                act(TestAction.Resume)
+            }
+            if (i == 50) {
+                later()
+                act(TestAction.History, TestAction.Clear, TestAction.Confirm, TestAction.Back, TestAction.Resume)
+                assertTrue(ledger.scores.isEmpty())
+                assertEquals(1, ledger.records.size)
+            }
+            if (i == 75) {
+                restart()
+                act(TestAction.Resume)
+            }
+            if (i % 10 == 0 && i > 0) {
+                act(TestAction.Go(99 - i / 10))
+                checkCurrentBytes()
+            }
+            now += 10
+            val writes = disk.writes
+            val selected = answer(i % 2 == 0)
+            assertEquals(writes + 1, disk.writes)
+            assertEquals(selected, session.choice)
+            checkCurrentBytes()
+        }
+        assertTrue(RecordFormat.recover(disk.files, bank.version).current.generation >= start + 100)
+        val confirmed = progress
+        restart()
+        assertEquals(confirmed, progress)
+        assertNotNull(progress.round)
+        assertTrue(ledger.scores.isEmpty())
+    }
+
     @Test fun aDueExamSettlesBeforeDailyCorrectionWithoutReplacingTheCurrentQuestion() = with(Device()) {
         open()
         val question = item

@@ -56,6 +56,7 @@ jobs:
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.SelfTestTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.JournalFixtureTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.LedgerCodecTest.xml
+          test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.MigrationTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.MergedMistakesTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.TestFlowTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.TestProgressTest.xml

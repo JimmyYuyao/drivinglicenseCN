@@ -82,3 +82,7 @@ test -s "$APP/home/jiangsu.png" && test -s "$APP/home/jiangsu-night.png" && echo
 3. 在 Xcode 仅核对练习目录的备份排除属性、文件个数和长度，不采集用户答案。用独立测试容器和合成记录验证单份截断、权限错误和两份都损坏时的处理。
 
 Windows 目前只完成源码、Xcode 引用和静态入口检查，尚未验证 Objective-C 编译、运行时注册、文件保护、备份属性、异步回执与重启恢复。
+
+## 第八阶段升级专项
+
+继续使用原串行存储桥，写前传递两份完整预期内容。请在 Mac 上用同签名隔离样本从旧版覆盖，验证 [DLCP3 迁移和恢复](progress-and-retry/storage.md)，包括应用被关闭时同时保留练习与自测、改选后进程重启、到时只交卷一次、终态镜像、空文件与未创建文件的区别。日夜及动态字号下检查集中重练、取消替换和原错题页码。Windows 本轮可验证范围见[第八阶段报告](progress-and-retry/verification.md)。

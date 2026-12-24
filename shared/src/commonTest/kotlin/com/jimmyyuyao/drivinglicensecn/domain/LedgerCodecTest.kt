@@ -43,19 +43,146 @@ class LedgerCodecTest {
         var stopBefore = 0
         var stopAfter = 0
         var late: (() -> Unit)? = null
+        var peerInReply: String? = null
 
         override fun read(done: (Slots?) -> Unit) = done(files)
         override fun write(expected: Slots, slot: Int, content: String, done: (Slots?) -> Unit) {
             calls++
             if (calls == stopBefore) return done(null)
             if (expected == files) files = if (slot == 0) files.copy(a = content) else files.copy(b = content)
-            val snapshot = files
+            val snapshot = peerInReply?.let {
+                if (slot == 0) files.copy(b = it) else files.copy(a = it)
+            } ?: files
             if (calls == stopAfter) late = { done(snapshot) } else done(snapshot)
         }
     }
 
     private fun open(disk: Memory) = PracticeJournal(disk, version).also { j ->
         j.load { assertTrue(it) }
+    }
+
+    @Test fun matchingTargetWithAnUnexpectedButDecodablePeerIsNotAConfirmation() {
+        val original = active()
+        val initial = encoded(original)
+        val disk = Memory(Slots(initial, initial))
+        val journal = open(disk)
+        val draft = original.ledger.draft!!
+        fun selection(option: String?) = original.copy(ledger = original.ledger.copy(draft = draft.copy(
+            paper = draft.paper.copy(rows = draft.paper.rows.mapIndexed { i, row ->
+                if (i == draft.index) row.copy(option = option) else row
+            }))))
+        val selected = selection("a")
+        val changed = selection("b")
+        journal.save(selected) { assertTrue(it) }
+        val unexpected = encoded(selection(null), 11)
+        // Both bytestrings parse, but only one slot agrees with the expected readback.
+        val target = encoded(changed, 12)
+        assertEquals(changed, RecordFormat.recover(Slots(target, unexpected), version).current.progress)
+        disk.peerInReply = unexpected
+        var accepted: Boolean? = null
+        journal.save(changed) { accepted = it }
+        assertEquals(false, accepted)
+        disk.peerInReply = null
+        assertEquals(Slots(target, encoded(selected, 11)), disk.files)
+        journal.load { assertTrue(it) }
+        assertEquals(Checkpoint(12, changed), journal.recovery?.current)
+        assertEquals(2, disk.calls)
+    }
+
+    @Test fun oldTerminalMustMirrorItsOriginalBytesBeforeAnyNewFormatWrite() {
+        val draft = active()
+        val result = submit(draft)
+        val previous = RecordFormat.encodeV2(Checkpoint(10, draft))
+        val final = RecordFormat.encodeV2(Checkpoint(11, result), terminal = true)
+        val resumed = active(2, result)
+        val newest = encoded(resumed, 12)
+        for (slots in listOf(Slots(previous, final), Slots(final, previous))) {
+            val disk = Memory(slots).apply { stopBefore = 1 }
+            val failed = PracticeJournal(disk, version)
+            failed.load { assertFalse(it) }
+            assertEquals(slots, disk.files)
+            failed.save(resumed) { assertFalse(it) }
+            assertEquals(1, disk.calls)
+            val ready = open(disk)
+            assertEquals(Slots(final, final), disk.files)
+            assertEquals(Checkpoint(11, result), ready.recovery?.current)
+            ready.save(resumed) { assertTrue(it) }
+            assertEquals(3, disk.calls)
+            assertEquals(setOf(final, newest), setOf(disk.files.a, disk.files.b))
+            assertEquals(Checkpoint(12, resumed), open(disk).recovery?.current)
+            assertEquals(3, disk.calls)
+        }
+    }
+
+    @Test fun lostFirstTerminalReplyDuringUpgradeCannotRegradeOrDuplicateAResult() {
+        val draft = active()
+        val before = RecordFormat.encodeV2(Checkpoint(99, draft))
+        val settled = submit(draft)
+        val final = encoded(settled, 100, terminal = true)
+        val disk = Memory(Slots(before, before)).apply { stopAfter = 1 }
+        val first = open(disk)
+        first.save(settled, terminal = true) { fail("cancelled writer") }
+        assertTrue(first.busy)
+        assertEquals(setOf(before, final), setOf(disk.files.a, disk.files.b))
+        first.cancel()
+        assertEquals(settled, open(disk).recovery?.current?.progress)
+        disk.late!!.invoke()
+        assertEquals(Slots(final, final), disk.files)
+        val restored = open(disk).recovery!!.current.progress.ledger
+        assertEquals(1, restored.scores.size)
+        assertEquals(1L, restored.records.values.sumOf { it.wrong })
+        assertEquals(2, disk.calls)
+    }
+
+    @Test fun adjacentUpgradeIsAllowedButNeitherDowngradeNorUnrelatedSnapshotsAre() {
+        val draft = active()
+        val old = RecordFormat.encodeV2(Checkpoint(10, draft))
+        val advanced = draft.copy(ledger = draft.ledger.copy(draft = draft.ledger.draft!!.copy(index = 9)))
+        val current = encoded(advanced, 11)
+        val staleFormat = RecordFormat.encodeV2(Checkpoint(12, advanced))
+        for (files in listOf(Slots(current, old), Slots(old, current))) {
+            val disk = Memory(files)
+            assertEquals(advanced, open(disk).recovery?.current?.progress)
+            assertEquals(files, disk.files)
+            assertEquals(0, disk.calls)
+        }
+        for (files in listOf(Slots(current, staleFormat), Slots(staleFormat, current),
+            Slots(old, encoded(advanced, 12)), Slots(old, encoded(draft, 10)), Slots(old, current.dropLast(1)))) {
+            val disk = Memory(files)
+            val journal = PracticeJournal(disk, version)
+            journal.load { assertFalse(it) }
+            journal.save(advanced) { assertFalse(it) }
+            assertEquals(files, disk.files)
+            assertEquals(0, disk.calls)
+        }
+    }
+
+    @Test fun changingMapOrderAndACompetingWriterCannotReuseAnEarlierDraftPrefix() {
+        val before = active(2, submit(active()))
+        val previous = encoded(before, 98)
+        val disk = Memory(Slots(previous, previous))
+        val journal = open(disk)
+        fun move(value: Practice, index: Int) = value.copy(ledger = value.ledger.copy(
+            draft = value.ledger.draft!!.copy(index = index, observed = start + index)))
+        val first = move(before, 4)
+        journal.save(first) { assertTrue(it) }
+        val changedOrder = first.ledger.records.entries.reversed().associate { it.key to it.value }
+        val reversed = move(first.copy(ledger = first.ledger.copy(records = changedOrder)), 5)
+        assertNotEquals(encoded(move(first, 5), 100), encoded(reversed, 100))
+        journal.save(reversed) { assertTrue(it) }
+        assertEquals(encoded(reversed, 100), disk.files.a)
+        val secondWriter = open(disk)
+        val concurrent = move(reversed, 7)
+        secondWriter.save(concurrent) { assertTrue(it) }
+        val snapshot = disk.files
+        journal.save(move(reversed, 6)) { assertFalse(it) }
+        assertEquals(snapshot, disk.files)
+        assertEquals(concurrent, journal.recovery?.current?.progress)
+        journal.load { assertTrue(it) }
+        val after = move(concurrent, 8)
+        journal.save(after) { assertTrue(it) }
+        assertEquals(encoded(after, 102), disk.files.a)
+        assertEquals(Checkpoint(102, after), open(disk).recovery?.current)
     }
 
     @Test fun firstPaperMustHaveAPracticeOnlySeedAndMustSurviveRestart() {

@@ -1,0 +1,42 @@
+    private val samples = mutableListOf<String>()
+    private var scheduled = false
+    private var startAt = 0L
+    private var target = ""
+    private var initialized = false
+
+    private fun measure(next: PracticeView) {
+        if (next.problem) println("Bench8 FAILED")
+        if (!next.ready || !exam.running || samples.size >= 100 || scheduled) return
+        if (startAt > 0) {
+            val end = DateTime.currentTimestamp()
+            check(exam.choice == target)
+            check(next.progress?.ledger?.draft?.paper?.rows?.first()?.option == target)
+            samples += listOf(end - startAt, Probe.build - startAt, Probe.sent - Probe.build,
+                Probe.back - Probe.sent, Probe.checked - Probe.back, end - Probe.checked).joinToString(",")
+            startAt = 0
+            if (samples.size == 100) {
+                println("Bench8 OK " + samples.joinToString("/"))
+                return
+            }
+        }
+        scheduled = true
+        setTimeout(if (samples.isEmpty()) 1200 else 60) {
+            scheduled = false
+            target = if (exam.choice == "a") "b" else "a"
+            startAt = DateTime.currentTimestamp()
+            testAction(exam.epoch, TestAction.Select(target))
+        }
+    }
+
+    private fun renderPractice(next: PracticeView) {
+        if (!initialized && next.ready) {
+            initialized = true
+            println("Bench8 LOAD " + next.progress!!.records.size)
+            setTimeout(1600) {
+                update { select(com.jimmyyuyao.drivinglicensecn.domain.ExamRegion.NANJING) }
+                testAction(exam.epoch, TestAction.Open)
+                testAction(exam.epoch, TestAction.Configure(TestMode.LONG))
+                testAction(exam.epoch, TestAction.Start)
+            }
+        }
+        measure(next)

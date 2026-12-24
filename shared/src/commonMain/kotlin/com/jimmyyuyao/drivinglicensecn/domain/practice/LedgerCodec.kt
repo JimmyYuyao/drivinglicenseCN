@@ -1,23 +1,15 @@
 package com.jimmyyuyao.drivinglicensecn.domain.practice
 
-import com.jimmyyuyao.drivinglicensecn.domain.ContentScope
 import com.jimmyyuyao.drivinglicensecn.domain.ExamRegion
-import com.jimmyyuyao.drivinglicensecn.domain.bank.BankRef
 import com.jimmyyuyao.drivinglicensecn.domain.selftest.TestMode
 
-/** DLCP2 test section. Wire codes are explicit, independent of enum ordinals and item ordering. */
+/** DLCP2 and DLCP3 share the paper layout. Null compact fields select the old format. */
 internal object LedgerCodec {
     private val categories = listOf("管理", "通行", "处罚", "事故", "基础", "地方")
     private val rule = Regex("[a-zA-Z0-9._-]{1,48}")
     private const val WIDTH = 5
 
-    private data class Identity(val id: String, val revision: Int, val scope: ContentScope) {
-        fun ref(version: String) = BankRef(version, id, revision)
-        fun line() = "$id,$revision,${scope.name}\n"
-    }
-
-    private fun Attempt.identity() = Identity(ref.id, ref.revision, scope)
-    private fun TestRow.identity() = Identity(ref.id, ref.revision, scope)
+    private fun TestRow.identity() = StoredIdentity(ref.id, ref.revision, scope)
 
     // Fixed-width marks bound the worst case even if a correct answer retains a
     // longer, older version as its last error. Long.MAX_VALUE fits 13 radix-36 digits.
@@ -33,24 +25,28 @@ internal object LedgerCodec {
         return if (correct) choice.uppercaseChar() else choice
     }
 
-    private fun TestMark.line() = with(attempt) {
-        "${ref.version.padEnd(18)},${serial.field()},${paperId.field()}," +
-            (if (mode == TestMode.LONG) "L" else "S") + option(option, correct)
+    private fun TestMark.line(fields: CompactFields?) = with(attempt) {
+        val suffix = (if (mode == TestMode.LONG) "L" else "S") + option(option, correct)
+        if (fields == null) "${ref.version.padEnd(18)},${serial.field()},${paperId.field()},$suffix"
+        else fields.pack(ref.version) + serial.field() + paperId.field() + suffix
     }
 
-    fun appendTo(out: StringBuilder, ledger: TestLedger) {
-        val indices = mutableMapOf<Identity, String>()
-        fun index(key: Identity) = indices.getOrPut(key) { indices.size.toString(36).padStart(3, '0') }
+    private fun TestPaper.header(time: Long, flag: Int) =
+        "$id|${region.name}|${mode.name}|${this.rule}|${rows.first().ref.version}|$start|$deadline|$time|$flag"
+
+    fun appendTo(out: StringBuilder, ledger: TestLedger, fields: CompactFields?) {
+        val indices = mutableMapOf<StoredIdentity, String>()
+        fun index(key: StoredIdentity) = indices.getOrPut(key) { indices.size.toString(36).padStart(3, '0') }
 
         val data = StringBuilder()
         for ((id, entry) in ledger.records) {
             val key = entry.last.attempt.identity()
             require(key.id == id && (entry.error == null || entry.error.attempt.identity() == key))
-            data.appendLine("${index(key)}|${entry.wrong.field()}|${entry.last.line()}|${entry.error?.line() ?: "-"}")
+            data.appendLine("${index(key)}|${entry.wrong.field()}|${entry.last.line(fields)}|${entry.error?.line(fields) ?: "-"}")
         }
         fun paper(p: TestPaper, time: Long, flag: Int) {
             val version = p.rows.first().ref.version
-            data.appendLine("${p.id}|${p.region.name}|${p.mode.name}|${p.rule}|$version|${p.start}|${p.deadline}|$time|$flag")
+            data.appendLine(p.header(time, flag))
             for (row in p.rows) {
                 require(row.ref.version == version)
                 data.append(index(row.identity())).append(categories.indexOf(row.category))
@@ -61,8 +57,23 @@ internal object LedgerCodec {
         for (score in ledger.scores) paper(score.paper, score.finished, if (score.timedOut) 1 else 0)
         ledger.draft?.let { paper(it.paper, it.observed, it.index) }
         out.appendLine("${ledger.high}|${indices.size}|${ledger.records.size}|${ledger.scores.size}|${if (ledger.draft == null) 0 else 1}")
-        for (key in indices.keys) out.append(key.line())
+        for (key in indices.keys) {
+            out.appendLine(if (fields == null) "${key.id},${key.revision},${key.scope.name}" else key.compact())
+        }
         out.append(data)
+    }
+
+    // compatible() already verified all immutable fields, including the row order.
+    // Copy each original four-character identity/category prefix and emit the new choice.
+    fun appendDraft(out: StringBuilder, draft: TestDraft, raw: String) {
+        val p = draft.paper
+        out.appendLine(p.header(draft.observed, draft.index))
+        val start = raw.length - 1 - p.rows.size * WIDTH
+        for ((i, row) in p.rows.withIndex()) {
+            val offset = start + i * WIDTH
+            out.appendRange(raw, offset, offset + WIDTH - 1).append(option(row.option, row.correct))
+        }
+        out.appendLine()
     }
 
     // A skipped question from a new revision may retain an old identity no longer
@@ -72,7 +83,7 @@ internal object LedgerCodec {
         var extra = 0
         for (row in draft.paper.rows) {
             val old = value.ledger.records[row.ref.id]?.last?.attempt?.identity() ?: continue
-            if (old != row.identity()) extra += old.line().length
+            if (old != row.identity()) extra += old.compact().length + 1
         }
         return if (extra == 0) 0 else extra + 4
     }
@@ -83,25 +94,35 @@ internal object LedgerCodec {
         else -> error("invalid option")
     }
 
-    private fun String.mark(key: Identity, high: Long, serial: Long): TestMark {
-        val row = split(',')
-        require(row.size == 4 && row[0].length == 18 && row[3].length == 2)
-        val version = row[0].trimEnd(' ')
-        require(RecordFormat.version.matches(version))
-        val turn = row[1].toLong(36)
-        val paperId = row[2].toLong(36)
+    private fun String.mark(key: StoredIdentity, high: Long, serial: Long, fields: CompactFields?): TestMark {
+        val version: String
+        val turn: Long
+        val paperId: Long
+        if (fields == null) {
+            val row = split(',')
+            require(row.size == 4 && row[0].length == 18 && row[3].length == 2)
+            version = row[0].trimEnd(' ')
+            require(RecordFormat.version.matches(version))
+            turn = row[1].toLong(36)
+            paperId = row[2].toLong(36)
+        } else {
+            require(length == 40)
+            version = fields.unpack(this)
+            turn = substring(12, 25).toLong(36)
+            paperId = substring(25, 38).toLong(36)
+        }
         require(turn in 0..serial && paperId in 1..high)
-        val mode = when (row[3][0]) {
+        val mode = when (this[length - 2]) {
             'S' -> TestMode.SHORT
             'L' -> TestMode.LONG
             else -> error("invalid mode")
         }
-        val answer = row[3][1]
+        val answer = last()
         return TestMark(Attempt(key.ref(version), key.scope, requireNotNull(answer.choice()),
             answer in 'A'..'D', turn), paperId, mode)
     }
 
-    fun read(lines: List<String>, state: Practice, generation: Long): TestLedger {
+    fun read(lines: List<String>, state: Practice, generation: Long, compact: CompactFields?): TestLedger {
         val header = lines.first().split('|')
         require(header.size == 5)
         val high = header[0].toLong()
@@ -112,13 +133,7 @@ internal object LedgerCodec {
         require(high in 0..generation && count in 0..identities && identities in 0 until lines.size)
         require(scores in 0..20 && drafts in 0..1 && 1 + identities + count + 2 * (scores + drafts) == lines.size)
         var i = 1
-        val keys = List(identities) {
-            val row = lines[i++].split(',')
-            require(row.size == 3 && RecordFormat.identifier.matches(row[0]))
-            val key = Identity(row[0], row[1].toInt(), ContentScope.valueOf(row[2]))
-            require(key.revision > 0 && key.scope != ContentScope.UNKNOWN)
-            key
-        }
+        val keys = List(identities) { StoredIdentity.parse(lines[i++], compact != null) }
         require(keys.toSet().size == keys.size)
         val completed = high - drafts
         val records = mutableMapOf<String, TestRecord>()
@@ -127,8 +142,8 @@ internal object LedgerCodec {
             require(row.size == 4 && row[0].length == 3)
             val key = keys[row[0].toInt(36)]
             val wrong = row[1].toLong(36)
-            val last = row[2].mark(key, completed, state.serial)
-            val error = row[3].takeUnless { it == "-" }?.mark(key, completed, state.serial)
+            val last = row[2].mark(key, completed, state.serial, compact)
+            val error = row[3].takeUnless { it == "-" }?.mark(key, completed, state.serial, compact)
             require(wrong in 0..last.paperId && (wrong == 0L) == (error == null))
             if (last.attempt.correct) {
                 require(error == null || error.paperId < last.paperId)

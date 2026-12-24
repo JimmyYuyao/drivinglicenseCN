@@ -2,7 +2,7 @@
 
 面向在南京、昆山初次申领 C1/C2 的学员。Android、iOS 和 HarmonyOS 共用 Kuikly 界面和 Kotlin 学习规则。应用跟随系统切换晴日与夜景，无需登录、定位或联网。
 
-**Android 0.8.0** 把学习、题库、成绩分成三个入口。首页优先显示可继续的自测，其次是未完成的练习。有两项进度时也能分别继续。点「看图速记」可先读图、放大，再揭晓答案与理由。
+**Android 0.9.0** 支持从错题本直接进入同类错题的重练设置，改用更紧凑的本机学习记录。学习、题库、成绩各有入口。首页优先显示可继续的自测，其次是未完成的练习。有两项进度时也能分别继续。点「看图速记」可先读图、放大，再揭晓答案与理由。
 
 | 南京 · 晴日 | 昆山 · 夜间 | 看图速记 | 练习错因 |
 | --- | --- | --- | --- |
@@ -10,7 +10,15 @@
 
 未选考区可练全国 **322 题**。选择南京或昆山后，加上江苏共用 22 题和对应属地 8 题，**每地可练 352 题**。昆山的 8 道属地题适用于苏州全市。详见[地区匹配表](docs/regions.md)。
 
-> **从 0.6.0 或 0.7.0 升级到 0.8.0 前，请先完成当前练习和自测。** 换库会结束未完练习，作废未交卷的自测，不补算分数或错次。已提交的练习记录、错题汇总及最近 20 场成绩保留。请使用同签名覆盖安装，避免卸载丢失记录。
+> **从 0.8.0 同签覆盖安装 0.9.0，题库不变，未完练习、未交卷、成绩和错题均保留。** 自测计时继续。首次必要写入后旧版无法读取新进度，请勿卸载或强行降级。若从 0.6.0 或 0.7.0 直接升级，因题库发生变化，请先完成手上练习并交卷。详见[迁移与回退](docs/progress-and-retry/storage.md)。
+
+## 集中重练
+
+在「错题本」选择「待重练」和「全部范围」。至少有两个非空分组且最多的一组有两道以上错题时，筛选下方会出现该组的建议。点「重练这组」直接进入设置，超过十题显示「先练 10 题」。进入设置不影响手上正在做的题。仍可点顶部「开始重练」按当前完整筛选练习。
+
+| 事故类待重练 6 题 | 通行类待重练 2 题 | 确认范围和实际题数 |
+| --- | --- | --- |
+| <img src="docs/progress-and-retry/screens/day.png" width="210" alt="日间错题本显示全国事故建议"> | <img src="docs/progress-and-retry/screens/night.png" width="210" alt="夜间错题本显示全国通行建议"> | <img src="docs/progress-and-retry/screens/setup.png" width="210" alt="进入通行类错题重练设置"> |
 
 ## 做一次限时自测
 
@@ -29,7 +37,7 @@
 2. **看成绩。** 底部「成绩」合计保留两地、两种卷长最近 20 场，可按考试地和卷长筛选。点进一场看用时、六类表现、错选和未答。跨地区复盘时按提示切回原考区。即使筛选了某个考区，「清空全部成绩」仍会删除全部场次和明细，保留错题汇总、日常练习及未交卷的自测。
 3. **只练自测错题。** 在「错题本」选择「自测错过」和「待重练」。未答题只在成绩里复盘，不增加错次。自测不增加日常练习的已练数，也不会替换未完成的练习。重练答对后，题目移到「已纠正」，原卷分数不变。
 
-看到「进度待核对」时，先点「重新读取记录」，核对上一步是否保存，计时仍会继续。详见[本机存储和恢复](docs/self-test-progress/storage.md)。
+看到「进度待核对」时，先点「重新读取进度」，核对上一步是否保存，计时仍会继续。详见[本机存储和恢复](docs/progress-and-retry/storage.md)。
 
 <details>
 <summary>查看 0.5.0 的自测截图（旧版 274 题，当时无法续考或保存成绩）</summary>
@@ -95,7 +103,7 @@ python3 scripts/self_test_bank.py
 python3 scripts/home_assets.py
 ```
 
-`checks` 是独立的 Gradle 构建，直接编译共享域模型和对应的单元测试，无需安装 Android、iOS 或鸿蒙 SDK。入口检查核对三端页面、练习模块注册和题图资源声明。题库检查离线复算审核摘要、版本清单和生成代码。专题检查核对[六组题号和修订](content/recall/topics.json)及其生成的 Kotlin 索引。自测校验按相邻发行清单核对最近三批新题，复算两地配额，并用 Pillow 解码全部题图。资源检查核对两幅日夜原稿及 22 张图标。CI 还会核对 APK 内的文件及摘要。实测范围与限制见[第七阶段验证记录](docs/redesign/verification.md)。旧版结果见[第六阶段验证记录](docs/self-test-progress/verification.md)、[第五阶段验证记录](docs/self-test/verification.md)、[错题与背诵验收](docs/review/verification.md)、[练习验收](docs/practice/verification.md)和[题库验收](docs/question-bank/verification.md)。
+`checks` 是独立的 Gradle 构建，直接编译共享域模型和对应的单元测试，无需安装 Android、iOS 或鸿蒙 SDK。入口检查核对三端页面、练习模块注册和题图资源声明。题库检查离线复算审核摘要、版本清单和生成代码。专题检查核对[六组题号和修订](content/recall/topics.json)及其生成的 Kotlin 索引。自测校验按相邻发行清单核对最近三批新题，复算两地配额，并用 Pillow 解码全部题图。资源检查核对两幅日夜原稿及 22 张图标。CI 还会核对 APK 内的文件及摘要。实测范围与限制见[第八阶段验证记录](docs/progress-and-retry/verification.md)。旧版结果见[第七阶段验证记录](docs/redesign/verification.md)、[第六阶段验证记录](docs/self-test-progress/verification.md)、[第五阶段验证记录](docs/self-test/verification.md)、[错题与背诵验收](docs/review/verification.md)、[练习验收](docs/practice/verification.md)和[题库验收](docs/question-bank/verification.md)。
 
 ## 运行应用
 
@@ -109,6 +117,7 @@ Android 命令为 `./gradlew :androidApp:assembleDebug`。产物位于 `androidA
 
 ## 从哪里开始读
 
+- [第八阶段调研](docs/progress-and-retry/research.md)、[方案讨论](docs/progress-and-retry/brainstorm.md)、[进度格式与恢复](docs/progress-and-retry/storage.md)、[隔离基准复跑](checks/benchmark/README.md)和[实测记录](docs/progress-and-retry/verification.md)。
 - [第七阶段调研](docs/redesign/research.md)、[设计取舍](docs/redesign/brainstorm.md)、[可点击原型](docs/redesign/index.html)、[素材来源](docs/redesign/art/README.md)、[60 题编审记录](docs/redesign/content-review.md)和[两版验收](docs/redesign/verification.md)。
 - [第六阶段调研](docs/self-test-progress/research.md)、[成绩和错题方案取舍](docs/self-test-progress/brainstorm.md)、[跨进程恢复与回退](docs/self-test-progress/storage.md)和[题库编审](docs/self-test-progress/content.md)。
 - [限时自测调研](docs/self-test/research.md)、[需求脑暴](docs/self-test/brainstorm.md)、[组卷与计时逻辑](shared/src/commonMain/kotlin/com/jimmyyuyao/drivinglicensecn/domain/selftest/)和[答题界面](shared/src/commonMain/kotlin/com/jimmyyuyao/drivinglicensecn/SelfTestViews.kt)。
@@ -130,3 +139,5 @@ Android 命令为 `./gradlew :androidApp:assembleDebug`。产物位于 `androidA
 第六阶段的[续考及历史实施计划](openspec/changes/archive/2026-12-24-persist-self-test-progress/plan.md)对应[自测历史规格](openspec/specs/self-test-history/spec.md)。
 
 第七阶段的[计划与人工审核](openspec/changes/archive/2026-12-24-redesign-study-and-expand-visual-bank/plan.md)分两次验收。[首页](openspec/specs/study-entry/spec.md)、[看图速记](openspec/specs/recall/spec.md)与[图文题库](openspec/specs/question-bank/spec.md)的现行要求已更新。
+
+第八阶段的[计划与人工审核](openspec/changes/archive/2026-12-24-compact-learning-records-and-focus-retry/plan.md)采用 A+B，更新了[学习记录规格](openspec/specs/learning-records/spec.md)。查看[升级与恢复](docs/progress-and-retry/storage.md)和[设备实测与自审](docs/progress-and-retry/verification.md)。

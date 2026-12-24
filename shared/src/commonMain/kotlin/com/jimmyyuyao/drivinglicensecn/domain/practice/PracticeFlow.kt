@@ -65,7 +65,10 @@ class PracticeFlow(
             fromMistakes = fromMistakes && (screen == Screen.SETUP || screen == Screen.REPLACE),
             result = null, review = null, notice = message, epoch = epoch + 1)
 
-    fun destroy() = journal.cancel()
+    fun destroy() {
+        reserved = null
+        journal.cancel()
+    }
 
     fun timeout() {
         if (!journal.busy) return
@@ -74,12 +77,15 @@ class PracticeFlow(
     }
 
     private fun failed() {
+        reserved = null
         show(view.copy(busy = false, problem = true, notice = if (pending == null)
             "学习记录无法核验，请重读或更新应用。仍可查阅题库。" else "尚未确认保存。请重试，核对上次进度。"))
     }
 
     fun load() {
         if (journal.busy) return
+        // Loaded drafts, including legacy ones, must earn a reservation in the current format.
+        reserved = null
         show(view.copy(busy = true, problem = false, notice = ""))
         journal.load { ok ->
             if (!ok) return@load failed()
@@ -114,11 +120,11 @@ class PracticeFlow(
             show(view.copy(notice = "无法为完整成绩预留空间。请先清理历史成绩或更新应用。"))
             return false
         }
-        reserved = candidate.takeIf { it.ledger.draft != null }
         pending = target
         show(view.copy(busy = true, notice = ""))
         journal.save(candidate, terminal) { ok ->
             if (!ok) failed() else {
+                reserved = candidate.takeIf { it.ledger.draft != null }
                 pending = null
                 show(target.copy(busy = false, problem = false))
                 refresh()

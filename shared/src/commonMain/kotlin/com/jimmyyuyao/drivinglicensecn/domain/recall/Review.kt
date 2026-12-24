@@ -2,6 +2,7 @@ package com.jimmyyuyao.drivinglicensecn.domain.recall
 
 import com.jimmyyuyao.drivinglicensecn.domain.ContentScope
 import com.jimmyyuyao.drivinglicensecn.domain.StudyState
+import com.jimmyyuyao.drivinglicensecn.domain.ExamRegion
 import com.jimmyyuyao.drivinglicensecn.domain.bank.*
 import com.jimmyyuyao.drivinglicensecn.domain.practice.*
 
@@ -13,6 +14,12 @@ sealed interface CardSource {
     data object Images : CardSource
     data object Mistakes : CardSource
     data class Topic(val id: String) : CardSource
+}
+
+/** Compare the region and ordered identities again on tap, even if the visible count is unchanged. */
+internal data class RetryGroup(val region: ExamRegion?, val filter: Filter, val refs: List<BankRef>) {
+    val count get() = refs.size
+    val roundSize get() = minOf(count, Practice.LIMIT)
 }
 
 /** The current bank owns the text. A past attempt contributes only its original decision and option ID. */
@@ -27,6 +34,21 @@ class ReviewCatalog(
     private val mistakes by lazy { progress?.mistakes(bank).orEmpty() }
 
     fun group(filter: Filter, corrected: Boolean) = mistakes.filter { it.matches(filter, corrected) }
+
+    internal fun focus(session: ReviewSession, region: ExamRegion?): RetryGroup? {
+        if (!recorded || session.page != ReviewPage.BOOK || session.picker != null ||
+            session.corrected || session.filter.scope != null || session.filter.category != null) return null
+        // groupBy preserves the original mistake order. The first maximum wins ties.
+        val groups = group(session.filter, false).groupBy { row ->
+            val scope = row.item.scope
+            val category = row.item.category.takeIf { scope == ContentScope.NATIONAL }
+            Filter(scope, category, session.filter.origin)
+        }
+        if (groups.size < 2) return null
+        val best = groups.maxByOrNull { it.value.size } ?: return null
+        if (best.value.size < 2) return null
+        return RetryGroup(region, best.key, best.value.map { it.item.ref(bank.version) })
+    }
 
     val ranges by lazy {
         buildList {

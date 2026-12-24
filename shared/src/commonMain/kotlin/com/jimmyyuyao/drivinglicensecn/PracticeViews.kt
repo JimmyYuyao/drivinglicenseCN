@@ -261,31 +261,37 @@ private fun Panel.settings(p: StudyHomePage) {
             if (s != ContentScope.NATIONAL || bank.groups.size > 1) add(Filter(s))
         }
     }
-    scopeList.forEach { filter ->
-        fun selected() = p.practice.filter.scope == filter.scope && p.practice.filter.category == null
-        val count = bank.items.count(filter::accepts)
-        View {
-            attr {
-                height(51f); flexDirectionRow(); alignItemsCenter()
-                accessibilityRole(AccessibilityRole.BUTTON)
-                accessibility("${filter.title}，$count 题" + if (selected()) "，已选中" else "")
-            }
-            event { click { p.flow.configure(filter.copy(origin = p.practice.filter.origin), p.practice.mode) } }
-            Text {
+    vbind({ p.practice.mode to p.practice.filter.origin }) {
+        val source = Filter(origin = p.practice.filter.origin)
+        val pending = if (p.practice.mode == Mode.REVIEW) data.mistakes(bank).filter { it.matches(source, false) } else null
+        scopeList.forEach { filter ->
+            fun selected() = p.practice.filter.scope == filter.scope && p.practice.filter.category == null
+            val count = if (pending == null) bank.items.count(filter::accepts)
+                else pending.count { filter.accepts(it.item) }
+            val amount = if (pending == null) "$count 题" else "待重练 $count 题"
+            View {
                 attr {
-                    text(if (selected()) "●" else "○")
-                    width(26f); fontSize(18f); color(if (selected()) p.colors.rim else p.colors.radio)
+                    minHeight(51f); flexDirectionRow(); alignItemsCenter()
+                    accessibilityRole(AccessibilityRole.BUTTON)
+                    accessibility("${filter.title}，$amount" + if (selected()) "，已选中" else "")
                 }
-            }
-            Text {
-                attr {
-                    text(filter.title); flex(1f); fontSize(16f); fontWeightMedium()
-                    color(if (selected()) p.colors.rim else p.colors.ink)
+                event { click { p.flow.configure(filter.copy(origin = p.practice.filter.origin), p.practice.mode) } }
+                Text {
+                    attr {
+                        text(if (selected()) "●" else "○")
+                        width(26f); fontSize(18f); color(if (selected()) p.colors.rim else p.colors.radio)
+                    }
                 }
+                Text {
+                    attr {
+                        text(filter.title); flex(1f); fontSize(16f); fontWeightMedium()
+                        color(if (selected()) p.colors.rim else p.colors.ink)
+                    }
+                }
+                caption(p, amount)
             }
-            caption(p, "$count 题")
+            divider(p)
         }
-        divider(p)
     }
     caption(p, "全国专项", 18f)
     val national = ContentScope.NATIONAL
@@ -311,7 +317,7 @@ private fun Panel.settings(p: StudyHomePage) {
             count == 0 -> "暂无可用题目，请选择其他范围。"
             v.mode == Mode.NEW -> "还剩 $count 道新题，按题号顺序练习。"
             v.mode == Mode.RANDOM -> "从 $count 道题中随机选取，本轮不重复。"
-            else -> "共 $count 道错题，最近答错的优先。"
+            else -> "${v.filter.title}，共 $count 道错题，最近答错的优先。"
         }
         caption(p, hint, 18f)
         if (count > 0) action(p, "开始练习　${minOf(count, Practice.LIMIT)} 题") { start(p.state.region) }

@@ -94,7 +94,22 @@ class PracticeStorageChecks : Instrumentation() {
         val success = files.transact(use(conflict.getValue("pair")))
         check(success["a"] == token(first) && success["b"] == token("ok") && b.readText() == "ok")
         check(runCatching { files.transact(use(pair)) }.isFailure)
+        // A change in either file must invalidate an otherwise valid comparison, including
+        // equal-length values, the empty file and a missing file. A failed attempt consumes its token.
+        val changed = files.transact(reuse).getValue("pair")
+        a.writeText(first.replace("quoted", "QUOTED"))
+        val fresh = files.transact(use(changed))
+        check(fresh["a"] == token(a.readText()) && fresh["b"] == token("ok"))
+        b.writeText("")
+        val blank = files.transact(use(fresh.getValue("pair")))
+        check(blank["b"] == "+")
         check(b.delete())
+        val absent = files.transact(use(blank.getValue("pair")))
+        check(absent["b"] == "-" && !b.exists())
+        check(runCatching { files.transact("bad JSON") }.isFailure)
+        check(runCatching { files.transact(use(absent.getValue("pair"))) }.isFailure)
+        check(!b.exists())
+        a.writeText(first)
 
         // Enter the native bridge on the UI thread and verify ordered background execution.
         val context = object : ContextWrapper(targetContext) {

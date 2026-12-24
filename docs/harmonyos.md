@@ -68,3 +68,7 @@ Test-Path (Join-Path $env:OHOS_SDK_HOME 'native\sysroot')
 3. 在隔离应用及合成记录中模拟写入中断、目录不可访问和过新格式，核对[回退与阻止写入规则](practice/storage.md)。只记录步骤、结果与耗时，不打印文件内容。
 
 当前已对照 2.22.0 公开接口并执行静态绑定检查。缺少完整鸿蒙 SDK，尚未验证 ArkTS 编译、HAP、回执顺序、实际文件及进程重启。
+
+## 第八阶段升级专项
+
+鸿蒙沿用 filesDir 中的双份记录和完整预期内容。目标端应使用同签名隔离样本验证 [DLCP3 升级](progress-and-retry/storage.md)、延迟回执、写前冲突、首份终态中断和两种任务同时恢复。验证系统返回、日夜和大字号下的集中重练、筛选及取消替换。在 DevEco 环境另记录原生链接、HAP、安装、启动、操作和满载确认延迟。Windows 本轮实际完成项见[第八阶段报告](progress-and-retry/verification.md)。

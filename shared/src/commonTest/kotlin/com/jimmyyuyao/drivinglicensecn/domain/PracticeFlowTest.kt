@@ -2,6 +2,8 @@ package com.jimmyyuyao.drivinglicensecn.domain
 
 import com.jimmyyuyao.drivinglicensecn.domain.bank.*
 import com.jimmyyuyao.drivinglicensecn.domain.practice.*
+import com.jimmyyuyao.drivinglicensecn.domain.recall.ReviewCatalog
+import com.jimmyyuyao.drivinglicensecn.domain.recall.ReviewSession
 import kotlin.test.*
 
 class PracticeFlowTest {
@@ -312,6 +314,38 @@ class PracticeFlowTest {
         flow.setupFromMistakes(Filter())
         assertEquals(Screen.QUESTION, flow.view.screen)
         assertEquals(round, open().view.round)
+    }
+
+    @Test fun focusOpensScopedSetupWithoutWritingOrReplacingAnExistingRound() {
+        rows = listOf(first, second, local)
+        val city = ExamRegion.NANJING
+        val flow = open()
+        flow.begin(city)
+        repeat(3) {
+            flow.answer()
+            if (it < 2) flow.next()
+        }
+        flow.back()
+        val before = disk.files
+        val writes = disk.writes
+        val source = ReviewCatalog(snapshot(city), flow.view.progress)
+        val directory = ReviewSession().list(Filter(origin = MistakeOrigin.PRACTICE), false)
+        val focus = assertNotNull(source.focus(directory, city))
+        flow.setupFromMistakes(focus.filter)
+        assertEquals(Mode.REVIEW, flow.view.mode)
+        assertEquals(Filter(ContentScope.NATIONAL, "管理", MistakeOrigin.PRACTICE), flow.view.filter)
+        flow.start(city)
+        assertEquals(Screen.REPLACE, flow.view.screen)
+        flow.back()
+        flow.back()
+        assertEquals(Screen.HOME, flow.view.screen)
+        assertEquals(writes, disk.writes)
+        assertEquals(before, disk.files)
+        flow.setupFromMistakes(focus.filter)
+        flow.start(city)
+        flow.start(city, confirm = true)
+        assertEquals(focus.refs, flow.view.round?.queue)
+        assertEquals(writes + 1, disk.writes)
     }
 
     @Test fun cancellingReplacementFromTheBookPreservesItsFilterAndOriginalRound() {

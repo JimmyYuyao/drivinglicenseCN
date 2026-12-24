@@ -353,6 +353,36 @@ private fun Panel.bookFilter(p: StudyHomePage, v: ReviewSession, choice: ReviewP
     }
 }
 
+private fun Panel.focusRow(p: StudyHomePage, v: ReviewSession, suggestion: RetryGroup) {
+    val title = suggestion.filter.category?.let { "全国$it" } ?: suggestion.filter.title
+    val action = if (suggestion.roundSize < suggestion.count) "先练 ${suggestion.roundSize} 题" else "重练这组"
+    View {
+        attr {
+            flexDirectionRow(); alignItemsCenter(); minHeight(52f); paddingTop(10f); paddingBottom(10f)
+            accessibilityRole(AccessibilityRole.BUTTON)
+            accessibility("$title，${suggestion.count} 道待重练，进入重练设置，本轮 ${suggestion.roundSize} 题")
+        }
+        event {
+            click {
+                p.reviewAction(v.epoch) { current ->
+                    if (p.practice.ready && current.focus(this, p.state.region) == suggestion) {
+                        p.flow.setupFromMistakes(suggestion.filter)
+                    }
+                    this
+                }
+            }
+        }
+        Text {
+            attr {
+                text("${title}还剩 ${suggestion.count}题"); flex(1f); marginRight(8f)
+                fontSize(16f); lineHeight(23f); fontWeightMedium(); color(p.colors.ink)
+            }
+        }
+        Text { attr { text("$action  ›"); fontSize(15f); fontWeightSemiBold(); color(p.colors.accent) } }
+    }
+    divider(p)
+}
+
 private fun Panel.directory(p: StudyHomePage, v: ReviewSession, c: ReviewCatalog, width: Float) {
     val waiting = c.group(v.filter, false)
     val done = c.group(v.filter, true)
@@ -369,6 +399,7 @@ private fun Panel.directory(p: StudyHomePage, v: ReviewSession, c: ReviewCatalog
         val range = if (v.filter.category != null) v.filter.title else v.filter.scope?.label ?: "全部范围"
         bookFilter(p, v, ReviewPicker.RANGE, range)
     }
+    if (p.practice.ready) c.focus(v, p.state.region)?.let { focusRow(p, v, it) }
     val rows = if (v.corrected) done else waiting
     if (rows.isEmpty()) {
         heading(p, if (v.corrected) "还没有已纠正的题" else "这个范围暂无待重练题", 18f, 18f)

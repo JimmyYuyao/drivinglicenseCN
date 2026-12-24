@@ -6,12 +6,13 @@ import com.jimmyyuyao.drivinglicensecn.domain.bank.BankRef
 
 data class Checkpoint(val generation: Long, val progress: Practice)
 
-/** DLCP2 reuses the original practice section so DLCP1 upgrades never regrade answers. */
+/** DLCP1/2 remain readable. Business writes use DLCP3 without regrading old decisions. */
 object RecordFormat {
     const val LIMIT = 128 * 1024
     private const val LEGACY = "DLCP1"
-    private const val MAGIC = "DLCP2"
-    private const val HEADER_BYTES = 22 // DLCP2|131072|ffffffff + LF
+    private const val PREVIOUS = "DLCP2"
+    private const val MAGIC = "DLCP3"
+    private const val HEADER_BYTES = 22 // DLCP3|131072|ffffffff + LF
     internal val version = Regex("[0-9]{8}\\.[1-9][0-9]{0,8}")
     internal val identifier = Regex("[A-Z]{1,6}[0-9]{3,8}")
     private val categories = setOf("管理", "通行", "处罚", "事故", "基础")
@@ -26,9 +27,16 @@ object RecordFormat {
     private fun checksum(bytes: ByteArray): String {
         var a = 1
         var b = 0
-        for (byte in bytes) {
-            a = (a + (byte.toInt() and 255)) % 65521
-            b = (b + a) % 65521
+        var i = 0
+        while (i < bytes.size) {
+            // At most 3,800 terms keep the running sums within a signed Int.
+            val end = minOf(i + 3_800, bytes.size)
+            while (i < end) {
+                a += bytes[i++].toInt() and 255
+                b += a
+            }
+            a %= 65521
+            b %= 65521
         }
         return (b * 65536L + a).toString(16)
     }
@@ -36,7 +44,7 @@ object RecordFormat {
     private fun Attempt.line() =
         "${ref.version},${ref.id},${ref.revision},${scope.name},$option,${mark(correct)},$serial"
 
-    private fun body(point: Checkpoint, terminal: Boolean): String {
+    private fun body(point: Checkpoint, terminal: Boolean, fields: CompactFields? = CompactFields()): String {
         val state = point.progress
         val kind = when {
             terminal -> "T"
@@ -49,7 +57,8 @@ object RecordFormat {
             appendLine("${point.generation}|${state.version}|${state.serial}|${state.records.size}")
             for ((id, entry) in state.records) {
                 require(id == entry.last.ref.id)
-                appendLine("${entry.total}|${entry.wrong}|${entry.last.line()}|${entry.error?.line() ?: "-"}")
+                if (fields != null) appendLine(fields.history(entry))
+                else appendLine("${entry.total}|${entry.wrong}|${entry.last.line()}|${entry.error?.line() ?: "-"}")
             }
             state.round?.let { r ->
                 appendLine(listOf(r.id, r.region?.name ?: "-", r.filter.scope?.name ?: "-",
@@ -57,17 +66,23 @@ object RecordFormat {
                 appendLine(r.queue.joinToString("|") { "${it.id},${it.revision}" })
                 r.answers.forEach { appendLine(it.line()) }
             }
-            LedgerCodec.appendTo(this, state.ledger)
+            LedgerCodec.appendTo(this, state.ledger, fields)
         }
     }
 
-    fun encode(point: Checkpoint, terminal: Boolean = false): String {
-        val body = body(point, terminal)
+    private fun wrap(tag: String, body: String): String {
         val bytes = body.encodeToByteArray()
-        val header = "$MAGIC|${bytes.size}|${checksum(bytes)}\n"
+        val header = "$tag|${bytes.size}|${checksum(bytes)}\n"
         require(header.length + bytes.size <= LIMIT)
         return header + body
     }
+
+    fun encode(point: Checkpoint, terminal: Boolean = false): String =
+        wrap(MAGIC, body(point, terminal))
+
+    /** Compatibility fixtures only. Never used to save a new action. */
+    internal fun encodeV2(point: Checkpoint, terminal: Boolean = false): String =
+        wrap(PREVIOUS, body(point, terminal, fields = null))
 
     /** Reserve the largest generation, checksum, cursor, clock and full settlement.
      *  Marks are fixed width. Skipped answers may keep superseded identities. */
@@ -95,7 +110,8 @@ object RecordFormat {
             row[6].toLong().also { require(it in 1..serial) })
     }
 
-    private fun practice(lines: List<String>, origin: MistakeOrigin?, initial: Boolean): Checkpoint {
+    private fun practice(lines: List<String>, origin: MistakeOrigin?, initial: Boolean,
+                         fields: CompactFields? = null): Checkpoint {
         val meta = lines.first().split('|')
         require(meta.size == 4 && version.matches(meta[1]))
         val generation = meta[0].toLong()
@@ -106,16 +122,17 @@ object RecordFormat {
         val records = mutableMapOf<String, History>()
         for (i in 1..count) {
             val row = lines[i].split('|')
-            require(row.size == 4)
-            val last = row[2].attempt(serial)
-            val error = row[3].takeUnless { it == "-" }?.attempt(serial)
-            val total = row[0].toLong()
-            val wrong = row[1].toLong()
+            val entry = if (fields != null) fields.history(row) else {
+                require(row.size == 4)
+                History(row[0].toLong(), row[1].toLong(), row[2].attempt(serial),
+                    row[3].takeUnless { it == "-" }?.attempt(serial))
+            }
+            val (total, wrong, last, error) = entry
+            require(last.serial in 1..serial && (error == null || error.serial in 1..last.serial))
             require(total in 1..serial && wrong in 0..total && (wrong == 0L) == (error == null))
             require(if (last.correct) total > wrong else error == last)
-            if (error != null) require(!error.correct && error.serial <= last.serial &&
-                error.ref.id == last.ref.id && error.ref.revision == last.ref.revision && error.scope == last.scope)
-            require(records.put(last.ref.id, History(total, wrong, last, error)) == null)
+            if (error != null) require(!error.correct && error.identity() == last.identity())
+            require(records.put(last.ref.id, entry) == null)
         }
         val round = if (lines.size == count + 1) null else {
             val row = lines[count + 1].split('|')
@@ -146,9 +163,9 @@ object RecordFormat {
         return Checkpoint(generation, Practice(meta[1], serial, records, round))
     }
 
-    private data class File(val point: Checkpoint, val kind: String)
+    private data class File(val point: Checkpoint, val kind: String, val tag: String)
 
-    private fun decode(value: String): File {
+    private fun decode(value: String, fromDisk: Boolean = true): File {
         require(value.length <= LIMIT && value.endsWith('\n'))
         val header = value.substringBefore('\n').split('|')
         val body = value.substringAfter('\n')
@@ -156,29 +173,35 @@ object RecordFormat {
         require(header.size == 3 && header[1].toInt() == bytes.size && header[2] == checksum(bytes) &&
             value.length - body.length + bytes.size <= LIMIT)
         val lines = body.dropLast(1).split('\n')
-        if (header[0] == LEGACY) return File(practice(lines, null, false), LEGACY)
-        require(header[0] == MAGIC)
+        val tag = header[0]
+        if (tag == LEGACY) return File(practice(lines, null, false), LEGACY, tag)
+        require(tag == MAGIC || tag == PREVIOUS)
+        val compact = if (tag == MAGIC) CompactFields() else null
         val fields = lines[0].split('|')
         require(fields.size == 3 && fields[0] in listOf("I", "P", "T"))
         val end = fields[1].toInt() + 1
         val origin = fields[2].takeUnless { it == "-" }?.let { MistakeOrigin.valueOf(it) }
-        val old = practice(lines.subList(1, end), origin, fields[0] == "I")
+        val old = practice(lines.subList(1, end), origin, fields[0] == "I", compact)
         require((old.progress.round == null) == (origin == null))
-        val ledger = LedgerCodec.read(lines.subList(end, lines.size), old.progress, old.generation)
+        val ledger = LedgerCodec.read(lines.subList(end, lines.size), old.progress, old.generation, compact)
         require((fields[0] == "I") == (ledger == TestLedger()))
-        return File(old.copy(progress = old.progress.copy(ledger = ledger)), fields[0])
+        val point = old.copy(progress = old.progress.copy(ledger = ledger))
+        // Also rejects unused dictionary rows and alternate spellings (sign, width, case).
+        if (fromDisk && compact != null) require(value == encode(point, fields[0] == "T"))
+        return File(point, fields[0], tag)
     }
 
     fun recover(slots: Slots, version: String): Recovery {
         val files = listOf(slots.a, slots.b)
         if (files.all { it == null }) return Recovery(Checkpoint(0, Practice(version)), 0, false)
-        val parsed = files.map { raw ->
-            if (raw == null) null else {
-                val tag = raw.substringBefore('|')
-                require(!tag.startsWith("DLCP") || tag == LEGACY || tag == MAGIC)
-                runCatching { decode(raw) }.getOrNull()
-            }
+        fun parse(raw: String?): File? {
+            if (raw == null) return null
+            val tag = raw.substringBefore('|')
+            require(!tag.startsWith("DLCP") || tag == LEGACY || tag == PREVIOUS || tag == MAGIC)
+            return runCatching { decode(raw) }.getOrNull()
         }
+        val first = parse(slots.a)
+        val parsed = listOf(first, if (slots.a == slots.b) first else parse(slots.b))
         val index = when {
             parsed[0] == null -> 1
             parsed[1] == null -> 0
@@ -194,17 +217,19 @@ object RecordFormat {
         if (prior == null) {
             // A lone draft or terminal could be older than its damaged peer.
             // Only a verified practice-only initialization can stand alone.
+            val peer = files[1 - index]
             require(last.kind == "I" && missing ||
-                last.kind == LEGACY && files[1 - index]?.startsWith(MAGIC) != true)
+                last.kind == LEGACY && peer?.startsWith(PREVIOUS) != true && peer?.startsWith(MAGIC) != true)
             return Recovery(point, 1 - index, !missing, legacy = last.kind == LEGACY)
         }
         val same = prior.point.generation == point.generation
         if (same) {
             require(slots.a == slots.b || last.kind == "I" && prior.kind == LEGACY && prior.point == point)
         } else if (prior.kind == LEGACY) {
-            require(last.kind == LEGACY || last.kind == "I")
+            require(last.kind == LEGACY || last.kind == "I" && point.generation == prior.point.generation + 1)
         } else {
             require(last.kind != LEGACY && point.generation == prior.point.generation + 1)
+            require(prior.tag != MAGIC || last.tag == MAGIC)
             compatible(prior.point.progress, point.progress, last.kind == "T")
         }
         return Recovery(point, 1 - index, false, legacy = last.kind == LEGACY,
@@ -219,17 +244,39 @@ object RecordFormat {
         return old.paper.id == draft.paper.id && next.copy(ledger = next.ledger.copy(draft = old)) == before
     }
 
+    // The sole reusable input is this journal's last confirmed, locally encoded
+    // nonterminal draft. Replace generation and both draft lines, then rewrap.
+    private fun revisedDraft(raw: String, generation: Long, draft: TestDraft): String {
+        val control = raw.indexOf('\n') + 1
+        val generationStart = raw.indexOf('\n', control) + 1
+        val generationEnd = raw.indexOf('|', generationStart)
+        val rows = raw.lastIndexOf('\n', raw.lastIndex - 1)
+        val paper = raw.lastIndexOf('\n', rows - 1) + 1
+        return wrap(MAGIC, buildString(raw.length) {
+            appendRange(raw, control, generationStart)
+            append(generation)
+            appendRange(raw, generationEnd, paper)
+            LedgerCodec.appendDraft(this, draft, raw)
+        })
+    }
+
     // Validate once before CAS. An identical byte-for-byte reply can then reuse
-    // this result rather than parsing both 100 KiB snapshots on every selection.
-    internal fun prepare(before: Practice, point: Checkpoint, terminal: Boolean): String {
+    // this result rather than parsing both snapshots on every selection.
+    internal fun prepare(before: Practice, point: Checkpoint, terminal: Boolean, confirmed: String? = null): String {
         compatible(before, point.progress, terminal)
-        val raw = encode(point, terminal)
         // compatible() has compared every immutable row with the verified source.
         // Check the two remaining scalar fields here. Encoding checks the option alphabet.
-        if (!terminal && draftOnly(before, point.progress)) {
-            val draft = requireNotNull(point.progress.ledger.draft)
+        val next = point.progress
+        if (!terminal && draftOnly(before, next)) {
+            val draft = requireNotNull(next.ledger.draft)
             require(draft.index in draft.paper.rows.indices && draft.observed <= draft.paper.deadline)
-        } else require(decode(raw).point == point)
+            // Equal maps can have a different iteration order, changing dictionary indices.
+            if (confirmed != null && next.records === before.records && next.ledger.records === before.ledger.records)
+                return revisedDraft(confirmed, point.generation, draft)
+            return encode(point)
+        }
+        val raw = encode(point, terminal)
+        require(decode(raw, fromDisk = false).point == point)
         return raw
     }
 
@@ -277,6 +324,7 @@ data class Recovery(
  */
 class PracticeJournal(private val store: PracticeStore, private val version: String) {
     private var slots = Slots()
+    private var confirmedDraft: String? = null
     private var serial = 0L
     var recovery: Recovery? = null
         private set
@@ -285,6 +333,7 @@ class PracticeJournal(private val store: PracticeStore, private val version: Str
 
     fun cancel() {
         serial++
+        confirmedDraft = null
         busy = false
         recovery = null
     }
@@ -322,27 +371,35 @@ class PracticeJournal(private val store: PracticeStore, private val version: Str
         }
     }
 
-    fun load(done: (Boolean) -> Unit) = request(store::read) {
-        if (it == null) done(false) else confirm(it, done)
+    fun load(done: (Boolean) -> Unit) {
+        confirmedDraft = null
+        request(store::read) {
+            if (it == null) done(false) else confirm(it, done)
+        }
     }
 
     fun save(value: Practice, terminal: Boolean = false, done: (Boolean) -> Unit) {
         if (busy) return
         val previous = recovery ?: return done(false)
+        val reusable = confirmedDraft
+        confirmedDraft = null
         // A live paper needs at least one further generation for its terminal save.
         val lastPossible = if (value.ledger.draft == null) Long.MAX_VALUE - 1 else Long.MAX_VALUE - 2
         if (previous.mirror || previous.current.generation >= lastPossible) return done(false)
         val point = Checkpoint(previous.current.generation + 1, value)
-        val raw = runCatching { RecordFormat.prepare(previous.current.progress, point, terminal) }
+        val raw = runCatching { RecordFormat.prepare(previous.current.progress, point, terminal, reusable) }
             .getOrNull() ?: return done(false)
 
         fun write(slot: Int) {
             val expected = if (slot == 0) slots.copy(a = raw) else slots.copy(b = raw)
             val verified = Recovery(point, 1 - slot, false, mirror = terminal)
             request({ store.write(slots, slot, raw, it) }, expected to verified) { result ->
-                if (result == null || result.current != point || (if (slot == 0) slots.a else slots.b) != raw)
-                    done(false)
-                else confirm(result, done)
+                // A valid target does not make an unexpected change to the other slot safe.
+                if (result == null || result.current != point || slots != expected) done(false)
+                else {
+                    if (!terminal && value.ledger.draft != null) confirmedDraft = raw
+                    confirm(result, done)
+                }
             }
         }
 
@@ -350,8 +407,9 @@ class PracticeJournal(private val store: PracticeStore, private val version: Str
             // Seed an empty test section first. This is a representation change,
             // not another user operation, so it keeps the original generation.
             val seed = runCatching { RecordFormat.encode(previous.current) }.getOrNull() ?: return done(false)
+            val expected = if (previous.nextSlot == 0) slots.copy(a = seed) else slots.copy(b = seed)
             request({ store.write(slots, previous.nextSlot, seed, it) }) { result ->
-                if (result == null || result.legacy || result.current != previous.current) done(false)
+                if (result == null || result.legacy || result.current != previous.current || slots != expected) done(false)
                 else write(result.nextSlot)
             }
         } else write(previous.nextSlot)

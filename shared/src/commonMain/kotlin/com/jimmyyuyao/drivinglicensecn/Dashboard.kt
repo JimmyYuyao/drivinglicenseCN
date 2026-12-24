@@ -293,9 +293,9 @@ private fun Panel.learning(p: StudyHomePage, w: Float) {
                 val cta = if (round.region != null && p.state.region != null && round.region != p.state.region)
                     "切回${round.city}并继续" else round.continueLabel
                 View {
-                    attr { height(48f); allCenter(); accessibilityRole(AccessibilityRole.BUTTON); accessibility(cta) }
+                    attr { minHeight(48f); marginLeft(10f); allCenter(); accessibilityRole(AccessibilityRole.BUTTON); accessibility(cta) }
                     event { click { if (v.epoch == p.practice.epoch) p.practiceAction { resume() } } }
-                    label(p, cta, 14f, true)
+                    label(p, if (round.region == null) "继续练习" else cta, 14f, true)
                 }
             }
         }

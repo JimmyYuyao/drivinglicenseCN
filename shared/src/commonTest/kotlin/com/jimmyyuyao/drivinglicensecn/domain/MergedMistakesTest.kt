@@ -66,6 +66,23 @@ class MergedMistakesTest {
         return Slots(content, content)
     }
 
+    @Test fun focusFollowsTheChosenSourceAndUsesDistinctCurrentlyWrongItems() {
+        val same = long.first { it != light && it.scope == light.scope && it.category == light.category }
+        val other = long.first { it.scope == ContentScope.NATIONAL && it.category != light.category }
+        val saved = empty.answer(light, light.wrong()).exam(TestMode.LONG,
+            listOf(light, same, other).associateWith { it.wrong() })
+        val session = ReviewSession().list(tests, false)
+        val group = assertNotNull(ReviewCatalog(nj, saved).focus(session, city))
+        assertEquals(2, group.count)
+        assertEquals(tests.copy(scope = ContentScope.NATIONAL, category = "通行"), group.filter)
+        assertEquals(listOf(light.id, same.id).sorted(), group.refs.map { it.id })
+        val cleared = saved.copy(ledger = saved.ledger.copy(scores = emptyList()))
+        assertEquals(group, ReviewCatalog(nj, cleared).focus(session, city))
+        assertNull(ReviewCatalog(nj, saved).focus(session.list(daily, false), city))
+        assertEquals(2, ReviewCatalog(nj, saved).focus(session.list(all, false), city)?.count)
+        assertNull(ReviewCatalog(nj, saved.answer(same, same.correct)).focus(session, city))
+    }
+
     @Test fun filtersUseEitherPastErrorWhileStatusAndLatestMistakeStayGlobal() {
         val once = empty.answer(light, "b")
         val twice = once.exam(TestMode.SHORT, mapOf(light to "c"))

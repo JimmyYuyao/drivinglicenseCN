@@ -33,21 +33,26 @@ class JournalFixtureTest {
         return TestPaper(high + 1 - offset, city, mode, mode.version, start, start + 2_700_000, queue)
     }
 
-    private fun full(): Practice {
-        val count = serial / rows.size
-        val practice = rows.mapIndexed { i, item ->
-            val answer = Attempt(item.ref(version), item.scope, item.wrong(), false, serial - rows.size + i + 1)
-            item.id to History(count, count, answer, answer)
+    private fun full(size: Int): Practice {
+        // Additional identities exist only in the two summaries. Both active queues and
+        // every historical paper draw from the same published bank as the baseline.
+        val extra = List(size - rows.size) { i ->
+            Attempt(BankRef(version, "X${100 + i}", 1), ContentScope.NATIONAL, "a", false, serial)
+        }
+        val attempts = extra + rows.map { Attempt(it.ref(version), it.scope, it.wrong(), false, serial) }
+        val count = serial / size
+        val practice = attempts.mapIndexed { i, item ->
+            val answer = item.copy(serial = serial - size + i + 1)
+            item.ref.id to History(count, count, answer, answer)
         }.toMap()
-        val answers = practice.values.map { it.last }.filter {
+        val answers = rows.map { practice.getValue(it.id).last }.filter {
             it.scope.appliesTo(ExamRegion.NANJING)
         }.takeLast(10)
         val round = Round(serial, ExamRegion.NANJING, Filter(origin = MistakeOrigin.TEST), Mode.REVIEW,
             answers.map { it.ref }, answers, feedback = true)
-        val tests = rows.mapIndexed { i, item ->
-            val answer = Attempt(item.ref(version), item.scope, item.wrong(), false, serial)
+        val tests = attempts.mapIndexed { i, answer ->
             val mark = TestMark(answer, high - 21 - i, TestMode.LONG)
-            item.id to TestRecord(count, mark, mark)
+            answer.ref.id to TestRecord(count, mark, mark)
         }.toMap()
         var state = Practice(version, serial, practice, round, TestLedger(high - 20, records = tests))
         for (i in 20 downTo 1) {
@@ -58,10 +63,21 @@ class JournalFixtureTest {
         return state
     }
 
-    private fun verify(name: String, state: Practice) {
+    private fun verify(name: String, state: Practice, compareV2: Boolean = false): Int {
         assertTrue(RecordFormat.fits(state))
         val point = Checkpoint(generation, state)
         val raw = RecordFormat.encode(point)
+        if (compareV2) {
+            val baseline = RecordFormat.encodeV2(point)
+            assertTrue(baseline.startsWith("DLCP2|"))
+            verifyBytes("v2-$name", point, baseline)
+            if (state.records.isNotEmpty()) assertTrue(raw.length < baseline.length)
+        }
+        assertTrue(raw.startsWith("DLCP3|"))
+        return verifyBytes(name, point, raw)
+    }
+
+    private fun verifyBytes(name: String, point: Checkpoint, raw: String): Int {
         assertEquals(point, RecordFormat.recover(Slots(raw, raw), version).current)
         val bytes = raw.encodeToByteArray()
         val transport = "+" + Base64.getEncoder().encodeToString(bytes)
@@ -72,30 +88,100 @@ class JournalFixtureTest {
             val directory = File(path).also { it.mkdirs() }
             File(directory, "$name.txt").writeBytes(bytes)
         }
+        return bytes.size
     }
 
     @Test fun fullCapacityAndBridgeSizes() {
-        val state = full()
+        verify("normal", Practice(version), compareV2 = true)
+        capacity(rows.size, "full", "mixed", compareV2 = true)
+        capacity(500, "500", "500-mixed", compareV2 = false)
+    }
+
+    private fun capacity(size: Int, name: String, mixedName: String, compareV2: Boolean) {
+        val state = full(size)
         val active = state.copy(ledger = state.ledger.copy(high = high + 1, draft = TestDraft(paper(0), 99, now)))
-        assertEquals(rows.size, state.records.size)
-        assertEquals(rows.size, state.ledger.records.size)
+        assertEquals(size, state.records.size)
+        assertEquals(size, state.ledger.records.size)
         assertEquals(10, state.round?.answers?.size)
         assertEquals(20, state.ledger.scores.size)
         assertTrue(state.ledger.scores.all { it.summary().wrong == 100 })
-        verify("normal", Practice(version))
-        verify("full", state)
-        verify("full-draft", active)
-        verify("full-settled", active.reserveSettlement())
+        assertEquals(active, active.reconcile(index.query(PublishedBank.asOf, ExamRegion.NANJING)))
+        verify(name, state, compareV2)
+        verify("$name-draft", active, compareV2)
+        verify("$name-settled", active.reserveSettlement(), compareV2)
 
         val old = state.ledger.scores.last()
         val revised = old.paper.rows.map { row ->
             row.copy(ref = row.ref.copy(version = "20261223.1", revision = Int.MAX_VALUE))
         }
         val mixed = state.ledger.scores.dropLast(1) + old.copy(paper = old.paper.copy(rows = revised))
-        verify("mixed", active.copy(ledger = active.ledger.copy(scores = mixed)))
+        val sample = active.copy(ledger = active.ledger.copy(scores = mixed))
+        assertTrue(verify(mixedName, sample, compareV2) <= RecordFormat.LIMIT - 10 * 1024)
+        if (size == 500) assertFails { RecordFormat.encodeV2(Checkpoint(generation, sample)) }
+        checkCorrectionsAndSkips(sample)
     }
 
-    private fun filler(n: Int, second: Long = 1_000L): Practice {
+    private fun checkCorrectionsAndSkips(active: Practice) {
+        val draft = requireNotNull(active.ledger.draft)
+        val byId = rows.associateBy { it.id }
+        val queued = requireNotNull(active.round).queue.map { it.id }.toSet()
+        val oldVersion = "20261223.999999999"
+        val practice = active.records.mapValues { (id, entry) ->
+            val item = byId[id]
+            if (id in queued || item == null) entry else entry.copy(
+                wrong = entry.wrong - 1,
+                last = entry.last.copy(option = item.correct, correct = true),
+                error = entry.last.copy(ref = entry.last.ref.copy(version = oldVersion), serial = entry.last.serial - 1),
+            )
+        }
+        val previous = active.ledger.records.mapValues { (_, entry) ->
+            val a = entry.last.attempt
+            val old = entry.last.copy(attempt = a.copy(ref = a.ref.copy(version = oldVersion)))
+            entry.copy(last = old, error = old)
+        }
+        val before = active.copy(records = practice, ledger = active.ledger.copy(records = previous))
+        val choices = draft.paper.copy(rows = draft.paper.rows.map { row ->
+            row.copy(option = byId.getValue(row.ref.id).correct)
+        })
+        val answered = before.copy(ledger = before.ledger.copy(draft = draft.copy(paper = choices)))
+        assertTrue(RecordFormat.fits(answered))
+        roundTrip(answered)
+        val correct = choices.copy(rows = choices.rows.map { it.copy(correct = true) })
+        val corrected = answered.settle(TestScore(correct, correct.deadline, true))
+        for (row in correct.rows) {
+            val record = corrected.ledger.records.getValue(row.ref.id)
+            assertTrue(record.last.attempt.correct)
+            assertEquals(previous.getValue(row.ref.id).last, record.error)
+        }
+        roundTrip(corrected)
+
+        // Skipping a new revision keeps its older summary and dictionary entry
+        // even if no score in the retained history references that old identity.
+        val skipped = draft.paper.copy(rows = draft.paper.rows.map { it.copy(option = null) })
+        val oldIdentities = previous.toMutableMap()
+        for (row in skipped.rows) {
+            val prior = oldIdentities.getValue(row.ref.id)
+            val a = prior.last.attempt
+            val mark = prior.last.copy(attempt = a.copy(ref = a.ref.copy(revision = Int.MAX_VALUE - 1)))
+            oldIdentities[row.ref.id] = prior.copy(last = mark, error = mark)
+        }
+        val pending = before.copy(ledger = before.ledger.copy(records = oldIdentities, draft = draft.copy(paper = skipped)))
+        assertTrue(RecordFormat.fits(pending))
+        roundTrip(pending)
+        val settled = pending.settle(TestScore(skipped, skipped.deadline, true))
+        assertEquals(oldIdentities, settled.ledger.records)
+        assertEquals(20, settled.ledger.scores.size)
+        roundTrip(settled)
+        roundTrip(pending.reserveSettlement())
+    }
+
+    private fun roundTrip(state: Practice) {
+        val point = Checkpoint(generation, state)
+        val raw = RecordFormat.encode(point)
+        assertEquals(point, RecordFormat.recover(Slots(raw, raw), version).current)
+    }
+
+    private fun filler(n: Int, second: Long = 1_000L, wider: Int = 0): Practice {
         val tag = "20261223.2"
         val rows = (0 until n).associate { i ->
             val key = "X${10_000_000 + i}"
@@ -103,6 +189,7 @@ class JournalFixtureTest {
             val total = when (i) {
                 0 -> 1_000_000_000_000L
                 1 -> second
+                in 2 until (2 + wider) -> 36L
                 else -> 1L
             }
             key to History(total, 1, answer, answer)
@@ -110,24 +197,77 @@ class JournalFixtureTest {
         return Practice(tag, serial, rows)
     }
 
-    @Test fun exactByteLimitAndOneByteOverWithAnIndependentChecksum() {
+    private fun oneOver(magic: String, body: String) {
+        val bytes = body.encodeToByteArray()
+        val checksum = Adler32().apply { update(bytes) }.value.toString(16)
+        val tooBig = "$magic|${bytes.size}|$checksum\n$body"
+        assertEquals(131_073, tooBig.encodeToByteArray().size)
+        assertFails { RecordFormat.recover(Slots(tooBig, tooBig), version) }
+    }
+
+    @Test fun legacyByteLimitAndShortRowsStillMigrate() {
         val point = Checkpoint(generation, filler(1637))
+        val raw = RecordFormat.encodeV2(point)
+        assertEquals(131_072, raw.encodeToByteArray().size)
+        assertEquals(point, RecordFormat.recover(Slots(raw, raw), version).current)
+        oneOver("DLCP2", raw.substringAfter('\n').replaceFirst("\n1000|", "\n10000|"))
+        assertFails { RecordFormat.encodeV2(Checkpoint(generation, filler(1637, 10_000L))) }
+        assertTrue(RecordFormat.fits(point.progress))
+        val next = point.copy(generation = generation + 1, progress = point.progress.copy(version = version))
+        val compact = RecordFormat.encode(next)
+        assertTrue(compact.length < raw.length)
+        assertEquals(next, RecordFormat.recover(Slots(raw, compact), version).current)
+    }
+
+    @Test fun exactByteLimitAndOneByteOverWithAnIndependentChecksum() {
+        // 2,728 short rows. Changing a count from 1 to 36 adds one base-36 digit.
+        val point = Checkpoint(generation, filler(2728, wider = 23))
         val raw = RecordFormat.encode(point)
         assertEquals(131_072, raw.encodeToByteArray().size)
         assertEquals(point, RecordFormat.recover(Slots(raw, raw), version).current)
-        val body = raw.substringAfter('\n').replaceFirst("\n1000|", "\n10000|")
-        val bytes = body.encodeToByteArray()
-        val checksum = Adler32().apply { update(bytes) }.value.toString(16)
-        val tooBig = "DLCP2|${bytes.size}|$checksum\n$body"
-        assertEquals(131_073, tooBig.encodeToByteArray().size)
-        assertFails { RecordFormat.recover(Slots(tooBig, tooBig), version) }
-        assertFails { RecordFormat.encode(Checkpoint(generation, filler(1637, 10_000L))) }
+        assertTrue(RecordFormat.fits(point.progress))
+        oneOver("DLCP3", raw.substringAfter('\n').replaceFirst("X10000025,1,N|1|", "X10000025,1,N|10|"))
+        val larger = filler(2728, wider = 24)
+        assertFalse(RecordFormat.fits(larger))
+        assertFails { RecordFormat.encode(Checkpoint(generation, larger)) }
+    }
+
+    @Test fun sparseLegacyRowsLeaveRoomToResumeAndSettleAnExistingDraft() {
+        // Most old counts are only one digit. The old all-wrong projection
+        // fits with less than 2 KiB spare including these retired identities.
+        val sparse = filler(2640).records.mapValues { (_, entry) ->
+            History(1, 0, entry.last.copy(correct = true), null)
+        }
+        val p = paper(0)
+        val pending = Practice(version, serial, sparse, ledger = TestLedger(
+            high = p.id, draft = TestDraft(p, 0, now),
+        ))
+        val old = RecordFormat.encodeV2(Checkpoint(generation, pending))
+        val projection = RecordFormat.encodeV2(Checkpoint(generation + 1, pending.reserveSettlement()), true)
+        assertTrue(projection.encodeToByteArray().size in (RecordFormat.LIMIT - 2048)..RecordFormat.LIMIT)
+        val loaded = RecordFormat.recover(Slots(old, old), version).current.progress
+        assertTrue(RecordFormat.fits(loaded))
+        val moved = loaded.copy(ledger = loaded.ledger.copy(draft = TestDraft(p, 99, now)))
+        val raw = RecordFormat.encode(Checkpoint(generation + 1, moved))
+        val resumed = RecordFormat.recover(Slots(old, raw), version).current.progress
+        assertEquals(moved, resumed)
+        val result = resumed.reserveSettlement()
+        val final = RecordFormat.encode(Checkpoint(generation + 2, result), terminal = true)
+        val recovered = RecordFormat.recover(Slots(final, raw), version)
+        assertTrue(recovered.mirror)
+        assertEquals(result, recovered.current.progress)
+        assertEquals(sparse, result.records)
+        assertEquals(100, result.ledger.scores.single().summary().wrong)
     }
 
     @Test fun fitsIncludesFutureSettlementBeforeAcceptingDraftOrPractice() {
         val p = paper(0)
-        val state = filler(1550).copy(version = version,
+        val legacy = filler(1550).copy(version = version,
             ledger = TestLedger(high = p.id, draft = TestDraft(p, 0, now)))
+        assertTrue(RecordFormat.encodeV2(Checkpoint(generation, legacy)).length < RecordFormat.LIMIT)
+        assertFails { RecordFormat.encodeV2(Checkpoint(generation + 1, legacy.reserveSettlement()), true) }
+        assertTrue(RecordFormat.fits(legacy))
+        val state = legacy.copy(records = filler(2600).records)
         val raw = RecordFormat.encode(Checkpoint(generation, state))
         assertTrue(raw.encodeToByteArray().size < RecordFormat.LIMIT)
         assertFalse(RecordFormat.fits(state))

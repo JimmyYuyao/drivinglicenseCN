@@ -154,8 +154,8 @@ class JournalTest {
         assertEquals(1, prior.nextSlot)
         assertFails { RecordFormat.recover(Slots("broken", "broken"), version) }
         assertFails { RecordFormat.recover(Slots(one, two.dropLast(15)), version) }
-        for (format in listOf("DLCP3", "DLCP9999999999")) {
-            assertFails { RecordFormat.recover(Slots(one, two.replaceFirst("DLCP2", format)), version) }
+        for (format in listOf("DLCP4", "DLCP9999999999")) {
+            assertFails { RecordFormat.recover(Slots(one, two.replaceFirst("DLCP3", format)), version) }
         }
         assertFails { RecordFormat.recover(Slots(one, one.replaceFirst("通行", "事故")), version) }
         assertFails { RecordFormat.recover(Slots(two, RecordFormat.encode(Checkpoint(2, next))), version) }
@@ -163,14 +163,29 @@ class JournalTest {
 
     @Test fun migrationMaySeedAnEmptyTestSectionAtTheOriginalGeneration() {
         val point = RecordFormat.recover(Slots(priorData), version).current
-        val seed = RecordFormat.encode(point)
-        assertTrue(seed.startsWith("DLCP2|"))
-        for (slots in listOf(Slots(priorData, seed), Slots(seed, priorData))) {
-            val restored = RecordFormat.recover(slots, version)
-            assertEquals(point, restored.current)
-            assertEquals(if (slots.a == seed) 1 else 0, restored.nextSlot)
-            assertFalse(restored.legacy)
+        val older = RecordFormat.encodeV2(point)
+        val latest = RecordFormat.encode(point)
+        assertTrue(older.startsWith("DLCP2|"))
+        assertTrue(latest.startsWith("DLCP3|"))
+        for (seed in listOf(older, latest)) {
+            for (slots in listOf(Slots(priorData, seed), Slots(seed, priorData))) {
+                val restored = RecordFormat.recover(slots, version)
+                assertEquals(point, restored.current)
+                assertEquals(if (slots.a == seed) 1 else 0, restored.nextSlot)
+                assertFalse(restored.legacy)
+            }
+            for (slots in listOf(Slots(priorData, seed.dropLast(1)), Slots(seed.dropLast(1), priorData))) {
+                val disk = Memory(slots)
+                val journal = PracticeJournal(disk, version)
+                journal.load { assertFalse(it) }
+                assertNull(journal.recovery)
+                journal.save(next) { assertFalse(it) }
+                assertEquals(slots, disk.files)
+            }
         }
+        assertFails { RecordFormat.recover(Slots(older, latest), version) }
+        val different = RecordFormat.encode(point.copy(progress = point.progress.copy(round = null)))
+        assertFails { RecordFormat.recover(Slots(priorData, different), version) }
     }
 
     @Test fun overlappingWritersCannotLoseAnswers() {
@@ -194,11 +209,15 @@ class JournalTest {
         assertEquals(360, rows.size)
         println("${rows.size} records: ${data.encodeToByteArray().size} bytes")
         assertEquals(point, RecordFormat.recover(Slots(data), version).current)
-        val oversized = (1..2000).associate { i ->
+        fun sparse(count: Int) = point.copy(progress = first.copy(serial = count.toLong(), records = (1..count).associate { i ->
             val key = "M${10000000 + i}"
             val a = Attempt(BankRef(version, key, 1), ContentScope.NATIONAL, "a", false, i.toLong())
             key to History(1, 1, a, a)
-        }
-        assertFails { RecordFormat.encode(point.copy(progress = first.copy(serial = 2000, records = oversized))) }
+        }))
+        val formerlyOversized = sparse(2000)
+        assertFails { RecordFormat.encodeV2(formerlyOversized) }
+        val compressed = RecordFormat.encode(formerlyOversized)
+        assertEquals(formerlyOversized, RecordFormat.recover(Slots(compressed), version).current)
+        assertFails { RecordFormat.encode(sparse(4000)) }
     }
 }

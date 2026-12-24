@@ -23,6 +23,56 @@ class ReviewTest {
         return copy(round = active).submit(nj, active.id, ref, choice, true).advance(active.id, ref)
     }
 
+    private fun Practice.miss(vararg ids: String): Practice = ids.fold(this) { state, id ->
+        val item = nj.items.single { it.id == id }
+        state.answer(id, item.options.first { it.id != item.correct }.id)
+    }
+
+    @Test fun focusUsesWholeListKeepsTheMostRecentTieAndExcludesInvalidItems() {
+        val city = ExamRegion.NANJING
+        val session = start.list(all, false)
+        assertNull(catalog(null).focus(session, city))
+        assertNull(catalog(empty.miss("M001", "M002")).focus(session, city))
+        assertNull(catalog(empty.miss("M001", "T001")).focus(session, city))
+        val state = empty.miss("M001", "M002", "T002", "T001")
+        val c = catalog(state)
+        val group = assertNotNull(c.focus(session, city))
+        assertEquals(Filter(ContentScope.NATIONAL, "通行"), group.filter)
+        assertEquals(listOf("T001", "T002"), group.refs.map { it.id })
+        assertNotEquals(group, c.focus(session, ExamRegion.KUNSHAN))
+        assertNull(c.focus(session.copy(corrected = true), city))
+        assertNull(c.focus(session.choose(ReviewPicker.RANGE), city))
+        assertNull(c.focus(session.list(Filter(ContentScope.NATIONAL), false), city))
+        assertNull(c.focus(session.close(), city))
+        val revised = nj.copy(items = nj.items.map { if (it == first) it.copy(revision = it.revision + 1) else it })
+        val missing = bank.query(day, city, setOf(requireNotNull(first.media)))
+        for (bank in listOf(revised, missing, nj.copy(items = nj.items - first))) {
+            assertEquals("管理", catalog(state, bank).focus(session, city)?.filter?.category)
+        }
+        assertEquals("管理", catalog(state.answer("T001", first.correct)).focus(session, city)?.filter?.category)
+        assertNotEquals(group, catalog(state.miss("T002")).focus(session, city))
+    }
+
+    @Test fun regionalAccidentItemsStayInJiangsuAndReviewDoesNotBorrowFromAnotherGroup() {
+        val city = ExamRegion.NANJING
+        val directory = start.list(all, false)
+        val state = empty.miss("A001", "JS006", "JS022", "NJ001")
+        val group = assertNotNull(catalog(state).focus(directory, city))
+        assertEquals(Filter(ContentScope.JIANGSU), group.filter)
+        assertEquals(listOf("JS022", "JS006"), group.refs.map { it.id })
+        assertNull(catalog(state, bank.query(day, null)).focus(directory, null))
+        val many = (1..12).fold(state) { s, index -> s.miss("T" + index.toString().padStart(3, '0')) }
+        val current = assertNotNull(catalog(many).focus(directory, city))
+        val second = directory.list(all, false, 1).normalize(catalog(many))
+        assertEquals(1, second.sheet)
+        assertEquals(current, catalog(many).focus(second, city))
+        assertEquals(12, current.count)
+        assertEquals(10, current.roundSize)
+        val active = many.start(nj, city, current.filter, Mode.REVIEW, 100L)
+        assertEquals(current.refs.take(10), active.round?.queue)
+        assertNull(active.round?.answers?.firstOrNull())
+    }
+
     @Test fun correctionsKeepTheLastMistakeUntilAnotherMistake() {
         val twice = empty.answer("T001", "b").answer("T001", "c")
         assertEquals(2L, catalog(twice).group(all, false).single().history.wrong)

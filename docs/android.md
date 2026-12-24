@@ -4,7 +4,7 @@
 
 ## 构建与安装
 
-应用 [0.8.0](../androidApp/build.gradle.kts) 使用构建号 9，首次搭载 [20261224.2](../content/question-bank/releases/20261224.2.json) 的 360 道题。0.7.0 构建 8 沿用原库，0.6.0 构建 7 首次搭载 [20261224.1](../content/question-bank/releases/20261224.1.json) 的 300 道学习题。0.5.0 构建 6 首次搭载 [20261223.4](../content/question-bank/releases/20261223.4.json) 的 274 题。0.4.0 构建 5 首次搭载 [20261223.3](../content/question-bank/releases/20261223.3.json) 的 250 题。0.3.0 构建 4 沿用首次随构建 3 分发的 `20261223.2`。检查脚本读取 Gradle 中唯一的 `versionCode` 正整数字面量。只改应用功能时保持题库首发号不变。更新内容时需递增两种版本，详见[版本检查与基线选择](../content/question-bank/README.md#应用升级和题库换版)。
+应用 [0.9.0](../androidApp/build.gradle.kts) 使用构建号 10，沿用 0.8.0 构建 9 首次搭载的 [20261224.2](../content/question-bank/releases/20261224.2.json) 的 360 道题。0.7.0 构建 8 沿用原库，0.6.0 构建 7 首次搭载 [20261224.1](../content/question-bank/releases/20261224.1.json) 的 300 道学习题。0.5.0 构建 6 首次搭载 [20261223.4](../content/question-bank/releases/20261223.4.json) 的 274 题。0.4.0 构建 5 首次搭载 [20261223.3](../content/question-bank/releases/20261223.3.json) 的 250 题。0.3.0 构建 4 沿用首次随构建 3 分发的 `20261223.2`。检查脚本读取 Gradle 中唯一的 `versionCode` 正整数字面量。只改应用功能时保持题库首发号不变。更新内容时需递增两种版本，详见[版本检查与基线选择](../content/question-bank/README.md#应用升级和题库换版)。
 
 在 Android Studio 打开仓库根目录，选择 JDK 17 作为 Gradle JVM 并等待同步。也可从 PowerShell 运行，以下示例按 Windows 默认 SDK 安装位置设置当前终端变量。
 
@@ -14,7 +14,7 @@ $env:ANDROID_HOME = "$HOME\AppData\Local\Android\Sdk"
 & "$env:ANDROID_HOME\platform-tools\adb.exe" devices
 ```
 
-启动 Android 模拟器后，将下方序列号替换为上一步列出的目标模拟器。已有设备上的同签名应用会被更新。**要验证从 0.6.0 或 0.7.0 覆盖升级，请先按下方步骤保留旧版样本。** 本次换库会结束原来的未完练习。未交的自测作废，已交成绩和原题已记错次保留。遇到签名不一致时，改用原签名构建或换空白测试实例，卸载或清空数据会丢失本机记录。
+启动 Android 模拟器后，将下方序列号替换为上一步列出的目标模拟器。已有设备上的同签名应用会被更新。**要验证从 0.6.0 或 0.7.0 覆盖升级，请先按下方步骤保留旧版样本。** 从这两个旧版直接换库会结束原来的未完练习。未交的自测作废，已交成绩和原题已记错次保留。遇到签名不一致时，改用原签名构建或换空白测试实例，卸载或清空数据会丢失本机记录。
 
 ```powershell
 $serial = "emulator-5554"
@@ -36,10 +36,10 @@ $adb = "$env:ANDROID_HOME\platform-tools\adb.exe"
 
 ## 题库验收
 
-从仓库根目录验证本轮冻结清单、APK 中 36 张题图、24 张界面图片的文件名和摘要、81 张精选卡片、题图解码及两地组卷条件。以下基线为 0.6.0 的提交，图像检查需要与 [CI](../.github/workflows/verify.yml) 一致的 Pillow 环境。
+从仓库根目录验证本轮冻结清单、APK 中 36 张题图、24 张界面图片的文件名和摘要、81 张精选卡片、题图解码及两地组卷条件。以下基线为 0.8.0 的提交，图像检查需要与 [CI](../.github/workflows/verify.yml) 一致的 Pillow 环境。
 
 ```powershell
-$base = "c3455ac141ecd1ef9a9b68a61a60558d9103739b"
+$base = "da6b5e6885b877c066e6a1d7feb3de02892fcc87"
 python scripts/question_bank.py check --base $base --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk
 python scripts/recall.py check
 python scripts/self_test_bank.py
@@ -53,7 +53,16 @@ python scripts/home_assets.py --apk androidApp/build/outputs/apk/debug/androidAp
 3. 升级前后核对应用构建号、题库版本和首次安装时间。分别测小屏、长屏、系统明暗切换、进后台后恢复，结束时恢复测试实例的分辨率、网络及外观。
 4. 雷电关闭网络时可能丢失调试连接。断网补测使用独立的 Android 15 AVD，640 × 1280、320 dpi，对应 320 dp 宽。核对 `dumpsys connectivity` 中无默认网络，强制停止后冷启动，并实际进入地方目录、展开解析和翻看背诵卡。旧版结果见[第二阶段实测](question-bank/verification.md)。
 
+## 从 0.8.0 覆盖升级
+
+1. 使用项目专用模拟器和合成记录。保留构建 9 的调试包与独立快照，确认包名、签名相同，记录两份文件的格式和首次安装时间。保留已确认的练习反馈、自测草稿、错题和成绩。
+2. 同签覆盖至 0.9.0 构建 10。题库不变，两种任务仍可主动继续，核对原选择、反馈和实际剩余时间。正常打开不升级记录。首笔改选后强停再启动，核对两代混合时的续考、下一笔确认及最终镜像。到时只结算一次。升级后的记录不可直接降级。详见[新格式与恢复](progress-and-retry/storage.md)。
+3. 验证错题本在全部范围内提示同类重练。切换来源及考区、查看已纠正、翻页后返回、取消替换和确认替换。练习设置中重练范围的数量按当前来源的待重练题计算。
+4. 测量存储时，按[隔离基准步骤](../checks/benchmark/README.md)使用两个独立应用 ID。勿向主应用写测试文件。记录新旧分位数和最慢样本，按[本次报告](progress-and-retry/verification.md)核对结果。
+
 ## 从 0.6.0 或 0.7.0 覆盖升级
+
+以下保留 0.8.0 时的换库验收步骤，使用对应的历史安装包。
 
 1. 仅在专用雷电实例 `DrivingCN-QA` 或隔离 AVD 操作。用多开器和 `adb devices -l` 核对实例名称及序列号。对照两个 APK 的包名和 `apksigner verify --print-certs` 输出，确认使用相同的调试签名。保留旧版调试包，避免在已有新版数据的设备上降级。
 2. 在 0.6.0 上保留一轮已经提交过一题的练习、一场有选项的百题未交卷及既有成绩、错题。使用合成记录。等确认保存后强停重开并核对已练、待重练、考区、题位、最近错选和截止时间。升级前后分别记录包信息。
@@ -65,7 +74,7 @@ $pkg = "com.jimmyyuyao.drivinglicensecn"
 
 3. 同库样本按 7 → 8 安装，首次安装时间不变，题库保持 `20261224.1`。先选异地再主动恢复，分别核对自测选择和练习反馈。计时包括安装和离开时间。
 4. 换库样本分别按 7 → 9、8 → 9 安装。不要先卸载。首次安装时间不变，版本为 0.8.0 和 `20261224.2`。检查[换库提示](redesign/screens/upgrade.png)，未完练习结束，旧未交卷即使已过期也不补算。已练、已交成绩和旧错选应仍可查。旧版 0.5.0 升级步骤与实测见[第六阶段报告](self-test-progress/verification.md)。
-5. 本版继续使用应用私有的 `noBackupFilesDir` 和 DLCP2，按[迁移与回退说明](self-test-progress/storage.md)核对记录。回退验证使用隔离样本及升级前快照。不要覆盖用户新版数据。设备文件测试会重启应用进程，请与冷启动复测分开。
+5. 0.8.0 使用应用私有的 `noBackupFilesDir` 和 DLCP2，按[迁移与回退说明](self-test-progress/storage.md)核对记录。回退验证使用隔离样本及升级前快照。不要覆盖用户新版数据。设备文件测试会重启应用进程，请与冷启动复测分开。
 
 ## 离线练习、错题本与背诵
 
@@ -78,7 +87,7 @@ $pkg = "com.jimmyyuyao.drivinglicensecn"
 
 ## 限时自测验收
 
-下列步骤用于回归限时自测。设备、实际用时、结果和未测项见[第七阶段报告](redesign/verification.md)。[第五阶段报告](self-test/verification.md)保留旧版只有内存自测时的结果。
+下列步骤用于回归限时自测。设备、实际用时、结果和未测项见[第八阶段报告](progress-and-retry/verification.md)及[第七阶段报告](redesign/verification.md)。[第五阶段报告](self-test/verification.md)保留旧版只有内存自测时的结果。
 
 1. **雷电交互。** 先保留南京的一轮未完练习。重启应用，等进度读取完成，记下题号、已交数、已练和待重练数。首页不选城市，点「限时自测」，在准备页点「昆山」。分别核对 20 题 9 分钟和 100 题 45 分钟，查看[计分与限制](practice/rules.md#限时自测)。
 2. **答题与离开。** 开短测，改选、留空、看大图，切到后台再回来，核对剩余时间和题位。切换明暗、滚到长题末项，检查读屏节点没有答案或解析。按系统返回先收起大图或返回题页。从题页离开后分别测试「继续答题」「稍后继续」「放弃本卷」。取消放弃应保留选择，确认放弃后无成绩、不记错。

@@ -61,6 +61,8 @@ internal class PracticeModule : Module(), PracticeStore {
                 args.put("value", packet(content))
             }
             asyncToNativeMethod("transact", args) { result ->
+                // A late callback cannot replace a newer read’s single-use reference.
+                if (request != sequence.toString()) return@asyncToNativeMethod done(null)
                 val files = runCatching {
                     val reply = requireNotNull(result)
                     require(reply.optString("request") == request)

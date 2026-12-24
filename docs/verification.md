@@ -4,6 +4,7 @@
 
 | 版本 | 记录与验证范围 |
 | --- | --- |
+| 0.9.0 | [第八阶段报告](progress-and-retry/verification.md) · 同库升级、DLCP3、集中重练、实际 360 题及 500 题合成压力验证 |
 | 0.7.0 与 0.8.0 | [第七阶段报告](redesign/verification.md) · 江南路书、两种主题、图卡、300 题同库升级及 360 题换库、三条升级路径和两台模拟器的确认耗时 |
 | 0.6.0 | [第六阶段报告](self-test-progress/verification.md) · 300 道题、同签覆盖升级、跨进程续考、到时结算、最近 20 场成绩与错题归集。设备实测、时钟测试及未验证项以报告为准 |
 | 0.5.0 | [第五阶段报告](self-test/verification.md) · 274 道题、18 张题图、两种限时自测、换库与练习隔离。区分设备真实计时与注入时钟测试 |
@@ -12,7 +13,7 @@
 | 0.2.0 | [第二阶段报告](question-bank/verification.md) · 题库编写、三端接入及设备复测 |
 | 第一阶段 | 下文保留初始基础设施、首页与日夜主题的验证记录 |
 
-重新验证当前版本可参阅 [Android 操作步骤](android.md)、[本机记录、迁移与恢复](self-test-progress/storage.md)、[原练习存储](practice/storage.md)、[组卷与计分规则](practice/rules.md#限时自测)、[新增 60 题编审](redesign/content-review.md)、[iOS](ios.md) 及 [HarmonyOS](harmonyos.md) 开发说明。
+重新验证当前版本可参阅 [Android 操作步骤](android.md)、[本机记录、迁移与恢复](progress-and-retry/storage.md)、[原练习存储](practice/storage.md)、[组卷与计分规则](practice/rules.md#限时自测)、[新增 60 题编审](redesign/content-review.md)、[iOS](ios.md) 及 [HarmonyOS](harmonyos.md) 开发说明。
 
 ## 第一阶段 · 基础设施
 
