@@ -191,7 +191,7 @@ class JournalTest {
         }
         val point = Checkpoint(count * rows.size + 1, first.copy(records = rows, serial = count * rows.size))
         val data = RecordFormat.encode(point)
-        assertEquals(300, rows.size)
+        assertEquals(360, rows.size)
         println("${rows.size} records: ${data.encodeToByteArray().size} bytes")
         assertEquals(point, RecordFormat.recover(Slots(data), version).current)
         val oversized = (1..2000).associate { i ->

@@ -107,17 +107,17 @@ class ReviewTest {
         val c = catalog()
         assertEquals(listOf(26, 4, 16, 16, 8, 11), c.decks.values.map { it.size })
         assertEquals(81, c.decks.values.flatten().distinctBy { it.id }.size)
-        assertEquals(292, c.items.size)
+        assertEquals(352, c.items.size)
         val allTraffic = c.deck(start.open(c, false).begin(c, Filter(ContentScope.NATIONAL, "通行")))
-        assertEquals((65..88).map { "T0$it" }, allTraffic.takeLast(24).map { it.id })
+        assertEquals((65..106).map { "T" + it.toString().padStart(3, '0') }, allTraffic.drop(64).map { it.id })
         val card = start.open(c, false).begin(c, topicId = "speed")
         assertEquals("T008", card.card?.id)
         assertEquals("T057", card.step(c, 1).card?.id)
         val accidents = c.deck(start.open(c, false).begin(c, Filter(ContentScope.NATIONAL, "事故")))
-        assertEquals(30, accidents.size)
-        val added = (23..30).map { "A0$it" }
-        assertEquals(added, accidents.takeLast(8).map { it.id })
-        assertTrue(c.decks.values.flatten().none { it.id in added })
+        assertEquals(36, accidents.size)
+        val added = (23..36).map { "A0$it" }
+        assertEquals(added, accidents.takeLast(14).map { it.id })
+        assertTrue(c.decks.values.flatten().none { it.id in added || it.id in VisualExpansion.added })
         assertEquals(8, c.deck(start.open(c, false).begin(c, Filter(ContentScope.NANJING))).size)
         assertTrue(catalog(null, bank.query(day, null)).ranges.none { it.scope == ContentScope.NANJING })
     }
@@ -132,8 +132,121 @@ class ReviewTest {
         for (s in listOf(BankStatus.MISSING, BankStatus.UNAVAILABLE, BankStatus.EMPTY)) {
             val missing = catalog(null, BankSnapshot(s))
             assertEquals(start, start.open(missing, false))
+            assertEquals(start, start.openImages(missing))
             assertFalse(index.normalize(missing).active)
         }
+    }
+
+    @Test fun imageCardsUseTheCurrentRegionalSnapshotWithoutNeedingRecords() {
+        val national = listOf(
+            "T001", "T002", "T003", "T005", "T017", "T018", "T034", "T039",
+            "T044", "T056", "T065", "T066", "T067", "T070", "T074", "T077",
+        )
+        for (region in listOf(null, ExamRegion.NANJING, ExamRegion.KUNSHAN)) {
+            val c = catalog(null, bank.query(day, region))
+            val previous = if (region == null) national else listOf("JS001", "JS004") + national
+            val old = catalog(null, VisualExpansion.previous.query(day, region))
+            assertEquals(previous, old.images.map { it.id })
+            val ids = (previous + VisualExpansion.images).sorted()
+            assertEquals(if (region == null) 34 else 36, ids.size)
+            val home = start.openImages(c)
+            val index = start.open(c, false)
+            val fromIndex = index.openImages(c)
+            assertEquals(ids, c.images.map { it.id })
+            assertEquals(c.images, c.deck(home))
+            assertEquals(c.images, c.deck(fromIndex))
+            assertEquals(CardSource.Images, home.source)
+            assertFalse(home.back().active)
+            assertEquals(ReviewPage.INDEX, fromIndex.back().page)
+            assertEquals(6, c.decks.size)
+            var card = fromIndex
+            for (id in ids) {
+                assertEquals(id, card.card?.id)
+                card = card.step(c, 1)
+            }
+            assertEquals(ids.last(), card.card?.id)
+            val js = start.openRange(c, Filter(ContentScope.JIANGSU))
+            if (region == null) assertEquals(start, js)
+            else {
+                assertEquals(22, c.deck(js).size)
+                assertTrue(c.deck(js).all { it.scope == ContentScope.JIANGSU })
+                assertFalse(js.back().active)
+            }
+        }
+    }
+
+    @Test fun emptyImagesNeverFallBackToTextAndNewFiguresAppearExactlyOnce() {
+        val text = nj.items.first { it.media == null }
+        val before = catalog(null, nj.copy(items = listOf(text)))
+        val index = start.open(before, false)
+        assertTrue(before.images.isEmpty())
+        assertEquals(start, start.openImages(before))
+        assertEquals(index, index.openImages(before))
+        val added = first.copy(id = "B999", media = "assets://bank/B999.png")
+        val after = catalog(null, nj.copy(items = listOf(first, added, added, text)))
+        assertEquals(listOf(added, first), after.images)
+        assertEquals("B999", index.openImages(after).card?.id)
+        assertEquals(ReviewPage.INDEX, index.openImages(after).normalize(before).page)
+    }
+
+    @Test fun imageCardMovesResetAnswerAndRejectStaleMediaAcrossRegionAndVersionChanges() {
+        val c = catalog(null)
+        val index = start.open(c, false)
+        val local = c.images.indexOfFirst { it.id == "JS001" }
+        assertTrue(local >= 0)
+        val card = (0 until local).fold(index.openImages(c)) { v, _ -> v.step(c, 1) }
+        val media = c.images[local].media!!
+        assertEquals(card, card.reveal(c))
+        val loaded = card.image(c, card.epoch, media)
+        val answer = loaded.reveal(c).toggleReasons()
+        assertTrue(answer.revealed && answer.expanded)
+        val next = answer.step(c, 1)
+        assertFalse(next.loaded || next.revealed || next.expanded)
+        val previous = next.step(c, -1)
+        assertEquals(card.card, previous.card)
+        assertEquals(previous, previous.image(c, card.epoch, media))
+        val zoom = answer.enlarge()
+        assertTrue(zoom.back().revealed)
+        val retained = zoom.normalize(catalog(null, bank.query(day, ExamRegion.KUNSHAN)))
+        assertEquals(zoom, retained)
+        for (changed in listOf(
+            bank.query(day, null),
+            bank.query(day, ExamRegion.NANJING, setOf(media)),
+            nj.copy(version = "20990101.1"),
+        )) {
+            val update = catalog(null, changed)
+            val closed = zoom.normalize(update)
+            assertEquals(ReviewPage.INDEX, closed.page)
+            assertNull(closed.current)
+            assertFalse(closed.zoom || closed.loaded || closed.revealed || closed.expanded)
+            assertTrue(closed.notice.isNotEmpty())
+            assertFalse(closed.acceptsImage(update, zoom.epoch, media))
+            assertEquals(CardSource.Range, closed.source)
+        }
+    }
+
+    @Test fun foldedFiltersAndReadOnlyVisitsReturnToTheSameDirectory() {
+        val c = catalog(empty.answer("T001", "b"))
+        val book = start.open(c, true)
+        for (picker in ReviewPicker.entries) {
+            val choosing = book.choose(picker)
+            assertEquals(picker, choosing.picker)
+            assertEquals(choosing, choosing.inspect(c, first.ref(version)))
+            assertNull(choosing.back().picker)
+            assertEquals(book.directoryId, choosing.back().directoryId)
+        }
+        val filter = Filter(ContentScope.NATIONAL, "通行", MistakeOrigin.PRACTICE)
+        val narrowed = book.choose(ReviewPicker.ORIGIN).list(filter, false)
+        assertNotEquals(book.directoryId, narrowed.directoryId)
+        val detail = narrowed.inspect(c, first.ref(version))
+        val answer = detail.begin(c)
+        assertEquals(CardSource.Mistakes, answer.source)
+        assertEquals(answer, answer.openImages(c))
+        assertEquals(listOf(first), c.deck(answer))
+        val restored = answer.back().back()
+        assertEquals(narrowed.directoryId, restored.directoryId)
+        assertEquals(filter, restored.filter)
+        assertNull(restored.picker)
     }
 
     @Test fun imageMustLoadAndOnlyTheCurrentCallbackCanUnlockACard() {

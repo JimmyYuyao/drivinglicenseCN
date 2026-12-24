@@ -38,8 +38,8 @@ static UIColor *StudyColor(unsigned int rgb) {
         return;
     }
     self.nightMode = night;
-    self.statusBarBackground.backgroundColor = StudyColor(night ? 0x081D48 : 0xA9DFFF);
-    self.view.backgroundColor = StudyColor(night ? 0x0A1832 : 0xFFFFFF);
+    self.statusBarBackground.backgroundColor = StudyColor(night ? 0x10292E : 0xFFFFFF);
+    self.view.backgroundColor = StudyColor(night ? 0x10292E : 0xFFFFFF);
     [self setNeedsStatusBarAppearanceUpdate];
 
     // Keep the same pager and its exam-city selection when only appearance changes.

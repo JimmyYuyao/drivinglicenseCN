@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>江南路书 · 科目一交互提案</title>
+<link rel="stylesheet" href="study.css">
+<body>
+<header>
+  <div class="intro"><h1>江南路书</h1><span>科目一 · 第七阶段交互提案</span></div>
+  <div>
+    <select aria-label="示例状态" id="scene"><option value="study">日常练习</option><option value="first">首次打开</option><option value="resume">自测中断</option></select>
+    <select aria-label="外观" id="theme"><option value="day">日间</option><option value="night">夜间</option><option value="auto">随系统</option></select>
+    <button id="reset">重置</button>
+  </div>
+</header>
+<div class="mobile"><button class="currentTab">学习首页</button><button>练习答题</button><button>错题复盘</button></div>
+<main class="stage">
+  <section class="phone chosen" aria-label="学习首页示例"></section>
+  <section class="phone" aria-label="练习示例"></section>
+  <section class="phone" aria-label="错题本示例"></section>
+</main>
+<footer>三个示例可独立操作。试试切换考区、点图放大、提交答案或筛选错题。题目节选自 0.6.0，进度和成绩为演示数据，不写入本机学习记录。</footer>
+<script src="sample.js"></script>
+<script src="prototype.js"></script>
+</body></html>

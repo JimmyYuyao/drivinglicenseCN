@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>江南路书 · 浏览器原型检查</title>
+<link rel="stylesheet" href="study.css">
+<body>
+<select id="scene"><option>first</option><option>study</option><option>resume</option></select>
+<select id="theme"><option>day</option><option>night</option></select>
+<button id="reset">重置</button>
+<main class="stage"><section class="phone"></section><section class="phone"></section><section class="phone"></section></main>
+<script src="sample.js"></script>
+<script src="prototype.js"></script>
+<script>
+window.addEventListener('load',()=>{
+  if(innerWidth<1240){document.body.textContent='请在至少 1240 像素宽的桌面窗口刷新检查页。';return}
+  const passed=[],failed=[],say=(c,n)=>(c?passed:failed).push(n)
+  const f=phones[0],m=phones[1],r=phones[2]
+  const click=(el,a)=>{const b=el.querySelector('[data-act="'+a+'"]');if(!b||b.disabled) throw Error(a);b.click()}
+  const measure=(el,n)=>{
+    const page=el.querySelector('.page')
+    const buttons=[...el.querySelectorAll('button')].filter(e=>e.offsetWidth)
+    say(page.scrollWidth<=page.clientWidth+1&&!buttons.some(b=>b.offsetWidth<48||b.offsetHeight<48||b.scrollWidth>b.offsetWidth+1),n+' / '+buttons.filter(b=>b.offsetWidth<48||b.offsetHeight<48||b.scrollWidth>b.offsetWidth+1).map(b=>b.dataset.act))
+  }
+  try{
+    for (const w of [320,360,390]){
+      phones.forEach(el=>el.style.cssText='width:'+w+'px;height:640px;flex:none')
+      for(const sc of ['study','first','resume']){
+        ui('scene').value=sc;reset()
+        phones.forEach((el,i)=>measure(el,w+' '+sc+' '+i))
+        say(f.querySelector('.hero button').getBoundingClientRect().bottom<=f.querySelector('.page').getBoundingClientRect().bottom,w+' hero')
+        click(f,'cards:images')
+        measure(f,w+' cards')
+        say(f.textContent.includes(sc==='first'?'/ 16':'/ 18')&&!f.querySelector('.explain'),sc+' card total')
+        click(f,'reveal');say(f.querySelector('.explain'),sc+' revealed')
+        click(f,'step:1');say(!f.querySelector('.explain'),sc+' next')
+        click(f,'back')
+        if(sc==='resume'){click(f,'pop:resume');click(f,'exam');say(f.textContent.includes('南京自测')&&!f.querySelector('.panelnav'),'resume')}
+        if(sc==='first'){say(!r.querySelector('.list'),'first');continue}
+        click(m,'pop:zoom');say(m.querySelector('.drawer img'),'zoom');click(m,'close')
+        click(m,'reveal');say(m.querySelector('.error')&&m.querySelector('.explain').textContent.includes('正确答案 · C'),'wrong')
+        measure(m,w+' explain')
+        ui('theme').value='night';theme();say(m.querySelector('.error'),'night')
+        click(m,'context');click(m,'step:1');say(m.querySelector('[data-act=reveal]').disabled,'next disabled')
+        click(r,'pop:src');click(r,'src:自测');say(r.querySelectorAll('.list').length===2,'test source')
+        click(r,'detail:T005');click(r,'cards:one');click(r,'back');click(r,'back')
+        say(r.querySelectorAll('.list').length===2,'back')
+        click(r,'retry');click(r,'confirm:');say(r.textContent.includes('/ 2'),'retry')
+      }
+    }
+    ui('scene').value='study';reset();click(m,'pick:2');click(m,'reveal');say(!m.querySelector('.error')&&m.textContent.includes('回答正确'),'correct')
+    click(f,'pop:city');click(f,'city:');say(f.textContent.includes('16 题')&&!f.textContent.includes('同时变道'),'change city')
+    click(f,'root:score');click(f,'pop:result:昆山');click(f,'result:昆山');say(f.querySelector('.explain'),'score')
+  }catch(e){failed.push(e.stack)}
+  document.body.innerHTML='<pre style="white-space:pre-wrap">'+passed.length+' 项通过，'+failed.length+' 项失败\n'+failed.join('\n')+'</pre>'
+})
+</script>
+</body></html>

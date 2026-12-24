@@ -72,4 +72,19 @@ class StudyStateTest {
         assertEquals("全国", fresh.scopeText)
         assertEquals(ExamRegion.KUNSHAN, previous.region)
     }
+
+    @Test
+    fun pickerBackAndSelectionPreserveTheSourceTabAndOnlyChangeCityOnConfirmation() {
+        val home = StudyState().select(ExamRegion.KUNSHAN)
+        val library = home.dashboard(true)
+        assertEquals(true, library.canGoBack)
+        assertEquals(ExamRegion.KUNSHAN, library.chooseCity().region)
+        assertEquals(library, library.chooseCity().back())
+        val changed = library.chooseCity().select(ExamRegion.NANJING)
+        assertEquals(true, changed.directory)
+        assertEquals(false, changed.choosingCity)
+        assertEquals(ExamRegion.NANJING, changed.region)
+        assertEquals(false, changed.back().canGoBack)
+        assertNull(changed.chooseCity().select(null).region)
+    }
 }

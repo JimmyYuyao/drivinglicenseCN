@@ -9,6 +9,8 @@ data class StudyState(
     private val bank: BankIndex = BankIndex.absent,
     private val day: String = "1970-01-01",
     private val missing: Set<String> = emptySet(),
+    val directory: Boolean = false,
+    val choosingCity: Boolean = false,
     val group: ContentScope? = null,
     val category: String? = null,
     val page: Int = 0,
@@ -37,7 +39,7 @@ data class StudyState(
     val pages = (groupItems.size + PAGE_SIZE - 1) / PAGE_SIZE
     val visibleItems = groupItems.drop(page * PAGE_SIZE).take(PAGE_SIZE)
     val detail = selected?.let(snapshot::find)?.takeIf { it.scope == group }
-    val canGoBack get() = group != null
+    val canGoBack get() = group != null || directory || choosingCity
     val cover = if (night) "assets://home/jiangsu-night.png" else "assets://home/jiangsu.png"
 
     fun snapshotFor(region: ExamRegion?) = snapshotOn(day, region)
@@ -47,7 +49,11 @@ data class StudyState(
         if (day == this.day && region == this.region) snapshot else bank.query(day, region, missing)
 
     fun select(region: ExamRegion?): StudyState =
-        if (region == this.region) this else home().copy(region = region)
+        if (region == this.region) copy(choosingCity = false) else home().copy(region = region, choosingCity = false)
+
+    fun dashboard(directory: Boolean) = home().copy(directory = directory, choosingCity = false)
+
+    fun chooseCity() = if (group == null) copy(choosingCity = true) else this
 
     fun withAppearance(night: Boolean): StudyState = if (this.night == night) this else copy(night = night)
 
@@ -71,9 +77,11 @@ data class StudyState(
         if (detail?.media == null) this else copy(enlarged = true)
 
     fun back(): StudyState = when {
+        choosingCity -> copy(choosingCity = false)
         enlarged -> copy(enlarged = false)
         selected != null -> closeDetail()
-        else -> home()
+        group != null -> home()
+        else -> dashboard(false)
     }
 
     fun refresh(today: String): StudyState = if (day == today) this else copy(day = today).normalize()

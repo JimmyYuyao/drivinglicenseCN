@@ -1,8 +1,8 @@
 {
-  "version": "20261224.1",
+  "version": "20261224.2",
   "asOf": "2026-12-24",
-  "previous": "20261223.4",
-  "androidCode": 7,
+  "previous": "20261224.1",
+  "androidCode": 9,
   "exam": {
     "licenses": [
       "C1",
@@ -21,7 +21,9 @@
     "local2.json",
     "speed.json",
     "scenes.json",
-    "progress.json"
+    "progress.json",
+    "cases.json",
+    "visuals.json"
   ],
   "retire": {},
   "gaps": [
@@ -30,12 +32,12 @@
   ],
   "target": {
     "counts": [
-      300,
-      292,
-      284,
-      292,
-      262
+      360,
+      352,
+      344,
+      352,
+      322
     ],
-    "minImages": 18
+    "minImages": 36
   }
 }

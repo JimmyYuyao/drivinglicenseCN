@@ -179,6 +179,42 @@
     "sha256": "4d09aa9fea59f2876b9ce7134da96100a70a13a73d5fa4343e8ebf581e6d8eae",
     "status": "accepted"
   },
+  "A031": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "5ab8673d4d6203773c4a8ddc681fac72b040bd44900d3ef42dc0aabc7cd7a7c8",
+    "status": "accepted"
+  },
+  "A032": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "4542e50a00ca481547bf600268d05008c639b669cbcd4254af1eac81d8cc826e",
+    "status": "accepted"
+  },
+  "A033": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "8ee4c96301108a51c0f58262e8e403799cd78ee60486e69768072f30e244e718",
+    "status": "accepted"
+  },
+  "A034": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "69b1e644270205e145d17176d3b2ae9e34b37b820dbee8a38d3acc7fb1017feb",
+    "status": "accepted"
+  },
+  "A035": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "7030f2c492992f1a854a3c1a2c3efa9879de5aa0b01c090a0713ce6f8d64e77d",
+    "status": "accepted"
+  },
+  "A036": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "aaff9fae4c9485893f305c4317bf026bd84b7545eb5080e9319f3f8c02b2936d",
+    "status": "accepted"
+  },
   "B001": {
     "date": "2026-12-23",
     "method": "独立模型盲解、依据核对与错项复核，记录见 docs/question-bank/verification.md",
@@ -345,6 +381,54 @@
     "date": "2026-12-24",
     "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
     "sha256": "4d46213380dfc62990c433b098670dcb10a919325a2a69f1512f7b0618a096a7",
+    "status": "accepted"
+  },
+  "B029": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "8e03670c278b7a1a9559a6ad3c46f8a6569887ea83ad61746b2af1fa2a434777",
+    "status": "accepted"
+  },
+  "B030": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "a6831223d37b860d1e4ed899b11f559bf757701c556604e0a92b179d4b0a5c58",
+    "status": "accepted"
+  },
+  "B031": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "b13758ac14adc33a6cb2cf7541c2e75730e8794e2c63081a288dd309b635949d",
+    "status": "accepted"
+  },
+  "B032": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "64aa349fbb6107e6b34ff801e234e0c1e0ddbd5e9d0ef0a7a5d957c297dd48c0",
+    "status": "accepted"
+  },
+  "B033": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "7a5c3646f5f0d86ffef6c8b66f851b5ff09eaeab0e378014ee8c94f0fbcee636",
+    "status": "accepted"
+  },
+  "B034": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "1a715c4bff27736d144bc3b02ebf0ce525398e3fdd4feb09cc596b6c2080d84f",
+    "status": "accepted"
+  },
+  "B035": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "0247dd16eb2e055332bc140e3fce190cccc08b69c2bd2023164bc12567079919",
+    "status": "accepted"
+  },
+  "B036": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "73a5ac03af7e5a5358e36a972bd6752090d3e08f0500da1e4016adef375f8119",
     "status": "accepted"
   },
   "JS001": {
@@ -777,6 +861,90 @@
     "date": "2026-12-24",
     "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
     "sha256": "143be056c11c90a9eb796b8f8241d8e14f9f5931679cb2af69871eafcc6211aa",
+    "status": "accepted"
+  },
+  "M051": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "9aca615640070002871abe656481eaf2207c68cb867e39d2431a938df3941039",
+    "status": "accepted"
+  },
+  "M052": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "0c5baa5341daf1ce4ca65453cd0afce5d62377da6cd256c6b0122f6a0b2d116b",
+    "status": "accepted"
+  },
+  "M053": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "8eb566b543f39e997ae3ea7cdc1d5f30bfdca392fd80643119e5a71d622d2601",
+    "status": "accepted"
+  },
+  "M054": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "8b83443828cd9c355716dc7fda232098f61f045f9f9eb9a511508bd47f5dfb90",
+    "status": "accepted"
+  },
+  "M055": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "f04f1b2aae8b2a561512020f0453dae625a19f6fe49653d935bc334150b68a16",
+    "status": "accepted"
+  },
+  "M056": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "d9118d989e41f8492da8a974842cca5d737cc2650cd281a0c2f8de7ff79878df",
+    "status": "accepted"
+  },
+  "M057": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "84c598b2bec8262f6119e3818b2f30821e37db89273a852c133c350963b7d8bd",
+    "status": "accepted"
+  },
+  "M058": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "606bf43f418ed488f4b88076280fdfb0edf03c6539b0878e94ea81c75ae3bd7b",
+    "status": "accepted"
+  },
+  "M059": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "be3c159fc6e7b6a9263d0f896ff461b99cc791092baea271d188f235fc81b052",
+    "status": "accepted"
+  },
+  "M060": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "6cd10663e2cca40caf3caedc8ee08cf957af93ba95de0aca8faff405c618d4fb",
+    "status": "accepted"
+  },
+  "M061": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "136b138f246a492ea569fa7efacd1a41f7a0d51ad6ee7ecaa86be170c2096d5b",
+    "status": "accepted"
+  },
+  "M062": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "89fa2392f201f98f495822d5d6a3b6d50087b716e236654d1723a75ebc02261e",
+    "status": "accepted"
+  },
+  "M063": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "b8ed950102e4091588b5c6830363dffe5b4adb85aedab07e37d963f336bb6451",
+    "status": "accepted"
+  },
+  "M064": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "5aa685ee948ab6a6732cc03a26dd2e6c9829a3a971900dd288f7a966e74b6f00",
     "status": "accepted"
   },
   "NJ001": {
@@ -1221,6 +1389,90 @@
     "date": "2026-12-24",
     "method": "独立遮答、条款与两地适用性、逐项错因及相邻题核查，见 docs/self-test-progress/content.md",
     "sha256": "0978f8c2d2cd4d6c08a556733e3d0a4fb83ff0a27dd72a62daa87cb8e07a7ccd",
+    "status": "accepted"
+  },
+  "P067": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "8a48a605364ba8139de77adc094c9f4e991bd0ad180f99a9d90796137b24984e",
+    "status": "accepted"
+  },
+  "P068": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "9707e3ca9f3a2ee1cf0ca6979fa4d245def38e4be6c96c9f50ea5dd8edb5af1d",
+    "status": "accepted"
+  },
+  "P069": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "87f78c9bde695538d6b367677d885c5b4dfd75ef79b8f3e38b989aae68493ada",
+    "status": "accepted"
+  },
+  "P070": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "92d0d43f27c97e7da8fed7c1fadf6f74a87aab8f634e2a38cec004ad3d6d86b4",
+    "status": "accepted"
+  },
+  "P071": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "3c3094a73db164ccbfb27a5b11eca157d2a50932365b1b5a751da3af9b9bd18b",
+    "status": "accepted"
+  },
+  "P072": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "ce50fd136749ea57de22356e65412f9f5f835acf3ee6a754fbcb65c4d3453dee",
+    "status": "accepted"
+  },
+  "P073": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "faf32a69a121c9152d25a188669a925fb124e99caa8dc2b5e30fdab79f1342a8",
+    "status": "accepted"
+  },
+  "P074": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "a5e28af1b392baf9f0987d6ad055e1ee3acb7dccbb26c34c1ff51e54b320b8f8",
+    "status": "accepted"
+  },
+  "P075": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "1890ff0037fe68478744fee29cda8610df36d011e06625e1c7b534d4ae543210",
+    "status": "accepted"
+  },
+  "P076": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "1512c63abac3d1a256bacb19d69c5345bc273a11ff833dab2b9a1557f31dccf5",
+    "status": "accepted"
+  },
+  "P077": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "0858086c06475bcf0b8ff4c2f9e1fd2e97dd90727814a7fbdbb26cccd4e4a700",
+    "status": "accepted"
+  },
+  "P078": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "0b83ee603fdadbcfdd27b3bf1bda5cb6324cdffaf58322b10acadbd945e83797",
+    "status": "accepted"
+  },
+  "P079": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "769270e1aae86a022f6705613da89551c7a56b3e288333da894e1cd028ed9f16",
+    "status": "accepted"
+  },
+  "P080": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "b3e8c3e59a113051bd5603ddcf7356135b0a7ffdc5be6940a560df321f116afc",
     "status": "accepted"
   },
   "SZ001": {
@@ -1797,6 +2049,114 @@
     "date": "2026-12-23",
     "method": "独立遮答、两地适用性及错项复核，见 docs/self-test/content.md",
     "sha256": "a09045a6c0b6c1830253b0eda4821b0a2937e814fd15e42e0575637de84238cc",
+    "status": "accepted"
+  },
+  "T089": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "9a749caed2a37e65ae49c761b9ff65403b5ff3b96da08ff05b07702199655ec5",
+    "status": "accepted"
+  },
+  "T090": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "0fbcafe7bd4f0299fa49815189a39a829fdddebad2f43deaebe3ce3557362e90",
+    "status": "accepted"
+  },
+  "T091": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "69aa6ebabb4cc4acac7c6b5b801e2417a6aea8f7df5a784b90edc2f1e531935c",
+    "status": "accepted"
+  },
+  "T092": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "e61f215a4c1dae276f6650cb1869a1be19470d68a1e31cf2d09416fa04817822",
+    "status": "accepted"
+  },
+  "T093": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "0a7a03b9b8e5024688b3bffe1ae333afd0bd5e2d26baa28d9a1c39c7e727de87",
+    "status": "accepted"
+  },
+  "T094": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "ed1bb3ed9b737e8458692382682aedb63dfe85dc27c5584f65be3df25276b84e",
+    "status": "accepted"
+  },
+  "T095": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "825069ea98758e133641e7187fb0e8bd3279229738dcbb4c40c240f39d6a90c0",
+    "status": "accepted"
+  },
+  "T096": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "5610be12a6ab36004fc7da40bd98042106b996c81aec11c4f60493694172738a",
+    "status": "accepted"
+  },
+  "T097": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "f0f68d935609374eee14a8ce32b32d7842172cf7771d64bab11024a185e5ce17",
+    "status": "accepted"
+  },
+  "T098": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "1d3fe355773dd84fa945b8be0bab1cac30ad57c648aace2f855c08132a2710d7",
+    "status": "accepted"
+  },
+  "T099": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "7abdfe503d6d4f715650633021977caaea702748d5b2201d170198819ec6d457",
+    "status": "accepted"
+  },
+  "T100": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "8324768a4429e3ec2ffd7a6d8b5bb0d5046d7d7d00a831e1d63cde0ca0c96763",
+    "status": "accepted"
+  },
+  "T101": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "7534859eb42d7a8a62abd07bc796036171857db71388d463c92556c3c0d581de",
+    "status": "accepted"
+  },
+  "T102": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "f35f5dc9c9fa7d17507f2b79780a78687394a22159a0f26c210f0845d89668d5",
+    "status": "accepted"
+  },
+  "T103": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "7b947f4859cc6406b29b6d9b6b0ae65b5cbc5f3225cbe1319442a90865572dcb",
+    "status": "accepted"
+  },
+  "T104": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "1275c5b01299e8144335f40fa13b86067e692ef6fa4450224a8ab05cc63a2c0f",
+    "status": "accepted"
+  },
+  "T105": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "f3e5711930b6c4ac15893077e11375b27e9a402398af025d1167086e45d7eadf",
+    "status": "accepted"
+  },
+  "T106": {
+    "date": "2026-12-24",
+    "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
+    "sha256": "4ce9df971b2fe1301142a571ce6676dbcb3e58e26cebdc7da36e1d2ff891b56b",
     "status": "accepted"
   }
 }

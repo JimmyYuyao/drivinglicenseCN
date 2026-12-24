@@ -394,6 +394,67 @@ class TestFlowTest {
         assertEquals(disk.files.a, disk.files.b)
     }
 
+    @Test fun expandingFrom300To360KeepsBothMistakeSourcesAndTheOriginalScore() {
+        for (throughSameBankBuild in listOf(false, true)) for (expired in listOf(false, true)) with(Device()) {
+            bank = VisualExpansion.previous
+            restart()
+            open()
+            val missed = item
+            val wrong = answer(false)
+            submit()
+            act(TestAction.Back)
+            val score = ledger.scores.single()
+            assertEquals(bank.version, score.paper.rows.first().ref.version)
+
+            practice.setupFromMistakes(Filter(origin = MistakeOrigin.TEST))
+            practice.start(city)
+            val v = practice.view
+            assertEquals(missed.ref(bank.version), v.ref)
+            if (missed.media != null) practice.image(v.epoch, assertNotNull(v.ref))
+            practice.select(v.epoch, wrong)
+            practice.submit(v.epoch)
+            assertFalse(assertNotNull(practice.view.feedback).correct)
+            practice.back()
+            open(TestMode.LONG)
+            answer(true)
+            later()
+            val before = progress
+            assertTrue(assertNotNull(before.round).feedback)
+            assertEquals(1, paper.rows.count { it.option != null })
+            if (throughSameBankBuild) {
+                restart()
+                assertEquals(before, progress)
+                act(TestAction.Resume)
+                assertEquals(paper.rows.map { it.ref }, session.queue)
+                assertEquals(1, session.answers.size)
+                later()
+            }
+
+            now = paper.deadline + if (expired) 1L else -1L
+            bank = original
+            restart()
+            assertContains(practice.view.notice, "自测作废")
+            assertContains(practice.view.notice, "未完练习结束")
+            assertEquals(before.copy(version = bank.version, round = null,
+                ledger = before.ledger.copy(draft = null)), progress)
+            assertEquals(score, ledger.scores.single())
+            assertEquals(2L, ledger.high)
+            val snapshot = bank.query(ChinaDate.today(now), city)
+            assertEquals(352, snapshot.items.size)
+            val row = progress.mistakes(snapshot).single()
+            assertEquals(missed, row.item)
+            assertEquals(1L, row.history.practiceWrong)
+            assertEquals(1L, row.history.testWrong)
+            assertEquals(wrong, row.wrongOption.id)
+            val migrated = progress
+            assertEquals(migrated, RecordFormat.recover(disk.files, bank.version).current.progress)
+            restart()
+            assertEquals(migrated, progress)
+            assertNull(ledger.draft)
+            assertNull(progress.round)
+        }
+    }
+
     @Test fun bankOrRuleChangesInvalidateEvenAnExpiredDraftWithoutRegrading() {
         for (rule in listOf(false, true)) with(Device()) {
             open()
@@ -442,5 +503,30 @@ class TestFlowTest {
             if (before) assertEquals(5, ledger.scores.single().summary().score)
             else assertTrue(ledger.records.isEmpty())
         }
+    }
+
+    @Test fun dashboardRequiresVerifiedDataAndPrioritizesTheTimedPaperAcrossCities() = with(Device()) {
+        val state = StudyState(bank = original, day = PublishedBank.asOf, region = other)
+        fun task(seconds: Int = 120) = state.homeTask(practice.view, seconds)
+        assertEquals(HomeTask.START, task())
+        assertEquals(HomeTask.WAIT, state.homeTask(practice.view.copy(busy = true), 120))
+        assertEquals(HomeTask.WAIT, state.homeTask(practice.view.copy(problem = true), 120))
+        assertEquals(HomeTask.UNAVAILABLE, StudyState().homeTask(practice.view, 120))
+        practice.setup()
+        practice.start(null)
+        practice.back()
+        assertEquals(HomeTask.RESUME_PRACTICE, task())
+        val retained = practice.view.round
+        open()
+        later()
+        restart()
+        assertEquals(HomeTask.RESUME_TEST, task())
+        assertEquals(HomeTask.WAIT, task(0))
+        assertEquals(HomeTask.RESUME_TEST, state.withAppearance(true).homeTask(practice.view, 1))
+        assertEquals(retained, practice.view.round)
+        now = paper.deadline
+        practice.refresh()
+        assertEquals(HomeTask.RESUME_PRACTICE, task())
+        assertEquals(1, ledger.scores.size)
     }
 }

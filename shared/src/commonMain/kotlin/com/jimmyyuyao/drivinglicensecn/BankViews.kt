@@ -8,9 +8,24 @@ import com.tencent.kuikly.core.base.*
 import com.tencent.kuikly.core.base.attr.AccessibilityRole
 import com.tencent.kuikly.core.directives.vbind
 import com.tencent.kuikly.core.directives.vif
+import com.tencent.kuikly.core.timer.setTimeout
 import com.tencent.kuikly.core.views.*
 
 private typealias Container = ViewContainer<*, *>
+
+/** The list and its active detail have separate return positions, never shared across scopes. */
+internal class BankOffsets {
+    var listY = 0f
+    var detailY = 0f
+
+    fun navigate(old: StudyState, next: StudyState): Boolean {
+        val newList = old.region != next.region || old.group != next.group ||
+            old.category != next.category || old.page != next.page
+        if (newList) listY = 0f
+        if (newList || old.selected != next.selected) detailY = 0f
+        return newList || old.selected != next.selected || old.enlarged != next.enlarged
+    }
+}
 
 private val ContentScope.displayName: String
     get() = if (this == ContentScope.SUZHOU_CITYWIDE) "苏州全市（含昆山）" else label
@@ -42,7 +57,7 @@ internal fun Container.bankDirectory(page: StudyHomePage) {
         val state = page.state
         val snapshot = state.snapshot
         View {
-            attr { marginTop(24f); marginBottom(14f) }
+            attr { marginTop(16f); marginBottom(14f) }
             Text {
                 attr {
                     val label = if (snapshot.status == BankStatus.AVAILABLE) "查阅题库" else state.bankStatus
@@ -109,9 +124,12 @@ internal fun Container.bankScreen(page: StudyHomePage, width: Float, inset: Floa
     val state = page.state
     val scope = state.group ?: return
     val item = state.detail
+    // Even a render of the same page (for example, a resize) owns a fresh set of callbacks.
+    val epoch = ++page.bankImageEpoch
     val back = when {
         state.enlarged -> "返回题目"
         item != null -> "返回目录"
+        state.directory -> "返回题库"
         else -> "返回首页"
     }
     View {
@@ -151,22 +169,45 @@ internal fun Container.bankScreen(page: StudyHomePage, width: Float, inset: Floa
         }
     }
     if (state.enlarged && item?.media != null) {
-        enlargedFigure(page, item, width)
+        enlargedFigure(page, item, width, epoch)
         return
     }
     Scroller {
         attr { flex(1f) }
+        val list = this
+        val positions = page.bankOffsets
+        val saved = if (item == null) positions.listY else positions.detailY
+        var restore = saved > 0f
+        event {
+            scroll {
+                if (epoch == page.bankImageEpoch && !restore) {
+                    val y = it.offsetY.coerceAtLeast(0f)
+                    if (item == null) positions.listY = y else positions.detailY = y
+                }
+            }
+            if (restore) contentSizeChanged { _, height ->
+                // The first layout of a picture detail contains only its placeholder.
+                if (restore && (item?.media == null || page.loaded == epoch)) {
+                    setTimeout(16) {
+                        if (restore && epoch == page.bankImageEpoch) {
+                            restore = false
+                            list.setContentOffset(0f, minOf(saved, (height - list.frame.height).coerceAtLeast(0f)), false)
+                        }
+                    }
+                }
+            }
+        }
         View {
             attr { width(width); alignSelfCenter(); padding(inset); paddingBottom(40f) }
-            if (item != null) detail(page, item, width - inset * 2)
+            if (item != null) detail(page, item, width - inset * 2, epoch)
             else vbind({ page.state.groupItems to page.state.snapshot.missingCount }) {
-                catalog(page, scope)
+                catalog(page, scope, width - inset * 2)
             }
         }
     }
 }
 
-private fun Container.catalog(page: StudyHomePage, scope: ContentScope) {
+private fun Container.catalog(page: StudyHomePage, scope: ContentScope, contentWidth: Float) {
     val state = page.state
     Text {
         attr {
@@ -178,9 +219,11 @@ private fun Container.catalog(page: StudyHomePage, scope: ContentScope) {
     }
     caption(page, "共 ${state.groupItems.size} 题，第 ${state.page + 1} / ${state.pages} 页", 5f)
     if (state.categories.size > 1) {
-        View {
+        val filters = listOf<String?>(null) + state.categories
+        val columns = if (contentWidth >= 48f * filters.size) filters.size else (filters.size + 1) / 2
+        for (row in filters.chunked(columns)) View {
             attr { flexDirectionRow(); marginTop(12f) }
-            (listOf<String?>(null) + state.categories).forEach { name ->
+            row.forEach { name ->
                 val active = name == state.category
                 val label = name ?: "全部"
                 View {
@@ -285,7 +328,7 @@ private fun Container.pageButton(page: StudyHomePage, label: String, index: Int)
     }
 }
 
-private fun Container.detail(page: StudyHomePage, item: BankItem, contentWidth: Float) {
+private fun Container.detail(page: StudyHomePage, item: BankItem, contentWidth: Float, epoch: Long) {
     caption(page, "${item.scope.displayName}　${item.kind}　${item.category}")
     if (item.media != null) {
         View {
@@ -296,12 +339,13 @@ private fun Container.detail(page: StudyHomePage, item: BankItem, contentWidth: 
                 accessibilityRole(AccessibilityRole.BUTTON)
                 accessibility("查看大图，" + item.alt.orEmpty())
             }
-            event { click { page.update { showImage() } } }
-            figure(page, item, contentWidth, contentWidth * 0.64f)
+            event { click { if (epoch == page.bankImageEpoch && page.loaded == epoch) page.update { showImage() } } }
+            figure(page, item, contentWidth, contentWidth * 0.64f, epoch)
         }
-        caption(page, "轻触图片查看大图", 5f)
+        vif({ page.loaded != epoch }) { caption(page, "正在加载题图…", 5f) }
+        vif({ page.loaded == epoch }) { caption(page, "轻触图片查看大图", 5f) }
     }
-    vif({ item.media == null || page.loaded == item.media }) {
+    vif({ item.media == null || page.loaded == epoch }) {
         Text {
             attr {
                 text(item.stem)
@@ -357,7 +401,7 @@ private fun Container.detail(page: StudyHomePage, item: BankItem, contentWidth: 
                     text(if (page.state.expanded) "收起解析" else "查看解析")
                     fontWeightSemiBold()
                     fontSize(17f)
-                    color(if (page.state.expanded) page.colors.rim else Color.WHITE)
+                    color(if (page.state.expanded) page.colors.rim else page.colors.onAccent)
                 }
             }
         }
@@ -433,8 +477,12 @@ internal fun Container.paragraph(page: StudyHomePage, value: String, option: Str
     }
 }
 
-private fun Container.figure(page: StudyHomePage, item: BankItem, w: Float, h: Float) {
+private fun Container.figure(page: StudyHomePage, item: BankItem, w: Float, h: Float, epoch: Long) {
     val media = item.media ?: return
+    val ref = item.ref(page.state.snapshot.version)
+    val zoom = page.state.enlarged
+    fun current() = page.bankImageEpoch == epoch && page.state.enlarged == zoom &&
+        page.state.selected == ref && page.state.detail?.media == media
     Image {
         attr {
             size(w, h)
@@ -443,13 +491,13 @@ private fun Container.figure(page: StudyHomePage, item: BankItem, w: Float, h: F
             resizeContain()
         }
         event {
-            loadSuccess { page.loaded = media }
-            loadFailure { page.update { imageFailed(media) } }
+            loadSuccess { if (current()) page.loaded = epoch }
+            loadFailure { if (current()) page.update { imageFailed(media) } }
         }
     }
 }
 
-private fun Container.enlargedFigure(page: StudyHomePage, item: BankItem, width: Float) {
+private fun Container.enlargedFigure(page: StudyHomePage, item: BankItem, width: Float, epoch: Long) {
     val zoomWidth = width * 2f
     Scroller {
         attr { flex(1f) }
@@ -459,7 +507,7 @@ private fun Container.enlargedFigure(page: StudyHomePage, item: BankItem, width:
         }
         Scroller {
             attr { flexDirectionRow(); height(zoomWidth * 0.7f); backgroundColor(Color.WHITE) }
-            figure(page, item, zoomWidth, zoomWidth * 0.7f)
+            figure(page, item, zoomWidth, zoomWidth * 0.7f, epoch)
         }
         View {
             attr { padding(20f) }

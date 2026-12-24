@@ -376,5 +376,383 @@
     },
     "name": "T077.png",
     "sha256": "1dce7415e4d3db8f48741940e0b0799ec4bd23229c5051127984218b4e06e3fa"
+  },
+  "T089": {
+    "alt": "双向各一条机动车道，黄色校车靠右停靠，车侧伸出红色八角牌。橙车在校车后方，对向车道内没有车辆。",
+    "standard": "校车安全管理条例第三十三条。同向只有一条机动车道，校车在右侧，橙车在后方。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-24",
+      "evidence": "scripts/draw_visuals.py 与 scripts/draw_scenes.py 原创几何教学图 T089"
+    },
+    "name": "T089.png",
+    "sha256": "6fc8b1037cc0e0645d4e0a1c6a3966045018f28a8c8caf75aeaaa03b966a391e"
+  },
+  "T090": {
+    "alt": "三条同向车道，黄色校车停在右车道，红色八角牌已展开。橙车在中间车道，蓝车在左车道。",
+    "standard": "校车安全管理条例第三十三条。校车所在车道、橙车相邻车道、蓝车非相邻车道必须能区分。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-24",
+      "evidence": "scripts/draw_visuals.py 与 scripts/draw_scenes.py 原创几何教学图 T090"
+    },
+    "name": "T090.png",
+    "sha256": "b55f786446394f06de424ce6f3e2c3323db9255fb31368c2f32ec9ab218005ed"
+  },
+  "T091": {
+    "alt": "最右侧的黄色校车伸出红色八角牌，路边有学生。橙车停在它的正后方，更后面还有一辆蓝车。",
+    "standard": "校车安全管理条例第三十三条。橙车停在校车所在车道，不能将它误画到相邻车道。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-24",
+      "evidence": "scripts/draw_visuals.py 与 scripts/draw_scenes.py 原创几何教学图 T091"
+    },
+    "name": "T091.png",
+    "sha256": "0ed75fb926738b156e39ebcdc4babfaa9c6df566c1d486c19b0e5e2e7138a8bb"
+  },
+  "T092": {
+    "alt": "道路右侧有两组施工围挡、锥桶和开挖区。橙车在两组围挡之间的空隙左侧。",
+    "standard": "实施条例第六十三条第一项。空隙处于同一施工地段中部，车辆尚未驶入。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-24",
+      "evidence": "scripts/draw_visuals.py 与 scripts/draw_scenes.py 原创几何教学图 T092"
+    },
+    "name": "T092.png",
+    "sha256": "b6499d507d79db4422f830fb9b00ee6703ae2d589edeb65224ea7d7718462efc"
+  },
+  "T093": {
+    "alt": "橙车右侧是一排连续护栏，护栏另一侧的车道内有自行车。路边没有停车泊位。",
+    "standard": "实施条例第六十三条第一项。机非两侧由护栏连续隔开，避免混同道路中央隔离带。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-24",
+      "evidence": "scripts/draw_visuals.py 与 scripts/draw_scenes.py 原创几何教学图 T093"
+    },
+    "name": "T093.png",
+    "sha256": "7595ed766680a3a3917d633afcb88671317886d9748ad89383d488ef2fa2fe26"
+  },
+  "T094": {
+    "alt": "橙车靠近道路右侧路缘，车门仍关闭，橙色短箭头指示车辆沿路缘向前移动。",
+    "standard": "实施条例第六十三条第四项。车辆朝前、门未开，移动状态由题干和箭头共同说明。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-24",
+      "evidence": "scripts/draw_visuals.py 与 scripts/draw_scenes.py 原创几何教学图 T094"
+    },
+    "name": "T094.png",
+    "sha256": "1d79f17ad7276ebf42a85e05ead576662b2608f3a9b4a5bf72585d45b241d6ee"
+  },
+  "T095": {
+    "alt": "橙车在前，蓝车在后，牵引杆连接两车。蓝车车身比橙车宽，横向双箭头分别标示两车宽度。",
+    "standard": "实施条例第六十一条第一款第二项。蓝车略宽，准确数值以题干为准。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-24",
+      "evidence": "scripts/draw_visuals.py 与 scripts/draw_scenes.py 原创几何教学图 T095"
+    },
+    "name": "T095.png",
+    "sha256": "9a8141726bd19232115739f39e3cd7f5eabf314b2eae06cf4737013b841fac32"
+  },
+  "T096": {
+    "alt": "橙车在前，蓝车在后，两车之间有牵引杆。蓝车车厢放大图中，前排左侧和右侧各有一人。",
+    "standard": "实施条例第六十一条第一款第一项。蓝车乘员以放大框画出，状态为牵引前。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-24",
+      "evidence": "scripts/draw_visuals.py 与 scripts/draw_scenes.py 原创几何教学图 T096"
+    },
+    "name": "T096.png",
+    "sha256": "7856dbf60e5663c7d17642d92869123a3312e5b9a5ad7d273eec2ae4150284e9"
+  },
+  "T097": {
+    "alt": "侧视图中，右侧橙车在前，左侧蓝车在后，两车之间有牵引装置。画面未标示车灯开关状态。",
+    "standard": "实施条例第六十一条第一款第五项。侧视只表现连接关系，不泄露灯光选择。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-24",
+      "evidence": "scripts/draw_visuals.py 与 scripts/draw_scenes.py 原创几何教学图 T097"
+    },
+    "name": "T097.png",
+    "sha256": "47e049612b90161511c4db1a3dacae5599a0278e08386a20eb302a340c2885de"
+  },
+  "T098": {
+    "alt": "同向两车道由白色虚线分隔，左车道内没有车辆，右车道蓝车在前、橙车在后。",
+    "standard": "实施条例第四十四条和第四十七条。同向虚线、车序和相邻车道可见，无提前给出的变道轨迹。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-24",
+      "evidence": "scripts/draw_visuals.py 与 scripts/draw_scenes.py 原创几何教学图 T098"
+    },
+    "name": "T098.png",
+    "sha256": "385e15c38b9c5fb1d888573d066ea1b3b271598714b8e70cfa85fc5f9b6ba8d7"
+  },
+  "T099": {
+    "alt": "夜间俯视图。桥面无中心线，橙车在右侧向上行驶，左侧自行车沿相反方向驶来。桥面两侧有护栏和水面。",
+    "standard": "实施条例第四十八条第五项。双向窄桥、迎面骑车人、夜景，不画提示答案的光束。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-24",
+      "evidence": "scripts/draw_visuals.py 与 scripts/draw_scenes.py 原创几何教学图 T099"
+    },
+    "name": "T099.png",
+    "sha256": "3b30187557e4aa30e1c00a0ffcf15269faf6d3e7022e55b35a5b48acceaa6c01"
+  },
+  "T100": {
+    "alt": "住宅楼之间的道路较窄，橙车朝上行驶，前方右侧有同向步行的行人。",
+    "standard": "实施条例第六十七条。住宅楼、内部小路及同向步行者，避免误解为过街场景。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-24",
+      "evidence": "scripts/draw_visuals.py 与 scripts/draw_scenes.py 原创几何教学图 T100"
+    },
+    "name": "T100.png",
+    "sha256": "9daa1e4a55ee10338f827f9688e59538d3e024a068f642fd159543ed5c4e7cba"
+  },
+  "P067": {
+    "alt": "蓝车在同向道路的左车道。橙车原在其后，橙色虚线向右绕过蓝车，再指向蓝车前方的左车道。",
+    "standard": "记分管理办法第十一条第四项、实施条例第四十七条。轨迹从右侧超越，不涉及排队、逆行或越实线。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-24",
+      "evidence": "scripts/draw_visuals.py 与 scripts/draw_scenes.py 原创几何教学图 P067"
+    },
+    "name": "P067.png",
+    "sha256": "0fbfe5d1df7826f408376226d6262b1788271cda85a51c38126cd861b19674f7"
+  },
+  "P068": {
+    "alt": "橙车正面图，车顶行李架上的一捆板材固定在两条绑带下，左右两端均伸出车身。",
+    "standard": "记分管理办法第十二条第五项、实施条例第五十四条。普通可拆板材，超宽事实由题干确认。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-24",
+      "evidence": "scripts/draw_visuals.py 与 scripts/draw_scenes.py 原创几何教学图 P068"
+    },
+    "name": "P068.png",
+    "sha256": "e0edf51242570eb615639470ff44ea88d5437d200b3624194f651a71a5d38a2c"
+  },
+  "B029": {
+    "alt": "橙车侧视图，驾驶人朝右看。车头前的地面有一个球，球在经过车头上沿的虚线下方。",
+    "standard": "郑州交警上车前观察提示。驾驶人眼点、车头遮挡线和近地物体处于同一侧视平面。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-24",
+      "evidence": "scripts/draw_visuals.py 与 scripts/draw_scenes.py 原创几何教学图 B029"
+    },
+    "name": "B029.png",
+    "sha256": "408357433ad24ba14c91bf4d79e39b24b1304a490d1d7df04a9aa92182bdf8b7"
+  },
+  "B030": {
+    "alt": "驾驶位侧面示意。驾驶人坐在升高的座椅上，头顶和车顶之间仅有很小的空隙。",
+    "standard": "北京交管座椅调整提示。突出顶部间隙，不标车型专属距离。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-24",
+      "evidence": "scripts/draw_visuals.py 与 scripts/draw_scenes.py 原创几何教学图 B030"
+    },
+    "name": "B030.png",
+    "sha256": "6445159de51032d819d80cb6975b9aaf66d70dbd50df5e635cf21af647221fd4"
+  },
+  "B031": {
+    "alt": "驾驶位侧视图，靠背明显向后倾斜，驾驶人的肩背贴靠，伸直的手臂与方向盘之间仍有间隔。",
+    "standard": "北京交管靠背提示。伸手仅用于停车时检查距离，手与方向盘之间保留可见空隙。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-24",
+      "evidence": "scripts/draw_visuals.py 与 scripts/draw_scenes.py 原创几何教学图 B031"
+    },
+    "name": "B031.png",
+    "sha256": "4276e741e523a0289ae553410b4f53f20462cd37a8f9464aa2502f969f5383e4"
+  },
+  "B032": {
+    "alt": "驾驶人面朝右，头枕在座椅靠背上方。左侧黄线与头枕上的圆点等高，对着颈部。",
+    "standard": "北京交管头枕位置提示。头枕突出部在颈后，黄线标记当前高度。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-24",
+      "evidence": "scripts/draw_visuals.py 与 scripts/draw_scenes.py 原创几何教学图 B032"
+    },
+    "name": "B032.png",
+    "sha256": "ce96c4339fb73c2ab086a5e8eb51b1475a92b0d51b7beddf5c9d959e501ec15c"
   }
 }

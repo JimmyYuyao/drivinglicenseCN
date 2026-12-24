@@ -11,7 +11,7 @@ import com.tencent.kuikly.core.directives.vif
 import com.tencent.kuikly.core.views.*
 
 internal typealias Panel = ViewContainer<*, *>
-private val Mode.title get() = when (this) {
+internal val Mode.title get() = when (this) {
     Mode.NEW -> "顺序练新题"
     Mode.RANDOM -> "随机练习"
     Mode.REVIEW -> "错题重练"
@@ -26,13 +26,13 @@ private val MistakeOrigin.label get() = when (this) {
     MistakeOrigin.PRACTICE -> "练习错过"
     MistakeOrigin.TEST -> "自测错过"
 }
-private val Filter.description get() = if (origin == MistakeOrigin.ALL) title else "$title　${origin.label}"
+internal val Filter.description get() = if (origin == MistakeOrigin.ALL) title else "$title　${origin.label}"
 internal val MistakeHistory.errorSource get() = when (errorMode) {
     null -> "练习"
     TestMode.SHORT -> "短测"
     TestMode.LONG -> "长卷"
 }
-private val Round.city get() = region?.label ?: "仅全国"
+internal val Round.city get() = region?.label ?: "仅全国"
 
 internal fun Panel.originPicker(p: StudyHomePage, current: MistakeOrigin, select: (MistakeOrigin) -> Unit) {
     View {
@@ -109,7 +109,7 @@ private fun Panel.action(
                 fontWeightSemiBold()
                 color(when {
                     !enabled() || p.practice.busy -> p.colors.muted
-                    primary -> Color.WHITE
+                    primary -> p.colors.onAccent
                     else -> p.colors.rim
                 })
             }
@@ -117,7 +117,7 @@ private fun Panel.action(
     }
 }
 
-private fun Panel.progressLine(p: StudyHomePage, total: Int, completed: Int, w: Float) {
+internal fun Panel.progressLine(p: StudyHomePage, total: Int, completed: Int, w: Float) {
     View {
         attr { height(5f); marginTop(10f); borderRadius(3f); backgroundColor(p.colors.edge) }
         if (completed > 0 && total > 0) View {
@@ -131,65 +131,7 @@ private fun Panel.progressLine(p: StudyHomePage, total: Int, completed: Int, w: 
     }
 }
 
-internal fun Panel.practiceEntry(p: StudyHomePage) {
-    vbind({ p.practice to p.state.snapshot }) {
-        val v = p.practice
-        val bank = p.state.snapshot
-        val data = v.confirmedFor(bank.version)
-        if (bank.status == BankStatus.AVAILABLE) View {
-            attr { marginTop(20f) }
-            when {
-                v.problem -> issue(p)
-                data == null -> caption(p, v.notice.ifEmpty { "正在读取练习进度…" })
-                else -> {
-                    val covered = bank.items.count { data.matches(it) != null }
-                    val errors = data.candidates(bank, Filter(), Mode.REVIEW).size
-                    val round = data.round
-                    val width = p.pageData.pageViewWidth.coerceIn(280f, 540f)
-                    View {
-                        attr { flexDirectionRow(); justifyContentSpaceBetween(); alignItemsCenter() }
-                        heading(p, "已练 $covered / ${bank.items.size} 题", 18f)
-                        caption(p, "待重练 $errors 题")
-                    }
-                    progressLine(p, bank.items.size, covered, width - if (width < 360f) 40f else 48f)
-                    if (v.notice.isNotBlank()) caption(p, v.notice, 10f)
-                    if (round == null) {
-                        action(p, "开始练习") { setup() }
-                    } else {
-                        val restore = when {
-                            round.region == null -> "继续练习（仅全国）"
-                            p.state.region == null || p.state.region == round.region -> "继续${round.city}练习"
-                            else -> "切回${round.city}并继续"
-                        }
-                        View {
-                            attr { flexDirectionRow(); alignItemsCenter(); marginTop(6f) }
-                            View {
-                                attr { flex(1f) }
-                                caption(p, round.filter.description)
-                                caption(p, "${round.mode.title}　已交 ${round.answers.size}/${round.queue.size}")
-                            }
-                            View {
-                                attr {
-                                    height(48f); paddingLeft(8f); allCenter()
-                                    accessibilityRole(AccessibilityRole.BUTTON); accessibility("换种练法")
-                                }
-                                event { click { if (p.practice.epoch == v.epoch) p.practiceAction { setup() } } }
-                                Text { attr { text("换种练法"); fontSize(15f); fontWeightSemiBold(); color(p.colors.rim) } }
-                            }
-                        }
-                        action(p, restore) { resume() }
-                    }
-                }
-            }
-            reviewEntry(p, data != null)
-            selfTestEntry(p)
-            View { attr { height(22f) } }
-            divider(p)
-        }
-    }
-}
-
-private fun Panel.issue(p: StudyHomePage) {
+internal fun Panel.issue(p: StudyHomePage) {
     heading(p, "学习记录需要核对", 19f)
     caption(p, p.practice.notice, 8f)
     action(p, "重新读取进度") { load() }
@@ -211,7 +153,7 @@ internal fun Panel.practiceScreen(p: StudyHomePage, w: Float, inset: Float) {
         view.screen == Screen.QUESTION -> "退出练习"
         view.screen == Screen.REVIEW -> "返回结果"
         view.screen == Screen.REPLACE -> "返回设置"
-        view.fromMistakes -> "返回错题本"
+        view.fromMistakes || p.review.active -> "返回错题本"
         else -> "返回首页"
     }
     View {
@@ -231,6 +173,24 @@ internal fun Panel.practiceScreen(p: StudyHomePage, w: Float, inset: Float) {
                 Text { attr { text(backTitle); marginLeft(8f); color(p.colors.ink); fontSize(16f) } }
             }
             Text { attr { text(title); fontSize(16f); fontWeightSemiBold(); color(p.colors.ink) } }
+        }
+    }
+    if (view.screen == Screen.QUESTION && round != null && !view.zoom) {
+        View {
+            attr { width(w); alignSelfCenter(); paddingLeft(inset); paddingRight(inset); flexDirectionRow() }
+            round.queue.indices.forEach { i ->
+                View {
+                    attr {
+                        if (i > 0) marginLeft(4f)
+                        flex(1f); height(4f); borderRadius(2f)
+                        backgroundColor(when {
+                            i < round.answers.size -> p.colors.rim
+                            i == round.answers.size -> p.colors.amber
+                            else -> p.colors.edge
+                        })
+                    }
+                }
+            }
         }
     }
     Scroller {
@@ -258,6 +218,17 @@ internal fun Panel.practiceScreen(p: StudyHomePage, w: Float, inset: Float) {
                     Screen.RESULT -> result(p, view)
                     else -> Unit
                 }
+            }
+        }
+    }
+    if (view.screen == Screen.QUESTION && !view.zoom && !view.problem && round != null && view.ref?.let(p.state.snapshot::find) != null) {
+        divider(p)
+        View {
+            attr { width(w); alignSelfCenter(); paddingLeft(inset); paddingRight(inset); paddingBottom(12f) }
+            if (view.feedback == null) {
+                action(p, "提交答案", enabled = { p.practice.canSubmit }) { submit(view.epoch) }
+            } else {
+                action(p, if (round.answers.size == round.queue.size) "查看结果" else "下一题") { advance(view.epoch) }
             }
         }
     }
@@ -321,11 +292,13 @@ private fun Panel.settings(p: StudyHomePage) {
     val classes = listOf("管理", "通行", "处罚", "事故", "基础").filter { name ->
         bank.items.any { it.scope == national && it.category == name }
     }
-    View {
-        attr { flexDirectionRow(); marginTop(8f) }
-        classes.forEachIndexed { i, key ->
-            pick(p, key, i, { p.practice.filter.category == key }) {
-                configure(Filter(national, key, view.filter.origin), view.mode)
+    for (row in classes.chunked(if (p.pageData.pageViewWidth < 300f) 3 else 5)) {
+        View {
+            attr { flexDirectionRow(); marginTop(8f) }
+            row.forEachIndexed { i, key ->
+                pick(p, key, i, { p.practice.filter.category == key }) {
+                    configure(Filter(national, key, view.filter.origin), view.mode)
+                }
             }
         }
     }
@@ -360,7 +333,7 @@ private fun Panel.pick(
         Text {
             attr {
                 text(title); fontSize(15f); fontWeightSemiBold()
-                color(if (selected()) Color.WHITE else p.colors.ink)
+                color(if (selected()) p.colors.onAccent else p.colors.ink)
             }
         }
     }
@@ -386,20 +359,26 @@ private fun Panel.question(p: StudyHomePage, v: PracticeView, w: Float) {
     if (answer != null) {
         feedback(p, v, item, answer)
     } else {
-        caption(p, "${item.scope.label}　${item.kind}　${item.id}")
+        View {
+            attr { flexDirectionRow(); alignItemsCenter(); marginBottom(10f) }
+            View {
+                attr { backgroundColor(p.colors.answerPaper); padding(6f); borderRadius(8f); marginRight(10f) }
+                Text { attr { text(item.kind); fontSize(14f); fontWeightSemiBold(); color(p.colors.rim) } }
+            }
+            caption(p, "${item.scope.label} · ${item.category}")
+        }
+        vif({ item.media == null || p.practice.loaded }) { heading(p, item.stem, 19f, 2f) }
         if (item.media != null) {
             picture(p, v, item, w)
             vif({ !p.practice.loaded }) { caption(p, "正在加载题图…", 10f) }
         }
         vif({ item.media == null || p.practice.loaded }) {
-            heading(p, item.stem, 21f, 16f)
             View { attr { height(8f) } }
             for (option in item.options) {
                 answerChoice(p, option, { p.practice.choice == option.id }) {
                     p.practiceAction { select(v.epoch, option.id) }
                 }
             }
-            action(p, "提交答案", enabled = { p.practice.canSubmit }) { submit(v.epoch) }
         }
     }
 }
@@ -412,8 +391,14 @@ private fun Panel.picture(p: StudyHomePage, v: PracticeView, item: BankItem, wid
         }
         event { click { p.practiceAction { zoom(v.epoch) } } }
         scene(p, v, item, width)
+        View {
+            attr {
+                absolutePosition(right = 8f, bottom = 8f)
+                size(32f, 32f); allCenter(); backgroundColor(Color(0xCC123831)); borderRadius(9f)
+            }
+            Image { attr { size(19f, 19f); src("assets://home/zoom.png"); resizeContain() } }
+        }
     }
-    caption(p, "轻触图片查看大图", 6f)
 }
 
 private fun Panel.scene(p: StudyHomePage, v: PracticeView, item: BankItem, width: Float) {
@@ -421,7 +406,7 @@ private fun Panel.scene(p: StudyHomePage, v: PracticeView, item: BankItem, width
     val ref = v.ref ?: return
     Image {
         attr {
-            size(width, width * 0.64f)
+            size(width, width * 9f / 16f)
             src(media); resizeContain(); accessibility(item.alt.orEmpty())
         }
         event {
@@ -442,10 +427,10 @@ internal fun Panel.answerChoice(
     View {
         attr {
             flexDirectionRow(); alignItemsCenter(); marginTop(10f)
-            paddingLeft(14f); paddingRight(14f); paddingTop(14f); paddingBottom(14f)
+            paddingLeft(14f); paddingRight(14f); paddingTop(12f); paddingBottom(12f)
             borderRadius(14f)
             border(Border(if (selected()) 2f else 1f, BorderStyle.SOLID, if (selected()) p.colors.rim else p.colors.edge))
-            backgroundColor(if (selected()) p.colors.tile else p.colors.paper)
+            backgroundColor(if (selected()) p.colors.answerPaper else p.colors.paper)
             accessibilityRole(AccessibilityRole.BUTTON)
             opacity(if (p.practice.busy) 0.55f else 1f)
             accessibility("$letter　${option.text}" + when {
@@ -463,15 +448,15 @@ internal fun Panel.answerChoice(
             Text {
                 attr {
                     text(letter); fontWeightBold(); fontSize(16f)
-                    color(if (selected()) Color.WHITE else p.colors.ink)
+                    color(if (selected()) p.colors.onAccent else p.colors.ink)
                 }
             }
         }
         Text {
-            attr { flex(1f); text(option.text); fontSize(17f); lineHeight(25f); color(p.colors.ink) }
+            attr { flex(1f); text(option.text); fontSize(16f); lineHeight(24f); color(if (selected()) p.colors.rim else p.colors.ink) }
         }
         vif({ selected() }) {
-            Text { attr { text("✓"); marginLeft(6f); fontWeightBold(); fontSize(17f); color(p.colors.rim) } }
+            Text { attr { text("◉"); marginLeft(6f); fontWeightBold(); fontSize(17f); color(p.colors.rim) } }
         }
     }
 }
@@ -479,46 +464,27 @@ internal fun Panel.answerChoice(
 private fun Panel.feedback(p: StudyHomePage, v: PracticeView, item: BankItem, answer: Attempt) {
     val selected = item.options.firstOrNull { it.id == answer.option } ?: return
     val letter = selected.id.uppercase()
-    caption(p, "${item.id}　${item.topic}")
+    heading(p, item.topic, 20f)
+    caption(p, "${item.scope.label} · ${item.id}", 4f)
     if (!answer.correct) {
-        Text {
-            attr {
-                val label = "答错了　你选了 $letter"
-                text(label); accessibility(label); marginTop(14f); fontWeightBold(); fontSize(23f)
-                color(if (p.state.night) Color(0xFFFFB798) else Color(0xFFAC391E))
-            }
-        }
-        paragraph(p, selected.text, letter)
-        paragraph(p, selected.mistake.orEmpty())
+        answerNote(p, "答错了　你选了 $letter", selected.text, selected.mistake.orEmpty(), wrong = true)
     }
-    View {
-        attr { marginTop(16f); padding(16f); borderRadius(14f); backgroundColor(p.colors.answerPaper) }
-        Text {
-            attr {
-                val label = (if (answer.correct) "答对了　" else "正确答案　") + item.correct.uppercase()
-                text(label); accessibility(label); fontWeightBold(); fontSize(20f); color(p.colors.success)
-            }
-        }
-        heading(p, item.answer.text, 18f, 6f)
-        paragraph(p, item.reason)
-    }
+    val label = (if (answer.correct) "答对了　" else "正确答案　") + item.correct.uppercase()
+    answerNote(p, label, item.answer.text, item.reason)
     val record = v.progress?.mistake(item)?.history
     if (record != null) {
         val status = if (record.last.correct) "已纠正" else "待重练"
         caption(p, "当前$status，累计答错 ${record.wrong} 次", 12f)
         if (record.errorMode != null) caption(p, "最近一次错选来自${record.errorSource}。", 4f)
     }
-    if (v.screen == Screen.QUESTION) {
-        val r = v.round ?: return
-        action(p, if (r.answers.size == r.queue.size) "查看结果" else "下一题") { advance(v.epoch) }
-    } else {
+    if (v.screen == Screen.REVIEW) {
         action(p, "返回结果") { back() }
     }
     View { attr { height(20f) } }
     divider(p)
     heading(p, "回看题目", 18f, 18f)
     if (item.media != null) picture(p, v, item, p.pageData.pageViewWidth.coerceIn(280f, 540f).let {
-        it - if (it < 360f) 40f else 48f
+        it - if (it < 360f) 26f else 36f
     })
     paragraph(p, item.stem)
     val others = item.options.filter { it.id != item.correct && it.id != answer.option }
@@ -546,7 +512,7 @@ private fun Panel.result(p: StudyHomePage, v: PracticeView) {
         heading(p, "答对 $correct 题　答错 ${count - correct} 题", 19f, 14f)
         caption(p, "已交 $count 题，本轮正确率 ${r.percent}%", 8f)
         progressLine(p, count, correct, p.pageData.pageViewWidth.coerceIn(280f, 540f).let {
-            it - if (it < 360f) 40f else 48f
+            it - if (it < 360f) 26f else 36f
         })
     }
     if (failed.isNotEmpty()) {

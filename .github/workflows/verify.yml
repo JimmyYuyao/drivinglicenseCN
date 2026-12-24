@@ -33,6 +33,7 @@ jobs:
           source "$RUNNER_TEMP/bank-tools/bin/activate"
           python3 -m pip install --only-binary=:all: Pillow==13.0.0
           python3 -m unittest discover -s scripts
+          sha256sum --check docs/redesign/art/assets.sha256
           python3 scripts/check_entries.py
           python3 scripts/question_bank.py check --base "$BASE_COMMIT"
           python3 scripts/recall.py check
@@ -67,4 +68,6 @@ jobs:
         run: |
           ./gradlew :androidApp:assembleDebug
           test -s androidApp/build/outputs/apk/debug/androidApp-debug.apk
+          source "$RUNNER_TEMP/bank-tools/bin/activate"
           python3 scripts/question_bank.py check --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk
+          python3 scripts/home_assets.py --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk

@@ -3,6 +3,16 @@ package com.jimmyyuyao.drivinglicensecn.domain
 import com.jimmyyuyao.drivinglicensecn.domain.bank.*
 import kotlin.test.*
 
+/** Only the new identities are removed. Release tooling separately verifies old row and media hashes. */
+internal object VisualExpansion {
+    private fun ids(prefix: String, range: IntRange) = range.map { prefix + it.toString().padStart(3, '0') }
+    val added = (ids("M", 51..64) + ids("T", 89..106) + ids("P", 67..80) +
+        ids("A", 31..36) + ids("B", 29..36)).toSet()
+    val images = (ids("T", 89..100) + ids("P", 67..68) + ids("B", 29..32)).toSet()
+    val previousItems = PublishedBank.items.filterNot { it.id in added }
+    val previous = BankIndex.load("20261224.1", "2026-12-24", previousItems)
+}
+
 class BankTest {
     private val today = "2026-12-23"
     private val first = BankItem(
@@ -19,9 +29,9 @@ class BankTest {
     private fun StudyState.detail(item: BankItem) = openGroup(item.scope).open(item.ref(snapshot.version))
 
     @Test fun publishedSnapshotHasReviewedScopeSetsAndCompleteAnswers() {
-        val items = PublishedBank.items
-        val index = BankIndex.load(PublishedBank.version, PublishedBank.asOf, items)
-        fun ids(region: ExamRegion?) = index.query(PublishedBank.asOf, region).items.map { it.id }.toSet()
+        val items = VisualExpansion.previousItems
+        val index = VisualExpansion.previous
+        fun ids(region: ExamRegion?) = index.query(index.asOf, region).items.map { it.id }.toSet()
         val cn = ids(null)
         val nj = ids(ExamRegion.NANJING)
         val ks = ids(ExamRegion.KUNSHAN)
@@ -39,11 +49,44 @@ class BankTest {
         assertTrue(items.all { it.answer.mistake == null && it.options.count { opt -> opt.mistake == null } == 1 })
     }
 
+    @Test fun visualExpansionAddsOnlyReviewedNationalItemsAndEighteenNewImages() {
+        val items = PublishedBank.items
+        assertEquals("20261224.2", PublishedBank.version)
+        assertEquals("2026-12-24", PublishedBank.asOf)
+        assertEquals(360, items.size)
+        assertEquals(152, items.count { it.options.size == 2 })
+        assertEquals(208, items.count { it.options.size == 4 })
+        assertEquals(776, items.sumOf { it.options.count { opt -> !opt.mistake.isNullOrBlank() } })
+        assertTrue(items.all { it.answer.mistake == null && it.options.count { opt -> opt.mistake == null } == 1 })
+        assertEquals(36, items.count { it.media != null })
+        val batch = items.filter { it.id in VisualExpansion.added }
+        assertEquals(60, batch.size)
+        assertEquals(VisualExpansion.added, batch.map { it.id }.toSet())
+        assertEquals(24, batch.count { it.options.size == 2 })
+        assertEquals(36, batch.count { it.options.size == 4 })
+        assertEquals(132, batch.sumOf { it.options.size - 1 })
+        assertTrue(batch.all {
+            it.scope == ContentScope.NATIONAL && it.revision == 1 &&
+                it.initial && it.licenses == setOf("C1", "C2") && it.reviewed == PublishedBank.asOf
+        })
+        assertEquals(VisualExpansion.images, batch.filter { it.media != null }.map { it.id }.toSet())
+        assertTrue(batch.filter { it.media != null }.all {
+            it.media == "assets://bank/${it.id}.png" && !it.alt.isNullOrBlank()
+        })
+        val index = BankIndex.load(PublishedBank.version, PublishedBank.asOf, items)
+        for (region in listOf(null, ExamRegion.NANJING, ExamRegion.KUNSHAN)) {
+            val old = VisualExpansion.previous.query(PublishedBank.asOf, region).items
+            val current = index.query(PublishedBank.asOf, region)
+            assertEquals(old, current.items.filterNot { it.id in VisualExpansion.added })
+            assertTrue(batch.all { current.find(it.ref(current.version)) == it })
+        }
+    }
+
     private val progressIds = (45..50).map { "M0$it" } + (61..66).map { "P0$it" } +
         (23..30).map { "A0$it" } + (23..28).map { "B0$it" }
 
     @Test fun textExpansionIsReviewedForBothLicensesWithAllMistakesExplained() {
-        val items = PublishedBank.items
+        val items = VisualExpansion.previousItems
         val batch = items.filter { it.id in progressIds }
         assertEquals(progressIds.toSet(), batch.map { it.id }.toSet())
         assertEquals(10, batch.count { it.options.size == 2 })
@@ -51,7 +94,7 @@ class BankTest {
         assertEquals(58, batch.sumOf { it.options.count { option -> !option.mistake.isNullOrBlank() } })
         assertTrue(batch.all {
             it.scope == ContentScope.NATIONAL && it.revision == 1 && it.media == null &&
-                it.initial && it.licenses == setOf("C1", "C2") && it.reviewed == PublishedBank.asOf
+                it.initial && it.licenses == setOf("C1", "C2") && it.reviewed == VisualExpansion.previous.asOf
         })
         assertEquals(128, items.count { it.options.size == 2 })
         assertEquals(172, items.count { it.options.size == 4 })
@@ -59,7 +102,7 @@ class BankTest {
     }
 
     @Test fun nationalExpansionUsesFreshIdsAndRetainsThePreviousSet() {
-        val current = PublishedBank.items.filter { it.scope == ContentScope.NATIONAL }.associateBy { it.id }
+        val current = VisualExpansion.previousItems.filter { it.scope == ContentScope.NATIONAL }.associateBy { it.id }
         val previous = mapOf("M" to 44, "T" to 56, "P" to 56, "A" to 22, "B" to 22).flatMap { (prefix, count) ->
             (1..count).map { prefix + it.toString().padStart(3, '0') }
         }.toSet()
@@ -75,7 +118,7 @@ class BankTest {
     }
 
     @Test fun newScenesHaveOriginalMediaAndAreAvailableInBothExamRegions() {
-        val items = PublishedBank.items
+        val items = VisualExpansion.previousItems
         val ids = (65..88).map { "T0$it" }
         val batch = items.filter { it.id in ids }
         assertEquals(10, batch.count { it.options.size == 2 })
@@ -85,8 +128,7 @@ class BankTest {
         assertEquals(setOf("T065", "T066", "T067", "T070", "T074", "T077"),
             batch.filter { it.media != null }.map { it.id }.toSet())
         for (region in ExamRegion.entries) {
-            val current = BankIndex.load(PublishedBank.version, PublishedBank.asOf, items)
-                .query(PublishedBank.asOf, region)
+            val current = VisualExpansion.previous.query(VisualExpansion.previous.asOf, region)
             assertTrue(batch.all { current.find(it.ref(current.version)) == it })
         }
     }

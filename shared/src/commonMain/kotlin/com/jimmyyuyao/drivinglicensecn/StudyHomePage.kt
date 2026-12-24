@@ -1,6 +1,5 @@
 package com.jimmyyuyao.drivinglicensecn
 
-import com.jimmyyuyao.drivinglicensecn.domain.ExamRegion
 import com.jimmyyuyao.drivinglicensecn.domain.StudyState
 import com.jimmyyuyao.drivinglicensecn.domain.bank.*
 import com.jimmyyuyao.drivinglicensecn.domain.practice.*
@@ -9,7 +8,6 @@ import com.jimmyyuyao.drivinglicensecn.domain.selftest.*
 import com.tencent.kuikly.core.module.Module
 import com.tencent.kuikly.core.annotations.Page
 import com.tencent.kuikly.core.base.*
-import com.tencent.kuikly.core.base.attr.AccessibilityRole
 import com.tencent.kuikly.core.datetime.DateTime
 import com.tencent.kuikly.core.directives.vbind
 import com.tencent.kuikly.core.nvi.serialization.json.JSONObject
@@ -20,18 +18,24 @@ import com.tencent.kuikly.core.timer.setTimeout
 import com.tencent.kuikly.core.views.*
 
 internal class Palette(night: Boolean) {
-    val paper = if (night) Color(0xFF0A1832) else Color.WHITE
-    val sky = Color(if (night) 0xFF081D48 else 0xFFA9DFFF)
-    val ink = Color(if (night) 0xFFF4F8FF else 0xFF102B4F)
-    val muted = Color(if (night) 0xFFB6C8E6 else 0xFF51657E)
-    val accent = Color(if (night) 0xFF225AD5 else 0xFF155BD7)
-    val tile = Color(if (night) 0xFF16294C else 0xFFF4F8FF)
-    val edge = Color(if (night) 0xFF3A547D else 0xFFD2DEEF)
-    val radio = Color(if (night) 0xFFB4C9F2 else 0xFF8299B9)
-    val rim = Color(if (night) 0xFF74BFFF else 0xFF155BD7)
+    val paper = if (night) Color(0xFF10292E) else Color.WHITE
+    val sky = paper
+    val ink = Color(if (night) 0xFFEFFCF7 else 0xFF123831)
+    val muted = Color(if (night) 0xFFB2CCC8 else 0xFF506A66)
+    val accent = Color(if (night) 0xFF73E3C2 else 0xFF006B57)
+    val onAccent = if (night) Color(0xFF07382F) else Color.WHITE
+    val tile = Color(if (night) 0xFF234349 else 0xFFF3F7F5)
+    val edge = Color(if (night) 0xFF355659 else 0xFFD7E6DF)
+    val radio = muted
+    val rim = accent
     val amber = Color(if (night) 0xFFFFC25B else 0xFFED9C23)
-    val success = Color(if (night) 0xFF80EBC3 else 0xFF096647)
-    val answerPaper = Color(if (night) 0xFF103531 else 0xFFEDFAF4)
+    val success = accent
+    val answerPaper = Color(if (night) 0xFF17493F else 0xFFDEF5EB)
+    val error = Color(if (night) 0xFFFFAD91 else 0xFFAD3C25)
+    val errorPaper = Color(if (night) 0xFF492E29 else 0xFFFFF0E7)
+    val blue = Color(if (night) 0xFF1B394C else 0xFFE2F2FA)
+    val gold = Color(if (night) 0xFF43372B else 0xFFFFF2DC)
+    val lake = Color(if (night) 0xFF05273A else 0xFFD0F4EA)
 }
 
 private val dayColors = Palette(false)
@@ -42,8 +46,12 @@ internal class StudyHomePage : Pager() {
     internal var state by observable(StudyState())
         private set
     internal val colors get() = if (state.night) nightColors else dayColors
+    internal val reviewOffsets = ReviewOffsets()
+    internal var homeOffset = 0f
     internal var scoreOffset = 0f
-    internal var loaded by observable("")
+    internal val bankOffsets = BankOffsets()
+    internal var bankImageEpoch = 0L
+    internal var loaded by observable(0L)
     private var timer: String? = null
     private var storageTimer: String? = null
     private var listening = false
@@ -188,7 +196,9 @@ internal class StudyHomePage : Pager() {
 
     internal fun update(action: StudyState.() -> StudyState) {
         val now = DateTime.currentTimestamp()
-        state = state.refresh(ChinaDate.today(now)).action()
+        val next = state.refresh(ChinaDate.today(now)).action()
+        if (bankOffsets.navigate(state, next)) bankImageEpoch++
+        state = next
         if (::tests.isInitialized && exam.active && !exam.running) tests.act(exam.epoch, TestAction.Tick)
         scheduleClock()
         if (review.active && practice.screen == Screen.HOME) review = review.normalize(catalog)
@@ -228,6 +238,7 @@ internal class StudyHomePage : Pager() {
 
     override fun pageWillDestroy() {
         visible = false
+        bankImageEpoch++
         stopClock()
         stopRefresh()
         storageTimer?.let { clearTimeout(it) }
@@ -249,12 +260,13 @@ internal class StudyHomePage : Pager() {
                 // A late storage acknowledgement must not reset the scroll position of a recall card.
                 if (page.exam.active) {
                     listOf(page.pageData.pageViewWidth, page.exam.epoch, page.exam.notice, current.snapshot, current.region, view.problem,
+                        if (page.exam.page == TestPage.REVIEW) view.ready else null,
                         if (page.exam.page == TestPage.HISTORY) view.progress?.ledger?.scores else null)
                 } else if (view.screen == Screen.HOME && page.review.active) {
                     listOf(page.pageData.pageViewWidth, page.review.epoch, page.review.sheet, current.snapshot,
                         if (page.review.fromBook) view.ready to view.progress?.ledger?.records else null)
                 } else {
-                    listOf(page.pageData.pageViewWidth, current.group, current.category, current.page, current.selected,
+                    listOf(page.pageData.pageViewWidth, current.directory, current.choosingCity, current.group, current.category, current.page, current.selected,
                         current.enlarged, view.screen, view.epoch, view.ref, view.problem, view.notice,
                         if (view.screen == Screen.HOME) null else current.snapshot,
                         if (view.screen == Screen.QUESTION) view.round?.queue else null,
@@ -263,134 +275,14 @@ internal class StudyHomePage : Pager() {
                 }
             }) {
                 val width = page.pageData.pageViewWidth.coerceIn(280f, 540f)
-                val inset = if (width < 360f) 20f else 24f
+                val inset = if (width < 360f) 13f else 18f
                 if (page.exam.active) selfTestScreen(page, width, inset)
                 else if (page.practice.screen != Screen.HOME) practiceScreen(page, width, inset)
                 else if (page.review.active) reviewScreen(page, width, inset)
-                else if (page.state.group == null) home(page, width, inset)
+                else if (page.state.group == null) studyDashboard(page, width, inset)
                 else bankScreen(page, width, inset)
             }
         }
     }
 
-    private companion object {
-        private fun ViewContainer<*, *>.home(page: StudyHomePage, width: Float, inset: Float) {
-            Scroller {
-                attr { flex(1f) }
-                View {
-                    attr { width(width); alignSelfCenter() }
-                    cover(page, width, inset)
-                    View {
-                        attr {
-                            backgroundColor(page.colors.paper)
-                            marginTop(-16f)
-                            borderRadius(16f)
-                            padding(inset)
-                        }
-                        Text {
-                            attr {
-                                text(page.state.regionPrompt)
-                                accessibility(page.state.regionPrompt)
-                                color(page.colors.ink)
-                                fontSize(if (width < 360f) 23f else 25f)
-                                fontWeightBold()
-                            }
-                        }
-                        View {
-                            attr { flexDirectionRow(); marginTop(18f) }
-                            cityButton(page, ExamRegion.NANJING)
-                            cityButton(page, ExamRegion.KUNSHAN)
-                        }
-                        practiceEntry(page)
-                        scoreEntry(page)
-                        bankDirectory(page)
-                    }
-                }
-            }
-        }
-
-        private fun ViewContainer<*, *>.cover(page: StudyHomePage, width: Float, inset: Float) {
-            View {
-                attr { height(width * 1008f / 1561f); backgroundColor(page.colors.sky) }
-                Image {
-                    attr {
-                        absolutePositionAllZero()
-                        src(page.state.cover)
-                        resizeContain()
-                    }
-                }
-                Text {
-                    attr {
-                        text(page.state.title)
-                        accessibility(page.state.title)
-                        marginLeft(inset)
-                        marginTop(width * 0.048f)
-                        fontSize((width * 0.11f).coerceIn(34f, 46f))
-                        fontWeightExtraBold()
-                        color(page.colors.ink)
-                    }
-                }
-                Text {
-                    attr {
-                        text(page.state.license)
-                        accessibility(page.state.license)
-                        marginLeft(inset + 1f)
-                        marginTop(3f)
-                        fontSize(if (width < 360f) 14f else 16f)
-                        fontWeightSemiBold()
-                        color(page.colors.ink)
-                    }
-                }
-            }
-        }
-
-        private fun ViewContainer<*, *>.cityButton(page: StudyHomePage, city: ExamRegion) {
-            View {
-                attr {
-                    val selected = page.state.region == city
-                    val palette = page.colors
-                    flex(1f)
-                    if (city == ExamRegion.KUNSHAN) marginLeft(12f)
-                    height(70f)
-                    borderRadius(16f)
-                    paddingLeft(18f)
-                    paddingRight(16f)
-                    flexDirectionRow()
-                    alignItemsCenter()
-                    justifyContentSpaceBetween()
-                    backgroundColor(if (selected) palette.accent else palette.tile)
-                    border(Border(1.5f, BorderStyle.SOLID, if (selected) palette.rim else palette.edge))
-                    accessibilityRole(AccessibilityRole.BUTTON)
-                    accessibility(city.label + if (selected) "，已选中" else "，未选中")
-                }
-                event { click { page.update { select(city) } } }
-                Text {
-                    attr {
-                        text(city.label)
-                        fontSize(20f)
-                        fontWeightBold()
-                        color(if (page.state.region == city) Color.WHITE else page.colors.ink)
-                    }
-                }
-                View {
-                    attr {
-                        val selected = page.state.region == city
-                        size(21f, 21f)
-                        borderRadius(11f)
-                        allCenter()
-                        border(Border(1.6f, BorderStyle.SOLID, if (selected) Color.WHITE else page.colors.radio))
-                        backgroundColor(if (selected) Color.WHITE else page.colors.tile)
-                    }
-                    Text {
-                        attr {
-                            text(if (page.state.region == city) "✓" else "")
-                            fontSize(15f)
-                            fontWeightBold()
-                            color(page.colors.accent)
-                        }
-                    }
-                }
-            }
-        }
-    }
 }

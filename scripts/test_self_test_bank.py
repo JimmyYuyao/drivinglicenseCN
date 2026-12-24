@@ -4,6 +4,7 @@ import unittest
 import zlib
 from copy import deepcopy
 from pathlib import Path
+from unittest.mock import patch
 
 from PIL import Image
 
@@ -20,22 +21,98 @@ class PoolTest(unittest.TestCase):
         cls.manifest = bank.read(folder / "releases" / (config["version"] + ".json"))
         cls.previous = bank.read(folder / "releases" / (config["previous"] + ".json"))
         cls.before_scenes = bank.read(folder / "releases" / "20261223.3.json")
-        cls.scenes = {key: cls.real[key] for key in cls.previous["items"]}
+        cls.scene_manifest = bank.read(folder / "releases" / (audit.SCENE_VERSION + ".json"))
+        cls.progress = {key: cls.real[key] for key in cls.previous["items"]}
+        cls.scenes = {key: cls.real[key] for key in cls.scene_manifest["items"]}
 
     def test_current_release_and_both_cities(self):
-        audit.run(bank.ROOT)
+        with patch.object(audit, "decode_png", wraps=audit.decode_png) as decode, \
+                patch.object(audit, "check_release", wraps=audit.check_release) as check:
+            audit.run(bank.ROOT)
+        self.assertEqual(decode.call_count, 36)
+        self.assertEqual({call.args[0].name for call in decode.call_args_list}, self.manifest["media"].keys())
+        self.assertEqual([(call.args[1]["version"], call.args[2]["version"]) for call in check.call_args_list], [
+            (audit.VISUAL_VERSION, audit.PROGRESS_VERSION),
+            (audit.PROGRESS_VERSION, audit.SCENE_VERSION),
+            (audit.SCENE_VERSION, "20261223.3"),
+        ])
         for city, included, excluded in [("NANJING", "NJ001", "SZ001"), ("KUNSHAN", "SZ001", "NJ001")]:
             pool = audit.check_pool(self.real, city)
-            self.assertEqual(len(pool), 292)
+            self.assertEqual(len(pool), 352)
             self.assertTrue({included, "JS006", "JS022"} <= pool)
             self.assertNotIn(excluded, pool)
+            self.assertTrue(audit.PROGRESS.keys() | audit.VISUAL.keys() <= pool)
+            self.assertEqual(36, sum(bool(self.real[k]["media"]) for k in pool))
+
+    def test_previous_edition_still_checks_progress(self):
+        audit.check_release(self.progress, self.previous, self.scene_manifest)
+        for city in audit.SCOPES:
+            pool = audit.check_pool(self.progress, city, audit.PROGRESS_EXPECTED)
+            self.assertEqual(292, len(pool))
             self.assertTrue(audit.PROGRESS.keys() <= pool)
+            self.assertEqual(18, sum(bool(self.progress[k]["media"]) for k in pool))
+
+    def test_unapproved_release_or_skipped_predecessor(self):
+        for field, value, message in (
+                ("version", "20261224.3", "unreviewed"), ("previous", audit.SCENE_VERSION, "previous version"),
+                ("androidCode", 8, "first build"), ("asOf", "2026-12-25", "review date")):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, message):
+                audit.check_batch(self.real, {**self.manifest, field: value}, self.previous)
+
+    def test_visual_rejects_changed_ids_categories_and_types_even_at_same_counts(self):
+        items = dict(self.real)
+        items["T107"] = items.pop("T106")
+        with self.assertRaisesRegex(ValueError, "unexpected additions"):
+            audit.check_batch(items, self.manifest, self.previous)
+        for field, other in (("category", "A031"), ("options", "M052")):
+            items = deepcopy(self.real)
+            a, b = items["M051"]["q"], items[other]["q"]
+            a[field], b[field] = b[field], a[field]
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "category|wrong question type"):
+                audit.check_batch(items, self.manifest, self.previous)
+
+    def test_visual_exact_images_and_digests(self):
+        items = deepcopy(self.real)
+        items["T101"]["media"] = items["T089"]["media"]
+        items["T089"]["media"] = None
+        with self.assertRaisesRegex(ValueError, "illustrated IDs"):
+            audit.check_batch(items, self.manifest, self.previous)
+        manifest = deepcopy(self.manifest)
+        manifest["media"]["P068.png"] = "changed"
+        with self.assertRaisesRegex(ValueError, "PNG does not match"):
+            audit.check_batch(self.real, manifest, self.previous)
+        manifest["media"]["T101.png"] = manifest["media"].pop("P068.png")
+        with self.assertRaisesRegex(ValueError, "PNG changes"):
+            audit.check_batch(self.real, manifest, self.previous)
+
+    def test_manifest_subtotals_are_recounted_from_the_data(self):
+        for field, key in (("visible", "unselected"), ("scope", "JIANGSU"), ("coverage", "事故")):
+            manifest = deepcopy(self.manifest)
+            manifest[field][key] -= 1
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "unexpected manifest"):
+                audit.check_release(self.real, manifest, self.previous)
+
+    def test_visual_requires_all_132_mistakes_and_60_reasons(self):
+        items = deepcopy(self.real)
+        items["P068"]["q"]["options"][0][1] = "  "
+        with self.assertRaisesRegex(ValueError, "24, 36, 132"):
+            audit.check_batch(items, self.manifest, self.previous)
+        items = deepcopy(self.real)
+        items["A036"]["q"]["reason"] = ""
+        with self.assertRaisesRegex(ValueError, "missing explanation"):
+            audit.check_batch(items, self.manifest, self.previous)
+
+    def test_broken_old_image_is_not_hidden_by_new_set(self):
+        manifest = deepcopy(self.manifest)
+        manifest["media"]["T066.png"] = "tampered"
+        with self.assertRaisesRegex(ValueError, "PNG changes"):
+            audit.check_batch(self.real, manifest, self.previous)
 
     def test_previous_edition_still_checks_the_original_scene_batch(self):
-        audit.check_release(self.scenes, self.previous, self.before_scenes)
+        audit.check_release(self.scenes, self.scene_manifest, self.before_scenes)
         for city in audit.SCOPES:
             self.assertEqual(266, len(audit.check_pool(self.scenes, city, audit.SCENE_EXPECTED)))
-        edited = deepcopy(self.previous)
+        edited = deepcopy(self.scene_manifest)
         edited["diff"]["added"].remove("T065")
         with self.assertRaisesRegex(ValueError, "unexpected additions"):
             audit.check_batch(self.scenes, edited, self.before_scenes)
@@ -75,12 +152,13 @@ class PoolTest(unittest.TestCase):
         items = deepcopy(self.scenes)
         items["T065"]["media"] = None
         with self.assertRaisesRegex(ValueError, "illustrated IDs"):
-            audit.check_batch(items, self.previous, self.before_scenes)
+            audit.check_batch(items, self.scene_manifest, self.before_scenes)
         for replacement in ([["a", None], ["b", "reason"]], [["a", None]] * 4):
             items = deepcopy(self.scenes)
             items["T065"]["q"]["options"] = replacement
-            with self.subTest(size=len(replacement)), self.assertRaisesRegex(ValueError, "10, 14, 52"):
-                audit.check_batch(items, self.previous, self.before_scenes)
+            message = "wrong question type" if len(replacement) == 2 else "10, 14, 52"
+            with self.subTest(size=len(replacement)), self.assertRaisesRegex(ValueError, message):
+                audit.check_batch(items, self.scene_manifest, self.before_scenes)
 
     def test_unchanged_diff_cannot_hide_modified_old_item_or_review(self):
         for field in ("sha256", "identity", "review"):
@@ -94,34 +172,34 @@ class PoolTest(unittest.TestCase):
             audit.check_batch(items, self.manifest, self.previous)
 
     def test_progress_rejects_unapproved_id_and_altered_media_scope_or_revision(self):
-        items = dict(self.real)
+        items = dict(self.progress)
         items["M051"] = items.pop("M050")
         with self.assertRaisesRegex(ValueError, "unexpected additions"):
-            audit.check_batch(items, self.manifest, self.previous)
-        for field, value, error in (("media", self.real["T065"]["media"], "illustrated IDs"),
+            audit.check_batch(items, self.previous, self.scene_manifest)
+        for field, value, error in (("media", self.progress["T065"]["media"], "illustrated IDs"),
                                     ("scope", "JIANGSU", "wrong scope"), ("revision", 2, "revision")):
-            items = deepcopy(self.real)
+            items = deepcopy(self.progress)
             items["P061"][field] = value
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, error):
-                audit.check_batch(items, self.manifest, self.previous)
+                audit.check_batch(items, self.previous, self.scene_manifest)
 
     def test_swapped_categories_and_types_cannot_hide_behind_equal_totals(self):
         for field, other in (("category", "B023"), ("options", "A024")):
-            items = deepcopy(self.real)
+            items = deepcopy(self.progress)
             a, b = items["A023"]["q"], items[other]["q"]
             a[field], b[field] = b[field], a[field]
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, "category|wrong question type"):
-                audit.check_batch(items, self.manifest, self.previous)
+                audit.check_batch(items, self.previous, self.scene_manifest)
 
     def test_text_batch_needs_all_explanations_and_58_mistake_reasons(self):
-        items = deepcopy(self.real)
+        items = deepcopy(self.progress)
         items["P064"]["q"]["options"][0][1] = None
         with self.assertRaisesRegex(ValueError, "10, 16, 58"):
-            audit.check_batch(items, self.manifest, self.previous)
-        items = deepcopy(self.real)
+            audit.check_batch(items, self.previous, self.scene_manifest)
+        items = deepcopy(self.progress)
         items["B027"]["q"]["reason"] = " "
         with self.assertRaisesRegex(ValueError, "missing explanation"):
-            audit.check_batch(items, self.manifest, self.previous)
+            audit.check_batch(items, self.previous, self.scene_manifest)
 
 
 class CapacityTest(unittest.TestCase):
@@ -159,7 +237,7 @@ class CapacityTest(unittest.TestCase):
         # penalties alone force 9 judgments on a short paper and 45 on a long one.
         stock = {"管理": (50, 0), "通行": (8, 80), "处罚": (66, 0),
                  "事故": (0, 32), "基础": (0, 28), "地方": (0, 28)}
-        self.assertEqual({k: sum(v) for k, v in audit.EXPECTED.items()}, {k: sum(v) for k, v in stock.items()})
+        self.assertEqual({k: sum(v) for k, v in audit.PROGRESS_EXPECTED.items()}, {k: sum(v) for k, v in stock.items()})
         self.assertEqual([124, 168], list(map(sum, zip(*stock.values()))))
         for size in (20, 100):
             with self.subTest(size=size), self.assertRaisesRegex(ValueError, "infeasible"):

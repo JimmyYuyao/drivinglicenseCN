@@ -49,13 +49,16 @@ class SelfTestTest {
     @Test fun bothCitiesHaveTheReviewedSupplyByCategoryAndType() {
         for (region in ExamRegion.entries) {
             val items = bank.query(day, region).items
-            assertEquals(292, items.size)
-            assertEquals(listOf(20, 36, 29, 13, 12, 14), categories.map { category ->
-                items.count { it.category == category && it.options.size == 2 }
-            })
-            assertEquals(listOf(30, 52, 37, 19, 16, 14), categories.map { category ->
-                items.count { it.category == category && it.options.size == 4 }
-            })
+            val old = VisualExpansion.previous.query(day, region).items
+            fun counts(rows: List<BankItem>, options: Int) = categories.map { category ->
+                rows.count { it.category == category && it.options.size == options }
+            }
+            assertEquals(292, old.size)
+            assertEquals(listOf(20, 36, 29, 13, 12, 14), counts(old, 2))
+            assertEquals(listOf(30, 52, 37, 19, 16, 14), counts(old, 4))
+            assertEquals(352, items.size)
+            assertEquals(listOf(26, 43, 34, 16, 15, 14), counts(items, 2))
+            assertEquals(listOf(38, 63, 46, 22, 21, 14), counts(items, 4))
             assertEquals(setOf("JS006", "JS022"), items.filter {
                 it.category == "事故" && it.scope != ContentScope.NATIONAL
             }.map { it.id }.toSet())

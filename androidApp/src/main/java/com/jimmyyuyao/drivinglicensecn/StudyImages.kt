@@ -17,7 +17,7 @@ internal class StudyImages(private val context: Context) : IKRImageAdapter {
     @Suppress("OVERRIDE_DEPRECATION")
     override fun fetchDrawable(imageLoadOption: HRImageLoadOption, callback: (Drawable?) -> Unit) {
         val path = imageLoadOption.src.removePrefix("assets://")
-        if (path !in artwork && !figure.matches(path)) return callback(null)
+        if (!bundled.matches(path)) return callback(null)
         decoder.execute {
             val image = try {
                 context.assets.open(path).use { BitmapFactory.decodeStream(it) }
@@ -29,8 +29,7 @@ internal class StudyImages(private val context: Context) : IKRImageAdapter {
     }
 
     private companion object {
-        val artwork = setOf("home/jiangsu.png", "home/jiangsu-night.png")
-        val figure = Regex("bank/[A-Za-z0-9_-]+[.]png")
+        val bundled = Regex("(?:home|bank)/[A-Za-z0-9_-]+[.]png")
         val decoder = Executors.newSingleThreadExecutor()
         val main = Handler(Looper.getMainLooper())
     }

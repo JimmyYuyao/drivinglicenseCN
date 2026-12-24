@@ -25,9 +25,9 @@ export default class EntryAbility extends UIAbility {
     const night = mode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK;
     const content = night ? '#FFFFFF' : '#000000';
     this.mainWindow.setWindowSystemBarProperties({
-      statusBarColor: night ? '#081D48' : '#A9DFFF',
+      statusBarColor: night ? '#10292E' : '#FFFFFF',
       statusBarContentColor: content,
-      navigationBarColor: night ? '#0A1832' : '#FFFFFF',
+      navigationBarColor: night ? '#10292E' : '#FFFFFF',
       navigationBarContentColor: content
     }).catch(() => {
       hilog.warn(0, 'Study', '当前窗口无法更新系统栏颜色。');

@@ -3,7 +3,6 @@ package com.jimmyyuyao.drivinglicensecn
 import com.jimmyyuyao.drivinglicensecn.domain.ExamRegion
 import com.jimmyyuyao.drivinglicensecn.domain.bank.*
 import com.jimmyyuyao.drivinglicensecn.domain.practice.*
-import com.tencent.kuikly.core.directives.vbind
 import com.jimmyyuyao.drivinglicensecn.domain.selftest.*
 import com.tencent.kuikly.core.base.*
 import com.tencent.kuikly.core.base.attr.AccessibilityRole
@@ -11,7 +10,7 @@ import com.tencent.kuikly.core.directives.vif
 import com.tencent.kuikly.core.timer.setTimeout
 import com.tencent.kuikly.core.views.*
 
-private fun duration(seconds: Int) =
+internal fun duration(seconds: Int) =
     (seconds / 60).toString().padStart(2, '0') + ":" + (seconds % 60).toString().padStart(2, '0')
 
 private fun Panel.testButton(
@@ -44,7 +43,7 @@ private fun Panel.testButton(
                 fontSize(16f); fontWeightSemiBold()
                 color(when {
                     !enabled || p.practice.busy -> p.colors.muted
-                    solid -> Color.WHITE
+                    solid -> p.colors.onAccent
                     else -> p.colors.rim
                 })
             }
@@ -61,44 +60,6 @@ private fun Panel.rowOfActions(vararg items: Panel.() -> Unit) {
                 content()
             }
         }
-    }
-}
-
-internal fun Panel.selfTestEntry(p: StudyHomePage) {
-    val draft = p.practice.progress?.ledger?.draft
-    if (!p.practice.ready) {
-        caption(p, if (p.practice.busy) "正在核对自测进度…" else "核验进度后可自测和查看成绩。", 12f)
-        return
-    }
-    if (draft != null) {
-        val paper = draft.paper
-        val label = if (p.state.region != null && p.state.region != paper.region)
-            "切回${paper.region.label}并续考" else "继续${paper.region.label}自测"
-        val count = paper.rows.count { it.option != null }
-        View {
-            attr { marginTop(14f); borderRadius(16f); backgroundColor(p.colors.tile); padding(14f) }
-            View {
-                attr { flexDirectionRow(); justifyContentSpaceBetween(); alignItemsCenter(); marginBottom(10f) }
-                caption(p, "已答 $count / ${paper.mode.count} 题")
-                Text { attr { val clock = "剩余 " + duration(p.remaining); text(clock); accessibility(clock); color(p.colors.rim); fontSize(17f); fontWeightBold() } }
-            }
-            testButton(p, label, TestAction.Resume, primary = true)
-        }
-        return
-    }
-    val token = p.exam.epoch
-    View {
-        attr {
-            marginTop(12f); height(60f); paddingLeft(16f); paddingRight(16f)
-            flexDirectionRow(); alignItemsCenter(); borderRadius(14f)
-            border(Border(1.5f, BorderStyle.SOLID, p.colors.edge))
-            accessibilityRole(AccessibilityRole.BUTTON)
-            accessibility("限时自测，20 题或 100 题")
-        }
-        event { click { p.testAction(token, TestAction.Open) } }
-        Text { attr { text("限时自测"); flex(1f); fontSize(17f); fontWeightBold(); color(p.colors.ink) } }
-        caption(p, "20 题 / 100 题")
-        Text { attr { text("›"); marginLeft(14f); fontSize(26f); color(p.colors.rim) } }
     }
 }
 
@@ -150,7 +111,7 @@ private fun Panel.testHeader(p: StudyHomePage, v: SelfTestSession, width: Float,
 
 internal fun Panel.selfTestScreen(p: StudyHomePage, width: Float, inset: Float) {
     val v = p.exam
-    testHeader(p, v, width, inset)
+    if (v.page != TestPage.HISTORY || p.practice.problem) testHeader(p, v, width, inset)
     if (p.practice.problem) {
         View {
             attr { padding(inset) }
@@ -160,7 +121,7 @@ internal fun Panel.selfTestScreen(p: StudyHomePage, width: Float, inset: Float) 
                 attr { marginTop(16f); height(52f); allCenter(); borderRadius(14f); backgroundColor(p.colors.accent)
                     accessibilityRole(AccessibilityRole.BUTTON); accessibility("重新读取记录") }
                 event { click { if (p.practice.problem) p.flow.load() } }
-                Text { attr { text("重新读取记录"); fontSize(17f); color(Color.WHITE) } }
+                Text { attr { text("重新读取记录"); fontSize(17f); color(p.colors.onAccent) } }
             }
         }
         return
@@ -211,6 +172,7 @@ internal fun Panel.selfTestScreen(p: StudyHomePage, width: Float, inset: Float) 
             }
         }
     }
+    if (v.page == TestPage.HISTORY) bottomNav(p, 2)
     if (v.page == TestPage.QUESTION && !v.zoom) {
         View {
             attr { width(width); alignSelfCenter(); paddingLeft(inset); paddingRight(inset); paddingBottom(12f) }
@@ -284,6 +246,7 @@ private fun Panel.testConfirm(p: StudyHomePage, v: SelfTestSession) {
 }
 
 private fun Panel.testSheet(p: StudyHomePage, v: SelfTestSession, width: Float, inset: Float) {
+    val columns = if (width - 2 * inset < 272f) 4 else 5
     val pending = v.queue.size - v.answers.size
     View {
         attr { width(width); alignSelfCenter(); paddingLeft(inset); paddingRight(inset); paddingBottom(12f) }
@@ -295,12 +258,12 @@ private fun Panel.testSheet(p: StudyHomePage, v: SelfTestSession, width: Float, 
         attr { flex(1f) }
         val scroller = this
         // Wait for the real viewport and keep the offset inside the last scrollable row.
-        if (v.index >= 5) event {
+        if (v.index >= columns) event {
             contentSizeChanged { _, height ->
                 setTimeout(16) {
                     if (p.exam.epoch == v.epoch) {
                         val viewport = scroller.frame.height
-                        val offset = (v.index / 5 * 58f - viewport / 2 + 25f)
+                        val offset = (v.index / columns * 58f - viewport / 2 + 25f)
                             .coerceIn(0f, (height - viewport).coerceAtLeast(0f))
                         scroller.setContentOffset(0f, offset, false)
                     }
@@ -309,7 +272,7 @@ private fun Panel.testSheet(p: StudyHomePage, v: SelfTestSession, width: Float, 
         }
         View {
             attr { width(width); alignSelfCenter(); paddingLeft(inset); paddingRight(inset) }
-            for (row in v.queue.indices.chunked(5)) {
+            for (row in v.queue.indices.chunked(columns)) {
                 View {
                     attr { flexDirectionRow(); marginBottom(8f) }
                     for (i in row) {
@@ -330,7 +293,7 @@ private fun Panel.testSheet(p: StudyHomePage, v: SelfTestSession, width: Float, 
                             Text {
                                 attr {
                                     text("${i + 1}" + if (done) "✓" else "")
-                                    color(if (done) Color.WHITE else p.colors.ink)
+                                    color(if (done) p.colors.onAccent else p.colors.ink)
                                     fontSize(if (i >= 99 && done) 15f else 17f); fontWeightSemiBold()
                                 }
                             }
@@ -496,25 +459,6 @@ private fun Panel.testResult(p: StudyHomePage, v: SelfTestSession) {
     }
     View { attr { height(22f) } }
     testButton(p, if (v.history == null) "返回首页" else "返回成绩列表", TestAction.Back, primary = true)
-}
-
-internal fun Panel.scoreEntry(p: StudyHomePage) {
-    vbind({ p.practice to p.state.snapshot.status }) {
-        val view = p.practice
-        val scores = view.progress?.ledger?.scores
-        if (view.ready && scores != null) {
-            if (p.state.snapshot.status != BankStatus.AVAILABLE && view.progress?.ledger?.draft != null)
-                caption(p, "暂时无法核验自测题目，草稿保留，恢复题库后可重试。", 12f)
-            testButton(p, if (scores.isEmpty()) "自测成绩" else "自测成绩　${scores.size} 场　›", TestAction.History)
-        } else if (p.state.snapshot.status != BankStatus.AVAILABLE) {
-            caption(p, view.notice.ifEmpty { "正在读取成绩…" }, 10f)
-            if (view.problem) View {
-                attr { height(50f); allCenter(); accessibility("重读记录"); accessibilityRole(AccessibilityRole.BUTTON) }
-                event { click { p.flow.load() } }
-                heading(p, "重读记录", 16f)
-            }
-        }
-    }
 }
 
 private fun Panel.scoreList(p: StudyHomePage, v: SelfTestSession) {
