@@ -13,7 +13,10 @@ import java.util.concurrent.TimeUnit
 
 /** Device-only tests, with synthetic data in a fresh cache directory. No external test runner. */
 class PracticeStorageChecks : Instrumentation() {
+    private var withInput = false
+
     override fun onCreate(arguments: Bundle?) {
+        withInput = arguments?.getString("search") == "true"
         super.onCreate(arguments)
         start()
     }
@@ -25,6 +28,7 @@ class PracticeStorageChecks : Instrumentation() {
             check(directory.mkdir())
             try {
                 exercise(directory)
+                if (withInput) checkBankInput()
             } finally {
                 directory.listFiles()?.forEach { it.delete() }
                 directory.delete()
@@ -34,10 +38,11 @@ class PracticeStorageChecks : Instrumentation() {
         val status = if (result.isSuccess) "PASS" else {
             val cause = result.exceptionOrNull()
             val line = cause?.stackTrace?.firstOrNull { it.className.contains("Practice") }?.lineNumber
-            "FAIL ${cause?.javaClass?.simpleName} at line $line"
+            "FAIL ${cause?.javaClass?.simpleName} at line $line" + if (withInput) " ${cause?.message}" else ""
         }
+        val suite = if (withInput) "PracticeStorageChecks + BankInputChecks" else "PracticeStorageChecks"
         finish(if (result.isSuccess) Activity.RESULT_OK else Activity.RESULT_CANCELED, Bundle().apply {
-            putString(REPORT_KEY_STREAMRESULT, "PracticeStorageChecks $status ($elapsed ms)\n")
+            putString(REPORT_KEY_STREAMRESULT, "$suite $status ($elapsed ms)\n")
         })
     }
 

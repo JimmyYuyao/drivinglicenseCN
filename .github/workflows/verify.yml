@@ -37,6 +37,7 @@ jobs:
           python3 scripts/check_entries.py
           python3 scripts/question_bank.py check --base "$BASE_COMMIT"
           python3 scripts/recall.py check
+          python3 scripts/comparisons.py check
           python3 scripts/self_test_bank.py
       - uses: actions/setup-java@v6
         with:
@@ -56,6 +57,7 @@ jobs:
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.JournalTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.PracticeFlowTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.ReviewTest.xml
+          test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.ComparisonTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.SelfTestTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.JournalFixtureTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.LedgerCodecTest.xml

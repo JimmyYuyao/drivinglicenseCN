@@ -94,7 +94,11 @@ private fun Panel.action(
             backgroundColor(if (primary && active) p.colors.accent else p.colors.tile)
             allCenter()
             accessibilityRole(AccessibilityRole.BUTTON)
-            accessibility(title + if (active) "" else "，暂不可用")
+            accessibility(when {
+                primary && p.practice.busy -> "正在核对进度，暂不可用"
+                !active -> "$title，暂不可用"
+                else -> title
+            })
         }
         event {
             click {
@@ -245,7 +249,13 @@ internal fun Panel.practiceScreen(p: StudyHomePage, w: Float, inset: Float) {
         View {
             attr { width(w); alignSelfCenter(); paddingLeft(inset); paddingRight(inset); paddingBottom(12f) }
             if (view.feedback == null) {
-                action(p, "提交答案", enabled = { p.practice.canSubmit }) { submit(view.epoch) }
+                vbind({ p.practice.choice }) {
+                    val selected = p.practice.choice?.uppercase()
+                    val title = if (selected == null) "提交答案" else "提交答案  ·  已选 $selected"
+                    action(p, title, enabled = { p.practice.canSubmit && p.practice.choice?.uppercase() == selected }) {
+                        submit(view.epoch)
+                    }
+                }
             } else {
                 action(p, if (round.answers.size == round.queue.size) "查看结果" else "下一题") { advance(view.epoch) }
             }
@@ -398,7 +408,7 @@ private fun Panel.question(p: StudyHomePage, v: PracticeView, w: Float) {
             vif({ !p.practice.loaded }) { caption(p, "正在加载题图…", 10f) }
         }
         vif({ item.media == null || p.practice.loaded }) {
-            View { attr { height(8f) } }
+            View { attr { height(6f) } }
             for (option in item.options) {
                 answerChoice(p, option, { p.practice.choice == option.id }) {
                     p.practiceAction { select(v.epoch, option.id) }
@@ -489,10 +499,9 @@ internal fun Panel.answerChoice(
 private fun Panel.feedback(p: StudyHomePage, v: PracticeView, item: BankItem, answer: Attempt) {
     val selected = item.options.firstOrNull { it.id == answer.option } ?: return
     val letter = selected.id.uppercase()
-    heading(p, item.topic, 20f)
-    caption(p, "${item.scope.label} · ${item.id}", 4f)
+    caption(p, "${item.id}  ·  ${item.scope.label}  ·  ${item.kind}")
     if (!answer.correct) {
-        answerNote(p, "答错了　你选了 $letter", selected.text, selected.mistake.orEmpty(), wrong = true)
+        answerNote(p, "你选了 $letter　答错了", selected.text, selected.mistake.orEmpty(), wrong = true)
     }
     val label = (if (answer.correct) "答对了　" else "正确答案　") + item.correct.uppercase()
     answerNote(p, label, item.answer.text, item.reason)
@@ -507,19 +516,20 @@ private fun Panel.feedback(p: StudyHomePage, v: PracticeView, item: BankItem, an
     }
     View { attr { height(20f) } }
     divider(p)
-    heading(p, "回看题目", 18f, 18f)
+    heading(p, item.topic, 19f, 18f)
+    caption(p, "回看题目", 5f)
     if (item.media != null) picture(p, v, item, p.pageData.pageViewWidth.coerceIn(280f, 540f).let {
         it - if (it < 360f) 26f else 36f
     })
     paragraph(p, item.stem)
+    item.options.forEach { option -> paragraph(p, option.text, option.id.uppercase()) }
     val others = item.options.filter { it.id != item.correct && it.id != answer.option }
     if (others.isNotEmpty()) {
         vbind({ p.practice.details }) {
             val open = p.practice.details
             action(p, if (open) "收起其他错因" else "查看其他错因", false) { details(v.epoch) }
             if (open) others.forEach { opt ->
-                paragraph(p, opt.text, opt.id.uppercase())
-                paragraph(p, opt.mistake.orEmpty())
+                paragraph(p, opt.mistake.orEmpty(), opt.id.uppercase())
             }
         }
     }

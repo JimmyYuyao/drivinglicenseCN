@@ -17,6 +17,7 @@ data class StudyState(
     val selected: BankRef? = null,
     val expanded: Boolean = false,
     val enlarged: Boolean = false,
+    val search: BankSearch? = null,
 ) {
     val title = "科目一"
     val license = "C1/C2 初次申领"
@@ -35,10 +36,12 @@ data class StudyState(
     val categories = if (group == ContentScope.NATIONAL)
         listOf("管理", "通行", "处罚", "事故", "基础").filter { name -> scoped.any { it.category == name } }
     else emptyList()
-    val groupItems = if (category == null) scoped else scoped.filter { it.category == category }
+    val searching get() = search != null
+    val bankLanding get() = directory && !choosingCity && group == null && selected == null
+    val groupItems = search?.items ?: if (category == null) scoped else scoped.filter { it.category == category }
     val pages = (groupItems.size + PAGE_SIZE - 1) / PAGE_SIZE
     val visibleItems = groupItems.drop(page * PAGE_SIZE).take(PAGE_SIZE)
-    val detail = selected?.let(snapshot::find)?.takeIf { it.scope == group }
+    val detail = selected?.let(snapshot::find)?.takeIf { if (searching) it in groupItems else it.scope == group }
     val canGoBack get() = group != null || directory || choosingCity
     val cover = if (night) "assets://home/jiangsu-night.png" else "assets://home/jiangsu.png"
 
@@ -53,21 +56,30 @@ data class StudyState(
 
     fun dashboard(directory: Boolean) = home().copy(directory = directory, choosingCity = false)
 
-    fun chooseCity() = if (group == null) copy(choosingCity = true) else this
+    fun chooseCity() = if (group == null && selected == null) copy(choosingCity = true) else this
 
     fun withAppearance(night: Boolean): StudyState = if (this.night == night) this else copy(night = night)
 
     fun openGroup(scope: ContentScope): StudyState =
-        if (scope in snapshot.groups) home().copy(group = scope) else this
+        if (!searching && scope in snapshot.groups) home().copy(group = scope) else this
+
+    fun findQuestions(input: String): StudyState {
+        if (!directory || choosingCity || group != null || selected != null || input == search?.input) return this
+        val result = BankSearch.query(snapshot, input)
+        return if (result == null) clearSearch() else copy(search = result, page = 0)
+    }
+
+    fun clearSearch() = if (searching) home() else this
 
     fun goTo(index: Int): StudyState =
         if (index in 0 until pages && detail == null) copy(page = index) else this
 
     fun filter(name: String?): StudyState =
-        if (detail == null && (name == null || name in categories)) copy(page = 0, category = name) else this
+        if (!searching && detail == null && (name == null || name in categories)) copy(page = 0, category = name) else this
 
     fun open(ref: BankRef): StudyState =
-        if (visibleItems.any { it.ref(snapshot.version) == ref }) copy(selected = ref, expanded = false, enlarged = false)
+        if (!choosingCity && selected == null && visibleItems.any { it.ref(snapshot.version) == ref })
+            copy(selected = ref, expanded = false, enlarged = false)
         else this
 
     fun toggleAnswer(): StudyState =
@@ -80,7 +92,7 @@ data class StudyState(
         choosingCity -> copy(choosingCity = false)
         enlarged -> copy(enlarged = false)
         selected != null -> closeDetail()
-        group != null -> home()
+        group != null || searching -> home()
         else -> dashboard(false)
     }
 
@@ -90,9 +102,15 @@ data class StudyState(
         if (snapshot.items.any { it.media == media }) copy(missing = missing + media).normalize() else this
 
     private fun closeDetail() = copy(selected = null, expanded = false, enlarged = false)
-    private fun home() = closeDetail().copy(group = null, category = null, page = 0)
+    private fun home() = closeDetail().copy(group = null, category = null, page = 0, search = null)
 
     private fun normalize(): StudyState {
+        if (search != null) {
+            val updated = copy(search = BankSearch.query(snapshot, search.input))
+            val item = updated.detail
+            return if (item == null) updated.closeDetail().copy(page = page.coerceAtMost((updated.pages - 1).coerceAtLeast(0)))
+            else updated.copy(page = updated.groupItems.indexOf(item) / PAGE_SIZE)
+        }
         if (group == null) return this
         if (scoped.isEmpty()) return home()
         if (groupItems.isEmpty()) return closeDetail().filter(null)

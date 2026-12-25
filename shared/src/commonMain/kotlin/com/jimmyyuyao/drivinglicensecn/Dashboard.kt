@@ -26,11 +26,11 @@ private fun Panel.icon(name: String, side: Float) {
 private fun Panel.cityHeader(p: StudyHomePage, width: Float) {
     val s = p.state
     View {
-        attr { height(64f); flexDirectionRow(); alignItemsCenter() }
+        attr { minHeight(58f); flexDirectionRow(); alignItemsCenter() }
         heading(p, if (s.directory) "题库" else s.title, if (width < 360f) 22f else 25f)
         Text {
             attr {
-                flex(1f); marginLeft(8f); text(s.license); accessibility(s.license)
+                flex(1f); marginLeft(8f); text(if (s.directory) "" else "C1/C2 初领"); accessibility(if (s.directory) "" else s.license)
                 fontSize(if (width < 360f) 12f else 13f); color(p.colors.muted)
             }
         }
@@ -103,12 +103,11 @@ private fun Panel.task(p: StudyHomePage, w: Float, mode: HomeTask) {
     val paper = view.progress?.ledger?.draft?.paper
     val r = view.round
     val token = p.exam.epoch
-    val short = w < 325f
     val test = mode == HomeTask.RESUME_TEST && paper != null
     val continuing = mode == HomeTask.RESUME_PRACTICE && r != null
     val title = when {
-        test -> "${paper!!.region.label}自测 · 已答 ${paper.rows.count { it.option != null }}/${paper.mode.count}"
-        continuing -> "${r!!.city} · ${r.mode.title}"
+        test -> paper!!.region.label + if (paper.mode == TestMode.LONG) " · 长卷" else " · 短测"
+        continuing -> r!!.mode.title
         mode == HomeTask.START -> "日常练习"
         mode == HomeTask.UNAVAILABLE -> "题库状态"
         else -> "本机学习记录"
@@ -120,72 +119,61 @@ private fun Panel.task(p: StudyHomePage, w: Float, mode: HomeTask) {
         mode == HomeTask.START -> "开始练习"
         else -> ""
     }
+    val inset = if (p.pageData.pageViewWidth < 360f) 13f else 18f
+    val bleed = w + inset * 2
+    val compact = test && r != null
+    Image {
+        attr {
+            marginLeft(-inset); width(bleed); height(bleed * if (compact) 0.36f else 0.526f)
+            backgroundColor(p.colors.lake); src(p.state.cover); resizeCover()
+        }
+    }
     View {
         attr {
-            height((w / 1.9f).coerceAtLeast(150f)); borderRadius(20f)
-            backgroundColor(p.colors.lake); justifyContentCenter()
-        }
-        Image {
-            attr { absolutePositionAllZero(); borderRadius(20f); src(p.state.cover); resizeContain() }
+            marginTop(-10f); marginLeft(-inset); width(bleed); paddingLeft(inset); paddingRight(inset)
+            paddingTop(15f); borderRadius(18f); backgroundColor(p.colors.paper)
         }
         View {
-            attr { marginLeft(if (short) 12f else 17f); alignItemsFlexStart() }
-            label(p, title, if (short) 12f else 14f)
-            if (button.isNotEmpty()) {
-                View {
-                    attr { flexDirectionRow(); alignItemsCenter(); marginTop(4f); marginBottom(9f) }
-                    Text {
-                        attr {
-                            val number = when {
-                                test -> duration(p.remaining)
-                                continuing -> r!!.answers.size.toString().padStart(2, '0')
-                                else -> minOf(Practice.LIMIT, s.snapshot.items.size).toString()
-                            }
-                            text(number); fontSize(if (short) 29f else 34f); fontWeightExtraBold()
-                            accessibility(if (test) "剩余 $number" else number)
-                            color(p.colors.ink); marginRight(5f)
-                        }
-                    }
-                    label(p, when {
-                        test -> "剩余"
-                        continuing -> "/ ${r!!.queue.size} 已答"
-                        else -> "题一轮"
-                    }, if (short) 13f else 15f)
-                }
-                View {
-                    attr {
-                        height(48f); borderRadius(24f); allCenter(); backgroundColor(p.colors.accent)
-                        paddingLeft(if (short) 11f else 15f); paddingRight(if (short) 11f else 15f)
-                        accessibilityRole(AccessibilityRole.BUTTON); accessibility(button)
-                    }
-                    event {
-                        click {
-                            if (p.practice.epoch == view.epoch && p.state.homeTask(p.practice, p.remaining) == mode) {
-                                if (test) p.testAction(token, TestAction.Resume)
-                                else p.practiceAction { if (continuing) resume() else setup() }
-                            }
-                        }
-                    }
-                    Text {
-                        attr {
-                            text("$button  →"); color(p.colors.onAccent); fontWeightBold()
-                            fontSize(if (short || button.length >= 7) 13f else 16f)
-                        }
-                    }
-                }
-            } else {
+            attr { flexDirectionRow(); alignItemsCenter(); justifyContentSpaceBetween() }
+            heading(p, title, if (w < 310f) 17f else 18f)
+            if (test) {
                 Text {
                     attr {
-                        width(w * 0.43f); marginTop(10f); fontSize(17f); color(p.colors.ink); fontWeightBold()
-                        text(when {
-                            mode == HomeTask.UNAVAILABLE -> s.bankStatus
-                            view.problem -> "进度待核对"
-                            view.busy -> "正在核对…"
-                            else -> "等待确认"
-                        })
+                        val time = "剩余 " + duration(p.remaining)
+                        text(time); accessibility(time); fontSize(18f); fontWeightBold(); color(p.colors.rim)
                     }
                 }
+            } else if (continuing) {
+                caption(p, "已答 ${r!!.answers.size} / ${r.queue.size} 题")
+            } else if (mode == HomeTask.START) {
+                caption(p, "每轮最多 ${minOf(Practice.LIMIT, s.snapshot.items.size)} 题")
             }
+        }
+        if (test) caption(p, "已答 ${paper!!.rows.count { it.option != null }} / ${paper.mode.count} 题", 3f)
+        if (continuing) caption(p, r!!.filter.description + if (r.feedback) " · 待看反馈" else "", 3f)
+        if (button.isNotEmpty()) {
+            View {
+                attr {
+                    minHeight(52f); marginTop(10f); borderRadius(15f); allCenter()
+                    backgroundColor(p.colors.accent); accessibilityRole(AccessibilityRole.BUTTON); accessibility(button)
+                }
+                event {
+                    click {
+                        if (p.practice.epoch == view.epoch && p.state.homeTask(p.practice, p.remaining) == mode) {
+                            if (test) p.testAction(token, TestAction.Resume)
+                            else p.practiceAction { if (continuing) resume() else setup() }
+                        }
+                    }
+                }
+                Text { attr { text("$button  →"); color(p.colors.onAccent); fontWeightBold(); fontSize(17f) } }
+            }
+        } else {
+            caption(p, when {
+                mode == HomeTask.UNAVAILABLE -> s.bankStatus
+                view.problem -> "进度待核对"
+                view.busy -> "正在核对…"
+                else -> "等待确认"
+            }, 8f)
         }
     }
 }
@@ -193,12 +181,12 @@ private fun Panel.task(p: StudyHomePage, w: Float, mode: HomeTask) {
 private fun Panel.shortcut(p: StudyHomePage, title: String, asset: String, enabled: Boolean, clickAction: () -> Unit) {
     View {
         attr {
-            flex(1f); allCenter(); height(82f); opacity(if (enabled) 1f else 0.48f)
+            flex(1f); allCenter(); minHeight(78f); opacity(if (enabled) 1f else 0.48f)
             accessibilityRole(AccessibilityRole.BUTTON)
             accessibility(title + if (enabled) "" else "，暂不可用")
         }
         event { click { if (enabled) clickAction() } }
-        icon(asset, 46f)
+        icon(asset, 39f)
         Text {
             attr {
                 text(title); marginTop(6f); fontSize(if (p.pageData.pageViewWidth < 360f) 13f else 14f)
@@ -259,6 +247,48 @@ private fun Panel.sectionTitle(p: StudyHomePage, title: String, see: String, per
     }
 }
 
+internal fun Panel.comparisonEntry(p: StudyHomePage, width: Float, preview: Boolean) {
+    val groups = p.comparisonCatalog.groups
+    val token = p.compare.epoch
+    val label = if (groups.isEmpty()) "查看目录" else "全部 ${groups.size} 组"
+    sectionTitle(p, "易混对照", label) { p.compareAction(token) { open() } }
+    if (!preview) return
+    val pair = groups.firstOrNull { it.firstId == "T039" } ?: return
+    val items = p.state.snapshot.items
+    val first = items.firstOrNull { it.id == pair.firstId }?.media ?: return
+    val second = items.firstOrNull { it.id == pair.secondId }?.media ?: return
+    View {
+        attr {
+            accessibilityRole(AccessibilityRole.BUTTON)
+            accessibility("对照${pair.title}，${pair.firstId} 和 ${pair.secondId}")
+        }
+        event { click { p.compareAction(token) { open(it, pair) } } }
+        vbind({ p.hiddenPreview != pair.id }) {
+            if (p.hiddenPreview != pair.id) View {
+                attr { flexDirectionRow(); borderRadius(14f); backgroundColor(p.colors.tile) }
+                for (url in listOf(first, second)) {
+                    Image {
+                        attr { size(width / 2f, width * 9f / 32f); src(url); resizeContain() }
+                        // Only the preview failed. The original question may still be usable.
+                        event {
+                            loadFailure {
+                                if (!p.compare.active && p.compare.epoch == token && !p.state.directory)
+                                    p.hiddenPreview = pair.id
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        View {
+            attr { minHeight(48f); flexDirectionRow(); alignItemsCenter(); justifyContentSpaceBetween() }
+            label(p, pair.title, 16f)
+            caption(p, "两道图题  ›")
+        }
+    }
+    divider(p)
+}
+
 private fun Panel.learning(p: StudyHomePage, w: Float) {
     val v = p.practice
     val bank = p.state.snapshot
@@ -274,46 +304,40 @@ private fun Panel.learning(p: StudyHomePage, w: Float) {
     else if (v.notice.isNotBlank()) caption(p, v.notice, 10f)
     if (mode == HomeTask.UNAVAILABLE) {
         if (v.progress?.ledger?.draft != null) caption(p, "暂时无法核验自测题目，草稿保留，恢复题库后可重试。", 10f)
-        bankDirectory(p)
         return
     }
     if (progress != null) {
         val covered = bank.items.count { progress.matches(it) != null }
         val round = progress.round
-        if (round != null) View {
+        if (round != null && mode == HomeTask.RESUME_TEST) View {
             attr { flexDirectionRow(); alignItemsCenter(); marginTop(5f) }
             View {
                 attr { flex(1f) }
-                if (mode == HomeTask.RESUME_TEST) {
-                    label(p, "${round.city} · ${round.mode.title}　${round.answers.size}/${round.queue.size}", 14f)
-                }
-                caption(p, round.filter.description + if (round.feedback) " · 待看反馈" else "")
+                heading(p, "${round.city}练习 · ${round.answers.size}/${round.queue.size}", 15f)
+                caption(p, round.mode.title + if (round.feedback) " · 待看反馈" else "")
             }
-            if (mode == HomeTask.RESUME_TEST) {
-                val cta = if (round.region != null && p.state.region != null && round.region != p.state.region)
-                    "切回${round.city}并继续" else round.continueLabel
-                View {
-                    attr { minHeight(48f); marginLeft(10f); allCenter(); accessibilityRole(AccessibilityRole.BUTTON); accessibility(cta) }
-                    event { click { if (v.epoch == p.practice.epoch) p.practiceAction { resume() } } }
-                    label(p, if (round.region == null) "继续练习" else cta, 14f, true)
-                }
+            val cta = if (round.region != null && p.state.region != null && round.region != p.state.region)
+                "切回${round.city}并继续" else round.continueLabel
+            View {
+                attr { minHeight(48f); marginLeft(6f); allCenter(); accessibilityRole(AccessibilityRole.BUTTON); accessibility(cta) }
+                event { click { if (v.epoch == p.practice.epoch) p.practiceAction { resume() } } }
+                label(p, if (round.region == null) "继续练习" else cta, 14f, true)
             }
         }
         View {
             attr { flexDirectionRow(); alignItemsCenter(); justifyContentSpaceBetween(); marginTop(14f) }
-            label(p, "已练 $covered / ${bank.items.size} 题", 15f)
-            label(p, "待重练 ${errors.size} 题", 15f)
+            label(p, "已练 $covered / ${bank.items.size} 题", 14f)
+            Text {
+                attr {
+                    val pending = "待重练 ${errors.size} 题"
+                    text(pending); accessibility(pending); fontSize(14f); fontWeightSemiBold()
+                    color(if (errors.isEmpty()) p.colors.muted else p.colors.error)
+                }
+            }
         }
         progressLine(p, bank.items.size, covered, w)
     } else caption(p, p.state.bankStatus, 12f)
     if (p.state.region == null) caption(p, "当前仅全国题，选择南京或昆山后加入地方题。", 10f)
-    Text {
-        attr {
-            val value = "非官方学习题 · ${bank.version} · 核查 ${bank.asOf}"
-            text(value); accessibility(value)
-            fontSize(if (w < 325f) 12f else 13f); marginTop(9f); color(p.colors.muted)
-        }
-    }
     if (bank.missingCount > 0) caption(p, "已移除 ${bank.missingCount} 道缺图题，请更新应用。", 8f)
     View {
         attr { flexDirectionRow(); marginTop(14f) }
@@ -324,6 +348,8 @@ private fun Panel.learning(p: StudyHomePage, w: Float) {
         shortcut(p, "错题本", "book", ready) { p.reviewAction(reviewEpoch) { open(it, true) } }
         shortcut(p, "背诵卡", "recall", true) { p.reviewAction(reviewEpoch) { open(it, false) } }
     }
+    View { attr { height(6f); marginTop(10f); backgroundColor(p.colors.tile) } }
+    comparisonEntry(p, w, true)
     sectionTitle(p, "专项学习", "全部题库") { p.update { dashboard(true) } }
     View {
         attr { flexDirectionRow() }
@@ -336,6 +362,13 @@ private fun Panel.learning(p: StudyHomePage, w: Float) {
             val q = row.item
             val ref = q.ref(bank.version)
             mistakeRow(p, row) { p.reviewAction(reviewEpoch) { open(it, true).inspect(it, ref) } }
+        }
+    }
+    Text {
+        attr {
+            val value = "非官方学习题 · ${bank.version} · 核查 ${bank.asOf}"
+            text(value); accessibility(value)
+            fontSize(if (w < 325f) 12f else 13f); marginTop(9f); color(p.colors.muted)
         }
     }
     caption(p, "本版仅覆盖部分考点，暂缺现场急救题。", 14f)
@@ -362,7 +395,7 @@ internal fun Panel.bottomNav(p: StudyHomePage, active: Int) {
                         if (!selected) {
                             p.homeOffset = 0f
                             if (active == 2) p.testAction(p.exam.epoch, TestAction.Back)
-                            if (!p.exam.active && p.practice.screen == Screen.HOME && !p.review.active) {
+                            if (!p.exam.active && p.practice.screen == Screen.HOME && !p.review.active && !p.compare.active) {
                                 if (i == 2) {
                                     if (p.practice.ready) {
                                         p.update { dashboard(false) }
@@ -399,33 +432,39 @@ internal fun Panel.studyDashboard(p: StudyHomePage, width: Float, inset: Float) 
         cities(p, width, inset)
         return
     }
+    if (p.state.directory) {
+        bankLanding(p, width, inset, header = { cityHeader(p, width) }, extras = {
+            comparisonEntry(p, width - 2 * inset, false)
+        })
+        bottomNav(p, 1)
+        return
+    }
     Scroller {
         attr { flex(1f) }
         val dashboard = this
         val offset = p.homeOffset
-        if (!p.state.directory) event {
-            scroll {
-                if (!p.review.active && !p.exam.active && p.practice.screen == Screen.HOME && !p.state.directory)
-                    p.homeOffset = it.offsetY.coerceAtLeast(0f)
-            }
+        val token = ++p.homeGeneration
+        fun current() = token == p.homeGeneration && !p.review.active && !p.exam.active &&
+            !p.compare.active && p.practice.screen == Screen.HOME && !p.state.directory && !p.state.choosingCity
+        var restored = offset == 0f
+        event {
+            scroll { if (current() && restored) p.homeOffset = it.offsetY.coerceAtLeast(0f) }
             if (offset > 0f) contentSizeChanged { _, height ->
                 setTimeout(16) {
-                    if (!p.review.active && !p.exam.active && p.practice.screen == Screen.HOME && !p.state.directory)
-                        dashboard.setContentOffset(0f, minOf(offset, (height - dashboard.frame.height).coerceAtLeast(0f)), false)
+                    if (current() && !restored && height > dashboard.frame.height) {
+                        restored = true
+                        dashboard.setContentOffset(0f, minOf(offset, height - dashboard.frame.height), false)
+                    }
                 }
             }
         }
         View {
             attr { width(width); alignSelfCenter(); paddingLeft(inset); paddingRight(inset); paddingBottom(24f) }
             vbind({ p.state.region?.label.orEmpty() }) { cityHeader(p, width) }
-            if (p.state.directory) {
-                bankDirectory(p)
-            } else {
-                vbind({ listOf(p.practice, p.state.snapshot, p.state.region, p.remaining > 0) }) {
-                    learning(p, width - 2 * inset)
-                }
+            vbind({ listOf(p.practice, p.state.snapshot, p.state.region, p.remaining > 0) }) {
+                learning(p, width - 2 * inset)
             }
         }
     }
-    bottomNav(p, if (p.state.directory) 1 else 0)
+    bottomNav(p, 0)
 }

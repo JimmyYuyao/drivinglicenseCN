@@ -85,9 +85,20 @@ internal class StudyHomePage : Pager() {
         }
     }
 
+    internal var compare by observable(ComparisonSession())
+        private set
+    internal val comparisonOffsets = ComparisonOffsets()
+    internal val comparisonCatalog get() = ComparisonCatalog(state.snapshot, state.region)
+    internal var hiddenPreview by observable("")
+    internal var homeGeneration = 0L
     internal var homeOffset = 0f
     internal var scoreOffset = 0f
     internal val bankOffsets = BankOffsets()
+    internal var bankKeyboardHeight by observable(0f)
+    internal var bankInputGeneration by observable(0L)
+    internal val bankEditor = BankEditor(this)
+    internal val onBankLanding get() = state.bankLanding && !compare.active && !review.active &&
+        !exam.active && practice.screen == Screen.HOME
     internal var bankImageEpoch = 0L
     internal var loaded by observable(0L)
     private var timer: String? = null
@@ -112,7 +123,8 @@ internal class StudyHomePage : Pager() {
         super.createExternalModules().orEmpty() + (PracticeModule.NAME to PracticeModule())
 
     private fun syncBack() {
-        val active = state.canGoBack || exam.active || review.active || practice.screen != Screen.HOME
+        if (!onBankLanding) bankEditor.release()
+        val active = state.canGoBack || compare.active || exam.active || review.active || practice.screen != Screen.HOME
         if (active == listening) return
         listening = active
         if (active) getBackPressHandler().addCallback(backCallback)
@@ -146,21 +158,33 @@ internal class StudyHomePage : Pager() {
         syncBack()
     }
 
+    internal fun compareAction(token: Long, change: ComparisonSession.(ComparisonCatalog) -> ComparisonSession) {
+        if (compare.epoch != token || exam.active || review.active || practice.screen != Screen.HOME ||
+            state.group != null || state.searching || state.choosingCity) return
+        update { this }
+        if (token != compare.epoch || exam.active || practice.screen != Screen.HOME) return
+        val source = comparisonCatalog
+        val next = compare.change(source).normalize(source)
+        if (onBankLanding && next.active) bankEditor.release()
+        compare = next
+        syncBack()
+    }
+
     internal fun practiceAction(action: PracticeFlow.() -> Unit) {
-        if (exam.active || retry != null) return
+        if (compare.active || exam.active || retry != null) return
         update { this }
         flow.action()
     }
     internal fun reviewAction(token: Long, change: ReviewSession.(ReviewCatalog) -> ReviewSession) {
         update { this }
-        if (exam.active || review.epoch != token || practice.screen != Screen.HOME || state.group != null) return
+        if (compare.active || exam.active || review.epoch != token || practice.screen != Screen.HOME || state.group != null) return
         val source = catalog
         review = review.change(source).normalize(source)
         syncBack()
     }
 
     internal fun testAction(token: Long, action: TestAction) {
-        if (retry != null || !::tests.isInitialized || token != exam.epoch) return
+        if (compare.active || retry != null || !::tests.isInitialized || token != exam.epoch) return
         if (!exam.active && (practice.screen != Screen.HOME || review.active || state.group != null)) return
         if (practice.problem && action == TestAction.Back) return tests.leaveAfterFailure()
         state = state.refresh(ChinaDate.today(DateTime.currentTimestamp()))
@@ -183,8 +207,8 @@ internal class StudyHomePage : Pager() {
         clockTimer = setTimeout(delay.toInt()) {
             clockTimer = null
             if (visible) {
-                state = state.refresh(ChinaDate.today(DateTime.currentTimestamp()))
-                flow.refresh()
+                val refreshed = state.refresh(ChinaDate.today(DateTime.currentTimestamp()))
+                if (refreshed !== state) update { this } else flow.refresh()
                 scheduleClock()
             }
         }
@@ -201,7 +225,10 @@ internal class StudyHomePage : Pager() {
                 retry != null -> retry?.let { closeRetry(it) }
                 exam.active -> testAction(exam.epoch, TestAction.Back)
                 practice.screen != Screen.HOME -> flow.back()
+                compare.active -> compareAction(compare.epoch) { back() }
                 review.active -> reviewAction(review.epoch) { back() }
+                onBankLanding && bankKeyboardHeight > 0f -> bankEditor.dismiss()
+                onBankLanding && state.searching -> bankEditor.replace("")
                 else -> update { back() }
             }
         }
@@ -240,10 +267,12 @@ internal class StudyHomePage : Pager() {
     internal fun update(action: StudyState.() -> StudyState) {
         val now = DateTime.currentTimestamp()
         val next = state.refresh(ChinaDate.today(now)).action()
+        if (state.bankLanding && !next.bankLanding) bankEditor.release()
         if (bankOffsets.navigate(state, next)) bankImageEpoch++
         state = next
         if (::tests.isInitialized && exam.active && !exam.running) tests.act(exam.epoch, TestAction.Tick)
         scheduleClock()
+        if (compare.active) compare = compare.normalize(comparisonCatalog)
         if (review.active && practice.screen == Screen.HOME) review = review.normalize(catalog)
         syncBack()
         if (::flow.isInitialized) flow.refresh()
@@ -281,6 +310,8 @@ internal class StudyHomePage : Pager() {
 
     override fun pageWillDestroy() {
         visible = false
+        bankEditor.release()
+        homeGeneration++
         bankImageEpoch++
         stopClock()
         stopRefresh()
@@ -309,9 +340,15 @@ internal class StudyHomePage : Pager() {
                     listOf(page.pageData.pageViewWidth, page.exam.epoch, page.exam.notice, current.snapshot, current.region, view.problem,
                         if (page.exam.page == TestPage.REVIEW) view.ready else null,
                         if (page.exam.page == TestPage.HISTORY) view.progress?.ledger?.scores else null)
+                } else if (view.screen == Screen.HOME && page.compare.active) {
+                    listOf(page.pageData.pageViewWidth, current.snapshot, current.region, page.compare.epoch, current.night)
                 } else if (view.screen == Screen.HOME && page.review.active) {
                     listOf(page.pageData.pageViewWidth, page.review.epoch, page.review.sheet, current.snapshot,
                         if (page.review.fromBook) view.ready to view.progress?.ledger?.records else null)
+                } else if (view.screen == Screen.HOME && current.bankLanding) {
+                    // Only the result pane changes while typing. Never remount a native editor on a clock tick,
+                    // a page change, a storage acknowledgement or a new input composition.
+                    listOf("bank", page.pageData.pageViewWidth, current.region)
                 } else {
                     listOf(page.pageData.pageViewWidth, current.directory, current.choosingCity, current.group, current.category, current.page, current.selected,
                         current.enlarged, view.screen, view.epoch, view.ref, view.problem, view.notice,
@@ -334,8 +371,9 @@ internal class StudyHomePage : Pager() {
                 if (preview != null) retryPreview(page, preview, width, inset)
                 else if (page.exam.active) selfTestScreen(page, width, inset)
                 else if (page.practice.screen != Screen.HOME) practiceScreen(page, width, inset)
+                else if (page.compare.active) comparisonScreen(page, width, inset)
                 else if (page.review.active) reviewScreen(page, width, inset)
-                else if (page.state.group == null) studyDashboard(page, width, inset)
+                else if (page.state.group == null && page.state.selected == null) studyDashboard(page, width, inset)
                 else bankScreen(page, width, inset)
             }
         }

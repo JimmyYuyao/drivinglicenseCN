@@ -17,10 +17,14 @@ private typealias Container = ViewContainer<*, *>
 internal class BankOffsets {
     var listY = 0f
     var detailY = 0f
+    var landingY = 0f
+    var landingGeneration = 0L
 
     fun navigate(old: StudyState, next: StudyState): Boolean {
+        if (old.directory != next.directory || old.region != next.region ||
+            old.search?.input != next.search?.input || (old.searching && old.page != next.page)) landingY = 0f
         val newList = old.region != next.region || old.group != next.group ||
-            old.category != next.category || old.page != next.page
+            old.category != next.category || old.page != next.page || old.search?.input != next.search?.input
         if (newList) listY = 0f
         if (newList || old.selected != next.selected) detailY = 0f
         return newList || old.selected != next.selected || old.enlarged != next.enlarged
@@ -52,7 +56,7 @@ private fun Container.message(page: StudyHomePage) {
     if (missing > 0) caption(page, "有 $missing 道题的图片无法显示，已暂时移除。请更新应用。", 10f)
 }
 
-internal fun Container.bankDirectory(page: StudyHomePage) {
+internal fun Container.bankDirectory(page: StudyHomePage, current: () -> Boolean = { page.onBankLanding && !page.state.searching }) {
     vbind({ page.state.snapshot to page.state.region }) {
         val state = page.state
         val snapshot = state.snapshot
@@ -60,7 +64,7 @@ internal fun Container.bankDirectory(page: StudyHomePage) {
             attr { marginTop(16f); marginBottom(14f) }
             Text {
                 attr {
-                    val label = if (snapshot.status == BankStatus.AVAILABLE) "查阅题库" else state.bankStatus
+                    val label = if (snapshot.status == BankStatus.AVAILABLE) "按范围浏览" else state.bankStatus
                     text(label)
                     accessibility(label)
                     fontSize(20f)
@@ -77,13 +81,13 @@ internal fun Container.bankDirectory(page: StudyHomePage) {
                     divider(page)
                     View {
                         attr {
-                            height(56f)
+                            minHeight(56f)
                             flexDirectionRow()
                             alignItemsCenter()
                             accessibilityRole(AccessibilityRole.BUTTON)
                             accessibility("查看${scope.displayName}学习题，共 $count 题")
                         }
-                        event { click { page.update { openGroup(scope) } } }
+                        event { click { if (current()) page.update { openGroup(scope) } } }
                         View {
                             attr {
                                 size(11f, 11f)
@@ -122,12 +126,13 @@ internal fun Container.bankDirectory(page: StudyHomePage) {
 
 internal fun Container.bankScreen(page: StudyHomePage, width: Float, inset: Float) {
     val state = page.state
-    val scope = state.group ?: return
     val item = state.detail
+    val scope = state.group ?: item?.scope ?: return
     // Even a render of the same page (for example, a resize) owns a fresh set of callbacks.
     val epoch = ++page.bankImageEpoch
     val back = when {
         state.enlarged -> "返回题目"
+        state.searching -> "返回搜索"
         item != null -> "返回目录"
         state.directory -> "返回题库"
         else -> "返回首页"
@@ -152,7 +157,7 @@ internal fun Container.bankScreen(page: StudyHomePage, width: Float, inset: Floa
                     accessibilityRole(AccessibilityRole.BUTTON)
                     accessibility(back)
                 }
-                event { click { page.update { back() } } }
+                event { click { if (epoch == page.bankImageEpoch) page.update { back() } } }
                 Text { attr { text("‹"); fontSize(29f); color(page.colors.ink) } }
                 Text {
                     attr { text(back); fontSize(16f); fontWeightMedium(); marginLeft(8f); color(page.colors.ink) }
@@ -309,7 +314,8 @@ private fun Container.catalog(page: StudyHomePage, scope: ContentScope, contentW
     }
 }
 
-private fun Container.pageButton(page: StudyHomePage, label: String, index: Int) {
+internal fun Container.pageButton(page: StudyHomePage, label: String, index: Int, current: (() -> Boolean)? = null) {
+    val epoch = page.bankImageEpoch
     if (index !in 0 until page.state.pages) {
         View { attr { width(85f) } }
         return
@@ -323,7 +329,7 @@ private fun Container.pageButton(page: StudyHomePage, label: String, index: Int)
             accessibilityRole(AccessibilityRole.BUTTON)
             accessibility(label)
         }
-        event { click { page.update { goTo(index) } } }
+        event { click { if (current?.invoke() ?: (epoch == page.bankImageEpoch)) page.update { goTo(index) } } }
         Text { attr { text(label); fontSize(16f); fontWeightMedium(); color(page.colors.rim) } }
     }
 }
@@ -395,7 +401,7 @@ private fun Container.detail(page: StudyHomePage, item: BankItem, contentWidth: 
                 accessibilityRole(AccessibilityRole.BUTTON)
                 accessibility(if (page.state.expanded) "收起解析" else "查看解析")
             }
-            event { click { page.update { toggleAnswer() } } }
+            event { click { if (epoch == page.bankImageEpoch) page.update { toggleAnswer() } } }
             Text {
                 attr {
                     text(if (page.state.expanded) "收起解析" else "查看解析")

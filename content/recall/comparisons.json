@@ -1,0 +1,125 @@
+{
+  "version": "20261225.1",
+  "groups": [
+    {
+      "id": "parking",
+      "title": "路边停车",
+      "scope": "NATIONAL",
+      "refs": [["T108", 1], ["T132", 1]],
+      "basis": "对照两张路边圆牌的斜杠数量，各自核对题干里的临时接送条件。",
+      "status": "accepted",
+      "date": "2026-12-25",
+      "sha256": "8e4770b4a69ed124016133cce95af3aa6d5fe5020f787f2623295e51ab7ed016"
+    },
+    {
+      "id": "entry",
+      "title": "路口通行",
+      "scope": "NATIONAL",
+      "refs": [["T107", 1], ["T131", 1]],
+      "basis": "对照入口圆牌的底色和中心图案。两题问及的对象组合不同，应逐一核对。",
+      "status": "accepted",
+      "date": "2026-12-25",
+      "sha256": "743a99578abf91cec77ae556057b6d3fa0c89aa5b850973a6909412bb5b6a3c7"
+    },
+    {
+      "id": "lanes",
+      "title": "车道信号灯",
+      "scope": "NATIONAL",
+      "refs": [["T017", 1], ["T113", 1]],
+      "basis": "分别看左侧和右侧车道上方的信号，与所问车道对应。",
+      "status": "accepted",
+      "date": "2026-12-25",
+      "sha256": "728c689cdc991dbab0ac3bd3e7fc80dbcdf37269c5fbbb5c3a8321381af7a39e"
+    },
+    {
+      "id": "obstacle",
+      "title": "路面有障碍",
+      "scope": "NATIONAL",
+      "refs": [["T039", 1], ["T077", 1]],
+      "basis": "两车都在障碍区外与一车已驶入窄段时，对照橙车和蓝车的位置。",
+      "status": "accepted",
+      "date": "2026-12-25",
+      "sha256": "9426e6be8f0958d2fc878aee639c70a29f12acf4a1f4d1557bc748c9499e4080"
+    },
+    {
+      "id": "slope",
+      "title": "窄坡会车",
+      "scope": "NATIONAL",
+      "refs": [["T040", 1], ["T146", 1]],
+      "basis": "同为坡路会车，比较下坡车已到中途与两车尚未入坡的区别。",
+      "status": "accepted",
+      "date": "2026-12-25",
+      "sha256": "95670f22c628eae10a9544d1802f3a8d482add69dd70836bb5e30dacfd3412c5"
+    },
+    {
+      "id": "warning",
+      "title": "故障警告标志",
+      "scope": "NATIONAL",
+      "refs": [["T084", 1], ["T085", 1]],
+      "basis": "区分普通道路和高速公路。保留故障状态、方向与距离表述的原条件。",
+      "status": "accepted",
+      "date": "2026-12-25",
+      "sha256": "4b316b6395de5ff3fd51ccb4f7dde9539652e780889bf48539bf9cb7619d1981"
+    },
+    {
+      "id": "bus",
+      "title": "校车上下客",
+      "scope": "NATIONAL",
+      "refs": [["T089", 1], ["T090", 1]],
+      "basis": "同为校车停车上下学生，结合车道数和橙车、蓝车所在车道读图。",
+      "status": "accepted",
+      "date": "2026-12-25",
+      "sha256": "40b16edfb52bc370837f333bc05b28e35bb0c40cd775eec5b77154b3a1c0dbcd"
+    },
+    {
+      "id": "speed",
+      "title": "超速与记分",
+      "scope": "NATIONAL",
+      "refs": [["P058", 1], ["P059", 1]],
+      "basis": "比较两组限速与认定车速计算出的比例，再区分普通城市道路和高速公路。",
+      "status": "accepted",
+      "date": "2026-12-25",
+      "sha256": "abaaa6c89db0f986910c07b3c206b8499fd7209f666f321065b80c4c49645967"
+    },
+    {
+      "id": "dashboard",
+      "title": "仪表警报",
+      "scope": "NATIONAL",
+      "refs": [["B038", 1], ["B043", 1]],
+      "basis": "两张图都是红色仪表符号，分别观察壶嘴与油滴、温度计与波浪线。",
+      "status": "accepted",
+      "date": "2026-12-25",
+      "sha256": "d3589d212fe11dbe713ed29a1538c09907f9d70f0e3b7df93b364f3591527c46"
+    },
+    {
+      "id": "insurance",
+      "title": "交强险理赔",
+      "scope": "NATIONAL",
+      "refs": [["A030", 1], ["A032", 1]],
+      "basis": "分别核对保险公司收到赔偿申请和接到事故通知的时间起点及办理事项。",
+      "status": "accepted",
+      "date": "2026-12-25",
+      "sha256": "f45bd1b6a7329d77dfea6442026668acc2f4dc27f9a026b3f6859f0c89c35522"
+    },
+    {
+      "id": "vehicle",
+      "title": "车辆变更",
+      "scope": "NATIONAL",
+      "refs": [["M034", 1], ["M035", 1]],
+      "basis": "分别核对车身改色和加装车顶行李架的条件、办理事项与期限。",
+      "status": "accepted",
+      "date": "2026-12-25",
+      "sha256": "432346434a8e81178195ba08b261a67f43baf7d8ab6245413efbe025c3636328"
+    },
+    {
+      "id": "jiangsu",
+      "title": "江苏窄路",
+      "scope": "JIANGSU",
+      "refs": [["JS004", 2], ["JS024", 1]],
+      "basis": "限江苏。第一题辨别先进入窄段的车辆，第二题在同时到达的前提下观察哪方有避让空间。",
+      "status": "accepted",
+      "date": "2026-12-25",
+      "sha256": "05cc4a82c0e2488ad733f715ce99e0065751dccc9424f299ae4592f5d83f61aa"
+    }
+  ]
+}

@@ -98,6 +98,40 @@ class PracticeFlowTest {
         assertEquals(Practice(version), flow.view.progress)
     }
 
+    @Test fun crossCityDashboardCountsOnlyConfirmedLocalAttemptsEvenAfterTimeout() {
+        val nj = ExamRegion.NANJING
+        val state = StudyState(region = nj, bank = BankIndex.load(version, first.reviewed, listOf(first, local)), day = today)
+        rows = listOf(first, local)
+        val flow = open()
+        flow.begin(nj, Filter(ContentScope.NANJING))
+        disk.delay = true
+        flow.select(flow.view.epoch, "b")
+        flow.answer("a")
+        val old = disk.takeReply()
+        assertTrue(flow.view.busy)
+        assertFalse(flow.view.canSubmit)
+        assertNull(flow.view.feedback)
+        assertEquals(HomeTask.WAIT, state.homeTask(flow.view, 0))
+        flow.timeout()
+        assertTrue(flow.view.problem)
+        assertNull(flow.view.feedback)
+        disk.delay = false
+        flow.load()
+        old()
+        assertEquals("a", flow.view.feedback?.option)
+        assertEquals(false, flow.view.feedback?.correct)
+        flow.back()
+        val progress = assertNotNull(flow.view.confirmedFor(version))
+        assertEquals(1L, progress.serial)
+        assertEquals(listOf(local.id), progress.mistakes(state.snapshot).map { it.item.id })
+        val away = state.select(ExamRegion.KUNSHAN).withAppearance(true)
+        assertTrue(progress.mistakes(away.snapshot).isEmpty())
+        assertFalse(away.snapshot.items.any { progress.matches(it) != null })
+        assertEquals(HomeTask.RESUME_PRACTICE, away.homeTask(flow.view, 0))
+        assertEquals(nj, progress.round?.region)
+        assertEquals(2, disk.writes)
+    }
+
     @Test fun changingChoicesIsTemporaryUntilExplicitlySubmitted() {
         val flow = open()
         flow.begin()
