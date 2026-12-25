@@ -48,3 +48,5 @@
 ## 人工审核
 
 待用户确认 A+B、仅 A、仅 B，或指定调整方向。通过后记录结论与影响，再开始实施。
+
+2026-12-25 · 用户审核 v1 后明确回复「批准 A+B，按计划实施」。保留原送审记录。按 D040 继续分阶段推送并逐笔核对。计划提交 [2d02d42](https://github.com/JimmyYuyao/drivinglicenseCN/actions/runs/51749565140) 的 Verify 已通过。

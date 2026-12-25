@@ -52,6 +52,7 @@ jobs:
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.StudyStateTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.BankTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.PracticeTest.xml
+          test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.FocusRetryTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.JournalTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.PracticeFlowTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.ReviewTest.xml

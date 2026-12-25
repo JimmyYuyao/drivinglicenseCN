@@ -16,6 +16,26 @@ sealed interface CardSource {
     data class Topic(val id: String) : CardSource
 }
 
+/** Metadata only. The directory never needs answers, explanations or mistake records. */
+data class FigureTile(val ref: BankRef, val media: String, val category: String, val alt: String)
+
+data class FigureDirectory(
+    val tiles: List<FigureTile>,
+    val page: Int,
+    val choosing: Boolean = false,
+    val failed: Set<BankRef> = emptySet(),
+) {
+    val pages get() = (tiles.size + StudyState.PAGE_SIZE - 1) / StudyState.PAGE_SIZE
+    val visible get() = tiles.subList(page * StudyState.PAGE_SIZE, minOf(tiles.size, (page + 1) * StudyState.PAGE_SIZE))
+
+    fun range(index: Int): String {
+        val start = index * StudyState.PAGE_SIZE
+        val end = minOf(start + StudyState.PAGE_SIZE, tiles.size) - 1
+        val first = tiles[start].ref.id
+        return if (start == end) first else "$first – ${tiles[end].ref.id}"
+    }
+}
+
 /** Compare the region and ordered identities again on tap, even if the visible count is unchanged. */
 internal data class RetryGroup(val region: ExamRegion?, val filter: Filter, val refs: List<BankRef>) {
     val count get() = refs.size
@@ -66,6 +86,9 @@ class ReviewCatalog(
     private val byId by lazy { items.associateBy { it.id } }
     // No permanent references: the current regional snapshot already excludes expired or missing images.
     val images by lazy { byId.values.filter { it.media != null }.sortedBy { it.id } }
+    val tiles by lazy {
+        images.map { FigureTile(it.ref(bank.version), requireNotNull(it.media), it.category, it.alt.orEmpty()) }
+    }
     val decks by lazy {
         topics.associateWith { topic ->
             topic.refs.mapNotNull { ref -> byId[ref.id]?.takeIf { it.revision == ref.revision } }
@@ -95,6 +118,7 @@ data class ReviewSession(
     val source: CardSource = CardSource.Range,
     val direct: Boolean = false,
     val card: BankRef? = null,
+    val figures: FigureDirectory? = null,
     val revealed: Boolean = false,
     val expanded: Boolean = false,
     val loaded: Boolean = false,
@@ -108,7 +132,7 @@ data class ReviewSession(
 
     private fun move(target: ReviewPage) = copy(
         page = target, card = null, revealed = false, expanded = false, loaded = false, zoom = false,
-        picker = null, notice = "", epoch = epoch + 1,
+        picker = null, figures = null, notice = "", epoch = epoch + 1,
     )
 
     fun close() = ReviewSession(epoch = epoch + 1)
@@ -138,6 +162,43 @@ data class ReviewSession(
     fun openImages(c: ReviewCatalog) =
         if (page == ReviewPage.HOME || page == ReviewPage.INDEX) startDeck(c, CardSource.Images) else this
 
+    // Keep the original card intact until a selection, including its reveal and explanation state.
+    fun browseImages(c: ReviewCatalog): ReviewSession {
+        if (page != ReviewPage.CARD || source != CardSource.Images || zoom || figures != null) return this
+        val index = c.tiles.indexOfFirst { it.ref == card }
+        if (index < 0) return normalize(c)
+        return copy(figures = FigureDirectory(c.tiles, index / StudyState.PAGE_SIZE), epoch = epoch + 1)
+    }
+
+    fun chooseFigurePage(): ReviewSession {
+        val dir = figures ?: return this
+        if (dir.choosing) return this
+        return copy(figures = dir.copy(choosing = true), epoch = epoch + 1)
+    }
+
+    fun figurePage(c: ReviewCatalog, index: Int): ReviewSession {
+        val dir = figures ?: return this
+        if (dir.tiles != c.tiles) return normalize(c)
+        if (index !in 0 until dir.pages) return this
+        return copy(figures = FigureDirectory(dir.tiles, index), epoch = epoch + 1)
+    }
+
+    private fun acceptsTile(c: ReviewCatalog, token: Long, tile: FigureTile): Boolean {
+        val dir = figures ?: return false
+        return !dir.choosing && token == epoch && dir.tiles == c.tiles && tile in dir.visible
+    }
+
+    fun openTile(c: ReviewCatalog, token: Long, tile: FigureTile): ReviewSession {
+        if (!acceptsTile(c, token, tile)) return this
+        return move(ReviewPage.CARD).copy(card = tile.ref)
+    }
+
+    fun thumbnailFailed(c: ReviewCatalog, token: Long, tile: FigureTile): ReviewSession {
+        val dir = figures ?: return this
+        if (!acceptsTile(c, token, tile) || tile.ref in dir.failed) return this
+        return copy(figures = dir.copy(failed = dir.failed + tile.ref))
+    }
+
     fun openRange(c: ReviewCatalog, range: Filter) =
         if (page == ReviewPage.HOME) startDeck(c, CardSource.Range, range) else this
 
@@ -155,7 +216,7 @@ data class ReviewSession(
     }
 
     fun step(c: ReviewCatalog, offset: Int): ReviewSession {
-        if (page != ReviewPage.CARD || zoom || (offset != 1 && offset != -1)) return this
+        if (page != ReviewPage.CARD || figures != null || zoom || (offset != 1 && offset != -1)) return this
         val deck = c.deck(this)
         val index = deck.indexOfFirst { it.ref(c.bank.version) == card }
         if (index < 0) return this
@@ -165,21 +226,24 @@ data class ReviewSession(
 
     fun reveal(c: ReviewCatalog): ReviewSession {
         val item = card?.let(c.bank::find) ?: return this
-        if (page != ReviewPage.CARD || zoom || revealed || item.media != null && !loaded) return this
+        if (page != ReviewPage.CARD || figures != null || zoom || revealed || item.media != null && !loaded) return this
         return copy(revealed = true, epoch = epoch + 1)
     }
 
-    fun toggleReasons() = if ((revealed || page == ReviewPage.DETAIL) && !zoom) copy(expanded = !expanded) else this
+    fun toggleReasons() = if ((revealed || page == ReviewPage.DETAIL) && figures == null && !zoom)
+        copy(expanded = !expanded) else this
 
     fun acceptsImage(c: ReviewCatalog, token: Long, media: String) =
-        token == epoch && current?.let(c.bank::find)?.media == media
+        figures == null && token == epoch && current?.let(c.bank::find)?.media == media
 
     fun image(c: ReviewCatalog, token: Long, media: String) =
         if (acceptsImage(c, token, media)) copy(loaded = true) else this
 
-    fun enlarge() = if (loaded && current != null && !zoom) copy(zoom = true, epoch = epoch + 1) else this
+    fun enlarge() = if (loaded && current != null && figures == null && !zoom) copy(zoom = true, epoch = epoch + 1) else this
 
     fun back(): ReviewSession = when {
+        figures != null -> copy(figures = if (figures.choosing) figures.copy(choosing = false) else null,
+            epoch = epoch + 1)
         zoom -> copy(zoom = false, epoch = epoch + 1)
         picker != null -> choose(picker)
         page == ReviewPage.CARD && detail != null -> move(ReviewPage.DETAIL)
@@ -192,6 +256,9 @@ data class ReviewSession(
 
     fun normalize(c: ReviewCatalog): ReviewSession {
         if (!active) return this
+        if (source == CardSource.Images && c.images.isEmpty()) {
+            return toIndex().copy(notice = "当前范围暂无可用题图，请返回首页或选择其他背诵。")
+        }
         if (!c.available || fromBook && !c.recorded) return close()
         val unavailable = if (fromBook && current?.let(c.bank::find) != null)
             "错题状态已变化，已更新列表。" else "题目已不适用或题图不可用，已更新列表。"
@@ -208,6 +275,11 @@ data class ReviewSession(
             val source = if (detail == null) toIndex()
                 else move(ReviewPage.DETAIL)
             return source.copy(notice = unavailable)
+        }
+        if (figures != null && figures.tiles != c.tiles) {
+            val index = c.tiles.indexOfFirst { it.ref == card }
+            if (index < 0) return toIndex().copy(notice = unavailable)
+            return copy(figures = FigureDirectory(c.tiles, index / StudyState.PAGE_SIZE), epoch = epoch + 1)
         }
         return this
     }

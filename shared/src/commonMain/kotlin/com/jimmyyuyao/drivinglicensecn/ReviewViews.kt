@@ -75,7 +75,10 @@ private fun Panel.link(
 }
 
 private fun Panel.header(p: StudyHomePage, v: ReviewSession, w: Float, inset: Float, count: String) {
+    val showDirectory = v.source == CardSource.Images && v.figures == null && !v.zoom
     val title = when {
+        v.figures?.choosing == true -> "选择页码"
+        v.figures != null -> "图卡目录"
         v.zoom -> "查看题图"
         v.picker == ReviewPicker.RANGE -> "选择范围"
         v.picker == ReviewPicker.ORIGIN -> "错题来源"
@@ -86,6 +89,8 @@ private fun Panel.header(p: StudyHomePage, v: ReviewSession, w: Float, inset: Fl
         else -> "背诵卡"
     }
     val backTitle = when {
+        v.figures?.choosing == true -> "返回图卡目录"
+        v.figures != null -> "返回原图卡"
         v.zoom -> "返回题目"
         v.picker != null -> "收起$title"
         v.page == ReviewPage.DETAIL -> "返回错题本"
@@ -108,26 +113,36 @@ private fun Panel.header(p: StudyHomePage, v: ReviewSession, w: Float, inset: Fl
         }
         heading(p, title, if (w < 360f) 18f else 19f)
         val right = when {
+            showDirectory -> "目录"
+            v.figures != null -> p.state.region?.label ?: "仅全国"
             v.picker != null || v.zoom -> ""
             v.page == ReviewPage.BOOK -> "归集规则"
             v.page == ReviewPage.DETAIL -> "背这题"
             else -> count
         }
-        val actionable = !v.zoom && v.picker == null && v.fromBook && v.page != ReviewPage.CARD
+        val actionable = showDirectory || !v.zoom && v.picker == null && v.fromBook && v.page != ReviewPage.CARD
         View {
             attr {
                 width(76f); height(48f); flexDirectionRow(); justifyContentFlexEnd(); alignItemsCenter()
                 if (actionable) {
                     accessibilityRole(AccessibilityRole.BUTTON)
-                    accessibility(right)
+                    accessibility(if (showDirectory) "图卡目录，当前 $count" else right)
                 }
             }
             if (actionable) event {
-                click { p.reviewAction(v.epoch) { if (detail != null) begin(it) else choose(ReviewPicker.RULES) } }
+                click {
+                    p.reviewAction(v.epoch) {
+                        when {
+                            showDirectory -> browseImages(it)
+                            detail != null -> begin(it)
+                            else -> choose(ReviewPicker.RULES)
+                        }
+                    }
+                }
             }
             Text {
                 attr {
-                    text(right); fontSize(14f); fontWeightSemiBold()
+                    text(right); fontSize(if (showDirectory) 16f else 14f); fontWeightSemiBold()
                     color(if (actionable) p.colors.rim else p.colors.muted)
                 }
             }
@@ -166,14 +181,20 @@ internal fun Panel.reviewScreen(p: StudyHomePage, w: Float, inset: Float) {
             attr { width(w); alignSelfCenter(); paddingLeft(inset); paddingRight(inset); paddingBottom(32f) }
             if (v.notice.isNotEmpty()) caption(p, v.notice, 4f)
             when {
+                v.figures != null -> figureDirectory(p, v, v.figures, w - inset * 2)
                 v.picker != null -> picker(p, v, c)
                 v.page == ReviewPage.INDEX -> recallIndex(p, c)
                 v.page == ReviewPage.BOOK -> directory(p, v, c, w - inset * 2)
-                item != null -> readItem(p, v, c, item, w - inset * 2)
+                item != null -> {
+                    if (v.source == CardSource.Images && !v.zoom) caption(p, "第 ${at + 1} / ${deck.size} 张")
+                    readItem(p, v, c, item, w - inset * 2)
+                }
             }
         }
     }
-    if (at >= 0 && !v.zoom) {
+    if (v.figures != null) {
+        if (!v.figures.choosing) figureFooter(p, v.figures, w, inset)
+    } else if (at >= 0 && !v.zoom) {
         View {
             attr { width(w); alignSelfCenter(); paddingLeft(inset); paddingRight(inset); paddingBottom(12f) }
             divider(p)
@@ -192,6 +213,128 @@ internal fun Panel.reviewScreen(p: StudyHomePage, w: Float, inset: Float) {
                     else -> "返回背诵目录"
                 }, primary = true) { back() }
             })
+        }
+    }
+}
+
+private fun Panel.figureDirectory(p: StudyHomePage, v: ReviewSession, dir: FigureDirectory, width: Float) {
+    val side = (width - 10f) / 2
+    if (dir.choosing) {
+        // Two compact columns keep even the later ranges within reach on narrow screens.
+        for (row in (0 until dir.pages).chunked(2)) {
+            View {
+                attr { flexDirectionRow(); marginTop(10f) }
+                for (index in row) {
+                    val selected = index == dir.page
+                    val label = "第 ${index + 1} 页"
+                    val range = dir.range(index)
+                    View {
+                        attr {
+                            width(side); minHeight(72f); borderRadius(14f); allCenter()
+                            if (index != row.first()) marginLeft(10f)
+                            backgroundColor(if (selected) p.colors.accent else p.colors.tile)
+                            accessibilityRole(AccessibilityRole.BUTTON)
+                            accessibility("$label，$range" + if (selected) "，当前页" else "")
+                        }
+                        event { click { p.reviewAction(v.epoch) { figurePage(it, index) } } }
+                        Text {
+                            attr {
+                                text(label); fontSize(14f); lineHeight(22f)
+                                color(if (selected) p.colors.onAccent else p.colors.muted)
+                            }
+                        }
+                        Text {
+                            attr {
+                                text(range); fontSize(14f); lineHeight(22f); fontWeightSemiBold()
+                                color(if (selected) p.colors.onAccent else p.colors.ink)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return
+    }
+    val range = dir.range(dir.page)
+    View {
+        attr {
+            minHeight(50f); paddingLeft(12f); paddingRight(12f); borderRadius(14f)
+            flexDirectionRow(); alignItemsCenter(); justifyContentSpaceBetween()
+            backgroundColor(p.colors.tile); accessibilityRole(AccessibilityRole.BUTTON)
+            accessibility("选择题号范围，$range")
+        }
+        event { click { p.reviewAction(v.epoch) { chooseFigurePage() } } }
+        Text { attr { text(range); fontSize(15f); fontWeightSemiBold(); color(p.colors.ink) } }
+        Text { attr { text("选页  ▾"); fontSize(15f); fontWeightMedium(); color(p.colors.rim) } }
+    }
+    vif({ p.review.figures?.failed?.isNotEmpty() == true }) {
+        View { attr { height(8f) } }
+        button(p, "重试本页缩略图") { figurePage(it, dir.page) }
+    }
+    for (row in dir.visible.chunked(2)) {
+        View {
+            attr { flexDirectionRow(); marginTop(12f) }
+            for (tile in row) {
+                if (tile != row.first()) View { attr { width(10f) } }
+                figureTile(p, v.epoch, tile, side)
+            }
+        }
+    }
+}
+
+private fun Panel.figureTile(p: StudyHomePage, token: Long, tile: FigureTile, side: Float) {
+    val height = side * 9f / 16f
+    View {
+        attr {
+            width(side); backgroundColor(p.colors.tile); borderRadius(12f)
+            accessibilityRole(AccessibilityRole.BUTTON)
+            accessibility("${tile.ref.id}，${tile.category}，${tile.alt}")
+        }
+        event { click { p.reviewAction(token) { openTile(it, token, tile) } } }
+        // Only the full-size card may mark a resource missing or unlock its answer.
+        vif({ p.review.figures?.failed?.contains(tile.ref) != true }) {
+            Image {
+                attr { size(side, height); src(tile.media); resizeContain() }
+                event {
+                    loadFailure { p.reviewAction(token) { thumbnailFailed(it, token, tile) } }
+                }
+            }
+        }
+        vif({ p.review.figures?.failed?.contains(tile.ref) == true }) {
+            View {
+                attr { size(side, height); allCenter() }
+                Text { attr { text("点开看原图"); fontSize(14f); color(p.colors.rim) } }
+            }
+        }
+        View {
+            attr {
+                flexDirectionRow(); alignItemsCenter(); justifyContentSpaceBetween()
+                paddingLeft(9f); paddingRight(9f); minHeight(34f)
+            }
+            Text { attr { text(tile.ref.id); fontSize(15f); fontWeightSemiBold(); color(p.colors.ink) } }
+            Text { attr { text(tile.category); fontSize(14f); color(p.colors.muted) } }
+        }
+    }
+}
+
+private fun Panel.figureFooter(p: StudyHomePage, dir: FigureDirectory, w: Float, inset: Float) {
+    View {
+        attr { width(w); alignSelfCenter(); paddingLeft(inset); paddingRight(inset); paddingBottom(12f) }
+        divider(p)
+        View {
+            attr { flexDirectionRow(); alignItemsCenter(); marginTop(10f) }
+            View {
+                attr { flex(1f) }
+                button(p, "上一页", enabled = dir.page > 0) { figurePage(it, dir.page - 1) }
+            }
+            View {
+                attr { width(82f); allCenter() }
+                Text { attr { text("${dir.page + 1} / ${dir.pages}"); fontSize(14f); color(p.colors.ink) } }
+            }
+            View {
+                attr { flex(1f) }
+                button(p, "下一页", enabled = dir.page + 1 < dir.pages) { figurePage(it, dir.page + 1) }
+            }
         }
     }
 }

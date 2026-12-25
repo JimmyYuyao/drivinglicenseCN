@@ -41,10 +41,42 @@ data class TestResult(
     val byCategory: Map<String, Int>,
     val wrongIndices: List<Int>,
     val unansweredIndices: List<Int>,
+    val wrongByCategory: Map<String, Int>,
+    val unansweredByCategory: Map<String, Int>,
 ) {
     val wrong get() = wrongIndices.size
     val unanswered get() = unansweredIndices.size
     internal fun canReview(index: Int) = index in wrongIndices || index in unansweredIndices
+}
+
+/** null represents a skipped row. For history the verdict and category both come from that paper. */
+internal fun TestMode.breakdown(
+    elapsed: Int,
+    timedOut: Boolean,
+    categories: List<String>,
+    verdict: (Int) -> Boolean?,
+): TestResult {
+    val correct = quotas.mapValues { 0 }.toMutableMap()
+    val wrong = correct.toMutableMap()
+    val skipped = correct.toMutableMap()
+    val wrongIndices = mutableListOf<Int>()
+    val skippedIndices = mutableListOf<Int>()
+    categories.forEachIndexed { index, category ->
+        val counts = when (verdict(index)) {
+            true -> correct
+            false -> {
+                wrongIndices += index
+                wrong
+            }
+            null -> {
+                skippedIndices += index
+                skipped
+            }
+        }
+        counts[category] = counts.getValue(category) + 1
+    }
+    val total = correct.values.sum()
+    return TestResult(total * points, total, elapsed, timedOut, correct, wrongIndices, skippedIndices, wrong, skipped)
 }
 
 /** Transient presentation. Each rendered control, image and timer captures the epoch of its source page. */
@@ -65,6 +97,7 @@ data class SelfTestSession(
     val notice: String = "",
     val result: TestResult? = null,
     val history: ScoreFilter? = null,
+    val scoreId: Long? = null,
 ) {
     val active get() = page != TestPage.HOME
     val running get() = queue.isNotEmpty() && result == null
@@ -174,21 +207,11 @@ data class SelfTestSession(
     }
 
     private fun finish(items: List<BankItem>, timedOut: Boolean): SelfTestSession {
-        val wrong = mutableListOf<Int>()
-        val unanswered = mutableListOf<Int>()
-        val counts = mode.quotas.mapValues { 0 }.toMutableMap()
-        for ((i, item) in items.withIndex()) {
-            when (answers[queue[i]]) {
-                null -> unanswered += i
-                item.correct -> counts[item.category] = counts.getValue(item.category) + 1
-                else -> wrong += i
-            }
-        }
-        val correct = counts.values.sum()
         val elapsed = ((observedAt - startedAt) / 1000).toInt()
-        return move(TestPage.RESULT).copy(result = TestResult(
-            correct * mode.points, correct, elapsed, timedOut, counts, wrong, unanswered,
-        ))
+        val score = mode.breakdown(elapsed, timedOut, items.map { it.category }) { index ->
+            answers[queue[index]]?.let { it == items[index].correct }
+        }
+        return move(TestPage.RESULT).copy(result = score)
     }
 
     private fun afterSubmit(action: TestAction, bank: BankSnapshot, city: ExamRegion?): SelfTestSession {

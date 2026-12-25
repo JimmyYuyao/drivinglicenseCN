@@ -2,6 +2,7 @@ package com.jimmyyuyao.drivinglicensecn.domain.practice
 
 import com.jimmyyuyao.drivinglicensecn.domain.ExamRegion
 import com.jimmyyuyao.drivinglicensecn.domain.bank.*
+import com.jimmyyuyao.drivinglicensecn.domain.selftest.SelfTestSession
 
 enum class Screen { HOME, SETUP, REPLACE, QUESTION, RESULT, REVIEW }
 
@@ -95,7 +96,8 @@ class PracticeFlow(
             pending = null
             val restored = when {
                 waiting?.progress == saved -> waiting
-                view.progress == saved -> view.copy(notice = "已核对进度，上一步尚未保存，请重新操作。")
+                view.progress == saved -> view.copy(notice = "已核对进度，上一步尚未保存，请重新操作。",
+                    epoch = if (view.screen == Screen.RESULT) view.epoch + 1 else view.epoch)
                 else -> view.move(Screen.HOME)
             }
             val note = if (recovered.rolledBack) "已恢复上一份记录，最近一步可能需要重做。" else restored.notice
@@ -192,6 +194,23 @@ class PracticeFlow(
         val next = state.start(pool, region, view.filter, view.mode, journal.recovery!!.current.generation + 1,
             replace = view.screen == Screen.REPLACE)
         if (next != state) save(view.move(Screen.QUESTION).copy(progress = next))
+    }
+
+    /** Rebuild the whole preview before replacing any existing round. Never draw from the general pool. */
+    fun startRetry(plan: RetryPlan, batch: Int, region: ExamRegion?): Boolean {
+        if (!view.ready || plan.region != region) return false
+        val test = tests
+        val snapshot = if (test == null) bank(region) else test.retrySnapshot(region) ?: return false
+        val current = view.retryPlan(test?.session ?: SelfTestSession(), snapshot, region) ?: return false
+        if (current != plan) return false
+        val generation = journal.recovery?.current?.generation ?: return false
+        val round = current.round(generation + 1, batch) ?: return false
+        val next = view.progress!!.copy(round = round)
+        val stamped = test?.stamp(next) ?: next
+        val target = view.move(Screen.QUESTION).copy(progress = stamped, mode = round.mode, filter = round.filter)
+        return if (current.origin == MistakeOrigin.TEST) {
+            test!!.handOffRetry(stamped) { commit(target, false) }
+        } else commit(target, false)
     }
 
     fun resume() {

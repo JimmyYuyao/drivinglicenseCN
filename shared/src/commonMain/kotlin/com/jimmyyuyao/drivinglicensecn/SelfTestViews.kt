@@ -146,6 +146,24 @@ internal fun Panel.selfTestScreen(p: StudyHomePage, width: Float, inset: Float) 
     }
     Scroller {
         attr { flex(1f) }
+        if (v.page == TestPage.RESULT && v.scoreId != null) {
+            val list = this
+            val cache = p.resultScroll
+            val generation = cache.attach(true, v.scoreId)
+            val offset = cache.y
+            event {
+                scroll {
+                    if (cache.generation == generation && p.retry == null && p.exam.epoch == v.epoch)
+                        cache.y = it.offsetY.coerceAtLeast(0f)
+                }
+                if (offset > 0f) contentSizeChanged { _, height ->
+                    setTimeout(16) {
+                        if (cache.generation == generation && p.retry == null && p.exam.epoch == v.epoch)
+                            list.setContentOffset(0f, minOf(offset, (height - list.frame.height).coerceAtLeast(0f)), false)
+                    }
+                }
+            }
+        }
         if (v.page == TestPage.HISTORY) {
             val list = this
             val offset = p.scoreOffset
@@ -407,28 +425,11 @@ private fun Panel.testResult(p: StudyHomePage, v: SelfTestSession) {
     val reached = if (result.score >= v.mode.passMark) "已达到" else "未达到"
     caption(p, "${reached}本次自测参考线（90 分）")
     heading(p, "答对 ${result.correct}　错选 ${result.wrong}　未答 ${result.unanswered}", 17f, 16f)
+    View { attr { height(6f) } }
+    paperStrip(p, v, result)
     caption(p, "非官方自测，仅供学习参考。错选进入错题本，未答不计错次。", 10f)
-    heading(p, "各类答对情况", 19f, 22f)
-    for ((name, total) in v.mode.quotas) {
-        val count = result.byCategory.getValue(name)
-        View {
-            attr { flexDirectionRow(); alignItemsCenter(); height(36f) }
-            Text { attr { width(53f); text(name); color(p.colors.ink); fontSize(16f) } }
-            View {
-                attr { flex(1f); flexDirectionRow(); height(6f); borderRadius(3f); backgroundColor(p.colors.edge) }
-                if (count > 0) View {
-                    attr { flex(count.toFloat()); borderRadius(3f); backgroundColor(p.colors.rim) }
-                }
-                if (count < total) View { attr { flex((total - count).toFloat()) } }
-            }
-            Text {
-                attr {
-                    text("$count / $total"); accessibility("$name $total 题，答对 $count 题")
-                    width(66f); textAlignRight(); fontSize(15f); color(p.colors.ink)
-                }
-            }
-        }
-    }
+    if (v.region == p.state.region && result.wrong > 0) retryEntry(p, exam = true)
+    paperBreakdown(p, v, result)
     if (v.region != p.state.region) {
         caption(p, "请切回本卷考试地查看错选和未答。", 18f)
         View { attr { height(12f) } }

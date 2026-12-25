@@ -3,6 +3,7 @@ package com.jimmyyuyao.drivinglicensecn.domain
 import com.jimmyyuyao.drivinglicensecn.domain.bank.*
 import com.jimmyyuyao.drivinglicensecn.domain.practice.*
 import com.jimmyyuyao.drivinglicensecn.domain.recall.*
+import com.jimmyyuyao.drivinglicensecn.domain.selftest.TestAction
 import kotlin.test.*
 
 class ReviewTest {
@@ -412,5 +413,200 @@ class ReviewTest {
                 assertEquals(progress.round, flow.view.round)
             } else assertTrue(flow.view.problem)
         }
+    }
+
+    @Test fun imageDirectoryHasNoTextFallbackDeduplicatesAndBoundsEveryPage() {
+        val text = nj.items.first { it.media == null }
+        val images = catalog().images
+        for (n in listOf(0, 1, 8, 9, 72, 76)) {
+            val rows = images.take(n)
+            val c = catalog(null, nj.copy(items = rows.reversed() + text + rows))
+            val directory = start.openImages(c).browseImages(c)
+            if (n == 0) {
+                assertEquals(start, directory)
+                continue
+            }
+            val pages = (n + 7) / 8
+            assertEquals(pages, directory.figures?.pages)
+            val visited = (0 until pages).flatMap { i ->
+                val dir = assertNotNull(directory.figurePage(c, i).figures)
+                assertTrue(dir.visible.size in 1..8)
+                assertTrue(dir.range(i).startsWith(dir.visible.first().ref.id))
+                assertTrue(dir.range(i).endsWith(dir.visible.last().ref.id))
+                dir.visible.map { it.ref }
+            }
+            assertEquals(rows.map { it.ref(version) }, visited)
+            assertEquals(directory, directory.figurePage(c, -1))
+            assertEquals(directory, directory.figurePage(c, pages))
+        }
+    }
+
+    @Test fun fourTapsReachT107FromEitherEntranceAndKeepTheWholeDeck() {
+        for (city in ExamRegion.entries) {
+            val c = catalog(null, bank.query(day, city))
+            for (entry in listOf(start, start.open(c, false))) {
+                val original = entry.openImages(c)
+                val grid = original.browseImages(c)
+                val picker = grid.chooseFigurePage()
+                val seventh = picker.figurePage(c, 6)
+                assertEquals(original.card, seventh.card)
+                assertEquals(grid.figures, picker.back().figures)
+                assertEquals(original.card, picker.back().back().card)
+                val target = assertNotNull(seventh.figures).visible.single { it.ref.id == "T107" }
+                val card = seventh.openTile(c, seventh.epoch, target)
+                assertNull(card.figures)
+                assertEquals(c.images[52].ref(version), card.card)
+                assertEquals(card, card.reveal(c))
+                assertEquals(6, card.browseImages(c).figures?.page)
+                assertEquals(c.images[51].id, card.step(c, -1).card?.id)
+                assertEquals(c.images[53].id, card.step(c, 1).card?.id)
+                val firstOnPage = seventh.openTile(c, seventh.epoch, seventh.figures!!.visible.first())
+                assertEquals(c.images[47].id, firstOnPage.step(c, -1).card?.id)
+                assertEquals(entry.page, card.back().page)
+                assertEquals(entry.directoryId, card.back().directoryId)
+            }
+        }
+    }
+
+    @Test fun cancelPreservesAnswerButReselectingEvenTheSameItemRequiresFreshMedia() {
+        val c = catalog()
+        val tile = c.tiles.first()
+        val card = start.openImages(c)
+        val answer = card.image(c, card.epoch, tile.media).reveal(c).toggleReasons()
+        val zoom = answer.enlarge()
+        assertEquals(zoom, zoom.browseImages(c))
+        val grid = zoom.back().browseImages(c)
+        assertEquals(grid, grid.step(c, 1))
+        assertEquals(grid, grid.enlarge())
+        assertEquals(grid, grid.toggleReasons())
+        val original = grid.figurePage(c, 9).back()
+        assertEquals(answer.copy(epoch = original.epoch), original)
+        val next = grid.openTile(c, grid.epoch, tile)
+        assertEquals(answer.card, next.card)
+        assertFalse(next.revealed || next.zoom || next.loaded || next.expanded)
+        assertEquals(next, next.image(c, grid.epoch, tile.media))
+        assertEquals(next, next.reveal(c))
+        assertTrue(next.image(c, next.epoch, tile.media).reveal(c).revealed)
+        val otherDecks = listOf(
+            start.openRange(c, all),
+            start.open(c, false).begin(c, topicId = c.decks.keys.first().id),
+        )
+        for (v in otherDecks) assertEquals(v, v.browseImages(c))
+        val mistakes = catalog(empty.miss("T001"))
+        val v = start.open(mistakes, true).inspect(mistakes, first.ref(version)).begin(mistakes)
+        assertEquals(v, v.browseImages(mistakes))
+    }
+
+    @Test fun thumbnailFailureIsLocalAndStaleCallbacksCannotSelectOrInvalidate() {
+        val c = catalog(null)
+        val grid = start.openImages(c).browseImages(c)
+        val tile = c.tiles.first()
+        val token = grid.epoch
+        assertFalse(grid.acceptsImage(c, token, tile.media))
+        assertEquals(grid, grid.image(c, token, tile.media))
+        assertEquals(grid, grid.reveal(c))
+        for (other in listOf(tile.copy(media = "wrong"), tile.copy(ref = c.tiles[1].ref), c.tiles[8])) {
+            assertEquals(grid, grid.thumbnailFailed(c, token, other))
+            assertEquals(grid, grid.openTile(c, token, other))
+        }
+        val failed = grid.thumbnailFailed(c, token, tile)
+        assertEquals(setOf(tile.ref), failed.figures?.failed)
+        assertEquals(tile.ref, failed.openTile(c, token, tile).card)
+        val retry = failed.figurePage(c, 0)
+        assertTrue(assertNotNull(retry.figures).failed.isEmpty())
+        for (next in listOf(retry, grid.figurePage(c, 9), grid.figurePage(c, 1).figurePage(c, 0),
+            grid.chooseFigurePage(), grid.back(), grid.openTile(c, token, tile))) {
+            assertEquals(next, next.thumbnailFailed(c, token, tile))
+            assertEquals(next, next.openTile(c, token, tile))
+        }
+        assertEquals(76, c.images.size)
+    }
+
+    @Test fun changesInvalidateOldPageTargetsWithoutRedirectingToTheSameIndex() {
+        val c = catalog(null)
+        val initial = start.openImages(c)
+        val grid = initial.browseImages(c).figurePage(c, 2)
+        val target = assertNotNull(grid.figures).visible.single { it.ref.id == "JS024" }
+        val national = catalog(null, bank.query(day, null))
+        val missing = catalog(null, bank.query(day, ExamRegion.NANJING, setOf(target.media)))
+        val revised = catalog(null, nj.copy(items = nj.items.map {
+            if (it.id == target.ref.id) it.copy(revision = it.revision + 1) else it
+        }))
+        val expiring = BankIndex.load(version, day, nj.items.map {
+            if (it.id == target.ref.id) it.copy(until = "2099-01-01") else it
+        })
+        val expired = catalog(null, expiring.query("2099-01-01", ExamRegion.NANJING))
+        assertEquals(9, grid.normalize(national).figures?.pages)
+        for (next in listOf(national, missing, revised, expired)) {
+            assertEquals(grid, grid.openTile(next, grid.epoch, target))
+            val changed = grid.normalize(next)
+            assertTrue(changed.epoch > grid.epoch)
+            assertEquals(initial.card, changed.card)
+            assertEquals(0, changed.figures?.page)
+            assertEquals(changed, changed.openTile(next, grid.epoch, target))
+            assertEquals(changed, changed.thumbnailFailed(next, grid.epoch, target))
+        }
+        val js = grid.openTile(c, grid.epoch, target)
+        val ks = catalog(null, bank.query(day, ExamRegion.KUNSHAN))
+        assertEquals(js.card, js.browseImages(c).normalize(ks).card)
+        val lost = js.browseImages(c).normalize(national)
+        assertEquals(ReviewPage.INDEX, lost.page)
+        assertNull(lost.card)
+        assertNull(lost.figures)
+        val noImages = catalog(null, nj.copy(items = nj.items.filter { it.media == null }))
+        val emptyGrid = grid.normalize(noImages)
+        assertTrue(emptyGrid.notice.isNotBlank())
+        assertFalse(emptyGrid.back().active)
+    }
+
+    @Test fun browsingAndThumbnailFailuresDoNotWriteOrInterfereWithIndependentExpiry() {
+        val city = ExamRegion.NANJING
+        val tile = catalog().tiles.first()
+        val original = Round(1, city, all, Mode.RANDOM, listOf(tile.ref))
+        val saved = RecordFormat.encode(Checkpoint(2, empty.copy(round = original)))
+        var slots = Slots(saved, saved)
+        var writes = 0
+        val store = object : PracticeStore {
+            override fun read(done: (Slots?) -> Unit) = done(slots)
+            override fun write(expected: Slots, slot: Int, content: String, done: (Slots?) -> Unit) {
+                assertEquals(slots, expected)
+                writes++
+                slots = if (slot == 0) slots.copy(a = content) else slots.copy(b = content)
+                done(slots)
+            }
+        }
+        var grid = start
+        var now = RegionalExpansion.releaseMorning
+        val practice = PracticeFlow(store, version, { bank.query(day, it) }) { view ->
+            grid = grid.normalize(catalog(view.progress))
+        }
+        val test = TestFlow(practice, { now }, { date, region -> bank.query(date, region) }, { city }, {}) {}
+        practice.load()
+        for (action in listOf(TestAction.Open, TestAction.Start, TestAction.Back, TestAction.Later)) {
+            test.act(test.session.epoch, action)
+        }
+        val before = assertNotNull(practice.view.progress)
+        val draft = assertNotNull(before.ledger.draft)
+        val initialWrites = writes
+        val c = catalog(before)
+        grid = start.openImages(c).browseImages(c)
+        val failed = grid.thumbnailFailed(c, grid.epoch, tile)
+        grid = failed.figurePage(c, 9)
+        assertEquals(grid, grid.thumbnailFailed(c, failed.epoch, tile))
+        practice.refresh()
+        assertEquals(initialWrites, writes)
+        assertEquals(before, practice.view.progress)
+        val lastPage = grid
+        now = draft.paper.deadline
+        practice.refresh()
+        val settled = assertNotNull(practice.view.progress)
+        assertNull(settled.ledger.draft)
+        assertEquals(draft.paper.id, settled.ledger.scores.single().paper.id)
+        assertTrue(settled.ledger.scores.single().timedOut)
+        assertEquals(original, settled.round)
+        assertEquals(lastPage, grid)
+        val confirmed = writes
+        practice.refresh()
+        assertEquals(confirmed, writes)
     }
 }

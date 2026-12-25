@@ -47,6 +47,44 @@ internal class StudyHomePage : Pager() {
         private set
     internal val colors get() = if (state.night) nightColors else dayColors
     internal val reviewOffsets = ReviewOffsets()
+    // Keep the result screen as the only source of truth until the new round is confirmed.
+    internal var retry by observable<RetryPreview?>(null)
+        private set
+    internal val resultScroll = ResultScroll()
+
+    internal fun currentRetryPlan() = practice.retryPlan(exam, state.snapshot, state.region)
+
+    internal fun openRetry(plan: RetryPlan) {
+        if (retry != null || !practice.ready) return
+        val before = practice.progress
+        update { this }
+        if (before != practice.progress || currentRetryPlan() != plan || plan.positions.isEmpty()) return
+        retry = RetryPreview(plan, if (plan.batches.size == 1) 0 else null)
+    }
+
+    internal fun closeRetry(shown: RetryPreview) {
+        if (shown === retry && practice.ready) retry = null
+    }
+
+    internal fun pickRetry(shown: RetryPreview, batch: Int?) {
+        if (shown !== retry || !practice.ready) return
+        update { this }
+        if (shown !== retry || currentRetryPlan() != shown.plan) return
+        if (batch == null || batch in shown.plan.batches.indices) retry = shown.copy(batch = batch, notice = "")
+    }
+
+    internal fun confirmRetry(shown: RetryPreview) {
+        val batch = shown.batch ?: return
+        if (shown !== retry || !practice.ready) return
+        val before = practice.progress
+        update { this }
+        if (shown !== retry || !practice.ready) return
+        if (before != practice.progress || currentRetryPlan() != shown.plan ||
+            !flow.startRetry(shown.plan, batch, state.region)) {
+            if (retry === shown) retry = shown.copy(notice = practice.notice.ifBlank { "请重新核对后再开始。" })
+        }
+    }
+
     internal var homeOffset = 0f
     internal var scoreOffset = 0f
     internal val bankOffsets = BankOffsets()
@@ -86,6 +124,7 @@ internal class StudyHomePage : Pager() {
             state = state.select(next.round?.region)
         }
         practice = next
+        if (next.problem || (next.screen != Screen.RESULT && exam.page != TestPage.RESULT)) retry = null
         if (next.ready) scheduleClock()
         if (review.active) {
             review = when {
@@ -107,7 +146,7 @@ internal class StudyHomePage : Pager() {
     }
 
     internal fun practiceAction(action: PracticeFlow.() -> Unit) {
-        if (exam.active) return
+        if (exam.active || retry != null) return
         update { this }
         flow.action()
     }
@@ -120,7 +159,7 @@ internal class StudyHomePage : Pager() {
     }
 
     internal fun testAction(token: Long, action: TestAction) {
-        if (!::tests.isInitialized || token != exam.epoch) return
+        if (retry != null || !::tests.isInitialized || token != exam.epoch) return
         if (!exam.active && (practice.screen != Screen.HOME || review.active || state.group != null)) return
         if (practice.problem && action == TestAction.Back) return tests.leaveAfterFailure()
         state = state.refresh(ChinaDate.today(DateTime.currentTimestamp()))
@@ -158,6 +197,7 @@ internal class StudyHomePage : Pager() {
     private val backCallback = object : BackPressCallback() {
         override fun handleOnBackPressed() {
             when {
+                retry != null -> retry?.let { closeRetry(it) }
                 exam.active -> testAction(exam.epoch, TestAction.Back)
                 practice.screen != Screen.HOME -> flow.back()
                 review.active -> reviewAction(review.epoch) { back() }
@@ -184,6 +224,7 @@ internal class StudyHomePage : Pager() {
             tests = TestFlow(flow, { DateTime.currentTimestamp() },
                 { day, region -> state.snapshotOn(day, region) }, { state.region }, { state = state.select(it) }) {
                 exam = it
+                if (it.page != TestPage.RESULT && practice.screen != Screen.RESULT) retry = null
                 syncBack()
             }
             renderPractice(practice)
@@ -258,7 +299,11 @@ internal class StudyHomePage : Pager() {
                 val current = page.state
                 val view = page.practice
                 // A late storage acknowledgement must not reset the scroll position of a recall card.
-                if (page.exam.active) {
+                if (page.exam.page == TestPage.RESULT || view.screen == Screen.RESULT) {
+                    listOf(page.pageData.pageViewWidth, current.snapshot, current.region, page.retry,
+                        page.exam.epoch, page.exam.notice, view.screen, view.epoch, view.notice,
+                        view.ready, view.problem, view.progress)
+                } else if (page.exam.active) {
                     listOf(page.pageData.pageViewWidth, page.exam.epoch, page.exam.notice, current.snapshot, current.region, view.problem,
                         if (page.exam.page == TestPage.REVIEW) view.ready else null,
                         if (page.exam.page == TestPage.HISTORY) view.progress?.ledger?.scores else null)
@@ -276,7 +321,16 @@ internal class StudyHomePage : Pager() {
             }) {
                 val width = page.pageData.pageViewWidth.coerceIn(280f, 540f)
                 val inset = if (width < 360f) 13f else 18f
-                if (page.exam.active) selfTestScreen(page, width, inset)
+                // Kuikly can render the new screen before the preview observable is cleared.
+                // A preview belongs exclusively to its original result screen.
+                val preview = page.retry?.takeIf {
+                    !page.practice.problem && when (it.plan.origin) {
+                        MistakeOrigin.TEST -> page.exam.page == TestPage.RESULT
+                        else -> page.practice.screen == Screen.RESULT
+                    }
+                }
+                if (preview != null) retryPreview(page, preview, width, inset)
+                else if (page.exam.active) selfTestScreen(page, width, inset)
                 else if (page.practice.screen != Screen.HOME) practiceScreen(page, width, inset)
                 else if (page.review.active) reviewScreen(page, width, inset)
                 else if (page.state.group == null) studyDashboard(page, width, inset)

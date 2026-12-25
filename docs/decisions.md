@@ -275,3 +275,5 @@
 ## D043　按当前图集浏览并直达遮答正面
 
 2026-12-25 · `focus-retry-and-browse-figures` · **工程建议，待人工审核。** 承接 D029、D030、D033。依据[交互草案](focused-study/brainstorm.md)和 76 幅图的实际顺序，对比逐张揭晓、全量长列表和分页缩略目录。建议在看图速记内按八张分页，直接按题号范围选页。复用原色教学图、江南日夜配色与原生文字，控制加载量，重新选图从遮答正面开始。若低内存设备无法稳定显示、需引入新素材或改动遮答规则，重新评估。详见[待审计划](../openspec/changes/focus-retry-and-browse-figures/plan.md)。
+
+2026-12-25 · `focus-retry-and-browse-figures` · **用户已批准。** D041–D043 按第十阶段 v1 的 A+B 方案实施，保留上述待审原文及备选方案。

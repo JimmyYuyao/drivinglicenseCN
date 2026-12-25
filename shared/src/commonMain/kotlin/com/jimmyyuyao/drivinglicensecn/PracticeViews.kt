@@ -9,6 +9,7 @@ import com.tencent.kuikly.core.base.attr.AccessibilityRole
 import com.tencent.kuikly.core.directives.vbind
 import com.tencent.kuikly.core.directives.vif
 import com.tencent.kuikly.core.views.*
+import com.tencent.kuikly.core.timer.setTimeout
 
 internal typealias Panel = ViewContainer<*, *>
 internal val Mode.title get() = when (this) {
@@ -168,7 +169,7 @@ internal fun Panel.practiceScreen(p: StudyHomePage, w: Float, inset: Float) {
                     height(54f); paddingRight(14f); flexDirectionRow(); alignItemsCenter()
                     accessibilityRole(AccessibilityRole.BUTTON); accessibility(backTitle)
                 }
-                event { click { if (view.epoch == p.practice.epoch) p.flow.back() } }
+                event { click { if (view.epoch == p.practice.epoch && p.retry == null) p.flow.back() } }
                 Text { attr { text("‹"); color(p.colors.ink); fontSize(29f) } }
                 Text { attr { text(backTitle); marginLeft(8f); color(p.colors.ink); fontSize(16f) } }
             }
@@ -195,6 +196,24 @@ internal fun Panel.practiceScreen(p: StudyHomePage, w: Float, inset: Float) {
     }
     Scroller {
         attr { flex(1f) }
+        if (view.screen == Screen.RESULT && view.result != null) {
+            val list = this
+            val cache = p.resultScroll
+            val generation = cache.attach(false, view.result.id)
+            val offset = cache.y
+            event {
+                scroll {
+                    if (cache.generation == generation && p.retry == null && p.practice.epoch == view.epoch)
+                        cache.y = it.offsetY.coerceAtLeast(0f)
+                }
+                if (offset > 0f) contentSizeChanged { _, height ->
+                    setTimeout(16) {
+                        if (cache.generation == generation && p.retry == null && p.practice.epoch == view.epoch)
+                            list.setContentOffset(0f, minOf(offset, (height - list.frame.height).coerceAtLeast(0f)), false)
+                    }
+                }
+            }
+        }
         View {
             attr { width(w); alignSelfCenter(); padding(inset); paddingBottom(36f) }
             if (view.problem) issue(p) else {
@@ -521,6 +540,7 @@ private fun Panel.result(p: StudyHomePage, v: PracticeView) {
             it - if (it < 360f) 26f else 36f
         })
     }
+    if (count > correct) retryEntry(p, exam = false)
     if (failed.isNotEmpty()) {
         heading(p, "回看错题", 18f, 24f)
         failed.forEach { answer ->
@@ -539,7 +559,7 @@ private fun Panel.result(p: StudyHomePage, v: PracticeView) {
             }
             divider(p)
         }
-        action(p, "重练错题") { setup(Mode.REVIEW) }
+        action(p, "全部错题重练", false) { setup(Mode.REVIEW) }
     }
     if (r.mode == Mode.REVIEW) {
         action(p, "选择其他练习", failed.isEmpty()) { setup() }

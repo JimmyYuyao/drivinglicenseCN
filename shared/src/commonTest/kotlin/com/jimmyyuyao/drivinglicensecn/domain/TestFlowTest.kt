@@ -89,6 +89,8 @@ class TestFlowTest {
         fun later() = act(TestAction.Back, TestAction.Later)
         fun submit() = act(TestAction.Sheet, TestAction.Submit, TestAction.Confirm)
 
+        fun preview() = practice.view.retryPlan(session, bank.query(ChinaDate.today(now), region), region)
+
         fun inspectFullHistory(id: Long) {
             repeat(20) {
                 open()
@@ -104,6 +106,247 @@ class TestFlowTest {
             assertEquals(20, ledger.scores.size)
             assertEquals(ledger.scores.single { it.paper.id == id }.paper.start, session.startedAt)
         }
+    }
+
+    @Test fun retryWaitsForBothGradeWritesAndTheNewRoundAndSurvivesLostAcknowledgements() = with(Device()) {
+        open()
+        val missed = item
+        answer(false)
+        disk.delay = disk.writes + 2
+        submit()
+        assertTrue(practice.view.busy)
+        assertNull(session.scoreId)
+        assertNull(preview())
+        disk.acknowledge()
+        val score = ledger.scores.single()
+        assertEquals(score.paper.id, session.scoreId)
+        val retry = assertNotNull(preview())
+        assertEquals(listOf(1), retry.positions)
+        val before = disk.writes
+        disk.delay = before + 1
+        assertTrue(practice.startRetry(retry, 0, city))
+        assertFalse(practice.startRetry(retry, 0, city))
+        assertEquals(TestPage.RESULT, session.page)
+        assertNull(progress.round)
+        practice.timeout()
+        assertTrue(practice.view.problem)
+        assertNull(preview())
+        practice.load()
+        disk.acknowledge()
+        assertEquals(before + 1, disk.writes)
+        assertEquals(TestPage.HOME, session.page)
+        assertEquals(Screen.QUESTION, practice.view.screen)
+        val round = assertNotNull(progress.round)
+        assertEquals(listOf(missed.ref(bank.version)), round.queue)
+        assertEquals(MistakeOrigin.TEST, round.filter.origin)
+        assertTrue(round.answers.isEmpty())
+        assertEquals(listOf(score), ledger.scores)
+        restart()
+        assertEquals(round, progress.round)
+        act(TestAction.History, TestAction.Clear, TestAction.Confirm, TestAction.Back)
+        assertTrue(ledger.scores.isEmpty())
+        assertEquals(round, progress.round)
+        practice.resume()
+        practice.image(practice.view.epoch, round.current)
+        practice.select(practice.view.epoch, missed.correct)
+        practice.submit(practice.view.epoch)
+        assertEquals(1L, progress.serial)
+        assertTrue(progress.mistake(missed)!!.history.last.correct)
+        assertEquals(1L, progress.mistake(missed)!!.history.testWrong)
+        assertTrue(ledger.scores.isEmpty())
+    }
+
+    @Test fun historyRetryRequiresTheSameCityPaperAndReplacementAfterARejectedWrite() = with(Device()) {
+        practice.setup()
+        practice.start(city)
+        val old = assertNotNull(progress.round)
+        practice.back()
+        open()
+        val first = session.queue.first()
+        answer(false)
+        submit()
+        act(TestAction.Back)
+        open()
+        act(TestAction.Go(5))
+        answer(false)
+        submit()
+        assertEquals(listOf(6), assertNotNull(preview()).positions)
+        assertEquals(1, ledger.scores.map { it.finished }.distinct().size)
+        assertEquals(1, ledger.scores.map { it.summary().score }.distinct().size)
+        region = other
+        act(TestAction.Back, TestAction.History, TestAction.ScoresBy(city, TestMode.SHORT), TestAction.Detail(1))
+        assertNull(preview())
+        act(TestAction.SwitchCity)
+        val plan = assertNotNull(preview())
+        assertEquals(1L, plan.sourceId)
+        assertEquals(listOf(first), plan.refs)
+        assertEquals(old, plan.previous)
+        val writes = disk.writes
+        assertFalse(practice.startRetry(plan, 1, city))
+        assertFalse(practice.startRetry(plan, 0, other))
+        assertEquals(writes, disk.writes)
+        disk.reject = writes + 1
+        assertTrue(practice.startRetry(plan, 0, city))
+        assertTrue(practice.view.problem)
+        assertEquals(old, progress.round)
+        practice.load()
+        assertEquals(TestPage.RESULT, session.page)
+        assertEquals(ScoreFilter(city, TestMode.SHORT), session.history)
+        assertTrue(session.notice.contains("未保存"))
+        assertEquals(old, progress.round)
+        assertFalse(practice.startRetry(plan, 0, city))
+        assertTrue(practice.startRetry(assertNotNull(preview()), 0, city))
+        assertEquals(listOf(first), progress.round!!.queue)
+        assertEquals(TestPage.HOME, session.page)
+        assertEquals(writes + 2, disk.writes)
+    }
+
+    @Test fun retryRejectsChangedCandidatesBeforeStartingOnlyTheSelectedBatch() = with(Device()) {
+        open()
+        repeat(12) { i ->
+            act(TestAction.Go(i))
+            answer(false)
+        }
+        submit()
+        val score = ledger.scores.single()
+        val rows = score.paper.rows
+        fun omit(i: Int) {
+            bank = BankIndex.load(PublishedBank.version, PublishedBank.asOf,
+                PublishedBank.items.filterNot { it.id == rows[i].ref.id })
+        }
+        omit(0)
+        val stale = assertNotNull(preview())
+        assertEquals(listOf(12), stale.batches[1])
+        omit(1)
+        val current = assertNotNull(preview())
+        // The chosen batch did not change, but the preview's other batch did.
+        assertEquals(stale.batches[1], current.batches[1])
+        val writes = disk.writes
+        assertFalse(practice.startRetry(stale, 1, city))
+        assertEquals(writes, disk.writes)
+        assertTrue(practice.startRetry(current, 1, city))
+        assertEquals(listOf(rows[11].ref), progress.round!!.queue)
+        assertEquals(score, ledger.scores.single())
+    }
+
+    @Test fun externalHistoryClearDuringPreviewCannotLeaveTheOldPaperOpen() = with(Device()) {
+        open()
+        answer(false)
+        submit()
+        act(TestAction.Back, TestAction.History, TestAction.Detail(1))
+        val stale = assertNotNull(preview())
+        val cleared = progress.copy(ledger = ledger.copy(scores = emptyList()))
+        val raw = RecordFormat.encode(Checkpoint(100, cleared), terminal = true)
+        disk.files = Slots(raw, raw)
+        practice.load()
+        assertEquals(TestPage.HISTORY, session.page)
+        assertTrue(session.notice.isNotBlank())
+        assertNull(session.scoreId)
+        assertFalse(practice.startRetry(stale, 0, city))
+        assertEquals(cleared, progress)
+    }
+
+    @Test fun insufficientRoomForAFullBatchKeepsTheResultAndOldProgress() = with(Device()) {
+        open()
+        repeat(10) { i ->
+            act(TestAction.Go(i))
+            answer(false)
+        }
+        submit()
+        val records = (1..4000).map { i ->
+            val ref = BankRef(bank.version, "X${10_000_000 + i}", 1)
+            val mark = Attempt(ref, ContentScope.NATIONAL, "a", false, i.toLong())
+            ref.id to History(1, 1, mark, mark)
+        }
+        fun padded(n: Int) = progress.copy(serial = n.toLong(), records = records.take(n).toMap())
+        var low = 0
+        var high = records.size
+        while (high - low > 1) {
+            val n = (low + high) / 2
+            if (RecordFormat.fits(padded(n))) low = n else high = n
+        }
+        val full = padded(low)
+        val raw = RecordFormat.encode(Checkpoint(5000, full))
+        disk.files = Slots(raw, raw)
+        restart()
+        act(TestAction.History, TestAction.Detail(1))
+        val plan = assertNotNull(preview())
+        val writes = disk.writes
+        assertEquals(10, plan.positions.size)
+        assertFalse(practice.startRetry(plan, 0, city))
+        assertTrue(session.notice.contains("空间"))
+        assertEquals(TestPage.RESULT, session.page)
+        assertEquals(writes, disk.writes)
+        assertEquals(full, progress)
+    }
+
+    @Test fun anotherPaperKeepsItsDeadlineAndCanPreemptOrEvictAPendingRetry() {
+        for (expire in listOf(false, true)) with(Device()) {
+            open()
+            answer(false)
+            submit()
+            act(TestAction.Back)
+            if (expire) repeat(19) {
+                open()
+                submit()
+                act(TestAction.Back)
+            }
+            open(TestMode.LONG)
+            answer(false)
+            later()
+            val inFlight = paper
+            act(TestAction.History, TestAction.Detail(1))
+            val plan = assertNotNull(preview())
+            now = inFlight.deadline - if (expire) 0L else 1L
+            assertEquals(!expire, practice.startRetry(plan, 0, city))
+            if (expire) {
+                assertEquals(TestPage.HISTORY, session.page)
+                assertNull(progress.round)
+                assertNull(ledger.draft)
+                assertEquals(20, ledger.scores.size)
+                assertTrue(ledger.scores.first().timedOut)
+                assertTrue(ledger.scores.none { it.paper.id == 1L })
+            } else {
+                assertEquals(TestPage.HOME, session.page)
+                assertEquals(inFlight, paper)
+                assertEquals(now, ledger.draft!!.observed)
+                assertNotNull(progress.round)
+            }
+            assertFalse(practice.startRetry(plan, 0, city))
+        }
+    }
+
+    @Test fun dailyResultRetryKeepsOnlyThisRoundAndCanRetryTheSecondFailure() = with(Device()) {
+        region = null
+        practice.setup()
+        practice.start(null)
+        val originalQueue = assertNotNull(progress.round).queue
+        val pool = bank.query(ChinaDate.today(now), null)
+        originalQueue.forEachIndexed { i, ref ->
+            val current = assertNotNull(pool.find(ref))
+            practice.image(practice.view.epoch, ref)
+            val option = if (i == 4) current.options.first { it.id != current.correct }.id else current.correct
+            practice.select(practice.view.epoch, option)
+            practice.submit(practice.view.epoch)
+            practice.advance(practice.view.epoch)
+        }
+        val plan = assertNotNull(preview())
+        assertEquals(listOf(5), plan.positions)
+        assertTrue(practice.startRetry(plan, 0, null))
+        assertEquals(MistakeOrigin.PRACTICE, progress.round!!.filter.origin)
+        val ref = originalQueue[4]
+        assertEquals(listOf(ref), progress.round!!.queue)
+        val current = assertNotNull(pool.find(ref))
+        practice.image(practice.view.epoch, ref)
+        practice.select(practice.view.epoch, current.options.first { it.id != current.correct }.id)
+        practice.submit(practice.view.epoch)
+        practice.advance(practice.view.epoch)
+        val again = assertNotNull(preview())
+        assertEquals(listOf(1), again.positions)
+        assertEquals(2L, progress.mistake(current)!!.history.practiceWrong)
+        assertFalse(practice.startRetry(plan, 0, null))
+        assertTrue(practice.startRetry(again, 0, null))
+        assertEquals(listOf(ref), progress.round!!.queue)
     }
 
     @Test fun bothLengthsResumeTheSamePaperAfterProcessLossAndCannotReplacePractice() {

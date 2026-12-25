@@ -1,5 +1,6 @@
 package com.jimmyyuyao.drivinglicensecn.domain.practice
 
+import com.jimmyyuyao.drivinglicensecn.domain.ExamRegion
 import com.jimmyyuyao.drivinglicensecn.domain.bank.*
 import com.jimmyyuyao.drivinglicensecn.domain.selftest.*
 
@@ -28,34 +29,27 @@ internal fun TestDraft.grade(session: SelfTestSession): TestScore {
     return TestScore(paper.copy(rows = rows), session.observedAt, result.timedOut)
 }
 
-fun TestScore.summary(): TestResult {
-    val byCategory = paper.mode.quotas.mapValues { 0 }.toMutableMap()
-    val wrong = mutableListOf<Int>()
-    val skipped = mutableListOf<Int>()
-    paper.rows.forEachIndexed { i, row ->
-        when {
-            row.option == null -> skipped += i
-            !row.correct -> wrong += i
-            else -> byCategory[row.category] = byCategory.getValue(row.category) + 1
-        }
-    }
-    val correct = byCategory.values.sum()
-    return TestResult(correct * paper.mode.points, correct, ((finished - paper.start) / 1000).toInt(),
-        timedOut, byCategory, wrong, skipped)
+fun TestScore.summary(): TestResult = paper.mode.breakdown(
+    ((finished - paper.start) / 1000).toInt(), timedOut, paper.rows.map { it.category },
+) { index ->
+    paper.rows[index].let { if (it.option == null) null else it.correct }
 }
+
+internal fun TestRow.matches(item: BankItem, region: ExamRegion): Boolean =
+    item.id == ref.id && item.revision == ref.revision && item.scope == scope &&
+        scope.appliesTo(region) && item.category == category &&
+        (option == null || item.options.any { it.id == option })
 
 /** Rebind text only. A new bank may never regrade a score. */
 fun TestScore.detail(bank: BankSnapshot, epoch: Long, filter: ScoreFilter): SelfTestSession {
     val items = bank.items.associateBy { it.id }
     val rows = paper.rows.map { row ->
         val item = items[row.ref.id]
-        val eligible = item != null && item.revision == row.ref.revision && item.scope == row.scope &&
-            item.scope.appliesTo(paper.region) && item.category == row.category &&
-            (row.option == null || item.options.any { it.id == row.option })
+        val eligible = item != null && row.matches(item, paper.region)
         row.copy(ref = row.ref.copy(version = if (eligible) bank.version else ""))
     }
     return paper.copy(rows = rows).session(epoch).copy(page = TestPage.RESULT, result = summary(),
-        observedAt = finished, history = filter)
+        observedAt = finished, history = filter, scoreId = paper.id)
 }
 
 fun TestLedger.visible(filter: ScoreFilter) = scores.filter {

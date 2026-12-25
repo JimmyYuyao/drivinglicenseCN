@@ -21,7 +21,6 @@ class TestFlow(
     private var clearing = emptyList<Long>()
     private var observed = 0L
     private var currentId = 0L
-    private var inspecting = 0L
     private val progress get() = flow.view.progress
     private fun show(next: SelfTestSession) {
         if (session == next) return
@@ -41,10 +40,13 @@ class TestFlow(
     }
 
     internal fun confirmed(saved: Practice) {
-        val waiting = pending ?: return
+        val waiting = pending
         pending = null
         when {
-            waiting.value == saved -> show(waiting.destination)
+            waiting != null && waiting.value == saved -> show(waiting.destination)
+            session.result != null && saved.ledger.scores.none { it.paper.id == session.scoreId } ->
+                show(history(session.history ?: ScoreFilter(), "记录已更新，请核对成绩。"))
+            waiting == null -> return
             session.running -> {
                 // A conflicting page may have moved within the same paper. Reload the
                 // confirmed cursor and answers, never resubmit the old page's copy.
@@ -54,8 +56,8 @@ class TestFlow(
                     show(draft.resume(session.epoch + 1).copy(notice = "已恢复最新记录，请核对作答。"))
                 else show(session.copy(notice = "上一步未保存，请重新操作。"))
             }
-            session.result != null && saved.ledger.scores.none { it.paper.id == inspecting } ->
-                show(history(session.history ?: ScoreFilter(), "记录已更新，请核对成绩。"))
+            session.result != null ->
+                show(session.copy(epoch = session.epoch + 1, notice = "上一步未保存，请重新操作。"))
             else -> show(session.copy(notice = "上一步未保存，请重新操作。"))
         }
     }
@@ -64,6 +66,22 @@ class TestFlow(
         val draft = value.ledger.draft ?: return value
         if (draft.paper.id != currentId || observed <= draft.observed) return value
         return value.copy(ledger = value.ledger.copy(draft = draft.copy(observed = observed)))
+    }
+
+    internal fun retrySnapshot(region: ExamRegion?): BankSnapshot? {
+        val now = clock()
+        if (city() != region || checkClock(now)) return null
+        return bank(ChinaDate.today(now), region)
+    }
+
+    // Retain the source screen until the independent practice round has actually been confirmed.
+    internal fun handOffRetry(value: Practice, write: () -> Boolean): Boolean {
+        if (session.page != TestPage.RESULT || pending != null) return false
+        pending = Pending(value, home())
+        if (write()) return true
+        pending = null
+        show(session.copy(notice = flow.view.notice))
+        return false
     }
 
     private fun save(value: Practice, destination: SelfTestSession, terminal: Boolean, note: String = "") {
@@ -88,10 +106,10 @@ class TestFlow(
             else -> "自测已到时，成绩已保存。"
         }
         val target = when {
-            session.running -> next
+            session.running -> next.copy(scoreId = result.paper.id)
             session.page == TestPage.CLEAR -> history(session.history!!, "有新成绩，请核对后重新确认。")
             session.history != null && session.result != null && value.ledger.scores.size >= 20 &&
-                value.ledger.scores.last().paper.id == inspecting ->
+                value.ledger.scores.last().paper.id == session.scoreId ->
                 history(requireNotNull(session.history), message)
             else -> session
         }
@@ -156,7 +174,6 @@ class TestFlow(
                 is TestAction.ScoresBy -> show(history(ScoreFilter(action.city, action.mode)))
                 is TestAction.Detail -> {
                     val score = ledger.visible(filter).firstOrNull { it.paper.id == action.id } ?: return
-                    inspecting = score.paper.id
                     show(score.detail(bank(day, score.paper.region), v.epoch + 1, filter))
                 }
                 TestAction.Clear -> if (ledger.scores.isNotEmpty()) {
