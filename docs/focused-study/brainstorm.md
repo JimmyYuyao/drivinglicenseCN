@@ -1,6 +1,6 @@
 # 需求脑暴 · 把本次错误和所有旧错分开
 
-2026-12-25 · [调研依据](research.md) · [本地交互示意稿](index.html) · [待审计划](../../openspec/changes/focus-retry-and-browse-figures/plan.md)
+2026-12-25 · [调研依据](research.md) · [本地交互示意稿](index.html) · [计划与批准记录](../../openspec/changes/archive/2026-12-25-focus-retry-and-browse-figures/plan.md)
 
 用户要求继续优化。以下是根据现有产品提出的选项，尚未获批。希望练完的人能准确说出“点下去会练哪几道”，找图的人能直接找到熟悉的路口。
 

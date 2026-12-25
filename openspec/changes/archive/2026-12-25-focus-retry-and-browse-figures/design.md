@@ -1,6 +1,6 @@
 ## Context
 
-[调研](../../../docs/focused-study/research.md)发现两个入口问题。计划以现有 500 题为边界，保持每轮最多十题、原自测计时和两种来源的合并判定。视觉依据与线框见[脑暴](../../../docs/focused-study/brainstorm.md)。
+[调研](../../../../docs/focused-study/research.md)发现两个入口问题。计划以现有 500 题为边界，保持每轮最多十题、原自测计时和两种来源的合并判定。视觉依据与线框见[脑暴](../../../../docs/focused-study/brainstorm.md)。
 
 ## Goals / Non-Goals
 
@@ -18,7 +18,7 @@ A 从指定练习或已结算试卷重练，B 让当前图卡可按图与题号�
 
 ### A2　从原页面确认后再进入练习
 
-[StudyHomePage](../../../shared/src/commonMain/kotlin/com/jimmyyuyao/drivinglicensecn/StudyHomePage.kt) 在 exam.active 时拒绝普通练习事件。采用来源页内的临时确认态，保留原结果、历史筛选、滚动位置与入口。避免先退出自测再调用普通设置而丢失来源。入口和确认均核对页面代次、最新来源、原卷是否仍可见、考区、题目身份序列、当前旧轮、所选批次与存储可用性。异地历史先显式切回，未选考区的纯全国练习仍可原范围重练。
+[StudyHomePage](../../../../shared/src/commonMain/kotlin/com/jimmyyuyao/drivinglicensecn/StudyHomePage.kt) 在 exam.active 时拒绝普通练习事件。采用来源页内的临时确认态，保留原结果、历史筛选、滚动位置与入口。避免先退出自测再调用普通设置而丢失来源。入口和确认均核对页面代次、最新来源、原卷是否仍可见、考区、题目身份序列、当前旧轮、所选批次与存储可用性。异地历史先显式切回，未选考区的纯全国练习仍可原范围重练。
 
 1. 预览不写盘。有未完练习时显示原考试地、方式、进度、替换后丢失的未完部分。取消或系统返回保留来源与原任务。若十题已全部提交但最后反馈尚在，提示将关闭反馈，不声称丢失已提交答案。
 2. 通过 TestFlow 时钟检查再交接。到时结算、题库不可用、成绩清空或第 21 场淘汰期间不继续原点击。写入只经现有 PracticeFlow / PracticeJournal 串行通道，复用容量预留、代次和终态校验。在来源与练习间增加明确的确认回调，核对已保存轮次身份后再切屏。旧回调不覆盖新页面。

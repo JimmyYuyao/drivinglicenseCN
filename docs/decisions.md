@@ -274,6 +274,8 @@
 
 ## D043　按当前图集浏览并直达遮答正面
 
-2026-12-25 · `focus-retry-and-browse-figures` · **工程建议，待人工审核。** 承接 D029、D030、D033。依据[交互草案](focused-study/brainstorm.md)和 76 幅图的实际顺序，对比逐张揭晓、全量长列表和分页缩略目录。建议在看图速记内按八张分页，直接按题号范围选页。复用原色教学图、江南日夜配色与原生文字，控制加载量，重新选图从遮答正面开始。若低内存设备无法稳定显示、需引入新素材或改动遮答规则，重新评估。详见[待审计划](../openspec/changes/focus-retry-and-browse-figures/plan.md)。
+2026-12-25 · `focus-retry-and-browse-figures` · **工程建议，待人工审核。** 承接 D029、D030、D033。依据[交互草案](focused-study/brainstorm.md)和 76 幅图的实际顺序，对比逐张揭晓、全量长列表和分页缩略目录。建议在看图速记内按八张分页，直接按题号范围选页。复用原色教学图、江南日夜配色与原生文字，控制加载量，重新选图从遮答正面开始。若低内存设备无法稳定显示、需引入新素材或改动遮答规则，重新评估。详见[第十阶段计划](../openspec/changes/archive/2026-12-25-focus-retry-and-browse-figures/plan.md)。
 
 2026-12-25 · `focus-retry-and-browse-figures` · **用户已批准。** D041–D043 按第十阶段 v1 的 A+B 方案实施，保留上述待审原文及备选方案。
+
+2026-12-25 · `focus-retry-and-browse-figures` · **D041–D043 已按批准方案落地。** Android 0.11.0 构建 12 沿用 500 题、76 图、81 张精选卡和 DLCP3。日常练习与自测按本次已确认的错题选组，已纠正、未答和失效题不入组。图卡目录按当前图集分页。双机验证 T107 四次点按、旧任务恢复与重练后原判定保留。详见[复核](focused-study/review.md)与[验收](focused-study/verification.md)。iOS、鸿蒙宿主交互及读写仍待对应平台复核。

@@ -4,7 +4,9 @@
 
 ## 构建与安装
 
-[0.10.0](../androidApp/build.gradle.kts) 构建 11 首次搭载 500 题的 [20261225.1](../content/question-bank/releases/20261225.1.json)。**升级前请先交卷并完成本轮练习。** 旧版 0.9.0 构建 10 沿用 0.8.0 构建 9 首次搭载的 [20261224.2](../content/question-bank/releases/20261224.2.json) 的 360 道题。0.7.0 构建 8 沿用原库，0.6.0 构建 7 首次搭载 [20261224.1](../content/question-bank/releases/20261224.1.json) 的 300 道学习题。0.5.0 构建 6 首次搭载 [20261223.4](../content/question-bank/releases/20261223.4.json) 的 274 题。0.4.0 构建 5 首次搭载 [20261223.3](../content/question-bank/releases/20261223.3.json) 的 250 题。0.3.0 构建 4 沿用首次随构建 3 分发的 `20261223.2`。检查脚本读取 Gradle 中唯一的 `versionCode` 正整数字面量。只改应用功能时保持题库首发号不变。更新内容时需递增两种版本，详见[版本检查与基线选择](../content/question-bank/README.md#应用升级和题库换版)。
+[0.11.0](../androidApp/build.gradle.kts) 构建 12 沿用 0.10.0 构建 11 首次搭载的 [20261225.1](../content/question-bank/releases/20261225.1.json)，共 500 题。同签覆盖 0.10.0 时可以续练、续考。**从 0.8.0 或 0.9.0 跨版本升级前请先交卷并完成本轮练习，换库会结束未完成的任务。**
+
+旧版 0.9.0 构建 10 沿用 0.8.0 构建 9 首次搭载的 [20261224.2](../content/question-bank/releases/20261224.2.json) 的 360 道题。0.7.0 构建 8 沿用原库，0.6.0 构建 7 首次搭载 [20261224.1](../content/question-bank/releases/20261224.1.json) 的 300 道学习题。0.5.0 构建 6 首次搭载 [20261223.4](../content/question-bank/releases/20261223.4.json) 的 274 题。0.4.0 构建 5 首次搭载 [20261223.3](../content/question-bank/releases/20261223.3.json) 的 250 题。0.3.0 构建 4 沿用首次随构建 3 分发的 `20261223.2`。检查脚本读取 Gradle 中唯一的 `versionCode` 正整数字面量。只改应用功能时保持题库首发号不变。更新内容时需递增两种版本，详见[版本检查与基线选择](../content/question-bank/README.md#应用升级和题库换版)。
 
 在 Android Studio 打开仓库根目录，选择 JDK 17 作为 Gradle JVM 并等待同步。也可从 PowerShell 运行，以下示例按 Windows 默认 SDK 安装位置设置当前终端变量。
 
@@ -53,6 +55,12 @@ python scripts/home_assets.py --apk androidApp/build/outputs/apk/debug/androidAp
 3. 升级前后核对应用构建号、题库版本和首次安装时间。分别测小屏、长屏、系统明暗切换、进后台后恢复，结束时恢复测试实例的分辨率、网络及外观。
 4. 雷电关闭网络时可能丢失调试连接。断网补测使用独立的 Android 15 AVD，640 × 1280、320 dpi，对应 320 dp 宽。核对 `dumpsys connectivity` 中无默认网络，强制停止后冷启动，并实际进入地方目录、展开解析和翻看背诵卡。旧版结果见[第二阶段实测](question-bank/verification.md)。
 
+## 从 0.10.0 覆盖升级到 0.11.0
+
+1. 在专用测试实例准备练习反馈、未交自测和同分历史。记下首次安装时间、提交数、当前题号和剩余时间。按上面的同签覆盖步骤安装，保留原记录。
+2. 强停再打开，确认能恢复练习反馈和原自测题位，剩余时间按原截止时间减少。进入历史成绩，取消重练后原轮应仍在。确认替换并重启后，按所选题号续练，原卷判定保持不变。
+3. 从学习和背诵进入看图速记，验证仅全国及两地的分页。检查大字号的第 100 题、主题、替换确认和触控区域。见[实测记录](focused-study/verification.md)。
+
 ## 从 0.8.0 或 0.9.0 升级到 0.10.0
 
 1. 仅在专用测试实例准备已交成绩、两类错题和有反馈的未完练习。构建 9 选昆山短卷，选答后强停并等到期。构建 10 选南京长卷，选答后强停，未到期时升级。
@@ -93,7 +101,7 @@ $pkg = "com.jimmyyuyao.drivinglicensecn"
 
 ## 限时自测验收
 
-下列步骤用于回归限时自测。设备、实际用时、结果和未测项见[第九阶段报告](bank-expansion/report.md)、[第八阶段报告](progress-and-retry/verification.md)及[第七阶段报告](redesign/verification.md)。[第五阶段报告](self-test/verification.md)保留旧版只有内存自测时的结果。
+下列步骤用于回归限时自测。设备、实际用时、结果和未测项见[第十阶段报告](focused-study/verification.md)、[第九阶段报告](bank-expansion/report.md)、[第八阶段报告](progress-and-retry/verification.md)及[第七阶段报告](redesign/verification.md)。[第五阶段报告](self-test/verification.md)保留旧版只有内存自测时的结果。
 
 1. **雷电交互。** 先保留南京的一轮未完练习。重启应用，等进度读取完成，记下题号、已交数、已练和待重练数。首页不选城市，点「限时自测」，在准备页点「昆山」。分别核对 20 题 9 分钟和 100 题 45 分钟，查看[计分与限制](practice/rules.md#限时自测)。
 2. **答题与离开。** 开短测，改选、留空、看大图，切到后台再回来，核对剩余时间和题位。切换明暗、滚到长题末项，检查读屏节点没有答案或解析。按系统返回先收起大图或返回题页。从题页离开后分别测试「继续答题」「稍后继续」「放弃本卷」。取消放弃应保留选择，确认放弃后无成绩、不记错。

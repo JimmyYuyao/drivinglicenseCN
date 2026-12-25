@@ -22,4 +22,4 @@
 
 ## Impact
 
-涉及共享域模型、结果页、历史详情、看图速记、测试、Android 版本与文档。无需联网、额外账号、依赖或新题源。参见[调研](../../../docs/focused-study/research.md)、[脑暴与示意稿](../../../docs/focused-study/brainstorm.md)和[计划](plan.md)。
+涉及共享域模型、结果页、历史详情、看图速记、测试、Android 版本与文档。无需联网、额外账号、依赖或新题源。参见[调研](../../../../docs/focused-study/research.md)、[脑暴与示意稿](../../../../docs/focused-study/brainstorm.md)和[计划](plan.md)。

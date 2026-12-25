@@ -148,3 +148,9 @@
 **把同一道题的错误放在一起。** 在错题本保留「待重练」「已纠正」分组，另加「全部」「练习错过」「自测错过」三个来源选项。筛选回答的是在哪里错过，分组回答的是现在是否还需重练。同题两处都错过时，在「全部」只列一次。详情列出各来源错次和最近错选，原练习反馈仍保留本轮答案。示例和统计口径见[练习与复习规则](../practice/rules.md)。
 
 验收时在 320 和 360 宽度对照日夜主题，关注续考按钮、长题滚动、答题卡末项、成绩筛选和清空确认。交卷前检查文字及读屏节点均无判定。另查切换进程后题位、保存状态和计时是否一致。界面实现见 [SelfTestViews](../../shared/src/commonMain/kotlin/com/jimmyyuyao/drivinglicensecn/SelfTestViews.kt) 和 [ReviewViews](../../shared/src/commonMain/kotlin/com/jimmyyuyao/drivinglicensecn/ReviewViews.kt)。实际截图、设备覆盖与未测项见[第六阶段验证记录](../self-test-progress/verification.md)。
+
+## 第十阶段 · 本次错题与图卡定位
+
+沿用江南日夜主题。在 [frontend-design 方案比较](../focused-study/brainstorm.md)后，把当次重练放在原始成绩与分类明细之间。总分和错选数描述交卷时的情况，独立卡片解释现在还有几题需要练。正文按六类列出答对、错选和未答数，颜色只辅助阅读。小屏复盘题号按三列排布，避免大字号的第 100 题贴边。
+
+确认页先列原题号，替换旧轮前显示已交数和放弃的题数。操作区固定在底部，正文可滚动。图卡目录每页最多八张，保留题图原色，以双列展示题号和分类。题目文字、操作与无障碍标签均为原生组件。本阶段直接使用已有教学图，未新增生成图或网络素材。查看[日夜预览](../focused-study/index.html)及[模拟器实测](../focused-study/verification.md)。
