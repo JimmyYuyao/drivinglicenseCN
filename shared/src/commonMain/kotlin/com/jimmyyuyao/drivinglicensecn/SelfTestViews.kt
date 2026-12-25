@@ -185,7 +185,7 @@ internal fun Panel.selfTestScreen(p: StudyHomePage, width: Float, inset: Float) 
                 TestPage.QUESTION, TestPage.REVIEW -> testItem(p, v, width - 2 * inset)
                 TestPage.HISTORY, TestPage.CLEAR -> scoreList(p, v)
                 TestPage.SUBMIT, TestPage.QUIT, TestPage.ABANDON -> testConfirm(p, v)
-                TestPage.RESULT -> testResult(p, v)
+                TestPage.RESULT -> testResult(p, v, width - 2 * inset)
                 else -> Unit
             }
         }
@@ -418,7 +418,7 @@ private fun Panel.testItem(p: StudyHomePage, v: SelfTestSession, width: Float) {
     }
 }
 
-private fun Panel.testResult(p: StudyHomePage, v: SelfTestSession) {
+private fun Panel.testResult(p: StudyHomePage, v: SelfTestSession, contentWidth: Float) {
     val result = v.result ?: return
     caption(p, "${if (result.timedOut) "到时自动交卷" else "已交卷"}　用时 ${duration(result.elapsedSeconds)}")
     heading(p, "${result.score} 分", 36f, 6f)
@@ -430,26 +430,30 @@ private fun Panel.testResult(p: StudyHomePage, v: SelfTestSession) {
     caption(p, "非官方自测，仅供学习参考。错选进入错题本，未答不计错次。", 10f)
     if (v.region == p.state.region && result.wrong > 0) retryEntry(p, exam = true)
     paperBreakdown(p, v, result)
-    if (v.region != p.state.region) {
+    val hasDetails = result.wrong + result.unanswered > 0
+    if (hasDetails && v.region != p.state.region) {
         caption(p, "请切回本卷考试地查看错选和未答。", 18f)
         View { attr { height(12f) } }
         testButton(p, "切回${v.region?.label}查看", TestAction.SwitchCity)
         return
     }
-    if (v.queue.any { p.state.snapshot.find(it) == null })
+    val snapshot = p.state.snapshot
+    if ((result.wrongIndices + result.unansweredIndices).any { snapshot.find(v.queue[it]) == null })
         caption(p, "标为失效的题目已变更、缺图或不再可用，原成绩保留。", 12f)
+    // Leave room for 第100题 and 100失效 at 1.3× text size.
+    val columns = if (contentWidth < 344f) 3 else 4
     for ((label, indices) in listOf("错选" to result.wrongIndices, "未答" to result.unansweredIndices)) {
         if (indices.isEmpty()) continue
         heading(p, "$label ${indices.size} 题", 19f, 24f)
-        for (row in indices.chunked(4)) {
+        for (row in indices.chunked(columns)) {
             View {
                 attr { flexDirectionRow(); marginTop(8f) }
-                for (j in 0..3) {
+                for (j in 0 until columns) {
                     val i = row.getOrNull(j)
                     View {
                         attr { flex(1f); if (j > 0) marginLeft(8f) }
                         if (i != null) {
-                            val item = p.state.snapshot.find(v.queue[i])
+                            val item = snapshot.find(v.queue[i])
                             testButton(p, if (item != null) "第${i + 1}题" else "${i + 1}失效",
                                 TestAction.Review(i), enabled = item != null)
                         }

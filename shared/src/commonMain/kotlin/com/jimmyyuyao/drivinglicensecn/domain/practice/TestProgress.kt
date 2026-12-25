@@ -40,17 +40,20 @@ internal fun TestRow.matches(item: BankItem, region: ExamRegion): Boolean =
         scope.appliesTo(region) && item.category == category &&
         (option == null || item.options.any { it.id == option })
 
-/** Rebind text only. A new bank may never regrade a score. */
-fun TestScore.detail(bank: BankSnapshot, epoch: Long, filter: ScoreFilter): SelfTestSession {
-    val items = bank.items.associateBy { it.id }
+/** Rebind the displayed references and the option map together. Keep the saved verdicts. */
+internal fun TestScore.bindRows(bank: BankSnapshot, epoch: Long): SelfTestSession {
+    val items = if (bank.status == BankStatus.AVAILABLE) bank.items.associateBy { it.id } else emptyMap()
     val rows = paper.rows.map { row ->
         val item = items[row.ref.id]
         val eligible = item != null && row.matches(item, paper.region)
         row.copy(ref = row.ref.copy(version = if (eligible) bank.version else ""))
     }
-    return paper.copy(rows = rows).session(epoch).copy(page = TestPage.RESULT, result = summary(),
-        observedAt = finished, history = filter, scoreId = paper.id)
+    return paper.copy(rows = rows).session(epoch)
 }
+
+fun TestScore.detail(bank: BankSnapshot, epoch: Long, filter: ScoreFilter): SelfTestSession =
+    bindRows(bank, epoch).copy(page = TestPage.RESULT, result = summary(),
+        observedAt = finished, history = filter, scoreId = paper.id)
 
 fun TestLedger.visible(filter: ScoreFilter) = scores.filter {
     (filter.city == null || filter.city == it.paper.region) && (filter.mode == null || filter.mode == it.paper.mode)

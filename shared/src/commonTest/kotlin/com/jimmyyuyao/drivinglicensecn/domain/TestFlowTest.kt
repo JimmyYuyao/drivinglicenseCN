@@ -229,6 +229,73 @@ class TestFlowTest {
         assertEquals(score, ledger.scores.single())
     }
 
+    @Test fun historyRefreshRebindsAnswersForReviewAndRetryWithoutRegrading() = with(Device()) {
+        open()
+        val first = session.queue.first()
+        val option = answer(false)
+        submit()
+        val saved = progress
+        val writes = disk.writes
+        val result = session.result
+        bank = BankIndex.absent
+        act(TestAction.Back, TestAction.History, TestAction.ScoresBy(city, TestMode.SHORT), TestAction.Detail(1))
+        val stale = session.epoch
+        assertTrue(session.queue.all { it.version.isEmpty() })
+        assertNull(preview())
+        bank = original
+        act(TestAction.Tick)
+        assertEquals(mapOf(first to option), session.answers)
+        assertEquals(listOf(first), assertNotNull(preview()).refs)
+        tests.act(stale, TestAction.Review(0))
+        assertEquals(TestPage.RESULT, session.page)
+        act(TestAction.Review(0))
+        assertEquals(TestPage.REVIEW, session.page)
+        assertEquals(option, session.choice)
+        act(TestAction.Back)
+        bank = BankIndex.load(original.version, original.asOf, PublishedBank.items.filterNot { it.id == first.id })
+        act(TestAction.Review(0))
+        assertEquals(TestPage.RESULT, session.page)
+        assertTrue(session.queue.first().version.isEmpty())
+        assertEquals(1, assertNotNull(preview()).unavailable)
+        assertEquals(result, session.result)
+        assertEquals(saved, progress)
+        assertEquals(writes, disk.writes)
+    }
+
+    @Test fun historyTickPreservesImageReviewUntilTheCurrentItemIsLost() = with(Device()) {
+        val media = "assets://bank/test.png"
+        val pictures = PublishedBank.items.map { it.copy(media = media, alt = "示意图") }
+        bank = BankIndex.load(original.version, original.asOf, pictures)
+        open()
+        val second = session.queue[1]
+        val option = answer(false)
+        submit()
+        val saved = progress
+        val writes = disk.writes
+        act(TestAction.Back, TestAction.History, TestAction.Detail(1), TestAction.Review(0),
+            TestAction.Image(media), TestAction.ToggleReasons, TestAction.Zoom)
+        val viewing = session
+        assertTrue(viewing.zoom && viewing.expanded && viewing.loaded)
+        act(TestAction.Tick)
+        assertEquals(viewing, session)
+        bank = BankIndex.load(original.version, original.asOf, pictures.filterNot { it.id == second.id })
+        act(TestAction.Tick)
+        assertEquals(viewing, session)
+        act(TestAction.Back, TestAction.Back)
+        assertEquals(TestPage.RESULT, session.page)
+        assertTrue(session.queue[1].version.isEmpty())
+        assertEquals(option, session.choice)
+        act(TestAction.Review(0), TestAction.Image(media), TestAction.Zoom)
+        assertTrue(session.zoom)
+        bank = BankIndex.unavailable
+        act(TestAction.Tick)
+        assertEquals(TestPage.RESULT, session.page)
+        assertTrue(session.queue.all { it.version.isEmpty() })
+        assertEquals(viewing.result, session.result)
+        assertEquals(saved, progress)
+        assertEquals(writes, disk.writes)
+    }
+
     @Test fun externalHistoryClearDuringPreviewCannotLeaveTheOldPaperOpen() = with(Device()) {
         open()
         answer(false)

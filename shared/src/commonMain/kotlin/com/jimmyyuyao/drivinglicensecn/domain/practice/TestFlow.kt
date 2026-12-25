@@ -33,6 +33,18 @@ class TestFlow(
     private fun history(filter: ScoreFilter, note: String = "") =
         home().copy(page = TestPage.HISTORY, history = filter, notice = note)
 
+    // Recheck a historical result at its original exam site. Never replace an active image review on a tick.
+    private fun refreshResult(view: SelfTestSession, ledger: TestLedger, day: String): SelfTestSession {
+        val filter = view.history ?: return view
+        val score = ledger.visible(filter).singleOrNull { it.paper.id == view.scoreId }
+            ?.takeIf { it.paper.region == view.region && it.paper.mode == view.mode && it.paper.start == view.startedAt }
+            ?: return history(filter, "记录已更新，请核对成绩。")
+        val bound = score.bindRows(bank(day, score.paper.region), view.epoch)
+        if (bound.queue == view.queue && bound.answers == view.answers) return view
+        return view.copy(queue = bound.queue, answers = bound.answers, epoch = view.epoch + 1,
+            notice = "题目可用状态已更新，原成绩保留。")
+    }
+
     fun leaveAfterFailure() {
         if (!flow.view.problem) return
         pending = null
@@ -196,10 +208,13 @@ class TestFlow(
         }
         if (v.page == TestPage.RESULT && filter != null) {
             if (action == TestAction.Back) return show(history(filter))
+            val updated = refreshResult(v, ledger, day)
+            if (updated.page != TestPage.RESULT) return show(updated)
             if (action == TestAction.SwitchCity) {
                 switch(requireNotNull(v.region))
-                return show(v.copy(epoch = v.epoch + 1, notice = ""))
+                return show(updated.copy(epoch = v.epoch + 1, notice = ""))
             }
+            if (updated != v || action == TestAction.Tick) return show(updated)
         }
         val draft = ledger.draft
         if (!v.active && action == TestAction.Resume && draft != null) {
@@ -211,6 +226,7 @@ class TestFlow(
         if (v.page == TestPage.QUIT && action == TestAction.Confirm) return
         val next = v.act(action, now, city(), { bank(it, city()) })
         when {
+            v.page == TestPage.REVIEW && next.page == TestPage.RESULT -> show(refreshResult(next, ledger, day))
             v.running && next.result != null -> finish(value, next)
             v.running && !next.running -> save(value.copy(ledger = ledger.copy(draft = null)), home(), true,
                 next.notice.ifEmpty { "已放弃自测，本卷不计分。" })

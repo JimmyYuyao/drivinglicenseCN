@@ -123,6 +123,7 @@ internal class StudyHomePage : Pager() {
         if (!exam.active && next.screen == Screen.QUESTION && next.round != null && next.round?.region != state.region) {
             state = state.select(next.round?.region)
         }
+        if (practice.result != null && next.result == null) resultScroll.clear()
         practice = next
         if (next.problem || (next.screen != Screen.RESULT && exam.page != TestPage.RESULT)) retry = null
         if (next.ready) scheduleClock()
@@ -223,6 +224,7 @@ internal class StudyHomePage : Pager() {
             flow = PracticeFlow(store, PublishedBank.version, { state.snapshotFor(it) }, ::renderPractice)
             tests = TestFlow(flow, { DateTime.currentTimestamp() },
                 { day, region -> state.snapshotOn(day, region) }, { state.region }, { state = state.select(it) }) {
+                if (exam.result != null && it.result == null) resultScroll.clear()
                 exam = it
                 if (it.page != TestPage.RESULT && practice.screen != Screen.RESULT) retry = null
                 syncBack()

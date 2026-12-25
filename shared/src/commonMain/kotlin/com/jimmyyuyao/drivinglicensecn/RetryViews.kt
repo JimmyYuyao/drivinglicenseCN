@@ -146,6 +146,12 @@ internal class ResultScroll {
     var generation = 0L
         private set
 
+    fun clear() {
+        last = null
+        y = 0f
+        generation++
+    }
+
     fun attach(test: Boolean, id: Long): Long {
         val key = test to id
         if (last != key) {
