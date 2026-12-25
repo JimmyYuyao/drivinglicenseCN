@@ -11,8 +11,8 @@ android {
         minSdk = 23
         testInstrumentationRunner = "com.jimmyyuyao.drivinglicensecn.PracticeStorageChecks"
         targetSdk = 34
-        versionCode = 10
-        versionName = "0.9.0"
+        versionCode = 11
+        versionName = "0.10.0"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

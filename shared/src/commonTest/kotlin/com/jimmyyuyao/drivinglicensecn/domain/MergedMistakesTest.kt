@@ -43,7 +43,7 @@ class MergedMistakesTest {
             TestRow(item.ref(version), item.scope, item.category, answers[item], answers[item] == item.correct)
         }
         val id = ledger.high + 1
-        val start = 1798070400000L + id * 3600000L
+        val start = RegionalExpansion.releaseMorning + id * 3600000L
         val paper = TestPaper(id, city, mode, mode.version, start, start + mode.seconds * 1000L, rows)
         val draft = TestDraft(paper.copy(rows = rows.map { it.copy(correct = false) }), 0, start)
         val pending = copy(ledger = ledger.copy(high = id, draft = draft))

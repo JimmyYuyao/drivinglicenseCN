@@ -754,5 +754,845 @@
     },
     "name": "B032.png",
     "sha256": "ce96c4339fb73c2ab086a5e8eb51b1475a92b0d51b7beddf5c9d959e501ec15c"
+  },
+  "T107": {
+    "alt": "道路入口右侧有一块红色圆牌，中间横着一条白色长方形。",
+    "standard": "GB 5768.2—2022，含第1号修改单 第5.6条，图17。红底单白杠，入口正面，无辅助牌。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T107"
+    },
+    "name": "T107.png",
+    "sha256": "3b96a131a1df35de40e62832265987434725144c842e8132df44f61bf7847fff"
+  },
+  "T108": {
+    "alt": "路边圆牌为蓝底、红圈，内部两条红色斜杠相互交叉。",
+    "standard": "GB 5768.2—2022，含第1号修改单 第5.29条，图54。蓝色圆面上的红叉有两条斜杠，无时段限制。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T108"
+    },
+    "name": "T108.png",
+    "sha256": "d11e9d426e4f7b235e28497cd413be1fb912a1d8155a0397ba52d24eb4c88434"
+  },
+  "T109": {
+    "alt": "道路分隔设施迎车一端竖有蓝色圆牌，白色箭头斜指右下方。",
+    "standard": "GB 5768.2—2022，含第1号修改单 第6.6条，图85。面向驾驶人，箭头由左上指向右下，杆立于分隔端部。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T109"
+    },
+    "name": "T109.png",
+    "sha256": "484a043de6143c4c91780f35eaccd996d71764208166925122ddb6f7d4babad7"
+  },
+  "T110": {
+    "alt": "蓝车朝下、橙车朝上。中间空车道的左、右侧各有两条并排的黄色虚线。",
+    "standard": "GB 5768.3—2025 第5.3.1、5.3.2条。双黄虚线成对设置于中间车道两侧，未标定时段和方向。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T110"
+    },
+    "name": "T110.png",
+    "sha256": "94ac8c453444431729c94887404eca276708f2eb098622b6c6b43c10a5ac00da"
+  },
+  "T111": {
+    "alt": "两条同向车道内各有一个纵向拉长的白色空心菱形。橙车位于右侧图案后方。",
+    "standard": "GB 5768.3—2025 第5.8.6条，图14和图15。菱形先于横道出现，横道在画面前方以外。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T111"
+    },
+    "name": "T111.png",
+    "sha256": "5b5af9b33acc46f07083a24eac6de243a2c0b66ae6eda68ed1f093e372768956"
+  },
+  "T112": {
+    "alt": "橙车车头朝上，位于单条黄色虚线右侧。道路左侧有一个院门开口。",
+    "standard": "GB 5768.3—2025 第5.1.1至5.1.3条。用单条黄虚线分隔对向交通，左侧开口没有阻挡。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T112"
+    },
+    "name": "T112.png",
+    "sha256": "3d9aa1c2f1f958f2b34533c7a6668a4befbcfc54c3dd1b593377a2dcf9ff21a4"
+  },
+  "T113": {
+    "alt": "橙车在右侧车道，正上方亮着绿色向下箭头。左侧车道上方亮着红色叉形灯。",
+    "standard": "中华人民共和国道路交通安全法实施条例 第四十条第一项。本车在绿箭头正下方，灯和车道逐一对应。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T113"
+    },
+    "name": "T113.png",
+    "sha256": "f4dbd3ec11a042a763ed3f8f493200f747eb72ffb4ac4287701f3b0e216e491e"
+  },
+  "T114": {
+    "alt": "橙车在横道前，一名行人位于斑马线上，旁边的人行横道信号灯亮起红色站立人形。",
+    "standard": "中华人民共和国道路交通安全法实施条例 第三十九条第二项。行人已在横道内。单列人行灯，切勿误作机动车信号。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T114"
+    },
+    "name": "T114.png",
+    "sha256": "b669acf4c491eb0ccdfb2d2e5c62fbfe4092cbc43f706b25b0eb25e7ac6489a6"
+  },
+  "T115": {
+    "alt": "橙车的车头距横向白色停止线仍有一段距离，前方信号灯中间的黄灯亮起。",
+    "standard": "中华人民共和国道路交通安全法实施条例 第三十八条第一款第二项。黄灯刚亮，橙车车头仍在停止线外。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T115"
+    },
+    "name": "T115.png",
+    "sha256": "8224ce59d6a2fdc7092a0592d64aaea5ba945ebe4a424d4fbdc3587d2e489bfd"
+  },
+  "T116": {
+    "alt": "橙车沿着道路向上行驶，白色车道分界虚线从车身中间下方穿过。",
+    "standard": "中华人民共和国道路交通安全法实施条例 第八十二条第三项。车身持续骑在车道分界线上，无变道过程。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T116"
+    },
+    "name": "T116.png",
+    "sha256": "11b187805efcecce3c6b035b22b59e42ff74bf6d6a130a8e2b34523bf65acb3a"
+  },
+  "T117": {
+    "alt": "同向有三条车道，蓝车在前，橙车在后，两车都在中间车道且车头朝上，两侧车道空着。",
+    "standard": "中华人民共和国道路交通安全法实施条例 第四十七条。前后两车同车道，左右各有可供行驶的相邻车道。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T117"
+    },
+    "name": "T117.png",
+    "sha256": "e926562a0d0db228a62dbcb256c6fba18f088f63ad5530a79a3bc548cc38b476"
+  },
+  "T118": {
+    "alt": "橙车车头朝上，车身右边是路边，左边还有一条同向机动车道。",
+    "standard": "中华人民共和国道路交通安全法实施条例 第七十七条第二项。停在机动车道内，按车头方向辨别路缘与上下车侧。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T118"
+    },
+    "name": "T118.png",
+    "sha256": "327abfea74919e0d743da35ae9f4b3ab45f1d4ce7252a0987ec46c188f5faf3c"
+  },
+  "T131": {
+    "alt": "道路入口右侧是白底圆形标志，边缘有红色圆环，里面没有其他图形。",
+    "standard": "GB 5768.2—2022，含第1号修改单 第5.5条，图16。红圈内白底留空，无白色横杠或时段牌。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T131"
+    },
+    "name": "T131.png",
+    "sha256": "6679144ef3beb07a0df3d217c7307928862f448fba522bc5acac73ecfb3663ca"
+  },
+  "T132": {
+    "alt": "路旁圆牌是蓝底红圈，圈内只有一条从左上到右下的红色斜杠。",
+    "standard": "GB 5768.2—2022，含第1号修改单 第5.30条，图57。单条斜杠，注意与红叉区分。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T132"
+    },
+    "name": "T132.png",
+    "sha256": "04e727fca31bab79286e9346b8bc9b04d2f64aee99d5c979f7574b311bdc9927"
+  },
+  "T133": {
+    "alt": "蓝色圆牌内的白色箭头一支向上，另一支从竖杆向右伸出。",
+    "standard": "GB 5768.2—2022，含第1号修改单 第6.4条，图83。同一圆牌有向上、向右两支白色箭头。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T133"
+    },
+    "name": "T133.png",
+    "sha256": "febaabd2cb6e2b902d052973752b262d83e95d0b22a5d4a1b435e785dab9a8fe"
+  },
+  "T134": {
+    "alt": "橙车和蓝车分处两条车道，车头都朝上。橙车左侧贴着路边的是黄色实线，蓝车右侧是白色实线。",
+    "standard": "GB 5768.3—2025 第5.4.3条，图6。左缘黄、右缘白，图示为单向两车道。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T134"
+    },
+    "name": "T134.png",
+    "sha256": "8146ab6f983ad5772f78cfffc373eccc37f5e863ff79aa012d35fc888b6893c5"
+  },
+  "T135": {
+    "alt": "橙车在右侧车道，车道间的白色短虚线向前接上白实线，前方左道箭头朝上、右道箭头转向右侧。",
+    "standard": "GB 5768.3—2025 第5.7.1至5.7.3条，图12。一米线段、一米间隔，上游虚线与前方导向车道线相接。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T135"
+    },
+    "name": "T135.png",
+    "sha256": "d551986e119b3307077333369a2eb3dcc6fd9714bfbf5559a1966d07117a7f17"
+  },
+  "T136": {
+    "alt": "中间的两条黄线一虚一实。橙车车头朝上，靠橙车的是实线，较远的一条是虚线。",
+    "standard": "GB 5768.3—2025 第4.2.2条a项。本车一侧为实线，普通情形，无紧急避险。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T136"
+    },
+    "name": "T136.png",
+    "sha256": "201a370b34a6f0c31c7ccd6b90e66086e1eb95cd3c85586a1bfe68bdb4f26a54"
+  },
+  "T137": {
+    "alt": "十字路口下方一队车朝上，橙车排第一。右边一队蓝车朝左，路口中心及出口没有车。",
+    "standard": "中华人民共和国道路交通安全法 第四十五条第二款。两队来车路径相交，无信号、标志、标线，上一辆通行车的来向见题干。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T137"
+    },
+    "name": "T137.png",
+    "sha256": "b323638ecc4038b961ce6f5e024de7879e48ae4b37fae2c9134dfdef3321104b"
+  },
+  "T138": {
+    "alt": "橙车前方的机动车圆灯为红色。一名行人停在橙车右侧、沿同一方向过街的斑马线起点外。",
+    "standard": "中华人民共和国道路交通安全法实施条例 第三十八条第二款。行人尚未踏入横道，图中只呈现同方向的机动车信号。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T138"
+    },
+    "name": "T138.png",
+    "sha256": "6fb7ef5d1031c899baa8ec6873722df2b82055b95984c066152e52c5e05a13fc"
+  },
+  "T139": {
+    "alt": "橙车停在铁路平交道口前。道口信号灯的两个红色灯面都是暗的。",
+    "standard": "中华人民共和国道路交通安全法实施条例 第四十三条。两盏红灯均已熄灭，设备状态、栏杆与时间条件见题干。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T139"
+    },
+    "name": "T139.png",
+    "sha256": "0ec60d13eb32492cbf8d2bbac0dd3f94a404efaed411f5ca5d49ab13000f2d50"
+  },
+  "T140": {
+    "alt": "三条车道之间各有一条白色虚线。橙车在中间，蓝车在右边，两车车头朝上。",
+    "standard": "GB 5768.3—2025 第5.2.1至5.2.3条，图3。白虚线，线段与空档长度比为一比二。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T140"
+    },
+    "name": "T140.png",
+    "sha256": "403130179197ff67a5a12f7ecab6f969e401ee97a47b85fa4f0f809a1207a5cc"
+  },
+  "T141": {
+    "alt": "橙车、蓝车在停止线前并排朝上。路口内的白色弧形虚线从两车之间向左弯，接到出口两条车道之间。",
+    "standard": "GB 5768.3—2025 第5.6.1至5.6.4条，图11。两条并排左转车道间设置白色圆曲虚线，线段间隔等长。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T141"
+    },
+    "name": "T141.png",
+    "sha256": "eeeb62c6be0ec85e8ead0fe3853e303a88acd5f0e0b4bdad660b4abd3a79eee6"
+  },
+  "T142": {
+    "alt": "路面右侧一列交通锥沿橙色标线摆放，标线往前逐渐向左收窄。橙车在它左侧。",
+    "standard": "GB 5768.3—2025 第4.3.2条c项。交通锥与橙线相邻，避免与道路左缘黄线混淆。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_roads.py 原创教学示意图 T142"
+    },
+    "name": "T142.png",
+    "sha256": "3d8b6c23ff23fed76ae38b39393a454c1d187618e2fbeee83e4d090d26c51ccc"
+  },
+  "M065": {
+    "alt": "蓝色小客车俯视图，车身两侧有黑色虚线。橙色踏步件从右侧车门下方向外延伸，右端位于右侧虚线外。",
+    "standard": "登记规定第二十二条。车宽以两条虚线表示。右侧踏步件越过虚线，避免将后视镜作为参考。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_rules.py 原创教学示意图 M065"
+    },
+    "name": "M065.png",
+    "sha256": "3a6ec55d4ce8a5cbe113a646131c2e04c865121da0b51d7cc72d687eeb579c5c"
+  },
+  "M066": {
+    "alt": "灰色箭头从左侧五辐车轮指向右侧八辐车轮。两轮的轮胎外廓大小相同。",
+    "standard": "登记规定第二十三条第七项。保留轮胎外廓，改变轮毂辐条数量，实际轮胎规格不得从画面比例推定。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_rules.py 原创教学示意图 M066"
+    },
+    "name": "M066.png",
+    "sha256": "0190f4fefff7b05c5f025cd478e18b71a8f7284d1013d1ecd8bf95740a8a77cf"
+  },
+  "A037": {
+    "alt": "蓝色轿车正面和背面，前后号牌位置均为空槽，露出两处固定孔。",
+    "standard": "事故处理程序规定第十三条第一款第四项。正背面均不绘制号牌，临牌情况由题干限定。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_rules.py 原创教学示意图 A037"
+    },
+    "name": "A037.png",
+    "sha256": "bc6c6f9ae39218e7c2956938411d4d4e9025e7744ec5b9fd1c372bbe465bb6a8"
+  },
+  "A038": {
+    "alt": "俯视前后停着的两辆车，每辆车四角外侧均有对应的黄色直角短线。",
+    "standard": "事故处理程序规定第十九条第一款。两车各有四个位置标记，区分旁侧的白色车道线。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_rules.py 原创教学示意图 A038"
+    },
+    "name": "A038.png",
+    "sha256": "bc37b7005739caa124084f4785d0455ab99f538478b50904b89d47732a2614b4"
+  },
+  "P087": {
+    "alt": "两侧车道箭头相反。橙车的轨迹从右侧向上，经过中央分隔带开口后在另一侧向下。",
+    "standard": "记分办法第八条第六项。高速公路两方向以中央分隔带隔开，左侧边缘线为黄色，橙色路径仅表示行驶轨迹。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_rules.py 原创教学示意图 P087"
+    },
+    "name": "P087.png",
+    "sha256": "8751e584ee00dce275d906d573414f556d378d3af64e008c8454d838f935d0a5"
+  },
+  "P088": {
+    "alt": "灰箭头从左图指向右图。蓝车的前风窗玻璃左图完好，右图上出现白色放射状裂纹。",
+    "standard": "道路交通安全法第九十三条第三款。两幅图只改变前风窗玻璃的状态，原因另由题干给出。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_rules.py 原创教学示意图 P088"
+    },
+    "name": "P088.png",
+    "sha256": "ee255f885936679e052785139469018b9d563752aff658988aa613ad9ebe608f"
+  },
+  "A045": {
+    "alt": "两车车头均向右，左侧橙车右端与右侧蓝车左端相接，黄色短线标在两车相接处。",
+    "standard": "事故处理程序规定第二十一条。白前灯与红尾灯表示朝向，只读碰撞部位，不凭位置判定责任。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_rules.py 原创教学示意图 A045"
+    },
+    "name": "A045.png",
+    "sha256": "9626536d2d5f4454a9df224b9ed806e3ded129dddf0cf929d3901f27e8b94961"
+  },
+  "A046": {
+    "alt": "蓝车在橙车上方，浅蓝色虚线从橙车前方延伸至蓝车，箭头指向画面上方。",
+    "standard": "事故处理程序规定第十六条第一款第五项。按题干方位读取涉逃逸车辆的颜色及离开方向，不由画面判断法律责任。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_rules.py 原创教学示意图 A046"
+    },
+    "name": "A046.png",
+    "sha256": "f10a2b1f5b5cd350017b2a66400b519e9f02847262b22372485362521b500c24"
+  },
+  "JS023": {
+    "alt": "两格相邻的纵向停车位，橙车车身跨在两个泊位中间的白色分隔线上。",
+    "standard": "江苏省道路交通安全条例 · 第五十六条第二款。项目原创教学示意。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_skills.py 原创教学示意图 JS023"
+    },
+    "name": "JS023.png",
+    "sha256": "e7418a3dfae03c4b0ac1d1c05e945d9e211bacc5d1c61ea3457387639c0b4817"
+  },
+  "JS024": {
+    "alt": "蓝车朝下、橙车朝上，窄路只容一车通行。橙车右侧有一处可容一辆车的空地。",
+    "standard": "江苏省道路交通安全条例 · 第五十二条第一款。项目原创教学示意。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_skills.py 原创教学示意图 JS024"
+    },
+    "name": "JS024.png",
+    "sha256": "4b1b5074175cc1cd1bb9af4b68354593202d98dc27b07d8e138db6d0e5f01f62"
+  },
+  "B037": {
+    "alt": "红色坐姿人形，胸前有斜带，腰部有横带。",
+    "standard": "安全提示｜仪表盘这些灯亮了，千万要小心！ · 安全带指示灯。项目原创教学示意。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_skills.py 原创教学示意图 B037"
+    },
+    "name": "B037.png",
+    "sha256": "bb1954223ccf64b0d222fbfe43084fd4b8c5e3e687559a6695f3f8f5856c8040"
+  },
+  "B038": {
+    "alt": "红色带把手的壶状轮廓，长嘴尖端下方有一滴液体。",
+    "standard": "安全提示｜仪表盘这些灯亮了，千万要小心！ · 机油报警灯。项目原创教学示意。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_skills.py 原创教学示意图 B038"
+    },
+    "name": "B038.png",
+    "sha256": "6db9b5e75742179cb40c4716d2e1c8171dfefd32bbeb88b71ae736175b822fbe"
+  },
+  "B043": {
+    "alt": "红色竖直温度计，底部连着两道水波纹。",
+    "standard": "安全提示｜仪表盘这些灯亮了，千万要小心！ · 水温指示灯。项目原创教学示意。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_skills.py 原创教学示意图 B043"
+    },
+    "name": "B043.png",
+    "sha256": "76e6e7d25968666b0846183ca9bd79f49fc9c50e190f7f1c6ef2a3c6ef8cbe42"
+  },
+  "B044": {
+    "alt": "黄色上方开口的弧形轮廓，中央有叹号，底边带有短齿。",
+    "standard": "安全提示｜仪表盘这些灯亮了，千万要小心！ · 胎压报警灯。项目原创教学示意。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_skills.py 原创教学示意图 B044"
+    },
+    "name": "B044.png",
+    "sha256": "214e14a49bbec2a91f3d10e6fde3980726c804fe07fe3cb617b257dc831dceda"
+  },
+  "B045": {
+    "alt": "两只前照灯均已点亮，其中一只灯罩表面有大片泥污。",
+    "standard": "新手上路养成15个开车习惯 · 汽车外部的检查第3项。项目原创教学示意。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_skills.py 原创教学示意图 B045"
+    },
+    "name": "B045.png",
+    "sha256": "466e33e7ad0f83e0335d9ddd6266e08bd03cc0057123b00608252c72a08b82f8"
+  },
+  "B046": {
+    "alt": "挡位显示区依次写着 P、R、N、D，字母 N 周围亮起选中框。",
+    "standard": "自动挡挡位字母代表什么? · 第三项 N挡。项目原创教学示意。",
+    "rights": {
+      "channels": [
+        "public-git",
+        "android",
+        "ios",
+        "harmony",
+        "offline",
+        "updates"
+      ],
+      "creator": "drivinglicenseCN 项目 · Codex 辅助原创",
+      "credit": "项目内原创，无第三方素材署名条件",
+      "recall": false,
+      "from": "2026-12-25",
+      "evidence": "scripts/draw_skills.py 原创教学示意图 B046"
+    },
+    "name": "B046.png",
+    "sha256": "954c5a4e5f146955ae53b747754f53314e4f721276e14dc2447e7fc414ec0d55"
   }
 }

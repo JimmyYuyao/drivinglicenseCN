@@ -13,7 +13,7 @@ class SelfTestTest {
     private val bank = BankIndex.load(version, day, PublishedBank.items)
     private val city = ExamRegion.NANJING
     private val nj = bank.query(day, city)
-    private val noon = 1_798_041_600_000L - 12 * 3_600_000
+    private val noon = RegionalExpansion.releaseMorning + 2 * 3_600_000L
     private val short = TestMode.SHORT
     private val long = TestMode.LONG
     private val categories = listOf("管理", "通行", "处罚", "事故", "基础", "地方")
@@ -49,16 +49,20 @@ class SelfTestTest {
     @Test fun bothCitiesHaveTheReviewedSupplyByCategoryAndType() {
         for (region in ExamRegion.entries) {
             val items = bank.query(day, region).items
-            val old = VisualExpansion.previous.query(day, region).items
+            val old = VisualExpansion.previous.query(VisualExpansion.previous.asOf, region).items
+            val visual = VisualExpansion.index.query(VisualExpansion.index.asOf, region).items
             fun counts(rows: List<BankItem>, options: Int) = categories.map { category ->
                 rows.count { it.category == category && it.options.size == options }
             }
             assertEquals(292, old.size)
             assertEquals(listOf(20, 36, 29, 13, 12, 14), counts(old, 2))
             assertEquals(listOf(30, 52, 37, 19, 16, 14), counts(old, 4))
-            assertEquals(352, items.size)
-            assertEquals(listOf(26, 43, 34, 16, 15, 14), counts(items, 2))
-            assertEquals(listOf(38, 63, 46, 22, 21, 14), counts(items, 4))
+            assertEquals(352, visual.size)
+            assertEquals(listOf(26, 43, 34, 16, 15, 14), counts(visual, 2))
+            assertEquals(listOf(38, 63, 46, 22, 21, 14), counts(visual, 4))
+            assertEquals(490, items.size)
+            assertEquals(listOf(35, 65, 42, 23, 21, 17), counts(items, 2))
+            assertEquals(listOf(51, 97, 58, 33, 31, 17), counts(items, 4))
             assertEquals(setOf("JS006", "JS022"), items.filter {
                 it.category == "事故" && it.scope != ContentScope.NATIONAL
             }.map { it.id }.toSet())
@@ -321,8 +325,8 @@ class SelfTestTest {
 
     @Test fun lateWakeUpScoresAtTheDeadlineAndReviewsOnlyTodaysValidItems() {
         val midnight = noon + 12 * 3_600_000
-        val today = "2026-12-23"
-        val tomorrow = "2026-12-24"
+        val today = "2026-12-25"
+        val tomorrow = "2026-12-26"
         assertEquals(today, ChinaDate.today(midnight - 1))
         assertEquals(tomorrow, ChinaDate.today(midnight))
         val rows = nj.items.map { it.copy(from = "2026-01-01", until = tomorrow) }

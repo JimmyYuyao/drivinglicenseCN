@@ -11,9 +11,13 @@ import kotlin.test.*
 
 /** Synthetic local benchmark inputs only. Never copy or log live application records. */
 class JournalFixtureTest {
-    private val version = PublishedBank.version
-    private val rows = PublishedBank.items
-    private val index = BankIndex.load(version, PublishedBank.asOf, rows)
+    private class Pool(val index: BankIndex, val rows: List<BankItem>) {
+        val version get() = index.version
+    }
+
+    private val published = Pool(BankIndex.load(PublishedBank.version, PublishedBank.asOf, PublishedBank.items),
+        PublishedBank.items)
+    private val baseline = Pool(VisualExpansion.index, VisualExpansion.items)
     private val generation = 8_000_000_000_000_000_000L
     private val serial = 4_000_000_000_000_000_000L
     private val high = 1_000_000_000_000_000_000L
@@ -21,9 +25,9 @@ class JournalFixtureTest {
 
     private fun BankItem.wrong() = options.first { it.id != correct }.id
 
-    private fun paper(offset: Int): TestPaper {
+    private fun Pool.paper(offset: Int): TestPaper {
         val city = if (offset % 2 == 0) ExamRegion.NANJING else ExamRegion.KUNSHAN
-        val bank = index.query(PublishedBank.asOf, city)
+        val bank = index.query(index.asOf, city)
         val mode = TestMode.LONG
         val start = now - offset * 3_600_000L
         val queue = TestPool(mode, bank, city).draw(Random(offset)).map {
@@ -33,9 +37,9 @@ class JournalFixtureTest {
         return TestPaper(high + 1 - offset, city, mode, mode.version, start, start + 2_700_000, queue)
     }
 
-    private fun full(size: Int): Practice {
-        // Additional identities exist only in the two summaries. Both active queues and
-        // every historical paper draw from the same published bank as the baseline.
+    private fun Pool.full(size: Int): Practice {
+        // Only the old 360+140 stress case uses extra identities, and only in the two summaries.
+        // Active queues and retained papers always use real IDs from their own bank.
         val extra = List(size - rows.size) { i ->
             Attempt(BankRef(version, "X${100 + i}", 1), ContentScope.NATIONAL, "a", false, serial)
         }
@@ -78,7 +82,7 @@ class JournalFixtureTest {
     }
 
     private fun verifyBytes(name: String, point: Checkpoint, raw: String): Int {
-        assertEquals(point, RecordFormat.recover(Slots(raw, raw), version).current)
+        assertEquals(point, RecordFormat.recover(Slots(raw, raw), point.progress.version).current)
         val bytes = raw.encodeToByteArray()
         val transport = "+" + Base64.getEncoder().encodeToString(bytes)
         val request = """{"request":"100","op":"write","slot":"0","a":"$transport","b":"$transport","value":"$transport"}"""
@@ -92,20 +96,38 @@ class JournalFixtureTest {
     }
 
     @Test fun fullCapacityAndBridgeSizes() {
-        verify("normal", Practice(version), compareV2 = true)
-        capacity(rows.size, "full", "mixed", compareV2 = true)
-        capacity(500, "500", "500-mixed", compareV2 = false)
+        assertEquals(500, published.rows.size)
+        verify("normal", Practice(published.version))
+        published.capacity(published.rows.size, "full", "mixed", compareV2 = false)
     }
 
-    private fun capacity(size: Int, name: String, mixedName: String, compareV2: Boolean) {
+    @Test fun frozen360RetainsTheLegacyComparisonAndSynthetic500Boundary() {
+        assertEquals(360, baseline.rows.size)
+        verify("360-normal", Practice(baseline.version), compareV2 = true)
+        baseline.capacity(baseline.rows.size, "360-full", "360-mixed", compareV2 = true)
+        baseline.capacity(500, "synthetic-500", "synthetic-500-mixed", compareV2 = false)
+    }
+
+    private fun Pool.capacity(size: Int, name: String, mixedName: String, compareV2: Boolean) {
         val state = full(size)
         val active = state.copy(ledger = state.ledger.copy(high = high + 1, draft = TestDraft(paper(0), 99, now)))
+        assertEquals(version, active.version)
         assertEquals(size, state.records.size)
         assertEquals(size, state.ledger.records.size)
+        val real = rows.map { it.ref(version) }.toSet()
+        val practiceRefs = state.records.values.map { it.last.ref }.toSet()
+        assertTrue(practiceRefs.containsAll(real))
+        assertEquals(practiceRefs, state.ledger.records.values.map { it.last.attempt.ref }.toSet())
+        assertEquals(size - rows.size, (practiceRefs - real).size)
         assertEquals(10, state.round?.answers?.size)
+        assertTrue(requireNotNull(state.round).queue.all { it in real })
         assertEquals(20, state.ledger.scores.size)
         assertTrue(state.ledger.scores.all { it.summary().wrong == 100 })
-        assertEquals(active, active.reconcile(index.query(PublishedBank.asOf, ExamRegion.NANJING)))
+        for (sheet in state.ledger.scores.map { it.paper } + requireNotNull(active.ledger.draft).paper) {
+            assertEquals(100, sheet.rows.map { it.ref }.distinct().size)
+            assertTrue(sheet.rows.all { it.ref in real && it.scope.appliesTo(sheet.region) })
+        }
+        assertEquals(active, active.reconcile(index.query(index.asOf, ExamRegion.NANJING)))
         verify(name, state, compareV2)
         verify("$name-draft", active, compareV2)
         verify("$name-settled", active.reserveSettlement(), compareV2)
@@ -117,11 +139,12 @@ class JournalFixtureTest {
         val mixed = state.ledger.scores.dropLast(1) + old.copy(paper = old.paper.copy(rows = revised))
         val sample = active.copy(ledger = active.ledger.copy(scores = mixed))
         assertTrue(verify(mixedName, sample, compareV2) <= RecordFormat.LIMIT - 10 * 1024)
+        roundTrip(sample.reserveSettlement())
         if (size == 500) assertFails { RecordFormat.encodeV2(Checkpoint(generation, sample)) }
         checkCorrectionsAndSkips(sample)
     }
 
-    private fun checkCorrectionsAndSkips(active: Practice) {
+    private fun Pool.checkCorrectionsAndSkips(active: Practice) {
         val draft = requireNotNull(active.ledger.draft)
         val byId = rows.associateBy { it.id }
         val queued = requireNotNull(active.round).queue.map { it.id }.toSet()
@@ -178,7 +201,7 @@ class JournalFixtureTest {
     private fun roundTrip(state: Practice) {
         val point = Checkpoint(generation, state)
         val raw = RecordFormat.encode(point)
-        assertEquals(point, RecordFormat.recover(Slots(raw, raw), version).current)
+        assertEquals(point, RecordFormat.recover(Slots(raw, raw), state.version).current)
     }
 
     private fun filler(n: Int, second: Long = 1_000L, wider: Int = 0): Practice {
@@ -202,10 +225,11 @@ class JournalFixtureTest {
         val checksum = Adler32().apply { update(bytes) }.value.toString(16)
         val tooBig = "$magic|${bytes.size}|$checksum\n$body"
         assertEquals(131_073, tooBig.encodeToByteArray().size)
-        assertFails { RecordFormat.recover(Slots(tooBig, tooBig), version) }
+        assertFails { RecordFormat.recover(Slots(tooBig, tooBig), published.version) }
     }
 
     @Test fun legacyByteLimitAndShortRowsStillMigrate() {
+        val version = published.version
         val point = Checkpoint(generation, filler(1637))
         val raw = RecordFormat.encodeV2(point)
         assertEquals(131_072, raw.encodeToByteArray().size)
@@ -224,7 +248,7 @@ class JournalFixtureTest {
         val point = Checkpoint(generation, filler(2728, wider = 23))
         val raw = RecordFormat.encode(point)
         assertEquals(131_072, raw.encodeToByteArray().size)
-        assertEquals(point, RecordFormat.recover(Slots(raw, raw), version).current)
+        assertEquals(point, RecordFormat.recover(Slots(raw, raw), published.version).current)
         assertTrue(RecordFormat.fits(point.progress))
         oneOver("DLCP3", raw.substringAfter('\n').replaceFirst("X10000025,1,N|1|", "X10000025,1,N|10|"))
         val larger = filler(2728, wider = 24)
@@ -238,7 +262,8 @@ class JournalFixtureTest {
         val sparse = filler(2640).records.mapValues { (_, entry) ->
             History(1, 0, entry.last.copy(correct = true), null)
         }
-        val p = paper(0)
+        val version = baseline.version
+        val p = baseline.paper(0)
         val pending = Practice(version, serial, sparse, ledger = TestLedger(
             high = p.id, draft = TestDraft(p, 0, now),
         ))
@@ -261,6 +286,10 @@ class JournalFixtureTest {
     }
 
     @Test fun fitsIncludesFutureSettlementBeforeAcceptingDraftOrPractice() {
+        for (pool in listOf(baseline, published)) pool.checkReserve()
+    }
+
+    private fun Pool.checkReserve() {
         val p = paper(0)
         val legacy = filler(1550).copy(version = version,
             ledger = TestLedger(high = p.id, draft = TestDraft(p, 0, now)))

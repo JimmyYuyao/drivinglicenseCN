@@ -4,8 +4,25 @@
     private var target = ""
     private var initialized = false
 
+    private fun chooseWhenReady(tries: Int = 0) {
+        val item = requireNotNull(state.snapshot.find(requireNotNull(exam.current)))
+        if (item.media != null && !exam.loaded) {
+            if (tries >= 100) {
+                println("Bench9 FAILED image timeout")
+                return
+            }
+            setTimeout(100) { chooseWhenReady(tries + 1) }
+            return
+        }
+        check(exam.running && practice.ready && exam.index == 0)
+        scheduled = false
+        target = if (exam.choice == "a") "b" else "a"
+        startAt = DateTime.currentTimestamp()
+        testAction(exam.epoch, TestAction.Select(target))
+    }
+
     private fun measure(next: PracticeView) {
-        if (next.problem) println("Bench8 FAILED")
+        if (next.problem) println("Bench9 FAILED")
         if (!next.ready || !exam.running || samples.size >= 100 || scheduled) return
         if (startAt > 0) {
             val end = DateTime.currentTimestamp()
@@ -15,23 +32,24 @@
                 Probe.back - Probe.sent, Probe.checked - Probe.back, end - Probe.checked).joinToString(",")
             startAt = 0
             if (samples.size == 100) {
-                println("Bench8 OK " + samples.joinToString("/"))
+                println("Bench9 OK " + samples.joinToString("/"))
                 return
             }
         }
         scheduled = true
         setTimeout(if (samples.isEmpty()) 1200 else 60) {
-            scheduled = false
-            target = if (exam.choice == "a") "b" else "a"
-            startAt = DateTime.currentTimestamp()
-            testAction(exam.epoch, TestAction.Select(target))
+            chooseWhenReady()
         }
     }
 
     private fun renderPractice(next: PracticeView) {
         if (!initialized && next.ready) {
             initialized = true
-            println("Bench8 LOAD " + next.progress!!.records.size)
+            val loaded = requireNotNull(next.progress)
+            check(loaded.version == PublishedBank.version && loaded.ledger.draft == null)
+            check(loaded.ledger.records.size == loaded.records.size)
+            check(loaded.ledger.scores.size == if (loaded.records.isEmpty()) 0 else 20)
+            println("Bench9 LOAD ${loaded.version} ${loaded.records.size}")
             setTimeout(1600) {
                 update { select(com.jimmyyuyao.drivinglicensecn.domain.ExamRegion.NANJING) }
                 testAction(exam.epoch, TestAction.Open)

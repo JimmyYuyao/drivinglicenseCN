@@ -37,11 +37,12 @@ class TestFlowTest {
     private val other = ExamRegion.KUNSHAN
     private val original = BankIndex.load(PublishedBank.version, PublishedBank.asOf, PublishedBank.items)
 
-    private inner class Device {
+    private inner class Device(
+        var bank: BankIndex = original,
+        var now: Long = RegionalExpansion.releaseMorning,
+    ) {
         val disk = Disk()
-        var now = 1798077600000L // 2026-12-24 10:00 Beijing
         var region: ExamRegion? = city
-        var bank = original
         var practiceItem: BankItem? = null
         lateinit var practice: PracticeFlow
         lateinit var tests: TestFlow
@@ -162,7 +163,7 @@ class TestFlowTest {
     }
 
     @Test fun upgradeFrom080KeepsFeedbackAndHistoryAndOnlyMigratesOnTheNextSave() {
-        for (expired in listOf(false, true)) with(Device()) {
+        for (expired in listOf(false, true)) with(Device(VisualExpansion.index, VisualExpansion.releaseMorning)) {
             open()
             val missed = item
             val wrong = answer(false)
@@ -518,9 +519,24 @@ class TestFlowTest {
     }
 
     @Test fun expandingFrom300To360KeepsBothMistakeSourcesAndTheOriginalScore() {
-        for (throughSameBankBuild in listOf(false, true)) for (expired in listOf(false, true)) with(Device()) {
-            bank = VisualExpansion.previous
-            restart()
+        for (sameBank in listOf(false, true)) {
+            verifyExpansion(VisualExpansion.previous, VisualExpansion.index, VisualExpansion.releaseMorning,
+                352, sameBank, Format.V3)
+        }
+    }
+
+    @Test fun expandingFrom360To500PreservesBothSourcesAndDiscardsDraftsAcrossFileFormats() {
+        for (format in Format.entries) {
+            verifyExpansion(VisualExpansion.index, original, RegionalExpansion.releaseMorning, 490, false, format)
+        }
+    }
+
+    private enum class Format { V2, V3, MIXED }
+
+    private fun verifyExpansion(
+        source: BankIndex, target: BankIndex, day: Long, expected: Int, throughSameBankBuild: Boolean, format: Format,
+    ) {
+        for (expired in listOf(false, true)) with(Device(source, day)) {
             open()
             val missed = item
             val wrong = answer(false)
@@ -539,6 +555,7 @@ class TestFlowTest {
             assertFalse(assertNotNull(practice.view.feedback).correct)
             practice.back()
             open(TestMode.LONG)
+            val blank = progress
             answer(true)
             later()
             val before = progress
@@ -553,9 +570,28 @@ class TestFlowTest {
                 later()
             }
 
+            disk.files = when (format) {
+                Format.V2 -> RecordFormat.encodeV2(Checkpoint(50, before)).let { Slots(it, it) }
+                Format.V3 -> disk.files
+                Format.MIXED -> Slots(
+                    RecordFormat.encodeV2(Checkpoint(50, blank)), RecordFormat.encode(Checkpoint(51, before)),
+                )
+            }
+            assertEquals(before, RecordFormat.recover(disk.files, source.version).current.progress)
+            val previousWrites = disk.writes
+            disk.delay = previousWrites + 2
             now = paper.deadline + if (expired) 1L else -1L
-            bank = original
+            bank = target
             restart()
+            // The terminal save mirrors the cancelled paper before the ordinary bank migration.
+            assertTrue(practice.view.busy)
+            assertEquals(previousWrites + 2, disk.writes)
+            assertEquals(disk.files.a, disk.files.b)
+            assertTrue(assertNotNull(disk.files.a).startsWith("DLCP3|"))
+            assertEquals(before.copy(ledger = before.ledger.copy(draft = null)),
+                RecordFormat.recover(disk.files, source.version).current.progress)
+            disk.acknowledge()
+            assertEquals(previousWrites + 3, disk.writes)
             assertContains(practice.view.notice, "自测作废")
             assertContains(practice.view.notice, "未完练习结束")
             assertEquals(before.copy(version = bank.version, round = null,
@@ -563,7 +599,7 @@ class TestFlowTest {
             assertEquals(score, ledger.scores.single())
             assertEquals(2L, ledger.high)
             val snapshot = bank.query(ChinaDate.today(now), city)
-            assertEquals(352, snapshot.items.size)
+            assertEquals(expected, snapshot.items.size)
             val row = progress.mistakes(snapshot).single()
             assertEquals(missed, row.item)
             assertEquals(1L, row.history.practiceWrong)
@@ -572,9 +608,40 @@ class TestFlowTest {
             val migrated = progress
             assertEquals(migrated, RecordFormat.recover(disk.files, bank.version).current.progress)
             restart()
+            assertEquals(previousWrites + 3, disk.writes)
             assertEquals(migrated, progress)
             assertNull(ledger.draft)
             assertNull(progress.round)
+        }
+    }
+
+    @Test fun interruptedBankMigrationCompletesOnceAfterEitherTerminalWriteOrTheVersionSave() {
+        for (step in 1..3) with(Device(VisualExpansion.index)) {
+            open()
+            answer(false)
+            submit()
+            act(TestAction.Back)
+            practice.setup()
+            practice.start(city)
+            practice.back()
+            open(TestMode.LONG)
+            answer(true)
+            later()
+            assertNotNull(progress.round)
+            val target = progress.copy(version = original.version, round = null, ledger = ledger.copy(draft = null))
+            val previousWrites = disk.writes
+            disk.delay = previousWrites + step
+            bank = original
+            now = paper.deadline + 1L
+            restart()
+            assertTrue(practice.view.busy)
+            assertEquals(step == 1, RecordFormat.recover(disk.files, bank.version).mirror)
+            restart()
+            assertEquals(target, progress)
+            assertEquals(previousWrites + 3, disk.writes)
+            disk.acknowledge()
+            assertEquals(target, progress)
+            assertEquals(target, RecordFormat.recover(disk.files, bank.version).current.progress)
         }
     }
 
@@ -611,14 +678,14 @@ class TestFlowTest {
     }
 
     @Test fun coldStartUsesBeijingDateAtDeadlineEvenWhenTheNextDayHasBegun() {
-        val midnight = 1798070400000L + 16 * 3600_000L
+        val midnight = RegionalExpansion.releaseMorning + 14 * 3600_000L
         for (before in listOf(false, true)) with(Device()) {
             now = midnight - TestMode.SHORT.seconds * 1000L - if (before) 1L else 0L
             open()
             val id = item.id
             answer(true)
             bank = BankIndex.load(PublishedBank.version, PublishedBank.asOf,
-                PublishedBank.items.map { if (it.id == id) it.copy(until = "2026-12-25") else it })
+                PublishedBank.items.map { if (it.id == id) it.copy(until = "2026-12-26") else it })
             now = midnight + 10000
             restart()
             assertNull(ledger.draft)

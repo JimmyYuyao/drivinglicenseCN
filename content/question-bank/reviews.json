@@ -2158,5 +2158,845 @@
     "method": "独立模型遮答复核、逐项错因及图文核对，记录见 docs/redesign/content-review.md",
     "sha256": "4ce9df971b2fe1301142a571ce6676dbcb3e58e26cebdc7da36e1d2ff891b56b",
     "status": "accepted"
+  },
+  "M065": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "8e1b633510e770d98ff0ea27068fee85fb970b9210b037c389306fe151e6ae3c",
+    "status": "accepted"
+  },
+  "M066": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "f74d5ddddefd50c47ffd3ca412969d39d92fdbd708d994e81e43e8e1b230e54e",
+    "status": "accepted"
+  },
+  "M067": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "1706b2ec9ed41786d249e2a66ae44149c757185b320f34f1809ca8d79cb20d91",
+    "status": "accepted"
+  },
+  "M068": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "d16d7f71725778f8a26f94259d21f5df519af1a7952381f7aac414174d2d2f47",
+    "status": "accepted"
+  },
+  "M069": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "ded612102a25eeea8be833e563ed6e0a88076c8b91629c55de6a7982733253da",
+    "status": "accepted"
+  },
+  "M070": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "9b71eac9e139e68f29c2312900de5e0295ee5e7f5430fd3ece5d41e43cbcf065",
+    "status": "accepted"
+  },
+  "M071": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "a98271024313e8f693fad0cb4820161c3c947e14beb4bfe2e2a62a5407444cc9",
+    "status": "accepted"
+  },
+  "M072": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "bde868d8b20185f0bd80d15325352dbd0be4a768e121bf32ca9a5c2a5c59863f",
+    "status": "accepted"
+  },
+  "T107": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "6011339d75b9dc6b8f4c7968ae39321ba29356cb49c55ea91c142056a2fc9ef6",
+    "status": "accepted"
+  },
+  "T108": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "ac98c5b818f918cc15bb014deae5625e05b740b03f7c11efb33f7640b9d0a815",
+    "status": "accepted"
+  },
+  "T109": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "fbffac575b97564f03441a6cac6fbf7c65147923918e99e77c7e9049c52b991a",
+    "status": "accepted"
+  },
+  "T110": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "596cf8fef4795cc92d0e2707a56e3fd4d8141ef751b381e2eea30f16769ae5a7",
+    "status": "accepted"
+  },
+  "T111": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "3f38e567d87980b9355820d1514c52462fc40a7cc90a48cb0608c130ab77ae46",
+    "status": "accepted"
+  },
+  "T112": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "ca84359ff7cc5fba830b17246dc91c0b1800ed1c138fc759a9ff391570e62a8f",
+    "status": "accepted"
+  },
+  "T113": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "cfb493471157ee3c28974e7b197717d2b92e1b1095c6a8031a0901a03a985783",
+    "status": "accepted"
+  },
+  "T114": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "f12f44cb845e6b89a87a04fc7e48dae5f42957a1bfef6df1469daf0bdfa15c7d",
+    "status": "accepted"
+  },
+  "T115": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "22e8524c19448d167a99b71b35b2b4337fb88b0257dcb0166596d0903b41543d",
+    "status": "accepted"
+  },
+  "T116": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "19e04f49020dbf3d2d45f6c6d5e8a01a5aa2d771fccddd1ae19ee914ec2cf5a8",
+    "status": "accepted"
+  },
+  "T117": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "5087b10f16e3a7d3f86af84e8f5515b638fa463184561102e629f39a24f613a6",
+    "status": "accepted"
+  },
+  "T118": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "79221508536dc6a438b3ad0592e2606822fb46b93fb1002c287ca87a5b990288",
+    "status": "accepted"
+  },
+  "T119": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "3253b5c79fa8b90a8e03d7aa7a178a80bc9a5769443905f8cedd8eb275f56f6c",
+    "status": "accepted"
+  },
+  "T120": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "cbad355ade29c56379296d57e6f3576952d2cfda499272b896d9ff07a4544cbe",
+    "status": "accepted"
+  },
+  "T121": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "de3b3c4abf7f566241ab69e00d864567c98046366ea42ab45562eb3cf8fb6680",
+    "status": "accepted"
+  },
+  "T122": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "526b3133f100e674a988f046e8511ba7e0029158125343d2e87da05453e04423",
+    "status": "accepted"
+  },
+  "T123": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "edad759900a09455ad504d5d5ed7e8905568ee99d52dc0adba08b93628a17937",
+    "status": "accepted"
+  },
+  "T124": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "e190283a58256beba01c66f5295c2e9cd85841578ec792d633980acbd888811d",
+    "status": "accepted"
+  },
+  "T125": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "db870cb392cb429b6f7b7a6f31a9fe33e480c2a9d9d427258cc9bb6131300b73",
+    "status": "accepted"
+  },
+  "T126": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "5c13f9d43ee93ad093d768b8207d85d9fec1556271606a528adc605dc36ec7b3",
+    "status": "accepted"
+  },
+  "T127": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "6630eadb81300bbd7bec7109e90e8d2d3f541aae4da6b4d8fbf2820e2e21c864",
+    "status": "accepted"
+  },
+  "T128": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "82ddbc03fbeb659fa60aa0129370ae8fcd5797e7a547b0c855e5823387d670b9",
+    "status": "accepted"
+  },
+  "T129": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "8f4625c1aa30d2269ef77d585eadf1bb0f0166ff387a1d619ef3ce1ee9b660e7",
+    "status": "accepted"
+  },
+  "T130": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 roads.md",
+    "sha256": "ed2721f0f9b65f3a8228237c25fe309e06bf390a7569dcca73e19b89f92d58b5",
+    "status": "accepted"
+  },
+  "P081": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "9e53646b2e0659b8231c93ff445604a0cd7699e31002f7a21b66740a76f7858f",
+    "status": "accepted"
+  },
+  "P082": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "f481ff600cdc6758f36121ac0014be2f4e91cad53e63ffe0736c1600bb3558b9",
+    "status": "accepted"
+  },
+  "P083": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "fb50b55962e8fc43e2583a847b8996d9b0d05648a334c9399308a213d97b2612",
+    "status": "accepted"
+  },
+  "P084": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "005b3bd4341461af0be9c9e292f3948604843df33e7065c06f2e30216f31b903",
+    "status": "accepted"
+  },
+  "P085": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "7be19cf205eb5a7ee5c1a076523575884d210e32a7cf204f0e7fe5722f4f441c",
+    "status": "accepted"
+  },
+  "P086": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "6b0d59847f13582045cf9aa6d3cd1fd8201fb1c06d781ee2d14d71c57d58ed32",
+    "status": "accepted"
+  },
+  "A037": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "65f857de2cf8d7a8b0bf6d9f00f8b16a521135a9b878f9d8bd8ecf4a21f71e76",
+    "status": "accepted"
+  },
+  "A038": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "bac1976e14a0904583d32e9526fa30f36338e2c83078b8f9522735eee140ac5d",
+    "status": "accepted"
+  },
+  "A039": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "e02d8ad7110d447188a46dd8d578fb2e08186bb8d24887a4ad41b0a1db7253c4",
+    "status": "accepted"
+  },
+  "A040": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "5aa1cb9f80155c9d66a76bcd8a5f4a84a0cf40ac1362de96bba86bcd0920d447",
+    "status": "accepted"
+  },
+  "A041": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "c42667ecb2e7c230ec2465ff442dced5c8f88a8b7481c847527ca04a77f26fc3",
+    "status": "accepted"
+  },
+  "A042": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "0d68e36636aa96077f57954a05c37e849d9f331527e18c10ac5708b855a27779",
+    "status": "accepted"
+  },
+  "A043": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "adcc458ebbc8a4c2d0899f726bde326e2659dcab8d46300d56dcffbb0896e4e6",
+    "status": "accepted"
+  },
+  "A044": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 rules.md",
+    "sha256": "df403a2303fef9963d0e6b1f13b56a6d5d4f76af2eea01338c9bdeeb25315d3c",
+    "status": "accepted"
+  },
+  "B037": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 skills.md",
+    "sha256": "96b0d2b4c8e3251ef68dac21d05e70115d0d65dc7bb90aa132c23231105a1242",
+    "status": "accepted"
+  },
+  "B038": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 skills.md",
+    "sha256": "640e1e362e84a0e8804dd2f8b70a19f102ffbd9414074b443253006d8c3dd08d",
+    "status": "accepted"
+  },
+  "B039": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 skills.md",
+    "sha256": "8c13705942553b3416d904387183fe8bdc736bf9be3b2ebf3db5270f88d02264",
+    "status": "accepted"
+  },
+  "B040": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 skills.md",
+    "sha256": "cca8a5abba8d88357cc9dce6a248e574bb826ac271bccf361e9b33c9291083f8",
+    "status": "accepted"
+  },
+  "B041": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 skills.md",
+    "sha256": "9e04aa98d0a059c15b01b8f98281f0382e6fd39dfa8640cda94923c76f5f209e",
+    "status": "accepted"
+  },
+  "B042": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 skills.md",
+    "sha256": "3e04e80dec16fd11b8836b432763f4fb3f29e7fbd8b3b3d3772d76e3a4c9bd1c",
+    "status": "accepted"
+  },
+  "JS023": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 skills.md",
+    "sha256": "03a4fe6e742002354c52fefdc983de0a46a412b202c0d82c31eddab417efdfe9",
+    "status": "accepted"
+  },
+  "JS024": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 skills.md",
+    "sha256": "05728909e09d4911675189d28a52b4990526aed7e8acee24d16ad94f3a843f0f",
+    "status": "accepted"
+  },
+  "JS025": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 skills.md",
+    "sha256": "1d4ef2c0a44b8c98f1a3d2cb64f79e7e508ebf9ee4a31313d7ee0707878e5531",
+    "status": "accepted"
+  },
+  "JS026": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 skills.md",
+    "sha256": "e727360d349f4b37265d7ec0d87da09d377f4fe11b542e2cdb1b5664768228ca",
+    "status": "accepted"
+  },
+  "NJ009": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 skills.md",
+    "sha256": "4bd3a2defb8fb9d1bd7ed6ed7b89b898c238ecfe0dc9f7c0f7bb21ce3af7ed09",
+    "status": "accepted"
+  },
+  "NJ010": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 skills.md",
+    "sha256": "1769f57cf6572aa24c1e666beec064e90e90324ec089886b3652c03322fa2a53",
+    "status": "accepted"
+  },
+  "SZ009": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 skills.md",
+    "sha256": "d0ab3a9197d0bda4cbdcb45f792dfac3f9e3c79304d1ea5e257b090015df9082",
+    "status": "accepted"
+  },
+  "SZ010": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-a.md 和 skills.md",
+    "sha256": "808f07204e0c7e5e6fc7c90a16506c346061067c922555de4b343c293aec6e24",
+    "status": "accepted"
+  },
+  "M073": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "ffc58b7d3b3926b737dc1fbce6d4266b13df937ec20973d6790195ac160d19bd",
+    "status": "accepted"
+  },
+  "M074": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "f3f717e4bc7bc0d98e8bf7f26f5267f5c6062a37f9ab93665d2a711923596f97",
+    "status": "accepted"
+  },
+  "M075": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "4e4f1c591d41132cce95e898d42793d432e697bbbef3546bab90405f981a9ca8",
+    "status": "accepted"
+  },
+  "M076": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "d2ba960c7b21de92fcfd32d884eac59f4322f11002608580a5e7375cf54a83e1",
+    "status": "accepted"
+  },
+  "M077": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "198face5b21d3929939f4db7c86782332400a4f4c50033f4e09e61fe61f9d334",
+    "status": "accepted"
+  },
+  "M078": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "e58b811cbb3a378b26bdf147d34157b73a37a5d5e16cdf4ba626c504c2d3d7ef",
+    "status": "accepted"
+  },
+  "M079": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "0d753a29e5481db99176ef4a2e4d8534578dbe5a797965a0eb4b2b35c324103a",
+    "status": "accepted"
+  },
+  "M080": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "795897a7e8c728658f18b978c21e6be2d4db93e2b3ce58d67d3b62594ad2b8ed",
+    "status": "accepted"
+  },
+  "M081": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "421afd77616001c7aa5d3049f22587bbf1daaeeef7dc99476b73a3a02028630a",
+    "status": "accepted"
+  },
+  "M082": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "575ec0dcf72172e35206bc3f6460c11444f585fb313ea93d3f2252b00599b481",
+    "status": "accepted"
+  },
+  "M083": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "c23609bec7e854c34ae6f778d6c864823117c280a5b0d41f33b9fec51ec9a1ee",
+    "status": "accepted"
+  },
+  "M084": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "c36f74bc27bfc7aa544fe0ec7494b60c5600cbf44ff6d7daf11fbd3345cda5fb",
+    "status": "accepted"
+  },
+  "M085": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "cef8620eb5537a21a5c078a6114dd52b03ec0867336be87144cdd7f7d82fe566",
+    "status": "accepted"
+  },
+  "M086": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "3f6638ea407e4bd5d07d36c08a2906a0a01fb0dbcfdad59f79bc34334399addc",
+    "status": "accepted"
+  },
+  "P087": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "01e51a9b58b3614d9faf4b3516e44efda9e8e18d29dfaf0512c13a420bcb5e0b",
+    "status": "accepted"
+  },
+  "P088": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "a437cc3917e5765c3e705bfd1c08908b5a4997f9628f3c24004726c4d4beb306",
+    "status": "accepted"
+  },
+  "P089": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "e7d9bac1f2a6b480a92cab7e84b14db2d0d216142968770bdb8b233b4de52fa9",
+    "status": "accepted"
+  },
+  "P090": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "50976eb5740edf9dd5678782fecbadab1651ba61f777562f025212c3be60d26d",
+    "status": "accepted"
+  },
+  "P091": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "cb7cc251a1747af3708a234e67ad99d3eb6496f0cdc7fe7733fbaaec7ed3e2f2",
+    "status": "accepted"
+  },
+  "P092": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "97c71639d6c0d32ac27d8c9e0e07a8cbee4ad8f71f52f631204a3aa2d394d7d4",
+    "status": "accepted"
+  },
+  "P093": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "b5da77ae1fdfdca22655af97d4c9b39843f84ffbb7c67c83bd43b6837411324d",
+    "status": "accepted"
+  },
+  "P094": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "51e0ab8865daa86f5a04cd9eecf0a6e6ade9761d58b4a835eeb174ea87e0e684",
+    "status": "accepted"
+  },
+  "P095": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "92afbc7f069375dbec1edb440745224f9ba47679eaaa2e67530c983f71104ca3",
+    "status": "accepted"
+  },
+  "P096": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "b753157095b585518a08a8ba02ae1419b6d1cbc8edfd603eb4941dfde3be86c7",
+    "status": "accepted"
+  },
+  "P097": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "f2ebfdf32a6e05a4134408913d5384db7083c58377888d3d2056cd5b063f95d6",
+    "status": "accepted"
+  },
+  "P098": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "ddad46fd5c5eb3fc54d3b6745356320cfeaaffb69973320aa8227b7e10906d80",
+    "status": "accepted"
+  },
+  "P099": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "40303fac7c8e5af13adc9b54e8c0869c10eba80628907c296b0fa06f75b55cee",
+    "status": "accepted"
+  },
+  "P100": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "a24452edbfe74fbf6db4d4aaab5321283b182499f26bf7fef4eac0a3300d4b72",
+    "status": "accepted"
+  },
+  "A045": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "9683fab4320f4e79a65d6c4b83a936f60b7aec9b3598551ed77dc3359df76677",
+    "status": "accepted"
+  },
+  "A046": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "c046ac5a5b28fab27cfe94c22281dc45642440331e1feb7b24bbca564011cba0",
+    "status": "accepted"
+  },
+  "A047": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "b37706f6ab85d1dd3611dc0b579fee841726f02a27e28f612d337d6aa35da6b9",
+    "status": "accepted"
+  },
+  "A048": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "6a22bf587b7681c56dec8e114f041677b643e9399625f00a3da140cec55f8c8d",
+    "status": "accepted"
+  },
+  "A049": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "54c1ca390629199c5075c57b0c89bbd213fef85ef0a3bd241c12d2836649be9a",
+    "status": "accepted"
+  },
+  "A050": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "031906e3a773e9cedb741091fe34a1d70e44694d4c02fe561e47dfccef5d3714",
+    "status": "accepted"
+  },
+  "A051": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "4232af68837e06a717379f2f7cdfe0979bde99d44ac2b3bf8578bfdfec9a3738",
+    "status": "accepted"
+  },
+  "A052": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "a89f52787770a7d9af0fcc26fa1ee8fe318785be81e6b5474de4f05d38ef139a",
+    "status": "accepted"
+  },
+  "A053": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "7ea30f6b2a636d03055466fc1a2964c66e229da60df34fa6c3b9c35980625977",
+    "status": "accepted"
+  },
+  "A054": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 rules.md",
+    "sha256": "e4081b6ea4dca502f294c9e791debfd746fd864468333d2ba14cbfd933f202e8",
+    "status": "accepted"
+  },
+  "B043": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 skills.md",
+    "sha256": "dccd0084a38652df40bf2765ee88fcbdb0251312cdd0e8fae2bc7879209c1d0f",
+    "status": "accepted"
+  },
+  "B044": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 skills.md",
+    "sha256": "d9d462de90096e4fa7a597691f8464a4a379b2512a3f6cb1de771d74e55f6959",
+    "status": "accepted"
+  },
+  "B045": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 skills.md",
+    "sha256": "e2bfa1a301433cc7e4a0855677f24c6176febc2686ee41448d5fc34e6fc87396",
+    "status": "accepted"
+  },
+  "B046": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 skills.md",
+    "sha256": "a0859ca0bb246d48a404f49e47d6ef691bbb1d4c6c381874cf67510fd7217cb0",
+    "status": "accepted"
+  },
+  "B047": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 skills.md",
+    "sha256": "d9232d78b623e59ccb217d8d6f72c9c2d0591b695d0ae75709ab246427c4bcf1",
+    "status": "accepted"
+  },
+  "B048": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 skills.md",
+    "sha256": "1378b8bcb7e8384fef4cd220b2523a04dd3cc3c6d0513a2c5ef6cb17bf48c822",
+    "status": "accepted"
+  },
+  "B049": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 skills.md",
+    "sha256": "c334082b472469db519178adbcf39a5b45367b7366c050c12bcfd95e3076e263",
+    "status": "accepted"
+  },
+  "B050": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 skills.md",
+    "sha256": "c30a79f5086b99123b2d8d36a624616e64752601a469936e92f49eca4ca633ff",
+    "status": "accepted"
+  },
+  "B051": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 skills.md",
+    "sha256": "dacd2748291436017f4445037c2bc6a55080af7b27123b104ad817537a0b570e",
+    "status": "accepted"
+  },
+  "B052": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b1.md 和 skills.md",
+    "sha256": "a5793c1b90deae01235c9cc39e1d0226137e7cbb7e4f3dbced87c9a9793f22aa",
+    "status": "accepted"
+  },
+  "T131": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "fc138e58640f933ff1fc79498b843f73defb40102c0ee0456e146267b683b106",
+    "status": "accepted"
+  },
+  "T132": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "5d8ec9d12912caa69124bb3593807c63d79ae58ace7829512a8047caf186e3ab",
+    "status": "accepted"
+  },
+  "T133": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "35d28dec2ffc1afe678ca1030ac5f992b77e0f540b39642466db24d30bdec5d2",
+    "status": "accepted"
+  },
+  "T134": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "2cd7983d8d40c4e0307ca59f4b661c10c1890afcf7787ecf2f6f3fba1f1f34b9",
+    "status": "accepted"
+  },
+  "T135": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "9fad8f963563168429a285de5f328e7666c7c94e736bd873f54c3ad4bc43df5e",
+    "status": "accepted"
+  },
+  "T136": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "b8d67beff0c7684126ef0f871cda85811c0a03b725d8f6d220aed0777988e7a7",
+    "status": "accepted"
+  },
+  "T137": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "bf4f38276bb683cd01d06a18e7cb7538cf214f95158df66ee37734e17b159344",
+    "status": "accepted"
+  },
+  "T138": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "dda2e5bf9cd2c30a5b5230af9c3ca6afd159c8bc4debb28dbadecaa1fa769e87",
+    "status": "accepted"
+  },
+  "T139": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "a1caa52a48478f51a74d6efb8592fd5a02ac19b3bc65f2d053b8d229f9554062",
+    "status": "accepted"
+  },
+  "T140": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "c3e19e4b89569c90faca0419de5ee5c119949fd4d99b30c75e83fc7c7c1e56e4",
+    "status": "accepted"
+  },
+  "T141": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "393f4f9ef545dd175e08de91a4e99cdb99857f62eec933084d6af9f320aa3f64",
+    "status": "accepted"
+  },
+  "T142": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "431901632c8cc774cb5cbd2e44f53c9c89567c9f3578900a4adc5631a67db79b",
+    "status": "accepted"
+  },
+  "T143": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "5c007f74c9d738d2808bb94ff32b0e00e65dcd7d96c7d8ad7ef7f1db7a8672be",
+    "status": "accepted"
+  },
+  "T144": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "89c13c6fbfd17fc9686eebd4838faeebd00060a257bcb69afb91d82db8ef642a",
+    "status": "accepted"
+  },
+  "T145": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "568d91c65d0b9fae1148d7837e934b4d5986571fa7a05edd3a1a37d77b48c83d",
+    "status": "accepted"
+  },
+  "T146": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "c88c098407c2f11e81722dcbc2ddfd3ee2df93f22bdc0d302953dd0c672049dd",
+    "status": "accepted"
+  },
+  "T147": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "31412cc5576cb095906afc25ca9387259f1db14b670778656f76575ec900273a",
+    "status": "accepted"
+  },
+  "T148": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "adf5c8a5e92922ce5666b6ab10c3e945b920695643964f8c8b83ba7544d94f58",
+    "status": "accepted"
+  },
+  "T149": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "a35a957e3042a504000769c1e12b9433b4d902e6992832bebf823fcb3c603999",
+    "status": "accepted"
+  },
+  "T150": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "644e50d79c155aa6254c33ab8f1e7353e251d51f938200148805e92af34aa58a",
+    "status": "accepted"
+  },
+  "T151": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "82d85dc8b7235158de4fc05583441d2e0ea6507e5fe51dd68a57711b908e9c54",
+    "status": "accepted"
+  },
+  "T152": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "b86ca1b0d8ab9f5545e6d01e053b4ce8c4590dfc91df6aa12ea79e2ff7aa3912",
+    "status": "accepted"
+  },
+  "T153": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "085597e8436efd984c787947913fd3a7e318522df3dccb931640b4e2bf0defce",
+    "status": "accepted"
+  },
+  "T154": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "c1a68aa6c04e47a1613c5db060559c17affc4a28a9d4224b7203526a9693d03f",
+    "status": "accepted"
+  },
+  "T155": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "1accfaed6c0da8c63f04ae57b385c60c818ebbcd065b32bf37d86235665a4e9b",
+    "status": "accepted"
+  },
+  "T156": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "646d1a66b139ccc56e30053e403d36e21073e08e837980b216ddd773852195f8",
+    "status": "accepted"
+  },
+  "T157": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "2dec28d70858c3b3e83ead40d64be14f5ec3fd4698c83c93d629e0bec3a17b2d",
+    "status": "accepted"
+  },
+  "T158": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "08d0988453aff09d0f446c9f7ea4c7a735d3633820fde9459092d2939bb02e59",
+    "status": "accepted"
+  },
+  "T159": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "baa16baf448dfce4ceb03ee33b561fc795a8e6bfc103dd7c2e224b57bdbccfd0",
+    "status": "accepted"
+  },
+  "T160": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "96fff06c9fe8d3abee0a770f50db582fbe7a7bad0eb381e1fd60152146af20c4",
+    "status": "accepted"
+  },
+  "T161": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "aec4ff7a52960bd953d1978154afd0e9f04e5f5046b3383439d1bfde6167d5bb",
+    "status": "accepted"
+  },
+  "T162": {
+    "date": "2026-12-25",
+    "method": "模型独立遮答与编者复核，见 docs/bank-expansion/answers-b2.md 和 roads.md",
+    "sha256": "21fb7c30a7719117709425ca55fe8572088a88c069916f1ec34aef9c45f662eb",
+    "status": "accepted"
   }
 }

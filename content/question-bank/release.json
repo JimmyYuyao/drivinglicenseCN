@@ -1,8 +1,8 @@
 {
-  "version": "20261224.2",
-  "asOf": "2026-12-24",
-  "previous": "20261224.1",
-  "androidCode": 9,
+  "version": "20261225.1",
+  "asOf": "2026-12-25",
+  "previous": "20261224.2",
+  "androidCode": 11,
   "exam": {
     "licenses": [
       "C1",
@@ -23,7 +23,13 @@
     "scenes.json",
     "progress.json",
     "cases.json",
-    "visuals.json"
+    "visuals.json",
+    "roads-a.json",
+    "rules-a.json",
+    "skills-a.json",
+    "roads-b.json",
+    "rules-b.json",
+    "skills-b.json"
   ],
   "retire": {},
   "gaps": [
@@ -32,12 +38,12 @@
   ],
   "target": {
     "counts": [
-      360,
-      352,
-      344,
-      352,
-      322
+      500,
+      490,
+      480,
+      490,
+      454
     ],
-    "minImages": 36
+    "minImages": 76
   }
 }

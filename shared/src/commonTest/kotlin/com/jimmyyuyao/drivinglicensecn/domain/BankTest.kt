@@ -3,14 +3,31 @@ package com.jimmyyuyao.drivinglicensecn.domain
 import com.jimmyyuyao.drivinglicensecn.domain.bank.*
 import kotlin.test.*
 
-/** Only the new identities are removed. Release tooling separately verifies old row and media hashes. */
+private fun ids(prefix: String, range: IntRange) = range.map { prefix + it.toString().padStart(3, '0') }
+
+/** Project the frozen 360 IDs before deriving 300. Release tooling also compares their audited hashes. */
 internal object VisualExpansion {
-    private fun ids(prefix: String, range: IntRange) = range.map { prefix + it.toString().padStart(3, '0') }
+    const val releaseMorning = 1_798_077_600_000L // 2026-12-24 10:00 Beijing
+    private val frozen = (ids("M", 1..64) + ids("T", 1..106) + ids("P", 1..80) +
+        ids("A", 1..36) + ids("B", 1..36) + ids("JS", 1..22) + ids("NJ", 1..8) + ids("SZ", 1..8)).toSet()
+    val items = PublishedBank.items.filter { it.id in frozen }
+    val index = BankIndex.load("20261224.2", "2026-12-24", items)
     val added = (ids("M", 51..64) + ids("T", 89..106) + ids("P", 67..80) +
         ids("A", 31..36) + ids("B", 29..36)).toSet()
     val images = (ids("T", 89..100) + ids("P", 67..68) + ids("B", 29..32)).toSet()
-    val previousItems = PublishedBank.items.filterNot { it.id in added }
+    val previousItems = items.filterNot { it.id in added }
     val previous = BankIndex.load("20261224.1", "2026-12-24", previousItems)
+}
+
+internal object RegionalExpansion {
+    const val releaseMorning = 1_798_164_000_000L // 2026-12-25 10:00 Beijing
+    val first = (ids("M", 65..72) + ids("T", 107..130) + ids("P", 81..86) + ids("A", 37..44) +
+        ids("B", 37..42) + ids("JS", 23..26) + ids("NJ", 9..10) + ids("SZ", 9..10)).toSet()
+    val second = (ids("M", 73..86) + ids("T", 131..162) + ids("P", 87..100) +
+        ids("A", 45..54) + ids("B", 43..52)).toSet()
+    val added = first + second
+    val images = (ids("M", 65..66) + ids("T", 107..118) + ids("T", 131..142) + ids("P", 87..88) +
+        ids("A", 37..38) + ids("A", 45..46) + ids("B", 37..38) + ids("B", 43..46) + ids("JS", 23..24)).toSet()
 }
 
 class BankTest {
@@ -50,9 +67,10 @@ class BankTest {
     }
 
     @Test fun visualExpansionAddsOnlyReviewedNationalItemsAndEighteenNewImages() {
-        val items = PublishedBank.items
-        assertEquals("20261224.2", PublishedBank.version)
-        assertEquals("2026-12-24", PublishedBank.asOf)
+        val items = VisualExpansion.items
+        val index = VisualExpansion.index
+        assertEquals("20261224.2", index.version)
+        assertEquals("2026-12-24", index.asOf)
         assertEquals(360, items.size)
         assertEquals(152, items.count { it.options.size == 2 })
         assertEquals(208, items.count { it.options.size == 4 })
@@ -67,18 +85,74 @@ class BankTest {
         assertEquals(132, batch.sumOf { it.options.size - 1 })
         assertTrue(batch.all {
             it.scope == ContentScope.NATIONAL && it.revision == 1 &&
-                it.initial && it.licenses == setOf("C1", "C2") && it.reviewed == PublishedBank.asOf
+                it.initial && it.licenses == setOf("C1", "C2") && it.reviewed == index.asOf
         })
         assertEquals(VisualExpansion.images, batch.filter { it.media != null }.map { it.id }.toSet())
         assertTrue(batch.filter { it.media != null }.all {
             it.media == "assets://bank/${it.id}.png" && !it.alt.isNullOrBlank()
         })
-        val index = BankIndex.load(PublishedBank.version, PublishedBank.asOf, items)
         for (region in listOf(null, ExamRegion.NANJING, ExamRegion.KUNSHAN)) {
-            val old = VisualExpansion.previous.query(PublishedBank.asOf, region).items
-            val current = index.query(PublishedBank.asOf, region)
+            val old = VisualExpansion.previous.query(VisualExpansion.previous.asOf, region).items
+            val current = index.query(index.asOf, region)
             assertEquals(old, current.items.filterNot { it.id in VisualExpansion.added })
             assertTrue(batch.all { current.find(it.ref(current.version)) == it })
+        }
+    }
+
+    @Test fun regionalExpansionHasTwoReviewedBatchesAndOnePublishedVersion() {
+        val items = PublishedBank.items
+        val day = PublishedBank.asOf
+        assertEquals("20261225.1", PublishedBank.version)
+        assertEquals("2026-12-25", day)
+        assertEquals(day, ChinaDate.today(RegionalExpansion.releaseMorning))
+        val oldIds = VisualExpansion.items.map { it.id }.toSet()
+        assertEquals(oldIds + RegionalExpansion.added, items.map { it.id }.toSet())
+        assertEquals(500, items.size)
+        assertEquals(208, items.count { it.options.size == 2 })
+        assertEquals(292, items.count { it.options.size == 4 })
+        assertEquals(1084, items.sumOf { it.options.count { opt -> !opt.mistake.isNullOrBlank() } })
+        assertEquals(76, items.count { it.media != null })
+        assertTrue(items.all { it.answer.mistake == null && it.options.count { o -> o.mistake == null } == 1 })
+        fun checkBatch(keys: Set<String>, judgments: Int, choices: Int, mistakes: Int) {
+            val batch = items.filter { it.id in keys }
+            assertEquals(judgments, batch.count { it.options.size == 2 })
+            assertEquals(choices, batch.count { it.options.size == 4 })
+            assertEquals(mistakes, batch.sumOf { it.options.count { o -> !o.mistake.isNullOrBlank() } })
+            assertTrue(batch.all {
+                it.subject == 1 && it.initial && it.licenses == setOf("C1", "C2") &&
+                    it.revision == 1 && it.reviewed == day && it.reason.isNotBlank() && it.reference.isNotBlank()
+            })
+            val images = batch.filter { it.media != null }
+            assertEquals(20, images.size)
+            assertEquals(RegionalExpansion.images intersect keys, images.map { it.id }.toSet())
+            assertTrue(images.all { it.media == "assets://bank/${it.id}.png" && !it.alt.isNullOrBlank() })
+        }
+        checkBatch(RegionalExpansion.first, 24, 36, 132)
+        checkBatch(RegionalExpansion.second, 32, 48, 176)
+    }
+
+    @Test fun expansionKeepsTheTwoCitiesSeparateAndSharesOnlyTheProvincialAdditions() {
+        val index = BankIndex.load(PublishedBank.version, PublishedBank.asOf, PublishedBank.items)
+        val before = VisualExpansion.index
+        fun additions(region: ExamRegion?): List<BankItem> {
+            val items = index.query(index.asOf, region).items
+            val old = before.query(before.asOf, region).items
+            assertEquals(old, items.filterNot { it.id in RegionalExpansion.added })
+            return items.filter { it.id in RegionalExpansion.added }
+        }
+        val cn = additions(null)
+        assertEquals(132, cn.size)
+        assertTrue(cn.all { it.scope == ContentScope.NATIONAL })
+        for (region in ExamRegion.entries) {
+            val local = if (region == ExamRegion.NANJING) ContentScope.NANJING else ContentScope.SUZHOU_CITYWIDE
+            val prefix = if (region == ExamRegion.NANJING) "NJ" else "SZ"
+            val added = additions(region)
+            assertEquals(cn, added.filter { it.scope == ContentScope.NATIONAL })
+            val regional = added.filterNot { it.scope == ContentScope.NATIONAL }
+            assertEquals(6, regional.size)
+            assertTrue(regional.all { it.category == "地方" })
+            assertEquals(ids("JS", 23..26), regional.filter { it.scope == ContentScope.JIANGSU }.map { it.id })
+            assertEquals(ids(prefix, 9..10), regional.filter { it.scope == local }.map { it.id })
         }
     }
 

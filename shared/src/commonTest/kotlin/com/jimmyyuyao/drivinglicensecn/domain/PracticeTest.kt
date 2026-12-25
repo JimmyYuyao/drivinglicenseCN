@@ -33,15 +33,26 @@ class PracticeTest {
         candidates(bank, all, Mode.REVIEW).map { it.id }
 
     @Test fun publishedScopesAndNationalCategoriesUseActualIds() {
+        checkScopes(VisualExpansion.index, 322, 352, 344, 360, 8,
+            mapOf("管理" to 64, "通行" to 106, "处罚" to 80, "事故" to 36, "基础" to 36))
+        checkScopes(index, 454, 490, 480, 500, 10,
+            mapOf("管理" to 86, "通行" to 162, "处罚" to 100, "事故" to 54, "基础" to 52))
+    }
+
+    private fun checkScopes(source: BankIndex, national: Int, perCity: Int, common: Int, entire: Int,
+                            local: Int, counts: Map<String, Int>) {
+        val initial = Practice(source.version)
+        val cn = source.query(source.asOf, null)
+        val nj = source.query(source.asOf, ExamRegion.NANJING)
+        val ks = source.query(source.asOf, ExamRegion.KUNSHAN)
         fun ids(bank: BankSnapshot) = initial.candidates(bank, all, Mode.NEW).map { it.id }.toSet()
-        assertEquals(322, ids(cn).size)
-        assertEquals(352, ids(nj).size)
-        assertEquals(352, ids(ks).size)
-        assertEquals(344, (ids(nj) intersect ids(ks)).size)
-        assertEquals(360, (ids(nj) union ids(ks)).size)
-        assertEquals(8, (ids(nj) - ids(ks)).count { it.startsWith("NJ") })
-        assertEquals(8, (ids(ks) - ids(nj)).count { it.startsWith("SZ") })
-        val counts = mapOf("管理" to 64, "通行" to 106, "处罚" to 80, "事故" to 36, "基础" to 36)
+        assertEquals(national, ids(cn).size)
+        assertEquals(perCity, ids(nj).size)
+        assertEquals(perCity, ids(ks).size)
+        assertEquals(common, (ids(nj) intersect ids(ks)).size)
+        assertEquals(entire, (ids(nj) union ids(ks)).size)
+        assertEquals(local, (ids(nj) - ids(ks)).count { it.startsWith("NJ") })
+        assertEquals(local, (ids(ks) - ids(nj)).count { it.startsWith("SZ") })
         for ((category, total) in counts) {
             val group = Filter(ContentScope.NATIONAL, category)
             val actual = initial.candidates(nj, group, Mode.NEW)
@@ -54,9 +65,11 @@ class PracticeTest {
     }
 
     @Test fun sequentialNationalAccidentsExhaustWithoutSpilloverBeforeAndAfterExpansion() {
-        exhaustAccidents(VisualExpansion.previous.query(PublishedBank.asOf, ExamRegion.NANJING),
+        exhaustAccidents(VisualExpansion.previous.query(VisualExpansion.previous.asOf, ExamRegion.NANJING),
             listOf(1..10, 11..20, 21..30))
-        exhaustAccidents(nj, listOf(1..10, 11..20, 21..30, 31..36))
+        exhaustAccidents(VisualExpansion.index.query(VisualExpansion.index.asOf, ExamRegion.NANJING),
+            listOf(1..10, 11..20, 21..30, 31..36))
+        exhaustAccidents(nj, listOf(1..10, 11..20, 21..30, 31..40, 41..50, 51..54))
     }
 
     private fun exhaustAccidents(snapshot: BankSnapshot, rounds: List<IntRange>) {
@@ -81,8 +94,16 @@ class PracticeTest {
     @Test fun localQueuesDoNotFillFromOtherScopes() {
         val local = Filter(ContentScope.NANJING)
         val p = initial.start(nj, ExamRegion.NANJING, local, Mode.NEW, 1)
-        assertEquals(8, p.active.queue.size)
-        assertTrue(p.active.queue.all { it.id.startsWith("NJ") })
+        assertEquals((1..10).map { "NJ" + it.toString().padStart(3, '0') }, p.active.queue.map { it.id })
+        val suzhou = Filter(ContentScope.SUZHOU_CITYWIDE)
+        val k = initial.start(ks, ExamRegion.KUNSHAN, suzhou, Mode.NEW, 1)
+        assertEquals((1..10).map { "SZ" + it.toString().padStart(3, '0') }, k.active.queue.map { it.id })
+        assertSame(initial, initial.start(nj, ExamRegion.NANJING, suzhou, Mode.NEW, 1))
+        val previous = VisualExpansion.index
+        val oldPool = previous.query(previous.asOf, ExamRegion.NANJING)
+        val old = Practice(previous.version).start(oldPool, ExamRegion.NANJING, local, Mode.NEW, 1)
+        assertEquals(8, old.active.queue.size)
+        assertTrue(old.active.queue.all { it.id.startsWith("NJ") })
         assertSame(initial, initial.start(nj, ExamRegion.KUNSHAN, local, Mode.NEW, 1))
         assertSame(initial, initial.start(nj, ExamRegion.NANJING, local, Mode.REVIEW, 1))
         assertSame(initial, initial.start(ks, ExamRegion.KUNSHAN, local, Mode.RANDOM, 1))
@@ -99,7 +120,9 @@ class PracticeTest {
         assertFalse(after.active.feedback)
         assertNull(after.active.region)
         assertSame(after, after.start(ks, ExamRegion.KUNSHAN, all, Mode.NEW, 3))
-        assertEquals(322, after.candidates(cn, all, Mode.RANDOM).size)
+        val old = VisualExpansion.index
+        assertEquals(322, Practice(old.version).candidates(old.query(old.asOf, null), all, Mode.RANDOM).size)
+        assertEquals(454, after.candidates(cn, all, Mode.RANDOM).size)
     }
 
     @Test fun t001RequiresAnImageAndExplicitValidChoiceAndIgnoresDuplicateEvents() {

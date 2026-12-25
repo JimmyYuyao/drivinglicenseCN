@@ -10,7 +10,7 @@ class TestProgressTest {
     private val city = ExamRegion.KUNSHAN
     private val bank = BankIndex.load(PublishedBank.version, PublishedBank.asOf, PublishedBank.items)
         .query(PublishedBank.asOf, city)
-    private val start = 1798077600000L
+    private val start = RegionalExpansion.releaseMorning
 
     private fun setUp(mode: TestMode, correct: Int, wrong: Int): Practice {
         val session = SelfTestSession(TestPage.SETUP, mode, city)
@@ -62,7 +62,7 @@ class TestProgressTest {
         val draft = state.ledger.draft!!
         val score = draft.grade(draft.resume(4).act(TestAction.Tick, draft.paper.deadline, city, { bank }))
         val rows = score.paper.rows
-        val changed = bank.copy(version = "20261225.1", items = bank.items.mapNotNull { item ->
+        val changed = bank.copy(version = "20990101.1", items = bank.items.mapNotNull { item ->
             when (item.id) {
                 rows[3].ref.id -> null
                 rows[4].ref.id -> item.copy(revision = item.revision + 1)

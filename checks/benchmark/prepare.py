@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import zipfile
 
-BASE = "da6b5e6885b877c066e6a1d7feb3de02892fcc87"
+BASE = "5a0a367e37fc9c29738e93aecc4c841cf4636885"
 ROOT = Path(__file__).resolve().parents[2]
 PARTS = ["build.gradle.kts", "settings.gradle.kts", "gradle.properties",
          "androidApp/build.gradle.kts", "androidApp/src", "shared/build.gradle.kts", "shared/src"]
@@ -21,7 +21,7 @@ def patch(path, old, new):
 
 
 def prepare(mode):
-    folder = ROOT / "build" / "phase8" / mode
+    folder = ROOT / "build" / "phase9" / mode
     folder.mkdir(parents=True, exist_ok=False)
     if mode == "base":
         data = subprocess.check_output(["git", "archive", "--format=zip", BASE, "--", *PARTS], cwd=ROOT)
@@ -37,7 +37,7 @@ def prepare(mode):
                 shutil.copyfile(path, folder / entry)
 
     patch(folder / "androidApp/build.gradle.kts", f'applicationId = "{PKG}"',
-          f'applicationId = "{PKG}.bench8{mode}"')
+          f'applicationId = "{PKG}.bench9{mode}"')
     common = folder / "shared/src/commonMain/kotlin" / PKG.replace(".", "/")
     native = folder / "androidApp/src/main/java" / PKG.replace(".", "/") / "KRPracticeModule.kt"
     page = common / "StudyHomePage.kt"
@@ -61,7 +61,7 @@ def prepare(mode):
     patch(native, "        return reply(x, y)", """        val finalReply = reply(x, y)
         val t3 = System.nanoTime()
         val sizes = finalReply.getValue("a").length + finalReply.getValue("b").length
-        android.util.Log.i("Bench8", "$request ${raw.length} $sizes ${(t1-t0)/1000} ${(t2-t1)/1000} ${(t3-t2)/1000}")
+        android.util.Log.i("Bench9", "$request ${raw.length} $sizes ${(t1-t0)/1000} ${(t2-t1)/1000} ${(t3-t2)/1000}")
         return finalReply""")
     print("Prepared", mode, folder)
 

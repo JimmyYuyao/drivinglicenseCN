@@ -73,6 +73,24 @@ class ReviewTest {
         assertNull(active.round?.answers?.firstOrNull())
     }
 
+    @Test fun regionalFiguresJoinTheExistingJiangsuGroupAndRespectMediaAndCityFilters() {
+        val directory = start.list(all, false)
+        val saved = empty.miss("A037", "JS006", "JS022", "JS023", "JS024", "NJ009", "NJ010")
+        for (city in ExamRegion.entries) {
+            val snapshot = bank.query(day, city)
+            val group = assertNotNull(catalog(saved, snapshot).focus(directory, city))
+            assertEquals(Filter(ContentScope.JIANGSU), group.filter)
+            assertEquals(listOf("JS024", "JS023", "JS022", "JS006"), group.refs.map { it.id })
+            assertEquals(group.refs, saved.start(snapshot, city, group.filter, Mode.REVIEW, 200L).round?.queue)
+        }
+        val city = ExamRegion.NANJING
+        val missing = setOf("assets://bank/JS023.png", "assets://bank/JS024.png")
+        val fallback = assertNotNull(catalog(saved, bank.query(day, city, missing)).focus(directory, city))
+        assertEquals(Filter(ContentScope.NANJING), fallback.filter)
+        assertEquals(listOf("NJ010", "NJ009"), fallback.refs.map { it.id })
+        assertNull(catalog(saved, bank.query(day, null)).focus(directory, null))
+    }
+
     @Test fun correctionsKeepTheLastMistakeUntilAnotherMistake() {
         val twice = empty.answer("T001", "b").answer("T001", "c")
         assertEquals(2L, catalog(twice).group(all, false).single().history.wrong)
@@ -155,20 +173,30 @@ class ReviewTest {
 
     @Test fun sixReviewedDecksMatchTheApprovedRelease() {
         val c = catalog()
+        val previous = VisualExpansion.index
+        val old = catalog(null, previous.query(previous.asOf, ExamRegion.NANJING))
         assertEquals(listOf(26, 4, 16, 16, 8, 11), c.decks.values.map { it.size })
         assertEquals(81, c.decks.values.flatten().distinctBy { it.id }.size)
-        assertEquals(352, c.items.size)
-        val allTraffic = c.deck(start.open(c, false).begin(c, Filter(ContentScope.NATIONAL, "通行")))
-        assertEquals((65..106).map { "T" + it.toString().padStart(3, '0') }, allTraffic.drop(64).map { it.id })
+        assertEquals(old.decks, c.decks)
+        fun checkDecks(catalog: ReviewCatalog, count: Int, traffic: Int, accidents: Int, local: Int) {
+            assertEquals(count, catalog.items.size)
+            fun range(filter: Filter) = catalog.deck(start.open(catalog, false).begin(catalog, filter))
+            val allTraffic = range(Filter(ContentScope.NATIONAL, "通行"))
+            assertEquals((65..traffic).map { "T" + it.toString().padStart(3, '0') }, allTraffic.drop(64).map { it.id })
+            val accidentItems = range(Filter(ContentScope.NATIONAL, "事故"))
+            assertEquals(accidents, accidentItems.size)
+            val added = (23..accidents).map { "A0$it" }
+            assertEquals(added, accidentItems.takeLast(added.size).map { it.id })
+            assertTrue(catalog.decks.values.flatten().none {
+                it.id in added || it.id in VisualExpansion.added || it.id in RegionalExpansion.added
+            })
+            assertEquals(local, range(Filter(ContentScope.NANJING)).size)
+        }
+        checkDecks(old, 352, 106, 36, 8)
+        checkDecks(c, 490, 162, 54, 10)
         val card = start.open(c, false).begin(c, topicId = "speed")
         assertEquals("T008", card.card?.id)
         assertEquals("T057", card.step(c, 1).card?.id)
-        val accidents = c.deck(start.open(c, false).begin(c, Filter(ContentScope.NATIONAL, "事故")))
-        assertEquals(36, accidents.size)
-        val added = (23..36).map { "A0$it" }
-        assertEquals(added, accidents.takeLast(14).map { it.id })
-        assertTrue(c.decks.values.flatten().none { it.id in added || it.id in VisualExpansion.added })
-        assertEquals(8, c.deck(start.open(c, false).begin(c, Filter(ContentScope.NANJING))).size)
         assertTrue(catalog(null, bank.query(day, null)).ranges.none { it.scope == ContentScope.NANJING })
     }
 
@@ -195,10 +223,14 @@ class ReviewTest {
         for (region in listOf(null, ExamRegion.NANJING, ExamRegion.KUNSHAN)) {
             val c = catalog(null, bank.query(day, region))
             val previous = if (region == null) national else listOf("JS001", "JS004") + national
-            val old = catalog(null, VisualExpansion.previous.query(day, region))
+            val old = catalog(null, VisualExpansion.previous.query(VisualExpansion.previous.asOf, region))
             assertEquals(previous, old.images.map { it.id })
-            val ids = (previous + VisualExpansion.images).sorted()
-            assertEquals(if (region == null) 34 else 36, ids.size)
+            val baseline = catalog(null, VisualExpansion.index.query(VisualExpansion.index.asOf, region))
+            val oldIds = (previous + VisualExpansion.images).sorted()
+            assertEquals(if (region == null) 34 else 36, oldIds.size)
+            assertEquals(oldIds, baseline.images.map { it.id })
+            val ids = (oldIds + RegionalExpansion.images.filterNot { region == null && it.startsWith("JS") }).sorted()
+            assertEquals(if (region == null) 72 else 76, ids.size)
             val home = start.openImages(c)
             val index = start.open(c, false)
             val fromIndex = index.openImages(c)
@@ -218,7 +250,8 @@ class ReviewTest {
             val js = start.openRange(c, Filter(ContentScope.JIANGSU))
             if (region == null) assertEquals(start, js)
             else {
-                assertEquals(22, c.deck(js).size)
+                assertEquals(22, baseline.deck(start.openRange(baseline, Filter(ContentScope.JIANGSU))).size)
+                assertEquals(26, c.deck(js).size)
                 assertTrue(c.deck(js).all { it.scope == ContentScope.JIANGSU })
                 assertFalse(js.back().active)
             }
@@ -240,9 +273,13 @@ class ReviewTest {
     }
 
     @Test fun imageCardMovesResetAnswerAndRejectStaleMediaAcrossRegionAndVersionChanges() {
+        for (id in listOf("JS001", "JS023", "JS024")) checkImageNavigation(id)
+    }
+
+    private fun checkImageNavigation(id: String) {
         val c = catalog(null)
         val index = start.open(c, false)
-        val local = c.images.indexOfFirst { it.id == "JS001" }
+        val local = c.images.indexOfFirst { it.id == id }
         assertTrue(local >= 0)
         val card = (0 until local).fold(index.openImages(c)) { v, _ -> v.step(c, 1) }
         val media = c.images[local].media!!

@@ -200,15 +200,25 @@ class JournalTest {
 
     @Test fun fullBankCapacityAndLimit() {
         val count = 9_999_999_999L
-        val rows = PublishedBank.items.associate { item ->
-            val attempt = Attempt(item.ref(version), item.scope, item.options.first().id, false, count)
-            item.id to History(count, count, attempt, attempt)
+        fun full(items: List<BankItem>, snapshot: BankSnapshot, expected: Int): Checkpoint {
+            val version = snapshot.version
+            val rows = items.associate { item ->
+                val wrong = item.options.first { it.id != item.correct }
+                val attempt = Attempt(item.ref(version), item.scope, wrong.id, false, count)
+                item.id to History(count, count, attempt, attempt)
+            }
+            assertEquals(expected, rows.size)
+            val active = Practice(version).start(snapshot, ExamRegion.NANJING,
+                Filter(ContentScope.NATIONAL, "通行"), Mode.NEW, 1)
+            val point = Checkpoint(count * rows.size + 1, active.copy(serial = count * rows.size, records = rows))
+            val data = RecordFormat.encode(point)
+            println("${rows.size} records: ${data.encodeToByteArray().size} bytes")
+            assertEquals(point, RecordFormat.recover(Slots(data), version).current)
+            return point
         }
-        val point = Checkpoint(count * rows.size + 1, first.copy(records = rows, serial = count * rows.size))
-        val data = RecordFormat.encode(point)
-        assertEquals(360, rows.size)
-        println("${rows.size} records: ${data.encodeToByteArray().size} bytes")
-        assertEquals(point, RecordFormat.recover(Slots(data), version).current)
+        val previous = VisualExpansion.index
+        full(VisualExpansion.items, previous.query(previous.asOf, ExamRegion.NANJING), 360)
+        val point = full(PublishedBank.items, bank, 500)
         fun sparse(count: Int) = point.copy(progress = first.copy(serial = count.toLong(), records = (1..count).associate { i ->
             val key = "M${10000000 + i}"
             val a = Attempt(BankRef(version, key, 1), ContentScope.NATIONAL, "a", false, i.toLong())
