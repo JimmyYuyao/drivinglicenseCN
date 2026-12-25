@@ -45,7 +45,9 @@ jobs:
           cache: gradle
       - name: Test shared logic
         run: |
-          ./gradlew -p checks test
+          export DLCP_FIXTURE_DIR="$RUNNER_TEMP/journal-samples"
+          ./gradlew -p checks test --rerun-tasks
+          python3 checks/benchmark/test_run.py
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.RegionsTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.StudyStateTest.xml
           test -s checks/build/test-results/test/TEST-com.jimmyyuyao.drivinglicensecn.domain.BankTest.xml
