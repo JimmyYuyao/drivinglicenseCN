@@ -72,3 +72,7 @@ Test-Path (Join-Path $env:OHOS_SDK_HOME 'native\sysroot')
 ## 第八阶段升级专项
 
 鸿蒙沿用 filesDir 中的双份记录和完整预期内容。目标端应使用同签名隔离样本验证 [DLCP3 升级](progress-and-retry/storage.md)、延迟回执、写前冲突、首份终态中断和两种任务同时恢复。验证系统返回、日夜和大字号下的集中重练、筛选及取消替换。在 DevEco 环境另记录原生链接、HAP、安装、启动、操作和满载确认延迟。Windows 本轮实际完成项见[第八阶段报告](progress-and-retry/verification.md)。
+
+## 第九阶段换库
+
+[20261225.1](bank-expansion/report.md) 的共享 OHOS Arm64 编译和资源暂存已通过，resfile 中 76 张题图文件名和摘要与登记一致。本机缺少 OpenHarmony SDK，调试动态库链接失败。未完成 ArkTS 编译、HAP、安装、启动、交互、读写及恢复。目标设备需验证离线放大、日夜及字号，覆盖旧 360 题版后核对未交卷作废、练习结束、旧成绩与错题保留，再用新卷复测进程重启。

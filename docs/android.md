@@ -4,7 +4,7 @@
 
 ## 构建与安装
 
-应用 [0.9.0](../androidApp/build.gradle.kts) 使用构建号 10，沿用 0.8.0 构建 9 首次搭载的 [20261224.2](../content/question-bank/releases/20261224.2.json) 的 360 道题。0.7.0 构建 8 沿用原库，0.6.0 构建 7 首次搭载 [20261224.1](../content/question-bank/releases/20261224.1.json) 的 300 道学习题。0.5.0 构建 6 首次搭载 [20261223.4](../content/question-bank/releases/20261223.4.json) 的 274 题。0.4.0 构建 5 首次搭载 [20261223.3](../content/question-bank/releases/20261223.3.json) 的 250 题。0.3.0 构建 4 沿用首次随构建 3 分发的 `20261223.2`。检查脚本读取 Gradle 中唯一的 `versionCode` 正整数字面量。只改应用功能时保持题库首发号不变。更新内容时需递增两种版本，详见[版本检查与基线选择](../content/question-bank/README.md#应用升级和题库换版)。
+[0.10.0](../androidApp/build.gradle.kts) 构建 11 首次搭载 500 题的 [20261225.1](../content/question-bank/releases/20261225.1.json)。**升级前请先交卷并完成本轮练习。** 旧版 0.9.0 构建 10 沿用 0.8.0 构建 9 首次搭载的 [20261224.2](../content/question-bank/releases/20261224.2.json) 的 360 道题。0.7.0 构建 8 沿用原库，0.6.0 构建 7 首次搭载 [20261224.1](../content/question-bank/releases/20261224.1.json) 的 300 道学习题。0.5.0 构建 6 首次搭载 [20261223.4](../content/question-bank/releases/20261223.4.json) 的 274 题。0.4.0 构建 5 首次搭载 [20261223.3](../content/question-bank/releases/20261223.3.json) 的 250 题。0.3.0 构建 4 沿用首次随构建 3 分发的 `20261223.2`。检查脚本读取 Gradle 中唯一的 `versionCode` 正整数字面量。只改应用功能时保持题库首发号不变。更新内容时需递增两种版本，详见[版本检查与基线选择](../content/question-bank/README.md#应用升级和题库换版)。
 
 在 Android Studio 打开仓库根目录，选择 JDK 17 作为 Gradle JVM 并等待同步。也可从 PowerShell 运行，以下示例按 Windows 默认 SDK 安装位置设置当前终端变量。
 
@@ -23,7 +23,7 @@ $adb = "$env:ANDROID_HOME\platform-tools\adb.exe"
 & $adb -s $serial shell am start -n com.jimmyyuyao.drivinglicensecn/.MainActivity
 ```
 
-核对初始页没有选中地区，显示 322 道全国题和 34 张图卡。依次点击南京、昆山、昆山、南京，对照[适用表](regions.md)检查范围与选中状态。完全关闭后重新启动，应恢复未选择状态。有未完练习或未完自测时，主动选择继续才切回原考区。
+核对初始页没有选中地区，显示 454 道全国题和 72 张图卡。依次点击南京、昆山、昆山、南京，对照[适用表](regions.md)检查范围与选中状态。完全关闭后重新启动，应恢复未选择状态。有未完练习或未完自测时，主动选择继续才切回原考区。
 
 在专用模拟器中打开系统显示设置，切换深色模式。首页图、文字、背景、状态栏和选择区应同步更新，考试地保持不变。也可在该模拟器使用 `& $adb -s $serial shell cmd uimode night yes` 和 `& $adb -s $serial shell cmd uimode night no` 验证两种模式。分别在浅色与深色下重启应用，检查初始画面。图片从安装包的 assets/home 读取，首次加载异步解码期间显示同色天空背景。
 
@@ -36,10 +36,10 @@ $adb = "$env:ANDROID_HOME\platform-tools\adb.exe"
 
 ## 题库验收
 
-从仓库根目录验证本轮冻结清单、APK 中 36 张题图、24 张界面图片的文件名和摘要、81 张精选卡片、题图解码及两地组卷条件。以下基线为 0.8.0 的提交，图像检查需要与 [CI](../.github/workflows/verify.yml) 一致的 Pillow 环境。
+从仓库根目录验证本轮冻结清单、APK 中 76 张题图、24 张界面图片的文件名和摘要、81 张精选卡片、题图解码及两地组卷条件。以下基线为 0.9.0 的提交，图像检查需要与 [CI](../.github/workflows/verify.yml) 一致的 Pillow 环境。
 
 ```powershell
-$base = "da6b5e6885b877c066e6a1d7feb3de02892fcc87"
+$base = "5a0a367e37fc9c29738e93aecc4c841cf4636885"
 python scripts/question_bank.py check --base $base --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk
 python scripts/recall.py check
 python scripts/self_test_bank.py
@@ -49,11 +49,17 @@ python scripts/home_assets.py --apk androidApp/build/outputs/apk/debug/androidAp
 在项目专用的雷电实例或标准 AVD 中安装调试 APK。核对序列号，避免覆盖其他设备。依次做以下检查。
 
 1. 未选考区时查看全国题库，点击通行，打开 T001 和大图，返回后展开解析。检查 T004 的修订号、题图原色、来源和每项错因。回到目录保留通行分类。
-2. 南京和昆山各有 352 道，共享全国 322 道及江苏 22 道。南京显示南京 8 题，昆山显示苏州全市 8 题，核对 NJ 和 SZ 题号不会互串。在题库及按范围背诵中核对[新增 60 题](redesign/content-review.md)和解析，特别是全国事故 36 题与另两道江苏事故题的区别。回看 T089–T100、P067–P068、B029–B032 及[旧版六张图](self-test/figures.md)，精选专题仍为 6 个、共 81 张。
+2. 南京和昆山各有 490 道，共享全国 454 道及江苏 26 道。南京显示南京 10 题，昆山显示苏州全市 10 题，核对 NJ 和 SZ 题号不会互串。在目录和背诵中查看[新增内容](bank-expansion/report.md)。事故主类含 54 道全国题及 JS006、JS022。两城各有 76 张图卡，含 JS023、JS024。核对 T107、T110、T135、A037、B037 的图意、放大与解析。精选专题保持 6 个、81 张。
 3. 升级前后核对应用构建号、题库版本和首次安装时间。分别测小屏、长屏、系统明暗切换、进后台后恢复，结束时恢复测试实例的分辨率、网络及外观。
 4. 雷电关闭网络时可能丢失调试连接。断网补测使用独立的 Android 15 AVD，640 × 1280、320 dpi，对应 320 dp 宽。核对 `dumpsys connectivity` 中无默认网络，强制停止后冷启动，并实际进入地方目录、展开解析和翻看背诵卡。旧版结果见[第二阶段实测](question-bank/verification.md)。
 
-## 从 0.8.0 覆盖升级
+## 从 0.8.0 或 0.9.0 升级到 0.10.0
+
+1. 仅在专用测试实例准备已交成绩、两类错题和有反馈的未完练习。构建 9 选昆山短卷，选答后强停并等到期。构建 10 选南京长卷，选答后强停，未到期时升级。
+2. 使用同签名 APK 执行上面的覆盖安装命令。保留应用数据和首次安装时间。换库后两类未完任务均结束，过期卷不补算。核对已交场次、原判定与未改题的错题记录，再新建自测并强停续考。
+3. 两种旧格式、混合槽、升级中断与设备实测范围见[第九阶段报告](bank-expansion/report.md)。已有进度请勿卸载、清数据或强行降级。
+
+## 历史验证 · 从 0.8.0 覆盖升级到 0.9.0
 
 1. 使用项目专用模拟器和合成记录。保留构建 9 的调试包与独立快照，确认包名、签名相同，记录两份文件的格式和首次安装时间。保留已确认的练习反馈、自测草稿、错题和成绩。
 2. 同签覆盖至 0.9.0 构建 10。题库不变，两种任务仍可主动继续，核对原选择、反馈和实际剩余时间。正常打开不升级记录。首笔改选后强停再启动，核对两代混合时的续考、下一笔确认及最终镜像。到时只结算一次。升级后的记录不可直接降级。详见[新格式与恢复](progress-and-retry/storage.md)。
@@ -87,7 +93,7 @@ $pkg = "com.jimmyyuyao.drivinglicensecn"
 
 ## 限时自测验收
 
-下列步骤用于回归限时自测。设备、实际用时、结果和未测项见[第八阶段报告](progress-and-retry/verification.md)及[第七阶段报告](redesign/verification.md)。[第五阶段报告](self-test/verification.md)保留旧版只有内存自测时的结果。
+下列步骤用于回归限时自测。设备、实际用时、结果和未测项见[第九阶段报告](bank-expansion/report.md)、[第八阶段报告](progress-and-retry/verification.md)及[第七阶段报告](redesign/verification.md)。[第五阶段报告](self-test/verification.md)保留旧版只有内存自测时的结果。
 
 1. **雷电交互。** 先保留南京的一轮未完练习。重启应用，等进度读取完成，记下题号、已交数、已练和待重练数。首页不选城市，点「限时自测」，在准备页点「昆山」。分别核对 20 题 9 分钟和 100 题 45 分钟，查看[计分与限制](practice/rules.md#限时自测)。
 2. **答题与离开。** 开短测，改选、留空、看大图，切到后台再回来，核对剩余时间和题位。切换明暗、滚到长题末项，检查读屏节点没有答案或解析。按系统返回先收起大图或返回题页。从题页离开后分别测试「继续答题」「稍后继续」「放弃本卷」。取消放弃应保留选择，确认放弃后无成绩、不记错。

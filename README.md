@@ -2,19 +2,23 @@
 
 面向在南京、昆山初次申领 C1/C2 的学员。Android、iOS 和 HarmonyOS 共用 Kuikly 界面和 Kotlin 学习规则。应用跟随系统切换晴日与夜景，无需登录、定位或联网。
 
-**Android 0.9.0** 支持从错题本直接进入同类错题的重练设置，改用更紧凑的本机学习记录。学习、题库、成绩各有入口。首页优先显示可继续的自测，其次是未完成的练习。有两项进度时也能分别继续。点「看图速记」可先读图、放大，再揭晓答案与理由。
+**Android 0.10.0（构建 11）** 收录 500 道原创学习题，含 76 道图题。未选考区时能练全国 454 题。选择南京或昆山后，增加江苏共用 26 题和对应属地 10 题，**每地可练 490 题**。昆山的属地题均适用于苏州全市。详见[地区匹配表](docs/regions.md)。
 
-| 南京 · 晴日 | 昆山 · 夜间 | 看图速记 | 练习错因 |
+> **升级前请先完成手上的练习并交卷。** 从 0.8.0 或 0.9.0 同签覆盖安装 0.10.0 时会更换题库。未完练习结束，未交卷失效。即使已到时，尚未结算的试卷也不补算。已交成绩保留原判定，仍适用的题目保留练习和错题汇总。请勿卸载、清除数据或强制降级。详见[升级步骤](docs/android.md#构建与安装)及[第九阶段验收](docs/bank-expansion/report.md)。
+
+打开「学习」可继续已保存的自测或练习。点「看图速记」可先看图、放大，再揭晓答案与理由。想集中练一类错题，可从「错题本」直接进入对应设置。
+
+以下为 0.10.0 在两台专用模拟器上的实测画面。
+
+| 南京 · 长屏 | 昆山 · 夜间大字 | 江苏会车题 | 标线解析 |
 | --- | --- | --- | --- |
-| <img src="docs/redesign/screens/day.png" alt="南京学习页，日常练习入口" width="200"> | <img src="docs/redesign/screens/night.png" alt="昆山夜间学习页" width="200"> | <img src="docs/redesign/screens/card.png" alt="第 1 张图卡，观察车前盲区" width="200"> | <img src="docs/redesign/screens/feedback.png" alt="错选与正解分开说明" width="200"> |
-
-未选考区可练全国 **322 题**。选择南京或昆山后，加上江苏共用 22 题和对应属地 8 题，**每地可练 352 题**。昆山的 8 道属地题适用于苏州全市。详见[地区匹配表](docs/regions.md)。
-
-> **从 0.8.0 同签覆盖安装 0.9.0，题库不变，未完练习、未交卷、成绩和错题均保留。** 自测计时继续。首次必要写入后旧版无法读取新进度，请勿卸载或强行降级。若从 0.6.0 或 0.7.0 直接升级，因题库发生变化，请先完成手上练习并交卷。详见[迁移与回退](docs/progress-and-retry/storage.md)。
+| <img src="docs/bank-expansion/screens/region5558.png" alt="南京已选，490 题和 76 张图卡" width="200"> | <img src="docs/bank-expansion/screens/card5560.png" alt="昆山看图速记，大字模式" width="200"> | <img src="docs/bank-expansion/screens/narrowJS.png" alt="江苏狭路会车示意" width="200"> | <img src="docs/bank-expansion/screens/tideBack.png" alt="潮汐车道的答案、解析和依据" width="200"> |
 
 ## 集中重练
 
 在「错题本」选择「待重练」和「全部范围」。至少有两个非空分组且最多的一组有两道以上错题时，筛选下方会出现该组的建议。点「重练这组」直接进入设置，超过十题显示「先练 10 题」。进入设置不影响手上正在做的题。仍可点顶部「开始重练」按当前完整筛选练习。
+
+以下为 0.9.0 的重练示例。
 
 | 事故类待重练 6 题 | 通行类待重练 2 题 | 确认范围和实际题数 |
 | --- | --- | --- |
@@ -33,7 +37,7 @@
 
 ## 续考、成绩和错题
 
-1. **中途离开。** 等到显示「进度已保存到本机」，点「离开自测」再选「稍后继续」。本机只保留一张未完卷。切到后台或关闭应用仍计时，重开后从首页继续原考区的自测，恢复原题序、题位和已保存的选择。若已到时，会按原截止时间结算。确认放弃则不计分、不计错。
+1. **中途离开。** 等到显示「进度已保存到本机」，点「离开自测」再选「稍后继续」。本机只保留一张未完卷。切到后台或关闭应用仍计时，重开后从首页继续原考区的自测，恢复原题序、题位和已保存的选择。题库版本未变且已到时，按原截止时间结算。确认放弃则不计分、不计错。
 2. **看成绩。** 底部「成绩」合计保留两地、两种卷长最近 20 场，可按考试地和卷长筛选。点进一场看用时、六类表现、错选和未答。跨地区复盘时按提示切回原考区。即使筛选了某个考区，「清空全部成绩」仍会删除全部场次和明细，保留错题汇总、日常练习及未交卷的自测。
 3. **只练自测错题。** 在「错题本」选择「自测错过」和「待重练」。未答题只在成绩里复盘，不增加错次。自测不增加日常练习的已练数，也不会替换未完成的练习。重练答对后，题目移到「已纠正」，原卷分数不变。
 
@@ -53,8 +57,8 @@
 1. **练一轮。** 点「开始练习」，选择顺序练新题、随机练习或错题重练，每轮最多 10 题。提交前可以改选，保存成功后可看所选项的错因、正确理由和依据。已练数按题去重。
 2. **找回上次错选。** 打开「错题本」，可按「练习错过」「自测错过」筛选。同一题在两个来源都错过时，「全部」只列一次。最近一次有效作答决定它在「待重练」还是「已纠正」。选好范围和来源后，点「开始重练」，取最近答错的最多 10 题。
 3. **先回忆，再揭晓。** 从错题详情点「背这题」，或从首页点「背诵卡」按范围和专题选题。看完题图、题干和选项，再点「揭晓答案」。翻卡会重新遮住答案。翻卡和查阅题库都不计作答。
-4. **看图速记。** 未选考区时有 34 张图卡，选区后增加两张江苏图卡。每次翻到下一张都要重新揭晓，不会改写练习或自测记录。
-5. **下次继续。** 本机保留一轮未完练习。重开时不预选城市，点「继续」恢复原考区、题序和已保存的反馈。未提交的选择会清除。背诵位置只保留在当前会话。更换设备或卸载应用可能丢失进度。
+4. **看图速记。** 未选考区时有 72 张图卡，选区后增加 4 张江苏图卡，共 76 张。每次翻到下一张都要重新揭晓，不会改写练习或自测记录。
+5. **下次继续。** 同一题库版本下，本机保留一轮未完练习。重开时不预选城市，点「继续」恢复原考区、题序和已保存的反馈。未提交的选择会清除。背诵位置只保留在当前会话。更换设备或卸载应用可能丢失进度。
 
 <details>
 <summary>查看 0.4.0 的错题本与背诵截图（旧版 250 题）</summary>
@@ -84,9 +88,11 @@
 
 ## 题库与适用范围
 
-[题库 20261224.2](content/question-bank/releases/20261224.2.json) 核查于 2026-12-24。两地共用 344 题，合并去重后共 **360 题**，含 152 道判断、208 道单选、776 条错项解释和 36 张题图。本版新增管理 14 题、通行 18 题、处罚 14 题、事故 6 题和基础 8 题。其中 18 道配有新绘教学图。详见[本批编审和逐图复核](docs/redesign/content-review.md)、[上版编审记录](docs/self-test-progress/content.md)及[早期情境题](docs/self-test/content.md)。
+[题库 20261225.1](content/question-bank/releases/20261225.1.json) 核查于 2026-12-25。南京与昆山共用 480 题，两地合并去重后共 500 题。全库含 208 道判断、292 道单选、500 条正解和 1,084 条错项解释。
 
-这些是非官方原创学习题，覆盖部分考点。两道现场急救题仍待专业审校。暂缺视频和部分考点，无法据此推断实考通过率。日常练习只保留逐题汇总和当前轮次，暂不支持完整作答流水或跨设备同步。
+本次两批共新增 **140 题，含 40 张新绘教学图**。新增全国题涵盖管理 22 道、通行 56 道、处罚 20 道、事故 18 道和基础 16 道。新增地方题包括江苏 4 道、南京 2 道和苏州全市 2 道。原 360 题和 36 张题图保留。可查看[标志、标线与通行情境](docs/bank-expansion/roads.md)、[管理、处罚与事故](docs/bank-expansion/rules.md)和[地方规则与车辆基础](docs/bank-expansion/skills.md)的逐题依据。
+
+这些是非官方原创学习题，覆盖部分考点。两道现场急救题仍待专业审校。暂缺交警手势辨认题和视频，无法据此推断实考通过率。日常练习只保留逐题汇总和当前轮次，暂不支持完整作答流水或跨设备同步。
 
 ## 快速验证
 
@@ -94,7 +100,7 @@
 
 ```sh
 ./gradlew -p checks test
-python3 -m pip install Pillow
+python3 -m pip install Pillow==13.0.0
 python3 -m unittest discover -s scripts
 python3 scripts/check_entries.py
 python3 scripts/question_bank.py check
@@ -103,7 +109,9 @@ python3 scripts/self_test_bank.py
 python3 scripts/home_assets.py
 ```
 
-`checks` 是独立的 Gradle 构建，直接编译共享域模型和对应的单元测试，无需安装 Android、iOS 或鸿蒙 SDK。入口检查核对三端页面、练习模块注册和题图资源声明。题库检查离线复算审核摘要、版本清单和生成代码。专题检查核对[六组题号和修订](content/recall/topics.json)及其生成的 Kotlin 索引。自测校验按相邻发行清单核对最近三批新题，复算两地配额，并用 Pillow 解码全部题图。资源检查核对两幅日夜原稿及 22 张图标。CI 还会核对 APK 内的文件及摘要。实测范围与限制见[第八阶段验证记录](docs/progress-and-retry/verification.md)。旧版结果见[第七阶段验证记录](docs/redesign/verification.md)、[第六阶段验证记录](docs/self-test-progress/verification.md)、[第五阶段验证记录](docs/self-test/verification.md)、[错题与背诵验收](docs/review/verification.md)、[练习验收](docs/practice/verification.md)和[题库验收](docs/question-bank/verification.md)。
+`checks` 是独立的 Gradle 构建，直接编译共享域模型和对应的单元测试，无需安装 Android、iOS 或鸿蒙 SDK。入口检查核对三端页面、练习模块注册和题图资源声明。题库检查离线复算审核摘要、版本清单和生成代码。专题检查核对[六组题号和修订](content/recall/topics.json)及其生成的 Kotlin 索引。自测校验按相邻清单分别核对 274、300、360 和 500 题版，复算两地配额，并用 Pillow 解码全部 76 张题图。资源检查另核对两幅日夜原稿及 22 张图标。CI 还会核对 APK 内的文件及摘要。
+
+实测范围与限制见[第九阶段验收](docs/bank-expansion/report.md)。旧版结果见[第八阶段验证记录](docs/progress-and-retry/verification.md)、[第七阶段验证记录](docs/redesign/verification.md)、[第六阶段验证记录](docs/self-test-progress/verification.md)、[第五阶段验证记录](docs/self-test/verification.md)、[错题与背诵验收](docs/review/verification.md)、[练习验收](docs/practice/verification.md)和[题库验收](docs/question-bank/verification.md)。
 
 ## 运行应用
 
@@ -117,6 +125,7 @@ Android 命令为 `./gradlew :androidApp:assembleDebug`。产物位于 `androidA
 
 ## 从哪里开始读
 
+- [第九阶段调研](docs/bank-expansion/research.md)、[地区与图题编排](docs/bank-expansion/brainstorm.md)、[编审与验收](docs/bank-expansion/report.md)和[题库维护](content/question-bank/README.md)。
 - [第八阶段调研](docs/progress-and-retry/research.md)、[方案讨论](docs/progress-and-retry/brainstorm.md)、[进度格式与恢复](docs/progress-and-retry/storage.md)、[隔离基准复跑](checks/benchmark/README.md)和[实测记录](docs/progress-and-retry/verification.md)。
 - [第七阶段调研](docs/redesign/research.md)、[设计取舍](docs/redesign/brainstorm.md)、[可点击原型](docs/redesign/index.html)、[素材来源](docs/redesign/art/README.md)、[60 题编审记录](docs/redesign/content-review.md)和[两版验收](docs/redesign/verification.md)。
 - [第六阶段调研](docs/self-test-progress/research.md)、[成绩和错题方案取舍](docs/self-test-progress/brainstorm.md)、[跨进程恢复与回退](docs/self-test-progress/storage.md)和[题库编审](docs/self-test-progress/content.md)。
@@ -125,7 +134,7 @@ Android 命令为 `./gradlew :androidApp:assembleDebug`。产物位于 `androidA
 - [题源与权利核查](docs/question-bank/sources.md)、[需求取舍](docs/question-bank/brainstorm.md)和[题库维护与更新](content/question-bank/README.md)。
 - [备考规则和来源](docs/research.md)、[需求脑暴](docs/brainstorm.md)、[地区匹配表](docs/regions.md)说明内容边界和后续开发顺序。
 - [共享首页](shared/src/commonMain/kotlin/com/jimmyyuyao/drivinglicensecn/StudyHomePage.kt)和[复习界面](shared/src/commonMain/kotlin/com/jimmyyuyao/drivinglicensecn/ReviewViews.kt)使用 Kuikly 原生 DSL。[复习逻辑](shared/src/commonMain/kotlin/com/jimmyyuyao/drivinglicensecn/domain/recall/Review.kt)按当前题库和练习记录组织内容。
-- [变更流程](CONTRIBUTING.md)规定先调研和审核，后实施、自测、自审和提交。已归档的行为规格位于 [OpenSpec](openspec/specs/)。
+- 按[协作规范](AGENTS.md)和[变更流程](CONTRIBUTING.md)分阶段提交计划、实施、自审修复和最终交付。计划须经人工批准后再实施。已归档的行为规格位于 [OpenSpec](openspec/specs/)。
 - [KuiklyUI 许可说明](https://github.com/Tencent-TDS/KuiklyUI/blob/main/LICENSE)适用于框架及所列第三方组件，发布时需检查依赖及素材声明。
 
 第二阶段的[题库计划和审核记录](openspec/changes/archive/2026-12-23-build-question-bank/plan.md)已归档。现行要求见[题库规格](openspec/specs/question-bank/spec.md)和[首页规格](openspec/specs/study-entry/spec.md)。
@@ -141,3 +150,5 @@ Android 命令为 `./gradlew :androidApp:assembleDebug`。产物位于 `androidA
 第七阶段的[计划与人工审核](openspec/changes/archive/2026-12-24-redesign-study-and-expand-visual-bank/plan.md)分两次验收。[首页](openspec/specs/study-entry/spec.md)、[看图速记](openspec/specs/recall/spec.md)与[图文题库](openspec/specs/question-bank/spec.md)的现行要求已更新。
 
 第八阶段的[计划与人工审核](openspec/changes/archive/2026-12-24-compact-learning-records-and-focus-retry/plan.md)采用 A+B，更新了[学习记录规格](openspec/specs/learning-records/spec.md)。查看[升级与恢复](docs/progress-and-retry/storage.md)和[设备实测与自审](docs/progress-and-retry/verification.md)。
+
+第九阶段的[计划与人工审核](openspec/changes/archive/2026-12-25-expand-regional-and-visual-bank/plan.md)采用 A+B，分两批编审，一次换库。现行要求见[题库规格](openspec/specs/question-bank/spec.md)。查看[题库更新与升级验收](docs/bank-expansion/report.md)。
