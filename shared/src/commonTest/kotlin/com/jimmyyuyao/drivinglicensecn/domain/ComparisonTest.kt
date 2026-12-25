@@ -205,4 +205,60 @@ class ComparisonTest {
         assertEquals(settled, practice.view.progress)
         practice.destroy()
     }
+
+    @Test fun remountKeepsTrialButRequiresNewReceiptsAndRejectsStaleSuccessAndFailure() {
+        val offsets = ComparisonOffsets()
+        val front = home.open(catalog, first).select(catalog, a, left.correct)
+        val old = offsets.attach(front)
+        val ready = offsets.onFrame(old, front) { this.ready() }
+        assertTrue(ready.canReveal(catalog))
+        val current = offsets.attach(ready)
+        val waiting = ready.mounted(current)
+        assertEquals(ready.epoch, waiting.epoch)
+        assertEquals(ready.choices, waiting.choices)
+        assertFalse(waiting.canReveal(catalog))
+        assertEquals(waiting, waiting.enlarge(catalog, a))
+        assertEquals(ready, offsets.onFrame(old, ready) { reveal(catalog) })
+        val failure = offsets.onFrame(current, ready) {
+            image(catalog, front.epoch, a, requireNotNull(left.media), false)
+        }
+        assertEquals(setOf(a), failure.failed)
+        assertTrue(failure.loaded.isEmpty())
+        assertEquals(failure, offsets.onFrame(old, failure) { this.ready() })
+        assertFalse(failure.canReveal(catalog))
+
+        val fresh = offsets.attach(failure)
+        val recovered = offsets.onFrame(fresh, failure) { this.ready() }
+        assertTrue(recovered.canReveal(catalog))
+        assertEquals(recovered, offsets.onFrame(current, recovered) {
+            image(catalog, front.epoch, b, requireNotNull(right.media), false)
+        })
+        val answered = recovered.reveal(catalog).toggle(catalog, a).ready()
+        val changed = answered.mounted(offsets.attach(answered))
+        assertTrue(changed.revealed && changed.loaded.isEmpty())
+        assertEquals(ready.choices, changed.choices)
+        assertEquals(setOf(a), changed.details)
+    }
+
+    @Test fun scrollRestoresOncePerMountWithoutJumpingOnExplanationExpansion() {
+        val offsets = ComparisonOffsets()
+        val directory = home.open()
+        offsets.attach(directory)
+        offsets.directory = 240f
+        val result = directory.open(catalog, first).ready().reveal(catalog)
+        val previous = offsets.attach(result)
+        offsets.reading = 420f
+        val current = offsets.attach(result)
+        assertNull(offsets.consumeOffset(previous, 400f, 1000f))
+        assertNull(offsets.consumeOffset(current, 0f, 1000f))
+        assertEquals(420f, offsets.consumeOffset(current, 400f, 1000f))
+        offsets.reading = 550f
+        assertNull(offsets.consumeOffset(current, 400f, 1600f))
+        val expanded = result.toggle(catalog, b)
+        val resized = offsets.attach(expanded)
+        assertEquals(350f, offsets.consumeOffset(resized, 500f, 850f))
+        assertNull(offsets.consumeOffset(resized, 500f, 1700f))
+        val back = offsets.attach(expanded.back())
+        assertEquals(240f, offsets.consumeOffset(back, 420f, 850f))
+    }
 }

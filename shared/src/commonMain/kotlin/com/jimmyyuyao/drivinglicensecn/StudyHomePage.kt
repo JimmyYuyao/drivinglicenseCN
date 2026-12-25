@@ -45,6 +45,7 @@ private val nightColors = Palette(true)
 internal class StudyHomePage : Pager() {
     internal var state by observable(StudyState())
         private set
+    internal val largeType get() = pageData.params.optBoolean("largeType")
     internal val colors get() = if (state.night) nightColors else dayColors
     internal val reviewOffsets = ReviewOffsets()
     // Keep the result screen as the only source of truth until the new round is confirmed.

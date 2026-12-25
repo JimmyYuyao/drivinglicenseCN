@@ -36,8 +36,8 @@ function showHome(){
   '<div class="row stats"><span>已练 <strong>128</strong> / '+total+' 题</span><span>待重练 <b>6 题</b></span></div><div class="track"><i style="width:'+12800/total+'%"></i></div></div>'+
   '<div class="tools">'+['练习设置','限时自测','错题本','背诵卡'].map((s,i)=>btn('<img alt="" src="'+art+'home/'+['route','timer','book','recall'][i]+'.png">'+s,'tip'+s)).join('')+'</div>'+
   '<div class="section"><div class="row"><h3>易混对照</h3>'+btn('全部 '+available().length+' 组 '+svg('next'),'directory')+'</div>'+
-  btn(image('T039')+image('T077'),'featured','teaser','aria-label="打开障碍路段会车对照"')+
-  row('障碍路段会车','两道图题','featured')+row('看图速记',total===490?'76 张':'72 张','tip看图速记')+row('江苏法规',total===490?'26 题':'先选考区','tip江苏法规')+row('最近错题','错题本','tip错题本')+
+  btn(image('T039')+image('T077'),'featured','teaser','aria-label="打开路面有障碍对照"')+
+  row('路面有障碍','两道图题','featured')+row('看图速记',total===490?'76 张':'72 张','tip看图速记')+row('江苏法规',total===490?'26 题':'先选考区','tip江苏法规')+row('最近错题','错题本','tip错题本')+
   '<p class="mini spacer">非官方学习题 · 20261225.1<br>核查于 2026-12-25 · 仅覆盖部分考点</p></div></div>'+dock(0))
 }
 let query='实习期', page=0, offset=0, group=0, selected={}, practice='', attempt=null

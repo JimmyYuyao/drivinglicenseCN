@@ -121,10 +121,9 @@ private fun Panel.task(p: StudyHomePage, w: Float, mode: HomeTask) {
     }
     val inset = if (p.pageData.pageViewWidth < 360f) 13f else 18f
     val bleed = w + inset * 2
-    val compact = test && r != null
     Image {
         attr {
-            marginLeft(-inset); width(bleed); height(bleed * if (compact) 0.36f else 0.526f)
+            marginLeft(-inset); width(bleed); height(bleed * 0.526f)
             backgroundColor(p.colors.lake); src(p.state.cover); resizeCover()
         }
     }
@@ -181,16 +180,19 @@ private fun Panel.task(p: StudyHomePage, w: Float, mode: HomeTask) {
 private fun Panel.shortcut(p: StudyHomePage, title: String, asset: String, enabled: Boolean, clickAction: () -> Unit) {
     View {
         attr {
-            flex(1f); allCenter(); minHeight(78f); opacity(if (enabled) 1f else 0.48f)
+            flex(1f); allCenter(); minHeight(78f)
             accessibilityRole(AccessibilityRole.BUTTON)
             accessibility(title + if (enabled) "" else "，暂不可用")
         }
         event { click { if (enabled) clickAction() } }
-        icon(asset, 39f)
+        View {
+            attr { opacity(if (enabled) 1f else 0.48f) }
+            icon(asset, 39f)
+        }
         Text {
             attr {
-                text(title); marginTop(6f); fontSize(if (p.pageData.pageViewWidth < 360f) 13f else 14f)
-                fontWeightSemiBold(); color(p.colors.ink)
+                text(title); marginTop(6f); fontSize(if (p.largeType) 16f else if (p.pageData.pageViewWidth < 360f) 13f else 14f)
+                fontWeightSemiBold(); color(if (enabled) p.colors.ink else p.colors.muted)
             }
         }
     }
@@ -314,7 +316,11 @@ private fun Panel.learning(p: StudyHomePage, w: Float) {
             View {
                 attr { flex(1f) }
                 heading(p, "${round.city}练习 · ${round.answers.size}/${round.queue.size}", 15f)
-                caption(p, round.mode.title + if (round.feedback) " · 待看反馈" else "")
+                caption(p, when {
+                    !round.feedback -> round.mode.title
+                    p.largeType -> "待看反馈"
+                    else -> round.mode.title + " · 待看反馈"
+                })
             }
             val cta = if (round.region != null && p.state.region != null && round.region != p.state.region)
                 "切回${round.city}并继续" else round.continueLabel
@@ -339,14 +345,24 @@ private fun Panel.learning(p: StudyHomePage, w: Float) {
     } else caption(p, p.state.bankStatus, 12f)
     if (p.state.region == null) caption(p, "当前仅全国题，选择南京或昆山后加入地方题。", 10f)
     if (bank.missingCount > 0) caption(p, "已移除 ${bank.missingCount} 道缺图题，请更新应用。", 8f)
-    View {
-        attr { flexDirectionRow(); marginTop(14f) }
+    fun Panel.practiceLinks() {
         shortcut(p, "练习设置", "route", ready) { p.practiceAction { setup() } }
         shortcut(p, "限时自测", "timer", ready && progress?.ledger?.draft == null) {
             p.testAction(testEpoch, TestAction.Open)
         }
+    }
+    fun Panel.reviewLinks() {
         shortcut(p, "错题本", "book", ready) { p.reviewAction(reviewEpoch) { open(it, true) } }
         shortcut(p, "背诵卡", "recall", true) { p.reviewAction(reviewEpoch) { open(it, false) } }
+    }
+    View {
+        attr { flexDirectionRow(); marginTop(14f) }
+        practiceLinks()
+        if (!p.largeType) reviewLinks()
+    }
+    if (p.largeType) View {
+        attr { flexDirectionRow(); marginTop(4f) }
+        reviewLinks()
     }
     View { attr { height(6f); marginTop(10f); backgroundColor(p.colors.tile) } }
     comparisonEntry(p, w, true)
@@ -375,6 +391,7 @@ private fun Panel.learning(p: StudyHomePage, w: Float) {
 }
 
 internal fun Panel.bottomNav(p: StudyHomePage, active: Int) {
+    val examEpoch = p.exam.epoch
     divider(p)
     View {
         attr { flexDirectionRow(); height(64f); backgroundColor(p.colors.paper); paddingLeft(12f); paddingRight(12f) }
@@ -392,9 +409,13 @@ internal fun Panel.bottomNav(p: StudyHomePage, active: Int) {
                 }
                 event {
                     click {
-                        if (!selected) {
+                        val current = if (active == 2) p.exam.page == TestPage.HISTORY && p.exam.epoch == examEpoch
+                            else !p.exam.active && p.practice.screen == Screen.HOME && !p.review.active && !p.compare.active &&
+                                !p.state.choosingCity && p.state.selected == null && p.state.group == null &&
+                                p.state.directory == (active == 1)
+                        if (!selected && current) {
                             p.homeOffset = 0f
-                            if (active == 2) p.testAction(p.exam.epoch, TestAction.Back)
+                            if (active == 2) p.testAction(examEpoch, TestAction.Back)
                             if (!p.exam.active && p.practice.screen == Screen.HOME && !p.review.active && !p.compare.active) {
                                 if (i == 2) {
                                     if (p.practice.ready) {

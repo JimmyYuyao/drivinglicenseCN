@@ -35,6 +35,41 @@ class ComparisonCatalog(
     fun items(group: ComparisonGroup?) = group?.let { pairs[it] }.orEmpty()
 }
 
+internal class ComparisonOffsets {
+    private var directoryId = -1L
+    private var readingId = -1L
+    var directory = 0f
+    var reading = 0f
+    private var restore = 0f
+    var generation = 0L
+        private set
+
+    fun attach(v: ComparisonSession): Long {
+        if (directoryId != v.directoryId) {
+            directoryId = v.directoryId
+            directory = 0f
+        }
+        if (readingId != v.readingId) {
+            readingId = v.readingId
+            reading = 0f
+        }
+        restore = if (v.group == null) directory else reading
+        return ++generation
+    }
+
+    // Expanded references change content size again. Only the first layout restores the old position.
+    fun consumeOffset(token: Long, viewport: Float, height: Float): Float? {
+        if (token != generation || viewport <= 0f || height <= 0f || restore <= 0f) return null
+        val offset = restore
+        restore = 0f
+        return minOf(offset, (height - viewport).coerceAtLeast(0f))
+    }
+
+    // A theme/width remount keeps the same session epoch, but has new Image instances.
+    fun onFrame(token: Long, v: ComparisonSession, action: ComparisonSession.() -> ComparisonSession) =
+        if (token == generation) v.mounted(generation).action() else v
+}
+
 /** Independent of both the practice journal and exam clock. All choices disappear on exit. */
 data class ComparisonSession(
     val active: Boolean = false,
@@ -47,12 +82,17 @@ data class ComparisonSession(
     val version: String = "",
     val zoom: BankRef? = null,
     val choices: Map<BankRef, String> = emptyMap(),
+    private val imageGeneration: Long = 0,
     val loaded: Set<BankRef> = emptySet(),
     val failed: Set<BankRef> = emptySet(),
     val revealed: Boolean = false,
     val details: Set<BankRef> = emptySet(),
     val notice: String = "",
 ) {
+    // Derive an empty set of receipts on the first render; only callbacks update the observable.
+    internal fun mounted(generation: Long) = if (imageGeneration == generation) this
+        else copy(imageGeneration = generation, loaded = emptySet(), failed = emptySet())
+
     fun open() = ComparisonSession(active = true, epoch = epoch + 1,
         directoryId = if (active) directoryId else epoch + 1)
 
@@ -83,7 +123,8 @@ data class ComparisonSession(
     private fun item(c: ComparisonCatalog, ref: BankRef) = members(c).find { it.ref(version) == ref }
 
     fun select(c: ComparisonCatalog, ref: BankRef, option: String): ComparisonSession {
-        if (revealed || zoom != null || item(c, ref)?.options?.none { it.id == option } != false) return this
+        val row = item(c, ref) ?: return this
+        if (revealed || zoom != null || row.options.none { it.id == option }) return this
         return copy(choices = choices + (ref to option))
     }
 

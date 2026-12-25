@@ -9,33 +9,20 @@ import com.tencent.kuikly.core.directives.vif
 import com.tencent.kuikly.core.timer.setTimeout
 import com.tencent.kuikly.core.views.*
 
-internal class ComparisonOffsets {
-    private var directoryId = -1L
-    private var readingId = -1L
-    var directory = 0f
-    var reading = 0f
-    var generation = 0L
-        private set
-
-    fun attach(v: ComparisonSession): Long {
-        if (directoryId != v.directoryId) {
-            directoryId = v.directoryId
-            directory = 0f
-        }
-        if (readingId != v.readingId) {
-            readingId = v.readingId
-            reading = 0f
-        }
-        return ++generation
-    }
-}
-
 private typealias CompareAction = ComparisonSession.(ComparisonCatalog) -> ComparisonSession
+
+private val StudyHomePage.mountedCompare get() = compare.mounted(comparisonOffsets.generation)
+
+private fun StudyHomePage.compareFrame(epoch: Long, generation: Long, change: CompareAction) {
+    if (comparisonOffsets.generation != generation) return
+    compareAction(epoch) { c -> comparisonOffsets.onFrame(generation, this) { change(c) } }
+}
 
 private fun Panel.compareButton(
     p: StudyHomePage, v: ComparisonSession, label: String, primary: Boolean = false,
     enabled: Boolean = true, action: CompareAction,
 ) {
+    val generation = p.comparisonOffsets.generation
     View {
         attr {
             minHeight(52f); paddingLeft(8f); paddingRight(8f); borderRadius(14f); allCenter()
@@ -43,7 +30,7 @@ private fun Panel.compareButton(
             accessibility(if (enabled) label else "$label，暂不可用")
             backgroundColor(if (primary && enabled) p.colors.accent else p.colors.tile)
         }
-        event { click { if (enabled) p.compareAction(v.epoch, action) } }
+        event { click { if (enabled) p.compareFrame(v.epoch, generation, action) } }
         Text {
             attr {
                 text(label); fontWeightSemiBold(); textAlignCenter(); fontSize(16f)
@@ -106,8 +93,9 @@ internal fun Panel.comparisonScreen(p: StudyHomePage, width: Float, inset: Float
                 }
                 if (offset > 0f) contentSizeChanged { _, height ->
                     setTimeout(16) {
-                        if (current()) list.setContentOffset(
-                            0f, minOf(offset, (height - list.frame.height).coerceAtLeast(0f)), false)
+                        if (current()) position.consumeOffset(generation, list.frame.height, height)?.let {
+                            list.setContentOffset(0f, it, false)
+                        }
                     }
                 }
             }
@@ -119,7 +107,7 @@ internal fun Panel.comparisonScreen(p: StudyHomePage, width: Float, inset: Float
                     caption(p, "左右滑动查看题图", 10f)
                     Scroller {
                         attr { flexDirectionRow(); height(content * 1.125f); marginTop(12f); backgroundColor(Color.WHITE) }
-                        original(p, v, zoom, content * 2f)
+                        original(p, v, zoom, content * 2f, generation)
                     }
                     caption(p, zoom.alt.orEmpty(), 12f)
                     retryPictures(p, v)
@@ -129,7 +117,7 @@ internal fun Panel.comparisonScreen(p: StudyHomePage, width: Float, inset: Float
                     heading(p, v.group.title, 23f, 10f)
                     caption(p, if (v.revealed) "对照两题的条件和理由。" else "先想一想，也可以试选。这里不记分。", 6f)
                     if (items.any { it.media != null }) {
-                        picturePair(p, v, items, content)
+                        picturePair(p, v, items, content, generation)
                         retryPictures(p, v)
                     }
                     if (v.revealed) comparisonResults(p, v, items, content)
@@ -182,7 +170,9 @@ private fun Panel.comparisonDirectory(p: StudyHomePage, v: ComparisonSession, c:
 
 private fun label(index: Int) = if (index == 0) "第一题" else "第二题"
 
-private fun Panel.picturePair(p: StudyHomePage, v: ComparisonSession, items: List<BankItem>, width: Float) {
+private fun Panel.picturePair(
+    p: StudyHomePage, v: ComparisonSession, items: List<BankItem>, width: Float, generation: Long,
+) {
     val side = (width - 8f) / 2
     View {
         attr { flexDirectionRow(); marginTop(16f) }
@@ -199,12 +189,12 @@ private fun Panel.picturePair(p: StudyHomePage, v: ComparisonSession, items: Lis
                     }
                 }
                 if (item.media != null) {
-                    event { click { p.compareAction(v.epoch) { enlarge(it, ref) } } }
-                    original(p, v, item, side)
+                    event { click { p.compareFrame(v.epoch, generation) { enlarge(it, ref) } } }
+                    original(p, v, item, side, generation)
                 }
                 Text {
                     attr {
-                        text(title); fontWeightSemiBold(); fontSize(14f); textAlignCenter()
+                        width(side); text(title); fontWeightSemiBold(); fontSize(14f); textAlignCenter()
                         marginTop(7f); marginBottom(7f); color(p.colors.rim)
                     }
                 }
@@ -213,20 +203,22 @@ private fun Panel.picturePair(p: StudyHomePage, v: ComparisonSession, items: Lis
     }
 }
 
-private fun Panel.original(p: StudyHomePage, v: ComparisonSession, item: BankItem, width: Float) {
+private fun Panel.original(
+    p: StudyHomePage, v: ComparisonSession, item: BankItem, width: Float, generation: Long,
+) {
     val media = item.media ?: return
     val ref = item.ref(v.version)
     Image {
         attr { size(width, width * 9f / 16f); src(media); resizeContain(); accessibility(item.alt.orEmpty()) }
         event {
-            loadSuccess { p.compareAction(v.epoch) { image(it, v.epoch, ref, media, true) } }
-            loadFailure { p.compareAction(v.epoch) { image(it, v.epoch, ref, media, false) } }
+            loadSuccess { p.compareFrame(v.epoch, generation) { image(it, v.epoch, ref, media, true) } }
+            loadFailure { p.compareFrame(v.epoch, generation) { image(it, v.epoch, ref, media, false) } }
         }
     }
 }
 
 private fun Panel.retryPictures(p: StudyHomePage, v: ComparisonSession) {
-    vif({ p.compare.failed.isNotEmpty() }) {
+    vif({ p.mountedCompare.failed.isNotEmpty() }) {
         View { attr { height(10f) } }
         compareButton(p, v, "题图加载失败，点此重试") { reload() }
     }
@@ -273,14 +265,18 @@ private fun Panel.trialQuestions(
         }
     }
     View { attr { height(20f) } }
-    vbind({ p.compare.canReveal(c) }) {
-        val ready = p.compare.canReveal(c)
-        compareButton(p, v, if (ready) "一起揭晓" else "等待题图就绪", true, ready) { reveal(it) }
+    vbind({ p.mountedCompare.run { canReveal(c) to failed.isNotEmpty() } }) {
+        val current = p.mountedCompare
+        if (current.failed.isNotEmpty()) compareButton(p, v, "重试加载题图") { reload() }
+        else {
+            val ready = current.canReveal(c)
+            compareButton(p, v, if (ready) "一起揭晓" else "等待题图就绪", true, ready) { reveal(it) }
+        }
     }
 }
 
 private fun Panel.comparisonResults(p: StudyHomePage, v: ComparisonSession, items: List<BankItem>, width: Float) {
-    val columns = width >= 320f && items.all { it.reason.length <= 50 && it.answer.text.length <= 24 }
+    val columns = !p.largeType && width >= 320f && items.all { it.reason.length <= 50 && it.answer.text.length <= 24 }
     View {
         attr { if (columns) flexDirectionRow() }
         items.forEachIndexed { index, item ->
@@ -303,8 +299,9 @@ private fun Panel.comparisonResults(p: StudyHomePage, v: ComparisonSession, item
                 paragraph(p, item.reason)
                 Text {
                     attr {
-                        text("答案 ${item.correct.uppercase()}　${item.answer.text}")
-                        fontSize(16f); lineHeight(24f); fontWeightSemiBold(); color(p.colors.rim); marginTop(10f)
+                        val answer = "答案 ${item.correct.uppercase()}　${item.answer.text}"
+                        text(answer); accessibility("${item.id}，$answer")
+                        fontSize(16f); lineHeight(25f); fontWeightSemiBold(); color(p.colors.rim); marginTop(12f)
                     }
                 }
             }

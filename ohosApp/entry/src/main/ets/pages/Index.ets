@@ -10,11 +10,13 @@ struct Index {
   private delegate: StudyDelegate = new StudyDelegate();
   private initialNightMode: boolean = false;
   private bankFiles: string = '';
+  private largeType: boolean = false;
   @State failed: boolean = false;
 
   aboutToAppear(): void {
     const context = this.getUIContext().getHostContext() as common.UIAbilityContext | undefined;
     const mode = context?.config.colorMode;
+    this.largeType = (context?.config.fontSizeScale ?? 1) > 1.1;
     this.delegate.filesDir = context?.filesDir ?? '';
     this.initialNightMode = mode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK;
     if (context) {
@@ -42,7 +44,7 @@ struct Index {
     Stack() {
       Kuikly({
         pageName: 'StudyHome',
-        pageData: { 'isNightMode': this.initialNightMode, 'bankFiles': this.bankFiles },
+        pageData: { 'isNightMode': this.initialNightMode, 'bankFiles': this.bankFiles, 'largeType': this.largeType },
         nativeManager: runtime,
         delegate: this.delegate,
         executeMode: KRRenderNativeMode.Native,

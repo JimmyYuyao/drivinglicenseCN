@@ -68,6 +68,9 @@ static UIColor *StudyColor(unsigned int rgb) {
         NSArray<NSString *> *files = [NSFileManager.defaultManager contentsOfDirectoryAtPath:bankPath error:nil];
         self.renderer = [[KuiklyRenderViewControllerBaseDelegator alloc]
             initWithPageName:@"StudyHome" pageData:@{@"isNightMode": @(self.nightMode),
+                                                    @"largeType": @(UIContentSizeCategoryCompareToCategory(
+                                                        self.traitCollection.preferredContentSizeCategory,
+                                                        UIContentSizeCategoryLarge) == NSOrderedDescending),
                                                     @"bankFiles": [files componentsJoinedByString:@"|"] ?: @""}];
         self.renderer.delegate = self;
         [self.renderer viewDidLoadWithView:self.pageContainer];

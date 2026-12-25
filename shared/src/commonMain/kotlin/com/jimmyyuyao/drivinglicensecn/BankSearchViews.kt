@@ -12,6 +12,7 @@ import com.tencent.kuikly.core.views.*
 /** The native editor owns its text, composition and selection until an explicit replacement. */
 internal class BankEditor(private val page: StudyHomePage) {
     var field: InputView? = null
+    var mount = 0L
 
     fun dismiss() {
         field?.blur()
@@ -58,7 +59,7 @@ internal fun Panel.bankLanding(
             }
             val editor = p.bankEditor
             vbind({ p.bankInputGeneration }) {
-                val token = p.bankInputGeneration
+                val token = ++editor.mount
                 val initial = p.state.search?.input.orEmpty()
                 var seed = true
                 Input {
@@ -86,7 +87,7 @@ internal fun Panel.bankLanding(
                         size(48f, 48f); allCenter()
                         accessibilityRole(AccessibilityRole.BUTTON); accessibility("清空搜索")
                     }
-                    event { click { if (p.bankInputGeneration == token && p.onBankLanding) editor.replace("") } }
+                    event { click { if (editor.mount == token && editor.field != null && p.onBankLanding) editor.replace("") } }
                     Text { attr { text("×"); fontSize(23f); color(p.colors.muted) } }
                 }
             }

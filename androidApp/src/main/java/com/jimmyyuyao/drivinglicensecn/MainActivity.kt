@@ -56,7 +56,7 @@ class MainActivity : AppCompatActivity(), KuiklyRenderViewBaseDelegatorDelegate 
             window.navigationBarColor = getColor(R.color.paper)
             controls.isAppearanceLightNavigationBars = !night
         }
-        return mapOf("isNightMode" to night)
+        return mapOf("isNightMode" to night, "largeType" to (config.fontScale > 1.1f))
     }
 
     override fun onResume() {
