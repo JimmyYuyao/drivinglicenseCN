@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>科目一 · 本次重练与图卡目录</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 "Microsoft YaHei","PingFang SC",sans-serif;color:#153b34;background:#edf3ef;margin:0}
+main{max-width:942px;margin:auto;padding:32px 22px 46px}header,.line,.tools,.bar,.stat{display:flex;align-items:center;gap:10px}
+.line,.bar,header{justify-content:space-between}header{flex-wrap:wrap;border-bottom:1px solid #bed1ca;padding-bottom:21px}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(21px,3vw,27px);letter-spacing:.02em}h2{font-size:18px;margin:18px 0 8px}h3{font-size:17px}
+button{font:inherit;cursor:pointer;font-weight:600;color:inherit;min-height:48px;border:0;background:none;border-radius:12px;padding:0 10px}
+button:focus-visible{outline:3px solid #ce8721;outline-offset:2px}.tools{gap:5px}.tools button{font-size:14px;border:1px solid #b6cbc3;background:#fff}
+small{font-size:14px;color:#496961}a{color:inherit}article{display:grid;grid-template-columns:1fr 1fr;gap:42px;justify-items:center}
+section{width:100%;max-width:390px}section>p{font-size:14px;color:#496961;margin-bottom:15px}
+.phone{--paper:white;--ink:#123831;--accent:#006b57;--muted:#506a66;--tile:#f3f7f5;--edge:#d7e6df;--on:#fff;--warn:#ad3c25;--soft:#def5eb;
+background:var(--paper);color:var(--ink);border-radius:26px;box-shadow:0 8px 25px #153b3410,0 0 0 1px #153b3424;width:100%;overflow:hidden;height:700px;display:flex;flex-direction:column}
+.night .phone{--paper:#10292e;--ink:#effcf7;--accent:#73e3c2;--muted:#b2ccc8;--tile:#234349;--edge:#355659;--on:#07382f;--warn:#ffad91;--soft:#17493f}
+.narrow section{max-width:320px}.bar{padding:5px 16px;border-bottom:1px solid var(--edge);font-size:16px;min-height:58px}
+.bar button{padding:0;color:var(--accent);text-align:left}.body{padding:16px 18px 24px;overflow:auto;scrollbar-width:thin;flex:1}
+.phone small,.hint{color:var(--muted);font-size:14px}.sub{font-size:15px;color:var(--muted)}.num{font:700 62px/1.12 Arial,sans-serif;letter-spacing:-3px;color:var(--ink);margin-right:5px}
+.score{margin:9px 0 14px;align-items:baseline;gap:5px;display:flex}.score .sub{margin-left:auto}.stat{justify-content:space-between}
+.stat b{font-size:19px}.wrong{color:var(--warn)}.strip{display:flex;gap:3px;height:10px;margin:10px 0 14px}.strip i{flex:1;background:var(--accent);border-radius:2px}
+.strip i.bad{background:var(--warn)}.strip i.skip{background:var(--edge)}
+.inset{background:var(--tile);border-radius:16px;padding:15px;margin:19px 0}
+.inset p{margin:5px 0 12px}.primary{background:var(--accent);color:var(--on);width:100%;min-height:52px;font-size:17px}
+.table{display:grid;grid-template-columns:1.3fr repeat(3,1fr);font-size:15px}.table span{padding:7px 0;border-bottom:1px solid var(--edge);text-align:right}
+.table span:nth-child(4n+1){text-align:left}.table span:nth-child(-n+4){color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.card{background:var(--tile);padding:0;overflow:hidden;border:1px solid var(--edge);text-align:left;font-size:14px}
+.card span{display:flex;gap:4px;justify-content:space-between;align-items:center;padding:7px 9px}.card small{font-size:12px}
+img{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:white}
+.picker,.chip{background:var(--tile);color:var(--accent);font-size:15px}.picker{display:flex;justify-content:space-between;align-items:center;width:100%;padding:0 14px}
+.ranges{display:grid;gap:7px;margin-top:12px}.ranges button{display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:var(--ink)}
+.ranges .here{background:var(--accent);color:var(--on)}.large{margin:22px 0;font-weight:700;font-size:20px}
+.footer{border-top:1px solid var(--edge);padding:10px 18px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.footer button{flex:1}.footer span{font-size:14px}button:disabled{opacity:.52;cursor:default}
+.q{font-size:17px;border:1px solid var(--edge);border-radius:12px;padding:12px;margin:10px 0}.q b{margin-right:12px;color:var(--accent)}
+.note{padding:20px 0 0;font-size:14px;color:#496961}
+@media(max-width:750px){article{grid-template-columns:1fr;gap:6px}main{padding:18px 10px}.tools{flex-wrap:wrap}.phone{height:660px}}
+</style>
+<main>
+<header><div><small>科目一　/　第十阶段设计提案</small><h1>本次错题重练与图卡目录</h1></div>
+<div class="tools"><button id="theme">切换夜间</button><button id="width">窄屏 320</button><button id="reset">重置示例</button></div></header>
+<article>
+<section><h2>只练这张卷里还没改对的题</h2><p>点重练，核对题号和已有练习的处理方式。</p><div class="phone" id="left"></div></section>
+<section><h2>第 53 张图，不用从头翻</h2><p>点题号范围，选第 7 页，打开 T107 看原图。</p><div class="phone" id="right"></div></section>
+</article>
+<p class="note">交互示意稿，仅展示选题与确认路径。成绩为虚构示例，图题来自本项目 20261225.1 版。不会读写应用记录。<a href="brainstorm.md">查看方案取舍</a></p>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+const bank = {
+  "A037": {
+    "group": "事故",
+    "src": "../../shared/src/commonMain/assets/bank/A037.png",
+    "stem": "图中是同一辆小轿车的正面和背面，事故前后号牌安装处的状态都如图，也没有临时号牌。它与另一辆车碰擦，仅有车损，双方均能移车且人员已安全疏散。依据图中情况，双方应怎样处理？",
+    "alt": "蓝色轿车正面和背面，前后号牌位置均为空槽，露出两处固定孔。",
+    "opts": [
+      "只交换手机号后离开",
+      "先自行谈妥赔款再决定是否报警",
+      "保护现场并立即报警",
+      "由一方承诺付清维修费就不报警"
+    ]
+  },
+  "A038": {
+    "group": "事故",
+    "src": "../../shared/src/commonMain/assets/bank/A038.png",
+    "stem": "两车发生可以自行协商的财损事故，已按要求报警并确保现场安全。手机无法拍照，图中的黄色标记是驾驶人在路面新画的。这些标记可以作为移车前固定证据的一种方式。",
+    "alt": "俯视前后停着的两辆车，每辆车四角外侧均有对应的黄色直角短线。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "A045": {
+    "group": "事故",
+    "src": "../../shared/src/commonMain/assets/bank/A045.png",
+    "stem": "两车发生轻微财产损失事故，双方已自行协商达成协议。图中白灯为前灯，红灯为尾灯，黄色短线表示接触处。协议书中哪一项碰撞部位记录与图相符？",
+    "alt": "两车车头均向右，左侧橙车右端与右侧蓝车左端相接，黄色短线标在两车相接处。",
+    "opts": [
+      "橙车车尾与蓝车车头",
+      "橙车车头与蓝车车尾",
+      "橙车车头与蓝车车头",
+      "橙车车尾与蓝车车尾"
+    ]
+  },
+  "A046": {
+    "group": "事故",
+    "src": "../../shared/src/commonMain/assets/bank/A046.png",
+    "stem": "图中上北下南。事故后，一辆车沿虚线箭头所示方向离开，涉嫌肇事逃逸。目击者报警时把这辆车的颜色和去向说成“蓝色，向北驶离”，与图示相符。",
+    "alt": "蓝车在橙车上方，浅蓝色虚线从橙车前方延伸至蓝车，箭头指向画面上方。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "B029": {
+    "group": "基础",
+    "src": "../../shared/src/commonMain/assets/bank/B029.png",
+    "stem": "如图，橙车前方近处有个矮小的物体，从驾驶座上向前看却看不到它。出发前，怎样减少这类风险？",
+    "alt": "橙车侧视图，驾驶人朝右看。车头前的地面有一个球，球在经过车头上沿的虚线下方。",
+    "opts": [
+      "上车前绕车查看，起步前再确认周边安全",
+      "只看前方远处的道路是否畅通",
+      "只要左右后视镜里没人就立即起步",
+      "先向前挪一段，再观察有没有障碍"
+    ]
+  },
+  "B030": {
+    "group": "基础",
+    "src": "../../shared/src/commonMain/assets/bank/B030.png",
+    "stem": "车辆还未起步。如图，驾驶人为了看得远，把座椅升到头顶几乎碰到车顶。怎样调整更合适？",
+    "alt": "驾驶位侧面示意。驾驶人坐在升高的座椅上，头顶和车顶之间仅有很小的空隙。",
+    "opts": [
+      "保持最高位置，颠簸时低头躲开",
+      "把座椅降到最低，不用考虑视线",
+      "适当降低座椅，兼顾头顶余量和前方视野",
+      "将身体向一侧倾斜，以避开车顶"
+    ]
+  },
+  "B031": {
+    "group": "基础",
+    "src": "../../shared/src/commonMain/assets/bank/B031.png",
+    "stem": "车还停着。如图，驾驶人靠背放得很斜，肩背贴靠时，双臂伸直也够不到方向盘。已确认座椅前后距离适合踩踏板，应优先怎样调整？",
+    "alt": "驾驶位侧视图，靠背明显向后倾斜，驾驶人的肩背贴靠，伸直的手臂与方向盘之间仍有间隔。",
+    "opts": [
+      "保持半躺，把手放到方向盘下沿勉强操作",
+      "适当调直靠背，让肩背自然贴靠时也能自如操纵方向盘",
+      "一直探身向前，让肩背离开靠背",
+      "把座椅前移到膝盖紧贴方向盘"
+    ]
+  },
+  "B032": {
+    "group": "基础",
+    "src": "../../shared/src/commonMain/assets/bank/B032.png",
+    "stem": "如图，驾驶人已调好坐姿，头枕的突出部位却只对着颈部。停车调整时，应让这个部位大致对准哪里？",
+    "alt": "驾驶人面朝右，头枕在座椅靠背上方。左侧黄线与头枕上的圆点等高，对着颈部。",
+    "opts": [
+      "肩膀下方",
+      "颈部下端",
+      "后脑勺",
+      "头顶上方"
+    ]
+  },
+  "B037": {
+    "group": "基础",
+    "src": "../../shared/src/commonMain/assets/bank/B037.png",
+    "stem": "图中仪表亮起这枚红色符号。它主要提醒乘员检查什么？",
+    "alt": "红色坐姿人形，胸前有斜带，腰部有横带。",
+    "opts": [
+      "车门是否关严",
+      "安全带是否系好",
+      "轮胎气压是否正常",
+      "冷却液是否过热"
+    ]
+  },
+  "B038": {
+    "group": "基础",
+    "src": "../../shared/src/commonMain/assets/bank/B038.png",
+    "stem": "燃油车仪表亮起图示符号。与这个图案直接相关的是哪一项？",
+    "alt": "红色带把手的壶状轮廓，长嘴尖端下方有一滴液体。",
+    "opts": [
+      "油箱的剩余燃油量",
+      "风窗清洗液液位",
+      "发动机机油",
+      "蓄电池充电状态"
+    ]
+  },
+  "B043": {
+    "group": "基础",
+    "src": "../../shared/src/commonMain/assets/bank/B043.png",
+    "stem": "图示符号在燃油车仪表上亮红灯。它对应哪一种警报？",
+    "alt": "红色竖直温度计，底部连着两道水波纹。",
+    "opts": [
+      "机油压力过低",
+      "轮胎气压异常",
+      "未系安全带",
+      "发动机冷却液温度过高"
+    ]
+  },
+  "B044": {
+    "group": "基础",
+    "src": "../../shared/src/commonMain/assets/bank/B044.png",
+    "stem": "图中的黄色符号是驻车制动尚未解除的专用提示。",
+    "alt": "黄色上方开口的弧形轮廓，中央有叹号，底边带有短齿。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "B045": {
+    "group": "基础",
+    "src": "../../shared/src/commonMain/assets/bank/B045.png",
+    "stem": "出发前，图中两只前照灯都能点亮，但灯罩状况如图。接下来怎样做更合适？",
+    "alt": "两只前照灯均已点亮，其中一只灯罩表面有大片泥污。",
+    "opts": [
+      "打开远光灯补偿遮挡",
+      "清洁灯罩并复查照明",
+      "只看仪表指示灯是否正常",
+      "只擦挡风玻璃"
+    ]
+  },
+  "B046": {
+    "group": "基础",
+    "src": "../../shared/src/commonMain/assets/bank/B046.png",
+    "stem": "常见自动挡小客车已在安全地点停稳。图中仪表挡位显示框选中的字母表示什么挡位？",
+    "alt": "挡位显示区依次写着 P、R、N、D，字母 N 周围亮起选中框。",
+    "opts": [
+      "空挡",
+      "倒车挡",
+      "驻车挡",
+      "前进挡"
+    ]
+  },
+  "JS001": {
+    "group": "地方",
+    "src": "../../shared/src/commonMain/assets/bank/JS001.png",
+    "stem": "在江苏，左、右车道各有一辆车同时准备变入中间空车道。按当地变道规则，谁应先让行？",
+    "alt": "橙车与蓝车分处左右两侧，均计划驶入中间车道。",
+    "opts": [
+      "右侧车让左侧车",
+      "左侧车让右侧车",
+      "车速慢的车让快车",
+      "先鸣笛的车先行"
+    ]
+  },
+  "JS004": {
+    "group": "地方",
+    "src": "../../shared/src/commonMain/assets/bank/JS004.png",
+    "stem": "江苏一处狭窄路段，两端条件相同，另一辆车已先进入。你刚到入口，该怎么做？",
+    "alt": "橙车在窄段外，蓝车已由对向先行驶入。",
+    "opts": [
+      "抢在对方前面进入",
+      "要求对方退回",
+      "在入口安全位置等对方通过",
+      "占住路中间再协商"
+    ]
+  },
+  "JS023": {
+    "group": "地方",
+    "src": "../../shared/src/commonMain/assets/bank/JS023.png",
+    "stem": "在江苏，图中路段允许停车，橙车方向正确、未超时。驾驶人应该怎样调整？",
+    "alt": "两格相邻的纵向停车位，橙车车身跨在两个泊位中间的白色分隔线上。",
+    "opts": [
+      "打开危险报警闪光灯就可以跨线停",
+      "只要两个车位都空着，就不必挪车",
+      "将车身移入一个泊位内",
+      "支付两个车位的费用后保持原样"
+    ]
+  },
+  "JS024": {
+    "group": "地方",
+    "src": "../../shared/src/commonMain/assets/bank/JS024.png",
+    "stem": "在江苏，两车同时驶到图示狭窄路段相遇。图中空地可供靠近它的一辆车安全避入，路段没有其他避让空间。橙车应主动避让蓝车。",
+    "alt": "蓝车朝下、橙车朝上，窄路只容一车通行。橙车右侧有一处可容一辆车的空地。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "M065": {
+    "group": "管理",
+    "src": "../../shared/src/commonMain/assets/bank/M065.png",
+    "stem": "图中两条虚线表示这辆小型载客汽车原车宽的左右界限，橙色为加装的出入口踏步件。只要不影响号牌识别和安全，图示加装方式就符合免办变更登记的全部条件。",
+    "alt": "蓝色小客车俯视图，车身两侧有黑色虚线。橙色踏步件从右侧车门下方向外延伸，右端位于右侧虚线外。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "M066": {
+    "group": "管理",
+    "src": "../../shared/src/commonMain/assets/bank/M066.png",
+    "stem": "图中灰色箭头表示换装前后的变化。小型载客汽车不改变车身主体结构且能保证安全，按变更备案规定，换装图中这种部件时还明确不得改变什么？",
+    "alt": "灰色箭头从左侧五辐车轮指向右侧八辐车轮。两轮的轮胎外廓大小相同。",
+    "opts": [
+      "轮毂辐条数量",
+      "轮毂辐条造型",
+      "轮胎规格",
+      "轮毂表面配色"
+    ]
+  },
+  "P067": {
+    "group": "处罚",
+    "src": "../../shared/src/commonMain/assets/bank/P067.png",
+    "stem": "如图，普通道路上蓝车正常行驶，橙车按虚线路径从蓝车右侧超越后驶回。该行为已被认定为不按规定超车，无其他违法行为。橙车驾驶人一次记几分？",
+    "alt": "蓝车在同向道路的左车道。橙车原在其后，橙色虚线向右绕过蓝车，再指向蓝车前方的左车道。",
+    "opts": [
+      "1分",
+      "3分",
+      "6分",
+      "12分"
+    ]
+  },
+  "P068": {
+    "group": "处罚",
+    "src": "../../shared/src/commonMain/assets/bank/P068.png",
+    "stem": "如图，橙色小客车的行李架上捆着一捆普通板材，已确认装载宽度超过规定，载物重量、长度和高度均合规。仅这项违法一次记几分？",
+    "alt": "橙车正面图，车顶行李架上的一捆板材固定在两条绑带下，左右两端均伸出车身。",
+    "opts": [
+      "3分",
+      "6分",
+      "12分",
+      "1分"
+    ]
+  },
+  "P087": {
+    "group": "处罚",
+    "src": "../../shared/src/commonMain/assets/bank/P087.png",
+    "stem": "图中是正常通行的高速公路，白箭头表示各侧行车方向。驾驶人错过出口后，擅自沿橙色轨迹行驶，这一行为一次记几分？",
+    "alt": "两侧车道箭头相反。橙车的轨迹从右侧向上，经过中央分隔带开口后在另一侧向下。",
+    "opts": [
+      "3分",
+      "6分",
+      "9分",
+      "12分"
+    ]
+  },
+  "P088": {
+    "group": "处罚",
+    "src": "../../shared/src/commonMain/assets/bank/P088.png",
+    "stem": "交管部门拖移一辆违停小客车。左图是拖车前的车辆，右图是拖车后的同一辆车。经确认，两图间的变化由拖车方法不当直接造成。交管部门应对前风窗玻璃的损坏依法承担补偿责任。",
+    "alt": "灰箭头从左图指向右图。蓝车的前风窗玻璃左图完好，右图上出现白色放射状裂纹。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "T001": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T001.png",
+    "stem": "路口没有交警指挥。你要直行，前方机动车信号灯亮红灯，车还没过停止线。此时应怎样做？",
+    "alt": "橙色小车尚在停止线之前，准备直行，圆形信号灯为红色。",
+    "opts": [
+      "停在停止线前等待放行",
+      "确认左右无车后低速直行",
+      "越过停止线，停在路口内等绿灯",
+      "跟着获准右转的车辆一起直行"
+    ]
+  },
+  "T002": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T002.png",
+    "stem": "公路上，同向两条车道之间是一条白色实线。正常行驶时，邻道较空，打了转向灯就可以越过实线变道。",
+    "alt": "同向两车道之间为单根白色实线，右侧车道空闲。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "T003": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T003.png",
+    "stem": "前方路口已经堵住，驶入后只能停在路口中间。即使直行绿灯亮了，也应留在路口外依次等候。",
+    "alt": "直行灯绿，路口出口处前车已停住，没有足够通行空间。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "T005": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T005.png",
+    "stem": "十字路口没有信号灯、标志、标线和交警指挥。你和右方来车同时到达，都要直行。你应怎样做？",
+    "alt": "无信号的交叉口，橙车直行，右侧有蓝车向左直行。",
+    "opts": [
+      "鸣笛提示对方后先行",
+      "减速但不停，赶在对方前面通过",
+      "停车观察，让右方来车先行",
+      "停车后让对方等，自己先走"
+    ]
+  },
+  "T017": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T017.png",
+    "stem": "前方一条车道上方的车道信号灯亮起红色叉形灯，没有交警另行指挥。这表示什么？",
+    "alt": "左侧车道上方为红色叉形灯，右侧车道上方为绿色向下箭头。",
+    "opts": [
+      "仅禁止大型车通过这条车道",
+      "所有相邻车道同时关闭",
+      "禁止车辆从这条车道通行",
+      "允许从这条车道低速通过"
+    ]
+  },
+  "T018": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T018.png",
+    "stem": "路口的方向指示信号灯中，向上的绿色箭头表示放行哪个方向？",
+    "alt": "路口方向指示信号灯显示绿色向上箭头。",
+    "opts": [
+      "直行",
+      "左转",
+      "右转",
+      "直行和左转同时放行"
+    ]
+  },
+  "T034": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T034.png",
+    "stem": "你开车接近人行横道，一名行人正在横道上从右向左通过，即将走入你的行车路线。应怎么做？",
+    "alt": "橙车接近人行横道，行人已从右侧走入横道。",
+    "opts": [
+      "在人行横道前停车让行",
+      "只减速，贴着行人前方驶过",
+      "绕向左侧，从行人前面抢过",
+      "示意行人停下，自己先走"
+    ]
+  },
+  "T039": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T039.png",
+    "stem": "双向道路地势平坦，没有中心线和中央隔离设施。障碍物占据了你这一侧的部分路面，两车无法并行，对向一侧畅通。双方都还没有进入障碍路段，谁应先通过？",
+    "alt": "橙车本侧路面有障碍，对向车道畅通，两车都还未进入障碍路段。",
+    "opts": [
+      "本车，因绕开障碍需要更多空间",
+      "车身较短的车",
+      "离障碍近的车",
+      "对向来车"
+    ]
+  },
+  "T044": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T044.png",
+    "stem": "路边临时停车接人，车辆已停稳，右侧一辆自行车正在靠近，开门会挡住它。此时应怎么做？",
+    "alt": "橙车停在路右侧，后方自行车正从右边靠近。",
+    "opts": [
+      "马上把门完全打开，方便对方看见",
+      "先开门再提醒骑车人绕行",
+      "保持车门关闭，等自行车通过后再确认安全开门",
+      "让候车人直接从外面拉开车门"
+    ]
+  },
+  "T056": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T056.png",
+    "stem": "小客车用车身外部的行李架装运行李，从地面算总高不足4米。仅考虑高度，装好后从车顶算起的高度上限是多少？",
+    "alt": "双向箭头标出从车顶到所载行李顶部的高度。",
+    "opts": [
+      "0.3米",
+      "1米",
+      "0.5米",
+      "4米"
+    ]
+  },
+  "T065": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T065.png",
+    "stem": "如图，你驾驶橙车准备右转。路口没有禁右标志、单独的方向信号或交警指挥，图中行人已获放行。此时应怎么做？",
+    "alt": "橙车准备右转，圆形信号灯为红色。转入道路的人行横道上有一名行人正在过街。",
+    "opts": [
+      "直接右转，让行人在横道上等候",
+      "先让行人通过，确认不妨碍其他获准通行者后再右转",
+      "紧贴行人前方抢先转过去",
+      "按喇叭提醒行人给右转车让路"
+    ]
+  },
+  "T066": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T066.png",
+    "stem": "如图，橙车准备直行，路口没有其他指挥。按图中的信号和路面情况，应在哪里等候？",
+    "alt": "橙车准备直行，圆形信号灯为红色。前方路口没有停止线或人行横道，橙车尚在路口外。",
+    "opts": [
+      "开到十字路口中央",
+      "驶过路口后靠边",
+      "停在路口以外",
+      "进入路口，停在横向车流前"
+    ]
+  },
+  "T067": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T067.png",
+    "stem": "如图，该车道允许直行和右转。蓝车正在等待直行放行信号，你驾驶橙车打算右转。即使路口没有禁止右转的标志，你也应依次停车等候。",
+    "alt": "圆形信号灯为红色，蓝车在停止线前等待直行，橙车在同一车道的蓝车之后。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "T070": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T070.png",
+    "stem": "如图，你驾驶橙车准备左转，对向蓝车已获放行。路口畅通，没有单独的方向指示信号灯或交警指挥。你可以让蓝车减速等候，自己先转过去。",
+    "alt": "圆形信号灯为绿色，橙车准备左转，对向蓝车准备直行，两车行进方向相交。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "T074": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T074.png",
+    "stem": "如图，蓝车正在排队，暂时没有行人。你驾驶橙车跟在后面，应该怎样排队？",
+    "alt": "橙车朝右行驶，前方两辆蓝车排队，队尾与人行横道之间的空隙短于一辆车。横道上无人。",
+    "opts": [
+      "紧跟蓝车停下，等有人过街再挪车",
+      "驶到蓝车旁边插入队伍",
+      "先往前挪半个车身，再停车等候",
+      "在横道前等候，等另一侧能容下整车再通过"
+    ]
+  },
+  "T077": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T077.png",
+    "stem": "如图，橙车一侧有障碍。这段双向道路没有中心线或中央隔离设施，障碍处一次只能通过一辆车。根据两车所处的位置，谁应先通过？",
+    "alt": "道路没有中心线。橙车向右行驶，已在本侧障碍物旁的窄段内，对向蓝车在窄段以外。",
+    "opts": [
+      "蓝车，因为它一侧始终没有障碍",
+      "两车同时挤过狭窄处",
+      "橙车，蓝车在狭窄处外等候",
+      "车速更快的车"
+    ]
+  },
+  "T089": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T089.png",
+    "stem": "如图，同方向只有一条机动车道。前方校车已开启危险报警闪光灯、展开停车指示标志，正在接学生。即使对向车道暂时没有来车，橙车也应停车等候。",
+    "alt": "双向各一条机动车道，黄色校车靠右停靠，车侧伸出红色八角牌。橙车在校车后方，对向车道内没有车辆。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "T090": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T090.png",
+    "stem": "如图，同向三条机动车道。右侧校车已开启危险报警闪光灯、展开停车指示标志，正在让学生下车。橙车和蓝车分别应怎样做？",
+    "alt": "三条同向车道，黄色校车停在右车道，红色八角牌已展开。橙车在中间车道，蓝车在左车道。",
+    "opts": [
+      "两车均可减速通过",
+      "橙车减速通过，蓝车停车等待",
+      "橙车停车等待，蓝车减速通过",
+      "橙车停车等待，蓝车保持原速通过"
+    ]
+  },
+  "T091": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T091.png",
+    "stem": "如图，校车正在停靠上下学生，危险报警闪光灯和停车指示标志均已打开。橙车驾驶人已在后方停车，只要不鸣笛，就可以闪灯催促校车快走。",
+    "alt": "最右侧的黄色校车伸出红色八角牌，路边有学生。橙车停在它的正后方，更后面还有一辆蓝车。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "T092": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T092.png",
+    "stem": "如图，橙车正经过道路施工地段，右侧有一处未被围挡占用的空隙，未另设禁停标志。驾驶人打算在空隙处停车接人，应怎样处理？",
+    "alt": "道路右侧有两组施工围挡、锥桶和开挖区。橙车在两组围挡之间的空隙左侧。",
+    "opts": [
+      "不在施工地段停，另找允许停车的位置",
+      "有人在路边等就可以靠右停车",
+      "只要不妨碍施工就能在此停车",
+      "开危险报警闪光灯后在此停车"
+    ]
+  },
+  "T093": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T093.png",
+    "stem": "如图，机动车道与非机动车道之间有连续的隔离护栏，这里没有划停车泊位。即使驾驶人不离车，也不能把橙车临时停在护栏旁等人。",
+    "alt": "橙车右侧是一排连续护栏，护栏另一侧的车道内有自行车。路边没有停车泊位。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "T094": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T094.png",
+    "stem": "如图，橙车在允许临时停车的路段靠右停车，仍在缓慢向前移动。乘客想提前下车，驾驶人应怎样提醒？",
+    "alt": "橙车靠近道路右侧路缘，车门仍关闭，橙色短箭头指示车辆沿路缘向前移动。",
+    "opts": [
+      "可以先打开车门，停稳再下车",
+      "速度比行人慢就可以开门下车",
+      "只要路边没人就可以开门下车",
+      "等车停稳，确认开门不妨碍通行再下车"
+    ]
+  },
+  "T095": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T095.png",
+    "stem": "如图，橙车宽1.75米，故障蓝车宽1.90米。在允许牵引的普通道路上，其他条件均合规。采用硬连接后，橙车就可以牵引蓝车。",
+    "alt": "橙车在前，蓝车在后，牵引杆连接两车。蓝车车身比橙车宽，横向双箭头分别标示两车宽度。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "T096": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T096.png",
+    "stem": "如图，橙车准备在允许牵引的普通道路上牵引故障蓝车。蓝车转向、制动、照明和信号均正常。以下哪种乘员安排符合规定？",
+    "alt": "橙车在前，蓝车在后，两车之间有牵引杆。蓝车车厢放大图中，前排左侧和右侧各有一人。",
+    "opts": [
+      "蓝车内留驾驶人和一名带路的乘客",
+      "蓝车内仅留负责操控车辆的驾驶人",
+      "蓝车内留驾驶人和一名负责观察的乘客",
+      "全员在蓝车内系好安全带就可以随车同行"
+    ]
+  },
+  "T097": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T097.png",
+    "stem": "如图，白天视线良好，橙车在允许牵引的普通道路上牵引故障蓝车。两车的照明、信号装置均正常。危险报警闪光灯应怎样使用？",
+    "alt": "侧视图中，右侧橙车在前，左侧蓝车在后，两车之间有牵引装置。画面未标示车灯开关状态。",
+    "opts": [
+      "只由橙车开启",
+      "只由蓝车开启",
+      "两车都开启",
+      "白天两车都不用开启"
+    ]
+  },
+  "T098": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T098.png",
+    "stem": "如图，普通道路同向两条机动车道。橙色小客车在慢速车道行驶，准备超越前方正常行驶的蓝车。路段允许超车，左侧车道空闲，其他超车条件均满足。橙车可以怎样做？",
+    "alt": "同向两车道由白色虚线分隔，左车道内没有车辆，右车道蓝车在前、橙车在后。",
+    "opts": [
+      "按规定示意，确认安全后借左侧快速车道超车",
+      "在前车右侧紧贴路边挤过去",
+      "超车期间可以超过左侧车道的限速",
+      "必须跟在蓝车后面，不能借用快速车道"
+    ]
+  },
+  "T099": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T099.png",
+    "stem": "如图，夜间通过没有中心线和中央隔离设施的窄桥，橙车与迎面驶来的自行车会车。已减速并留足安全间隔，此时橙车应使用哪种灯光照明？",
+    "alt": "夜间俯视图。桥面无中心线，橙车在右侧向上行驶，左侧自行车沿相反方向驶来。桥面两侧有护栏和水面。",
+    "opts": [
+      "保持远光灯，照清整座桥",
+      "关闭前照灯，只开示廓灯",
+      "持续交替使用远、近光灯",
+      "使用近光灯"
+    ]
+  },
+  "T100": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T100.png",
+    "stem": "如图，橙车行驶在居民居住区内部道路上，没有另设限速标志。前方行人沿路边行走，正经过一段较窄的通道。驾驶人应怎样做？",
+    "alt": "住宅楼之间的道路较窄，橙车朝上行驶，前方右侧有同向步行的行人。",
+    "opts": [
+      "按进入小区前的道路限速保持原速",
+      "低速行驶并避让行人，空间不足时停车等候",
+      "鸣笛要求行人让出通道后加速驶过",
+      "行人没有横穿道路，可以贴近行人通过"
+    ]
+  },
+  "T107": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T107.png",
+    "stem": "如图，这条道路的入口标志正对准备驶入的车辆，没有补充说明。骑自行车的人和开小轿车的人都想从这里驶入，谁可以按原计划通行？",
+    "alt": "道路入口右侧有一块红色圆牌，中间横着一条白色长方形。",
+    "opts": [
+      "只有小轿车",
+      "只有自行车",
+      "两者都不可以",
+      "两者都可以"
+    ]
+  },
+  "T108": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T108.png",
+    "stem": "如图，路侧标志在此处有效，未限定时段或车型。驾驶人留在车内，只临时停车让朋友上车，就符合该标志要求。",
+    "alt": "路边圆牌为蓝底、红圈，内部两条红色斜杠相互交叉。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "T109": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T109.png",
+    "stem": "如图，驾驶人正对前方分隔设施端部的蓝色圆牌。仅按这块标志，车辆应从哪里通过？",
+    "alt": "道路分隔设施迎车一端竖有蓝色圆牌，白色箭头斜指右下方。",
+    "opts": [
+      "从设施右侧通过",
+      "从设施左侧通过",
+      "由驾驶人任选一侧",
+      "必须在下一个路口右转"
+    ]
+  },
+  "T110": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T110.png",
+    "stem": "如图，两车之间空着一条车道。根据它两侧的黄色标线，可以识别出中间是什么车道？",
+    "alt": "蓝车朝下、橙车朝上。中间空车道的左、右侧各有两条并排的黄色虚线。",
+    "opts": [
+      "应急车道",
+      "固定方向的超车道",
+      "公交专用车道",
+      "潮汐车道"
+    ]
+  },
+  "T111": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T111.png",
+    "stem": "如图，驶近车道内的白色图案时，驾驶人应特别留意前方的哪一处设施？",
+    "alt": "两条同向车道内各有一个纵向拉长的白色空心菱形。橙车位于右侧图案后方。",
+    "opts": [
+      "铁路道口",
+      "人行横道",
+      "高速公路出口",
+      "路边停车位"
+    ]
+  },
+  "T112": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T112.png",
+    "stem": "如图，该普通路段没有其他通行限制。橙车准备左转进入路旁院门，已按规定示意，确认不会妨碍其他车辆和行人。仅就图中道路中心线而言，可以越线左转。",
+    "alt": "橙车车头朝上，位于单条黄色虚线右侧。道路左侧有一个院门开口。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "T113": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T113.png",
+    "stem": "如图，现场没有其他限制。橙车正上方的车道信号灯允许橙车怎样通行？",
+    "alt": "橙车在右侧车道，正上方亮着绿色向下箭头。左侧车道上方亮着红色叉形灯。",
+    "opts": [
+      "可以在本车道按指示方向通行",
+      "必须换入左侧车道",
+      "必须停车，等灯变成圆形绿灯",
+      "可以进入任意相邻车道"
+    ]
+  },
+  "T114": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T114.png",
+    "stem": "如图，橙车在等待通行。行人先前已在绿灯时走入横道，现人行横道信号灯变为图示状态。驾驶人应预见该行人仍可以沿横道继续走到对面。",
+    "alt": "橙车在横道前，一名行人位于斑马线上，旁边的人行横道信号灯亮起红色站立人形。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "T115": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T115.png",
+    "stem": "如图，绿灯刚刚变为图示信号。橙车准备直行，路面干燥，有足够的距离安全停车，现场无其他指挥。此时怎样做符合信号要求？",
+    "alt": "橙车的车头距横向白色停止线仍有一段距离，前方信号灯中间的黄灯亮起。",
+    "opts": [
+      "趁黄灯还亮着加速驶入",
+      "匀速越线，在路口中央等候",
+      "平稳制动，停在停止线以外",
+      "跟随已经越线的前车通过"
+    ]
+  },
+  "T116": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T116.png",
+    "stem": "如图，高速公路车流稀少，橙车没有变道需求。为了让左右视野都开阔，可以一直保持图中的位置行驶。",
+    "alt": "橙车沿着道路向上行驶，白色车道分界虚线从车身中间下方穿过。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "T117": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T117.png",
+    "stem": "如图，普通道路允许超车。橙车和蓝车同向，蓝车正常直行，两侧相邻车道均空闲且允许小轿车通行。橙车已按规定发出超车信号，确认安全距离充足，应从蓝车哪一侧超越？",
+    "alt": "同向有三条车道，蓝车在前，橙车在后，两车都在中间车道且车头朝上，两侧车道空着。",
+    "opts": [
+      "前车右侧",
+      "前车左侧",
+      "任一侧都可以",
+      "按前车乘客示意选择一侧"
+    ]
+  },
+  "T118": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T118.png",
+    "stem": "如图，车辆已在允许临时停车的机动车道内靠右停稳。后排乘客想下车，左右都暂时无人经过。哪种安排符合规定？",
+    "alt": "橙车车头朝上，车身右边是路边，左边还有一条同向机动车道。",
+    "opts": [
+      "从左侧下车，减少绕行",
+      "开双闪后从左侧下车",
+      "观察后任选一侧下车",
+      "确认安全后从右侧下车"
+    ]
+  },
+  "T131": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T131.png",
+    "stem": "如图，入口处的标志没有附加说明。就这块标志而言，轿车驾驶人和步行者谁可以从这里通过？",
+    "alt": "道路入口右侧是白底圆形标志，边缘有红色圆环，里面没有其他图形。",
+    "opts": [
+      "只有驾驶人可以开车通过",
+      "只有步行者可以通过",
+      "两者都可以通过",
+      "两者都不能通过"
+    ]
+  },
+  "T132": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T132.png",
+    "stem": "如图，轿车在这块标志管辖的路段紧靠右侧停稳，驾驶人留在车内，乘客安全下车后车就驶离。现场无其他限制，也不妨碍通行。仅就这块标志而言，这样做是允许的。",
+    "alt": "路旁圆牌是蓝底红圈，圈内只有一条从左上到右下的红色斜杠。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "T133": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T133.png",
+    "stem": "如图，你驾驶小轿车接近路口。单看这块蓝色圆牌，它指示本方向的车辆可以怎样行驶？",
+    "alt": "蓝色圆牌内的白色箭头一支向上，另一支从竖杆向右伸出。",
+    "opts": [
+      "只可直行",
+      "直行或右转",
+      "左转或右转",
+      "只可右转"
+    ]
+  },
+  "T134": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T134.png",
+    "stem": "如图，这段道路刚按现行标准新施划标线。紧靠橙车左边的实线在这里标示行车方向左侧边缘。",
+    "alt": "橙车和蓝车分处两条车道，车头都朝上。橙车左侧贴着路边的是黄色实线，蓝车右侧是白色实线。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "T135": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T135.png",
+    "stem": "如图，路口前新划的白色短虚线每段长1米、间隔1米，前方接上实线。橙车原本沿直行车道行驶，结合图中箭头看，这组短虚线提示什么？",
+    "alt": "橙车在右侧车道，车道间的白色短虚线向前接上白实线，前方左道箭头朝上、右道箭头转向右侧。",
+    "opts": [
+      "前方划有临时停车位",
+      "两股对向车流在此会车",
+      "前方车道用途变化，可能需要换道",
+      "这里所有车辆都必须换道"
+    ]
+  },
+  "T136": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T136.png",
+    "stem": "如图，新施划的黄色虚实线将对向车流分开。普通行驶中，橙车看到对向车道暂时空着，就可以从图示位置跨线借道超车。",
+    "alt": "中间的两条黄线一虚一实。橙车车头朝上，靠橙车的是实线，较远的一条是虚线。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "T137": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T137.png",
+    "stem": "如图，两条道路上各有一队直行车在排队等候。这里没有信号灯、标志、标线和交警指挥，出口畅通。右方道路刚通过一辆车，接下来两队应如何通行？",
+    "alt": "十字路口下方一队车朝上，橙车排第一。右边一队蓝车朝左，路口中心及出口没有车。",
+    "opts": [
+      "轮到橙车这队先过一辆，再交替通行",
+      "右方队伍全部通过后橙车再走",
+      "橙车这队连续通过直到队尾",
+      "两队头车同时抢先进入"
+    ]
+  },
+  "T138": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T138.png",
+    "stem": "如图，路口没有非机动车信号灯和人行横道信号灯，也没有交警指挥。与橙车同向、还没进入横道的步行者可以趁横向暂时没车，直接向前过街。",
+    "alt": "橙车前方的机动车圆灯为红色。一名行人停在橙车右侧、沿同一方向过街的斑马线起点外。",
+    "opts": [
+      "正确",
+      "错误"
+    ]
+  },
+  "T139": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T139.png",
+    "stem": "如图，列车已通过，栏杆完全升起，道口信号设备正常，灯态稳定如图。没有管理人员另行指挥。确认安全、无其他阻碍后，驾驶人应怎样理解这一灯态？",
+    "alt": "橙车停在铁路平交道口前。道口信号灯的两个红色灯面都是暗的。",
+    "opts": [
+      "仍须等其中一盏改亮绿灯",
+      "只放行步行者",
+      "须等两红灯再次交替闪烁",
+      "信号允许车辆和行人通行"
+    ]
+  },
+  "T140": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T140.png",
+    "stem": "如图，普通路段刚按现行标准施划标线，设计速度为每小时40公里。橙车与蓝车之间的线每段长2米、间隔4米。它的作用是什么？",
+    "alt": "三条车道之间各有一条白色虚线。橙车在中间，蓝车在右边，两车车头朝上。",
+    "opts": [
+      "分隔对向车流，允许跨越",
+      "分隔同向车流，允许安全跨越",
+      "标明车行道的右侧边缘",
+      "给中间车道划出潮汐车道边界"
+    ]
+  },
+  "T141": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T141.png",
+    "stem": "如图，两车都准备左转。大型交叉口内新划的这条虚线，线段长2米、间隔2米。它的主要用途是什么？",
+    "alt": "橙车、蓝车在停止线前并排朝上。路口内的白色弧形虚线从两车之间向左弯，接到出口两条车道之间。",
+    "opts": [
+      "引导并排转弯的车辆沿各自路径通过",
+      "分隔两股迎面驶来的车流",
+      "标示等候下一轮信号的停车边界",
+      "预告车道数马上减少"
+    ]
+  },
+  "T142": {
+    "group": "通行",
+    "src": "../../shared/src/commonMain/assets/bank/T142.png",
+    "stem": "如图，交通锥旁边有一条按现行标准新施划的线。这条线的颜色在这里有什么含义？",
+    "alt": "路面右侧一列交通锥沿橙色标线摆放，标线往前逐渐向左收窄。橙车在它左侧。",
+    "opts": [
+      "永久分隔对向车流",
+      "标明普通车行道的右侧边缘",
+      "为作业区通行提供临时指引",
+      "表示潮汐车道的通行时段"
+    ]
+  }
+}
+const keys=Object.keys(bank).sort(), count=Math.ceil(keys.length/8)
+let page=0
+function panel(id,title,sub,body,foot=''){
+ $(id).innerHTML='<div class="bar"><b>'+title+'</b><small>'+sub+'</small></div><div class="body">'+body+'</div>'+foot
+}
+const btn=(key,title,style='chip')=>'<button type="button" class="'+style+'" data-go="'+key+'">'+title+'</button>'
+const foot=body=>'<div class="footer">'+body+'</div>'
+function result(){
+ const rows=[['分类','答对','错选','未答'],['管理',4,0,0],['通行',3,1,1],['处罚',5,0,0],['事故',2,0,0],['基础',1,1,0],['地方',1,1,0]]
+ const bars=Array.from({length:20},(_,i)=>'<i class="'+([2,8,15].includes(i)?'bad':i===18?'skip':'')+'"></i>').join('')
+ panel('left','本卷成绩','南京　20 题',
+ '<small>已交卷　用时 07:32</small><div class="score"><span class="num">80</span> 分<span class="sub">自测参考线 90 分</span></div>'+
+ '<div class="stat"><span>答对 <b>16</b></span><span class="wrong">错选 <b>3</b></span><span>未答 <b>1</b></span></div><div class="strip" aria-hidden="true">'+bars+'</div>'+
+ '<small>非官方自测，仅供学习参考。未答不记错次。</small>'+
+ '<div class="inset"><h3>本卷还有 2 道错题待重练</h3><p class="hint">第 9 题后来已答对。原卷成绩保留。</p>'+btn('check','重练本卷错题　2 题','primary')+'</div>'+
+ '<h3>各类答题情况</h3><div class="table">'+rows.flatMap(r=>r.map((v,i)=>'<span class="'+(i===2 && +v?'wrong':'')+'">'+v+'</span>')).join('')+'</div>'+
+ '<h2>错选 3 题</h2><p>第 3 题　　第 9 题　　第 16 题</p><h2>未答 1 题</h2><p>第 19 题</p>')
+}
+function check(){
+ panel('left',btn('result','‹ 返回成绩',''),'南京　错题重练',
+ '<h3>重练本卷错题</h3><div class="large">第 3 题　　第 16 题</div><p>只练这两题，按原卷顺序作答。提交后会更新日常练习和错题本，原卷仍为 80 分。</p>'+
+ '<div class="inset"><h3>手上还有一轮练习</h3><p>南京 · 顺序练新题，已提交 4 / 10 题。</p><p class="hint">替换后，之前提交的记录保留。剩余 6 题不能再续练。</p></div>'+
+ '<small>示例止于确认。取消可回到原成绩。</small>',foot(btn('result','取消')+btn('demo','替换并开始','primary')))
+}
+function demo(){panel('left','方案示意','南京','<h3>将开始 2 题重练</h3><p class="large">从原卷第 3 题开始</p><p>实际应用将在保存成功后进入第一题。本稿不执行替换。</p>',foot(btn('result','返回示例','primary')))}
+function range(n){const group=keys.slice(n*8,n*8+8);return group[0]+' – '+group.at(-1)}
+function grid(){
+ const rows=keys.slice(page*8,page*8+8).map(k=>btn('q'+k,'<img src="'+bank[k].src+'" alt=""><span>'+k+'<small>'+bank[k].group+'</small></span>','card')).join('')
+ panel('right','图卡目录','南京　76 张',btn('pages','<b>'+range(page)+'</b><span>选择题号范围 ▾</span>','picker')+'<div class="cards">'+rows+'</div>',
+ foot('<button class="chip" data-go="prev" '+(page?'':'disabled')+'>上一页</button><span>'+(page+1)+' / '+count+'</span><button class="chip" data-go="next" '+(page+1===count?'disabled':'')+'>下一页</button>'))
+}
+function pages(){
+ panel('right',btn('back','‹ 图卡目录',''),'选择题号范围','<div class="ranges">'+Array.from({length:count},(_,i)=>btn('p'+i,'<span>第 '+(i+1)+' 页</span><b>'+range(i)+'</b>',i===page?'here':'chip')).join('')+'</div>')
+}
+function question(k){
+ const q=bank[k]
+ panel('right',btn('back','‹ 图卡目录',''),(keys.indexOf(k)+1)+' / 76','<small>'+k+'　'+q.group+'　'+(q.opts.length===2?'判断题':'单选题')+'</small>'+
+ '<p class="large">'+q.stem+'</p><img src="'+q.src+'" alt="'+q.alt+'">'+q.opts.map((o,i)=>'<div class="q"><b>'+'ABCD'[i]+'</b>'+o+'</div>').join('')+'<small>遮答示意，示例不提供答案。</small>')
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-go]')?.dataset.go
+ if(!a)return
+ if(a==='check')check()
+ else if(a==='result')result()
+ else if(a==='demo')demo()
+ else if(a==='pages')pages()
+ else if(a.startsWith('q'))question(a.slice(1))
+ else{if(a==='next')page++;else if(a==='prev')page--;else if(/^p\d+$/.test(a))page=+a.slice(1);grid()}
+})
+$('theme').onclick=()=>{$('theme').textContent=document.body.classList.toggle('night')?'切换日间':'切换夜间'}
+$('width').onclick=()=>{$('width').textContent=document.body.classList.toggle('narrow')?'常规宽度':'窄屏 320'}
+$('reset').onclick=()=>{page=0;grid();result()}
+result();grid()
+</script></html>
