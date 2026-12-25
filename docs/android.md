@@ -4,7 +4,7 @@
 
 ## 构建与安装
 
-[0.11.0](../androidApp/build.gradle.kts) 构建 12 沿用 0.10.0 构建 11 首次搭载的 [20261225.1](../content/question-bank/releases/20261225.1.json)，共 500 题。同签覆盖 0.10.0 时可以续练、续考。**从 0.8.0 或 0.9.0 跨版本升级前请先交卷并完成本轮练习，换库会结束未完成的任务。**
+[0.12.0](../androidApp/build.gradle.kts) 构建 13 与 0.11.0 构建 12 沿用 0.10.0 构建 11 首次搭载的 [20261225.1](../content/question-bank/releases/20261225.1.json)，共 500 题。同签覆盖 0.10.0 或 0.11.0 时可以续练、续考。**从 0.8.0 或 0.9.0 跨版本升级前请先交卷并完成本轮练习，换库会结束未完成的任务。**
 
 旧版 0.9.0 构建 10 沿用 0.8.0 构建 9 首次搭载的 [20261224.2](../content/question-bank/releases/20261224.2.json) 的 360 道题。0.7.0 构建 8 沿用原库，0.6.0 构建 7 首次搭载 [20261224.1](../content/question-bank/releases/20261224.1.json) 的 300 道学习题。0.5.0 构建 6 首次搭载 [20261223.4](../content/question-bank/releases/20261223.4.json) 的 274 题。0.4.0 构建 5 首次搭载 [20261223.3](../content/question-bank/releases/20261223.3.json) 的 250 题。0.3.0 构建 4 沿用首次随构建 3 分发的 `20261223.2`。检查脚本读取 Gradle 中唯一的 `versionCode` 正整数字面量。只改应用功能时保持题库首发号不变。更新内容时需递增两种版本，详见[版本检查与基线选择](../content/question-bank/README.md#应用升级和题库换版)。
 
@@ -44,6 +44,7 @@ $adb = "$env:ANDROID_HOME\platform-tools\adb.exe"
 $base = "5a0a367e37fc9c29738e93aecc4c841cf4636885"
 python scripts/question_bank.py check --base $base --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk
 python scripts/recall.py check
+python scripts/comparisons.py check
 python scripts/self_test_bank.py
 python scripts/home_assets.py --apk androidApp/build/outputs/apk/debug/androidApp-debug.apk
 ```
@@ -130,3 +131,16 @@ $pkg = "com.jimmyyuyao.drivinglicensecn"
 
 3. 逐次记录尺寸、练习及自测状态、启动序号、进程号、前台活动、启动命令结果、首帧信息和首页可操作时间。核对未选城市、已练数和续练入口。待记录核实后打开底部「成绩」再返回。有未完卷时实际续考，再选「稍后继续」。无未完卷时点「限时自测」，看到选择考试地的提示再返回。启动命令返回成功仍需观察页面和点击结果。
 4. 单列超时、白屏、崩溃或连接中断。先记录截图、时间、进程和相关的脱敏系统日志，再尝试恢复。无法取得首帧或节点时注明缺项，重试成功也保留原异常。未复现时仅说明本次样本结果。结束后恢复测试实例原有尺寸、密度、网络和外观。
+
+## 0.12.0 的输入与恢复检查
+
+使用专用测试实例，确保没有个人数据及即将到期的真实自测。原有设备文件检查可单独执行。加上 `-e search true` 可在同一次运行中检查中文合成、全角题号、连续改词、选区、零结果与清空。此项会启动应用。测试用例仅在当前测试活动中关闭系统软键盘自动弹出，以免系统与测试输入法同时修改组合区。
+
+```powershell
+.\gradlew.bat :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest
+& $adb -s $serial install -r androidApp/build/outputs/apk/debug/androidApp-debug.apk
+& $adb -s $serial install -r androidApp/build/outputs/apk/androidTest/debug/androidApp-debug-androidTest.apk
+& $adb -s $serial shell am instrument -w -e search true com.jimmyyuyao.drivinglicensecn.test/com.jimmyyuyao.drivinglicensecn.PracticeStorageChecks
+```
+
+另使用系统键盘输入题号，核对候选栏、收键盘、分页和系统返回。在 320 dp 上以 1.3 倍字体检查两个任务、长选项与底部操作条。大字偏好随 Activity 重建生效。已保存的学习任务可以续接，检索与试选只在当前页面保留。参见[第十一阶段验收](study-atlas/verification.md)。

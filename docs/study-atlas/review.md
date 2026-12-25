@@ -1,6 +1,6 @@
 # 第十一阶段 · 实现复核与修复
 
-2026-12-25 · [批准范围](../../openspec/changes/redesign-study-and-connect-questions/plan.md) · [配对编审](editorial.md)
+2026-12-25 · [批准范围](../../openspec/changes/archive/2026-12-25-redesign-study-and-connect-questions/plan.md) · [配对编审](editorial.md)
 
 ## 题目和检索
 

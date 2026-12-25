@@ -4,6 +4,7 @@
 
 | 版本 | 记录与验证范围 |
 | --- | --- |
+| 0.12.0 | [第十一阶段报告](study-atlas/verification.md) · 学习页、查找、对照、同库覆盖、双机输入与到期交卷 |
 | 0.11.0 | [第十阶段报告](focused-study/verification.md) · 本次错题重练、六类明细、图卡目录、同库升级与双机回归 |
 | 0.10.0 | [第九阶段报告](bank-expansion/report.md) · 500 题、76 幅图、两版换库、真实题号满载和双机交叉计时 |
 | 0.9.0 | [第八阶段报告](progress-and-retry/verification.md) · 同库升级、DLCP3、集中重练、实际 360 题及 500 题合成压力验证 |

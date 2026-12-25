@@ -2,9 +2,19 @@
 
 面向在南京、昆山初次申领 C1/C2 的学员。Android、iOS 和 HarmonyOS 共用 Kuikly 界面和 Kotlin 学习规则。应用跟随系统切换晴日与夜景，无需登录、定位或联网。
 
-**Android 0.11.0（构建 12）** 收录 500 道原创学习题，含 76 道图题。未选考区时能练全国 454 题。选择南京或昆山后，增加江苏共用 26 题和对应属地 10 题，**每地可练 490 题**。昆山的属地题均适用于苏州全市。详见[地区匹配表](docs/regions.md)。
+**Android 0.12.0（构建 13）** 收录 500 道原创学习题，含 76 道图题。未选考区时能练全国 454 题。选择南京或昆山后，增加江苏共用 26 题和对应属地 10 题，**每地可练 490 题**。昆山的属地题均适用于苏州全市。详见[地区匹配表](docs/regions.md)。
 
-> **从 0.10.0 同签覆盖升级，已保存的练习和自测可以继续，倒计时照常走。** 从 0.8.0 或 0.9.0 跨版本升级会更换题库，请先完成练习并交卷。换库后未完成的练习结束，未交卷作废，旧成绩保留。请勿卸载、清数据或强制降级。详见[升级步骤](docs/android.md#构建与安装)与[双机验收](docs/focused-study/verification.md)。
+> **从 0.10.0 或 0.11.0 同签覆盖升级，已保存的练习和自测可以继续，倒计时照常走。** 从 0.8.0 或 0.9.0 跨版本升级会更换题库，请先完成练习并交卷。换库后未完成的练习结束，未交卷作废，旧成绩保留。请勿卸载、清数据或强制降级。详见[升级步骤](docs/android.md#构建与安装)与[双机验收](docs/study-atlas/verification.md)。
+
+## 查题、对照和续练
+
+- 首页优先显示剩余时间和原考区。若还有一轮练习，可直接续练。日常题选中后先核对字母，提交确认后再看本次错因、正确理由和原题依据。
+- 从「题库」输入 `T162` 或「实习期」，点结果查看原题，再按需点「查看解析」。结果限当前考区。返回保留页码和滚动位置，换区和离开题库会清空查询。
+- 在「学习」或「题库」进入「易混对照」。可以只想一想，也可以分别试选。读完两题后点「一起揭晓」，比较两题的图、条件和理由。共 12 组，未选考区时 11 组。只引用原库题目，不增加题量，不记分或记错。
+
+| 当前练习 | 离线查找 | 试选遮答 | 一起揭晓 |
+| --- | --- | --- | --- |
+| <img src="docs/study-atlas/screens/home.png" width="191" alt="南京练习已答四题"> | <img src="docs/study-atlas/screens/search.png" width="191" alt="搜索实习期找到十二题"> | <img src="docs/study-atlas/screens/trial.png" width="170" alt="夜间试选路边停车题"> | <img src="docs/study-atlas/screens/answers.png" width="191" alt="两道题的标志与理由并列"> |
 
 ## 只重练这次错的题
 
@@ -166,3 +176,5 @@ Android 命令为 `./gradlew :androidApp:assembleDebug`。产物位于 `androidA
 第九阶段的[计划与人工审核](openspec/changes/archive/2026-12-25-expand-regional-and-visual-bank/plan.md)采用 A+B，分两批编审，一次换库。现行要求见[题库规格](openspec/specs/question-bank/spec.md)。查看[题库更新与升级验收](docs/bank-expansion/report.md)。
 
 第十阶段的[计划与人工审核](openspec/changes/archive/2026-12-25-focus-retry-and-browse-figures/plan.md)采用 A+B，更新了[当次重练](openspec/specs/practice/spec.md)、[自测成绩](openspec/specs/self-test-history/spec.md)及[图卡目录](openspec/specs/recall/spec.md)规格。
+
+第十一阶段的[计划与人工审核](openspec/changes/archive/2026-12-25-redesign-study-and-connect-questions/plan.md)采用 A+B。详见[对照编排](docs/study-atlas/editorial.md)、[对照规格](openspec/specs/question-comparison/spec.md)和[设备验收](docs/study-atlas/verification.md)。

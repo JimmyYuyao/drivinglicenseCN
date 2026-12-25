@@ -1,6 +1,6 @@
 # 离线练习、错题本、背诵与限时自测
 
-**0.11.0 沿用 0.10.0 的 500 道学习题。** 同签覆盖后，仍有效的练习和自测可以继续，自测按原截止时间交卷。从 0.8.0 或 0.9.0 跨版本换库时请先交卷并完成练习，未交卷将失效。详见[升级步骤](../android.md#构建与安装)。
+**0.12.0 与 0.11.0 沿用 0.10.0 的 500 道学习题。** 同签覆盖后，仍有效的练习和自测可以继续，自测按原截止时间交卷。从 0.8.0 或 0.9.0 跨版本换库时请先交卷并完成练习，未交卷将失效。详见[升级步骤](../android.md#构建与安装)。
 
 从 0.8.0 升到 0.9.0 不换库，原练习和自测可续，后台继续计时。新版写入后旧版无法读取，详见[本机迁移说明](../progress-and-retry/storage.md)。
 
@@ -144,3 +144,10 @@
 - 记录保存在本机，练习和自测分别按题号保留汇总。另保留一轮练习、一份未完自测和最近 20 场成绩。无法据此还原每一天的完整答题过程。更换设备或卸载前请留意，本版没有账号同步或导出功能。
 
 开发核对可查看[共享练习模型](../../shared/src/commonMain/kotlin/com/jimmyyuyao/drivinglicensecn/domain/practice/Practice.kt)、[错题与背诵逻辑](../../shared/src/commonMain/kotlin/com/jimmyyuyao/drivinglicensecn/domain/recall/Review.kt)、[组卷规则](../../shared/src/commonMain/kotlin/com/jimmyyuyao/drivinglicensecn/domain/selftest/TestMode.kt)、[练习单测](../../shared/src/commonTest/kotlin/com/jimmyyuyao/drivinglicensecn/domain/PracticeTest.kt)、[跨来源错题单测](../../shared/src/commonTest/kotlin/com/jimmyyuyao/drivinglicensecn/domain/MergedMistakesTest.kt)、[限时自测单元测试](../../shared/src/commonTest/kotlin/com/jimmyyuyao/drivinglicensecn/domain/SelfTestTest.kt)、[本机存储与升级](../self-test-progress/storage.md)、[题库维护说明](../../content/question-bank/README.md)、[第六阶段验证记录](../self-test-progress/verification.md)及[第七阶段验证记录](../redesign/verification.md)。
+
+## 0.12.0 · 找到同类情境并对照
+
+1. **学习。** 当前考区决定已练与待重练的统计。显式切回原考区才继续异地任务。有未交卷时，优先显示卷长、已答和剩余时间，另一轮练习及反馈仍可继续。保存未确认时不能继续提交，核对成功后才显示错选及其原因、正确理由、原题、其他错因和法源。
+2. **查找。** 题库只按当前可用题查找。首尾空白忽略，全角英数与小写可用。A、B、M、P、T、JS、NJ、SZ 加三位数字按完整题号查。其他连续词串先找考点再找题干，同级按题号排序，每页最多八条，不查选项、解析和错因。没有命中时不会扩大考区。清空后仍可按范围查阅。
+3. **返回。** 先收键盘，再按当前层级退出大图、详情、查询和题库。返回结果保留合法页码和位置。换区、切到底栏其他页或重启会清除查询。不保留检索历史。
+4. **易混对照。** [独立清单](../study-atlas/editorial.md)引用 24 题及 14 张原图。任一成员过期、修订失配或缺少原图时整组不可用。图片暂时加载失败可重试。两题可分别试选，也可不选。原图就绪且主动点「一起揭晓」后才给出正确项、原因与试选反馈。原题和依据可展开，重看、换组及退出清空试选。这里不产生练习次数、成绩或错题，已有自测仍按原期限结算。

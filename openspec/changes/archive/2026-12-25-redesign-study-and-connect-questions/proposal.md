@@ -1,6 +1,6 @@
 ## Why
 
-用户希望继续明显改善 UI 和题库使用体验，并先提出计划。0.11.0 已有 500 道题，题号 T162 仍需按全国通行类翻 20 页。两个相近的停车标志分在图卡第 7、9 页，错项解释会提到另一种情形，读者却需要自行寻找。详见[盘点和调研](../../../docs/study-atlas/research.md)、[方案推演](../../../docs/study-atlas/brainstorm.md)与[交互稿](../../../docs/study-atlas/index.html)。
+用户希望继续明显改善 UI 和题库使用体验，并先提出计划。0.11.0 已有 500 道题，题号 T162 仍需按全国通行类翻 20 页。两个相近的停车标志分在图卡第 7、9 页，错项解释会提到另一种情形，读者却需要自行寻找。详见[盘点和调研](../../../../docs/study-atlas/research.md)、[方案推演](../../../../docs/study-atlas/brainstorm.md)与[交互稿](../../../../docs/study-atlas/index.html)。
 
 ## What Changes
 

@@ -1,6 +1,6 @@
 # 需求脑暴与视觉推演
 
-2026-12-25 · [实测与题库盘点](research.md) · [本地可点击设计稿](index.html) · [待审计划](../../openspec/changes/redesign-study-and-connect-questions/plan.md)
+2026-12-25 · [实测与题库盘点](research.md) · [本地可点击设计稿](index.html) · [已批准的计划](../../openspec/changes/archive/2026-12-25-redesign-study-and-connect-questions/plan.md)
 
 ## 学员最想做的事
 
@@ -46,7 +46,7 @@
 
 ## 设计稿怎么试
 
-直接打开 [index.html](index.html)，在顶栏切换主题、考试地及字号。三幅画面分别演示继续练习与答题反馈、题库检索、易混对照。试搜 `t162` 或「实习期」，清空后切换考试地查 `JS024`、`NJ001` 和 `SZ001`。对照页试选、揭晓再换组。演示只含审阅样本，进度为示意，原题与图取自本地已发布版本。没有真实计时、写盘或联网。可在[计划](../../openspec/changes/redesign-study-and-connect-questions/plan.md)查看实施验收条件。
+直接打开 [index.html](index.html)，在顶栏切换主题、考试地及字号。三幅画面分别演示继续练习与答题反馈、题库检索、易混对照。试搜 `t162` 或「实习期」，清空后切换考试地查 `JS024`、`NJ001` 和 `SZ001`。对照页试选、揭晓再换组。演示只含审阅样本，进度为示意，原题与图取自本地已发布版本。没有真实计时、写盘或联网。可在[计划](../../openspec/changes/archive/2026-12-25-redesign-study-and-connect-questions/plan.md)查看实施验收条件。
 
 ## 原型自审
 
